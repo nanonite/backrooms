@@ -1,0 +1,407 @@
+{
+  "schema_version": 1,
+  "record_id": "canyon-v3-baseline-v2-variant",
+  "operator_review": "pending",
+  "registration_accepted": false,
+  "scale_calibrated": false,
+  "source_video": "godot_walk/source_library/sources/video-22909eb734e4d8e2/source_manifest-v3.json",
+  "seed_frame": "frame_1363",
+  "panorama_attempt": "attempt-001 (accepted previously, not rerun)",
+  "baseline": {
+    "room_id": "slot-canyon-courtyard-v2",
+    "status": "operator-accepted standalone candidate; unchanged by this slice",
+    "scene": "godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-courtyard-v2/room.tscn",
+    "scene_sha256": "a302b0c0e11164e3beccb381ddb71e44d650461ae43f78064cea36299206ff43",
+    "script_sha256": "7ce0433869c5c10ac182b9bb8eb486d75121d25e295d81b50808247958a06527",
+    "candidate_sha256": "778ca36fcf515f16be87d8cb597c100b07c43b2ab32beea654f7d0b06508d995",
+    "capture_manifest": "godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-courtyard-v2/captures/capture_manifest.json",
+    "capture_manifest_sha256": "55830fc87d05f6926a8a6a3c91ee12fc2b9c87cf10801c0774c1c9c134c50dd5",
+    "guard_receipt": {
+      "path": "godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-courtyard-v2/capture_resource_run.json",
+      "sha256": "138f46026afb896bfd056360bd494a98251a572250102468e25cbd71717ff244",
+      "return_code": 0,
+      "timed_out": false,
+      "error": null,
+      "finished_at_utc": "2026-11-18T17:21:58.655147+00:00"
+    }
+  },
+  "variant": {
+    "room_id": "slot-canyon-courtyard-v3",
+    "status": "experimental visual-only wall-relief variant; candidate_pending_review",
+    "scene": "godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-courtyard-v3/room.tscn",
+    "scene_sha256": "fa7b59033dbd63a20f7179c6c87473d7b9a1668c4cab10a0bfd5340f0ef9aba1",
+    "script_sha256": "44865bb40ff92518a963d3727ef7ddd04c61c5ee614f82a51668b59a02e38a1f",
+    "profile": {
+      "path": "godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-courtyard-v3/wall_relief_profile_v3.json",
+      "sha256": "466cf6271ef8df90893b2e599f1766aa346360110fc69df117d68f7725eb8303",
+      "output_sha256": "1ad8293445acc95f6bdc3161ba8e38d560b3a6fdff6f1976c515a439f561088a",
+      "strip_count": 8,
+      "displacement_bound_per_axis": 0.2
+    },
+    "capture_manifest": "godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-courtyard-v3/captures/capture_manifest.json",
+    "capture_manifest_sha256": "eb6986643d09cc32e156dda94758fcca03367b7201256800a15cd1f7a49c49f9",
+    "guard_receipt": {
+      "path": "godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-courtyard-v3/capture_resource_run.json",
+      "sha256": "c7846313fe90f68a3d31637cfde0ba3d9b3b2ac42e4e9e4475dbb8f4645d9930",
+      "return_code": 0,
+      "timed_out": false,
+      "error": null,
+      "finished_at_utc": "2026-11-22T19:02:21.485245+00:00"
+    }
+  },
+  "matched_capture": {
+    "harness": "godot_walk/evidence/2026-11-17-issue-273-canyon-depth-cues/fixture/paired_capture.gd",
+    "harness_sha256": "8d19c055d0c28b848d8620491386b4eee3ca5288e255ac045617b87a18c554e0",
+    "same_harness_for_both_scenes": true,
+    "camera_baseline": {
+      "basis": "Player/Head/Camera3D from the hash-pinned player.tscn",
+      "far": 4000.0,
+      "fov_degrees": 75.0,
+      "near": 0.0500000007450581
+    },
+    "camera_variant": {
+      "basis": "Player/Head/Camera3D from the hash-pinned player.tscn",
+      "far": 4000.0,
+      "fov_degrees": 75.0,
+      "near": 0.0500000007450581
+    },
+    "views_baseline": [
+      {
+        "height": 648,
+        "id": "spawn_up_corridor",
+        "path": "res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-courtyard-v2/captures/spawn_up_corridor.png",
+        "position": [
+          0.0,
+          0.600000023841858,
+          -7.0
+        ],
+        "target": [
+          0.0,
+          3.0,
+          6.0
+        ],
+        "width": 1152
+      },
+      {
+        "height": 648,
+        "id": "bend_turn",
+        "path": "res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-courtyard-v2/captures/bend_turn.png",
+        "position": [
+          1.5,
+          0.600000023841858,
+          3.5
+        ],
+        "target": [
+          8.0,
+          3.0,
+          5.0
+        ],
+        "width": 1152
+      },
+      {
+        "height": 648,
+        "id": "west_wall_strata",
+        "path": "res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-courtyard-v2/captures/west_wall_strata.png",
+        "position": [
+          -1.0,
+          0.600000023841858,
+          -2.0
+        ],
+        "target": [
+          -4.0,
+          4.0,
+          1.0
+        ],
+        "width": 1152
+      },
+      {
+        "height": 648,
+        "id": "open_sky_slot",
+        "path": "res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-courtyard-v2/captures/open_sky_slot.png",
+        "position": [
+          0.0,
+          0.600000023841858,
+          0.0
+        ],
+        "target": [
+          0.0,
+          7.0,
+          1.5
+        ],
+        "width": 1152
+      }
+    ],
+    "views_variant": [
+      {
+        "height": 648,
+        "id": "spawn_up_corridor",
+        "path": "res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-courtyard-v3/captures/spawn_up_corridor.png",
+        "position": [
+          0.0,
+          0.600000023841858,
+          -7.0
+        ],
+        "target": [
+          0.0,
+          3.0,
+          6.0
+        ],
+        "width": 1152
+      },
+      {
+        "height": 648,
+        "id": "bend_turn",
+        "path": "res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-courtyard-v3/captures/bend_turn.png",
+        "position": [
+          1.5,
+          0.600000023841858,
+          3.5
+        ],
+        "target": [
+          8.0,
+          3.0,
+          5.0
+        ],
+        "width": 1152
+      },
+      {
+        "height": 648,
+        "id": "west_wall_strata",
+        "path": "res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-courtyard-v3/captures/west_wall_strata.png",
+        "position": [
+          -1.0,
+          0.600000023841858,
+          -2.0
+        ],
+        "target": [
+          -4.0,
+          4.0,
+          1.0
+        ],
+        "width": 1152
+      },
+      {
+        "height": 648,
+        "id": "open_sky_slot",
+        "path": "res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-courtyard-v3/captures/open_sky_slot.png",
+        "position": [
+          0.0,
+          0.600000023841858,
+          0.0
+        ],
+        "target": [
+          0.0,
+          7.0,
+          1.5
+        ],
+        "width": 1152
+      }
+    ],
+    "walk_path_baseline": [
+      {
+        "height": 648,
+        "id": "walk_00_spawn",
+        "path": "res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-courtyard-v2/captures/walk_00_spawn.png",
+        "position": [
+          0.0,
+          0.600000023841858,
+          -7.0
+        ],
+        "target": [
+          0.0,
+          3.0,
+          6.0
+        ],
+        "width": 1152
+      },
+      {
+        "height": 648,
+        "id": "walk_01_forward",
+        "path": "res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-courtyard-v2/captures/walk_01_forward.png",
+        "position": [
+          0.0,
+          0.600000023841858,
+          -4.0
+        ],
+        "target": [
+          0.0,
+          3.0,
+          6.0
+        ],
+        "width": 1152
+      },
+      {
+        "height": 648,
+        "id": "walk_02_mid",
+        "path": "res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-courtyard-v2/captures/walk_02_mid.png",
+        "position": [
+          0.800000011920929,
+          0.600000023841858,
+          -1.0
+        ],
+        "target": [
+          4.0,
+          3.0,
+          2.0
+        ],
+        "width": 1152
+      },
+      {
+        "height": 648,
+        "id": "walk_03_bend",
+        "path": "res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-courtyard-v2/captures/walk_03_bend.png",
+        "position": [
+          2.0,
+          0.600000023841858,
+          3.5
+        ],
+        "target": [
+          8.0,
+          3.0,
+          5.0
+        ],
+        "width": 1152
+      },
+      {
+        "height": 648,
+        "id": "walk_04_bend_exit",
+        "path": "res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-courtyard-v2/captures/walk_04_bend_exit.png",
+        "position": [
+          6.0,
+          0.600000023841858,
+          4.5
+        ],
+        "target": [
+          10.0,
+          3.0,
+          6.0
+        ],
+        "width": 1152
+      }
+    ],
+    "walk_path_variant": [
+      {
+        "height": 648,
+        "id": "walk_00_spawn",
+        "path": "res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-courtyard-v3/captures/walk_00_spawn.png",
+        "position": [
+          0.0,
+          0.600000023841858,
+          -7.0
+        ],
+        "target": [
+          0.0,
+          3.0,
+          6.0
+        ],
+        "width": 1152
+      },
+      {
+        "height": 648,
+        "id": "walk_01_forward",
+        "path": "res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-courtyard-v3/captures/walk_01_forward.png",
+        "position": [
+          0.0,
+          0.600000023841858,
+          -4.0
+        ],
+        "target": [
+          0.0,
+          3.0,
+          6.0
+        ],
+        "width": 1152
+      },
+      {
+        "height": 648,
+        "id": "walk_02_mid",
+        "path": "res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-courtyard-v3/captures/walk_02_mid.png",
+        "position": [
+          0.800000011920929,
+          0.600000023841858,
+          -1.0
+        ],
+        "target": [
+          4.0,
+          3.0,
+          2.0
+        ],
+        "width": 1152
+      },
+      {
+        "height": 648,
+        "id": "walk_03_bend",
+        "path": "res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-courtyard-v3/captures/walk_03_bend.png",
+        "position": [
+          2.0,
+          0.600000023841858,
+          3.5
+        ],
+        "target": [
+          8.0,
+          3.0,
+          5.0
+        ],
+        "width": 1152
+      },
+      {
+        "height": 648,
+        "id": "walk_04_bend_exit",
+        "path": "res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-courtyard-v3/captures/walk_04_bend_exit.png",
+        "position": [
+          6.0,
+          0.600000023841858,
+          4.5
+        ],
+        "target": [
+          10.0,
+          3.0,
+          6.0
+        ],
+        "width": 1152
+      }
+    ],
+    "walk_path_is_deterministic_teleport_sequence": true
+  },
+  "supplementary_eye_height_review": {
+    "harness": "godot_walk/evidence/2026-11-20-issue-288-canyon-v3-wall-relief/fixture/paired_eye_height_capture.gd",
+    "harness_sha256": "f06821ed18d71711a02d3a6952df2a8cf61d7812c889a62b854ee17e879439b7",
+    "same_pose_set_for_both_scenes": true,
+    "capture_ids": [
+      "west_wall_eye_level",
+      "west_wall_eye_slight_up",
+      "west_wall_eye_grazing"
+    ],
+    "baseline": {
+      "capture_dir": "godot_walk/evidence/2026-11-20-issue-288-canyon-v3-wall-relief/review_captures/v2",
+      "manifest_sha256": "50ccd00dd68e86e83c0001a83fbf67bdfaec2100eee91bc6020182a600ad9800",
+      "guard_receipt": {
+        "path": "godot_walk/evidence/2026-11-20-issue-288-canyon-v3-wall-relief/review_captures/v2_eye_height_resource.json",
+        "sha256": "022561806570fd0e40935d7a0b36dfab9b51b4cc593f64c70cee6b147de05d2c",
+        "return_code": 0,
+        "timed_out": false,
+        "error": null,
+        "finished_at_utc": "2026-11-22T19:02:32.091997+00:00"
+      }
+    },
+    "variant": {
+      "capture_dir": "godot_walk/evidence/2026-11-20-issue-288-canyon-v3-wall-relief/review_captures/v3",
+      "manifest_sha256": "9459bd6da232bb0ab7e890101c32a7f64efcb949dc7efcd896f7b797058be67c",
+      "guard_receipt": {
+        "path": "godot_walk/evidence/2026-11-20-issue-288-canyon-v3-wall-relief/review_captures/v3_eye_height_resource.json",
+        "sha256": "51f25f4cad9b799a033aa2bdef790f1aeb112b7c31ad2474439b634aec7c1f00",
+        "return_code": 0,
+        "timed_out": false,
+        "error": null,
+        "finished_at_utc": "2026-11-22T19:02:42.378972+00:00"
+      }
+    },
+    "note": "Supplementary, not a replacement for the four matched issue-273 views: three eye-height west-wall poses taken from the same harness and identical camera settings in both scenes so relief can be judged from a walking pose. The v2 room files and its original captures were not edited; these baseline images live only under the v3 evidence."
+  },
+  "negative_control": {
+    "kind": "boundary_check_reversal",
+    "description": "The v3 headless test disables the NorthWall collider and asserts the boundary ray misses, then disables all six walls and asserts the ray misses again, restoring colliders between checks; the floor collision layer is toggled as well to prove the floor comparator detects the loss. This demonstrates the boundary check can detect an escape or a missing boundary."
+  },
+  "no_new_collidable_obstacles": true,
+  "invented_details": "The 8 WestWall strips are authored visual-only displaced boxes with profile-derived offsets; invented, not measured from the source. They have no collider and may visually overlap the wall collider; their offsets are bounded by authored design units."
+}
