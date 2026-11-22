@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://backrooms.local/godot_walk/room_catalog/operator_preference.schema.json",
+  "title": "Operator pairwise preference v1 record",
+  "$comment": "A pairwise preference says one module looked better than another at the same pose or view. It is cheaper than an absolute label and is never a catalog admission.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "preference_version",
+    "preference_id",
+    "winner_module_id",
+    "winner_module_version",
+    "loser_module_id",
+    "loser_module_version",
+    "pose",
+    "view_kind",
+    "date",
+    "recorded_at_utc",
+    "source"
+  ],
+  "properties": {
+    "preference_version": {"const": "operator-preference-1.0.0"},
+    "preference_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+      "description": "<winner>__better_than__<loser>__at__<pose>; also the file stem."
+    },
+    "winner_module_id": {"type": "string", "minLength": 1, "maxLength": 200},
+    "winner_module_version": {"type": "string", "pattern": "^v[0-9]+[a-z0-9]*$"},
+    "loser_module_id": {"type": "string", "minLength": 1, "maxLength": 200},
+    "loser_module_version": {"type": "string", "pattern": "^v[0-9]+[a-z0-9]*$"},
+    "pose": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120,
+      "pattern": "^[a-z0-9][a-z0-9_-]*$",
+      "description": "Shared camera pose or view slug the two modules were compared at."
+    },
+    "view_kind": {
+      "enum": ["pose", "view"],
+      "description": "pose = camera transform; view = named framing the operator compared."
+    },
+    "criterion": {
+      "enum": [
+        "overall",
+        "style",
+        "depth_cues",
+        "texture_quality",
+        "lighting_quality",
+        "traversal",
+        "other"
+      ]
+    },
+    "note": {"type": "string", "minLength": 1, "maxLength": 4000},
+    "date": {"type": "string", "format": "date"},
+    "recorded_at_utc": {"type": "string", "format": "date-time"},
+    "source": {"const": "operator"}
+  }
+}
