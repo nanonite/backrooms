@@ -1,0 +1,199 @@
+{
+  "schema_version": 1,
+  "record_id": "slot-canyon-v3-wall-relief-profile-v1",
+  "adaptation_id": "slot-canyon-courtyard-v3",
+  "seed_frame": "frame_1363; decoded index 1362; PTS 45.4454 s",
+  "input_crop": {
+    "role": "wall_surface_dark",
+    "path": "godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-courtyard-v1/textures/wall_strata_dark.png",
+    "sha256": "12faee7da0c2a95ddb7051bbb6a8061c669b44fba1b7cb7330f265e44cb2048c",
+    "source_pixel_bounds_xyxy": [
+      180,
+      30,
+      470,
+      420
+    ],
+    "dimensions": [
+      290,
+      390
+    ],
+    "operation": "direct_rectangular_crop_no_resize_or_color_edit"
+  },
+  "profile_source": {
+    "kind": "luminance",
+    "method": "PIL convert('L') luma mean over the fixed 8x8 window at each sample row of the accepted wall crop",
+    "mapping": "profile = mean_luma / 255; brighter pixels are taller offsets"
+  },
+  "wall_family": {
+    "name": "WestWall",
+    "center_xyz": [
+      -4.15,
+      3.5,
+      -1.0
+    ],
+    "size_xyz": [
+      0.3,
+      7.0,
+      18.3
+    ],
+    "interior_face_x": -4.0,
+    "wall_mid_y": 3.5,
+    "wall_z_range": [
+      -10.15,
+      8.15
+    ],
+    "wall_length": 18.3
+  },
+  "sample_grid": {
+    "strip_count": 8,
+    "rows": [
+      24,
+      73,
+      122,
+      171,
+      219,
+      268,
+      317,
+      366
+    ],
+    "column": 145,
+    "window_size": 8
+  },
+  "parameters": {
+    "displacement_bound_per_axis": 0.2,
+    "protrusion_base": 0.049,
+    "protrusion_gain": 0.08,
+    "seat_inset": 0.02,
+    "vertical_offset_gain": 0.4,
+    "strip_size_xyz": [
+      0.16,
+      2.2,
+      1.0
+    ],
+    "envelope_bounds_min": [
+      -4.3,
+      -0.24,
+      -10.3
+    ],
+    "envelope_bounds_max": [
+      11.3,
+      7.2,
+      8.3
+    ]
+  },
+  "strips": [
+    {
+      "index": 0,
+      "name": "WestWallReliefStrip0",
+      "z": -9.00625,
+      "profile": 0.09393382352941176,
+      "dx": 0.056514705882352946,
+      "dy": -0.1624264705882353,
+      "row": 24,
+      "position": [
+        -3.943485294117647,
+        3.3375735294117646,
+        -9.00625
+      ]
+    },
+    {
+      "index": 1,
+      "name": "WestWallReliefStrip1",
+      "z": -6.71875,
+      "profile": 0.1230392156862745,
+      "dx": 0.058843137254901964,
+      "dy": -0.1507843137254902,
+      "row": 73,
+      "position": [
+        -3.941156862745098,
+        3.3492156862745097,
+        -6.71875
+      ]
+    },
+    {
+      "index": 2,
+      "name": "WestWallReliefStrip2",
+      "z": -4.43125,
+      "profile": 0.06678921568627451,
+      "dx": 0.05434313725490196,
+      "dy": -0.17328431372549022,
+      "row": 122,
+      "position": [
+        -3.945656862745098,
+        3.3267156862745098,
+        -4.43125
+      ]
+    },
+    {
+      "index": 3,
+      "name": "WestWallReliefStrip3",
+      "z": -2.1437500000000007,
+      "profile": 0.014828431372549019,
+      "dx": 0.050186274509803924,
+      "dy": -0.1940686274509804,
+      "row": 171,
+      "position": [
+        -3.949813725490196,
+        3.3059313725490194,
+        -2.1437500000000007
+      ]
+    },
+    {
+      "index": 4,
+      "name": "WestWallReliefStrip4",
+      "z": 0.1437500000000007,
+      "profile": 0.016237745098039217,
+      "dx": 0.05029901960784314,
+      "dy": -0.19350490196078432,
+      "row": 219,
+      "position": [
+        -3.949700980392157,
+        3.306495098039216,
+        0.1437500000000007
+      ]
+    },
+    {
+      "index": 5,
+      "name": "WestWallReliefStrip5",
+      "z": 2.4312500000000004,
+      "profile": 0.06488970588235295,
+      "dx": 0.054191176470588236,
+      "dy": -0.17404411764705885,
+      "row": 268,
+      "position": [
+        -3.9458088235294118,
+        3.3259558823529414,
+        2.4312500000000004
+      ]
+    },
+    {
+      "index": 6,
+      "name": "WestWallReliefStrip6",
+      "z": 4.71875,
+      "profile": 0.12775735294117646,
+      "dx": 0.05922058823529412,
+      "dy": -0.1488970588235294,
+      "row": 317,
+      "position": [
+        -3.940779411764706,
+        3.3511029411764706,
+        4.71875
+      ]
+    },
+    {
+      "index": 7,
+      "name": "WestWallReliefStrip7",
+      "z": 7.00625,
+      "profile": 0.017830882352941176,
+      "dx": 0.050426470588235295,
+      "dy": -0.19286764705882353,
+      "row": 366,
+      "position": [
+        -3.9495735294117646,
+        3.3071323529411765,
+        7.00625
+      ]
+    }
+  ],
+  "output_sha256": "1ad8293445acc95f6bdc3161ba8e38d560b3a6fdff6f1976c515a439f561088a"
+}
