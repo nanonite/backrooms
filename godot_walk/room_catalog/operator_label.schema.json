@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://backrooms.local/godot_walk/room_catalog/operator_label.schema.json",
+  "title": "Operator room label v1 record",
+  "$comment": "One versioned JSON per module (issue 226). Labels record what the operator said; they never admit a room to the catalog. A tabled room is not a rejected room. No record means unlabeled, never rejected.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "label_version",
+    "module_id",
+    "module_version",
+    "room_family",
+    "verdict",
+    "date",
+    "recorded_at_utc",
+    "source",
+    "evidence"
+  ],
+  "properties": {
+    "label_version": {
+      "const": "operator-label-1.0.0",
+      "description": "Schema version of this label record."
+    },
+    "module_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+      "description": "video-<source-hash>__<room> for source rooms, the kit module id for authored modules."
+    },
+    "module_version": {
+      "type": "string",
+      "pattern": "^v[0-9]+[a-z0-9]*$",
+      "description": "Module version read from the room or module name."
+    },
+    "room_family": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+      "description": "Room name with the version and socket suffix removed; used for grouped counts."
+    },
+    "verdict": {
+      "enum": ["accepted", "rejected", "needs-work", "tabled"],
+      "description": "accepted = keep; rejected = do not keep; needs-work = revisit after changes; tabled = experiment paused and explicitly not rejected."
+    },
+    "reason_tags": {
+      "type": "array",
+      "uniqueItems": true,
+      "description": "Optional controlled reasons. Free text belongs in note.",
+      "items": {
+        "enum": [
+          "style_mismatch",
+          "scale_mismatch",
+          "geometry_mismatch",
+          "texture_quality",
+          "lighting_quality",
+          "depth_cues",
+          "traversal",
+          "capture_quality",
+          "reference_style",
+          "low_signal",
+          "out_of_scope",
+          "layer_approval",
+          "other"
+        ]
+      }
+    },
+    "note": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000,
+      "description": "Optional free-text operator note."
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date of the verdict, not of the record write."
+    },
+    "recorded_at_utc": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the record was written; backfills use the evidence timestamp so re-runs stay deterministic."
+    },
+    "source": {
+      "enum": [
+        "operator",
+        "receipt_backfill",
+        "module_poetics_backfill",
+        "issue_history_backfill"
+      ],
+      "description": "Who or what produced the record. Backfills never overwrite operator records."
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Receipt, approval, issue comment or operator attestation behind the verdict.",
+      "items": {"$ref": "#/$defs/evidence"}
+    }
+  },
+  "$defs": {
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind"],
+      "properties": {
+        "kind": {
+          "enum": [
+            "operator_review",
+            "operator_decision",
+            "accepted_reference",
+            "module_poetics_accepted",
+            "layer_approval",
+            "issue_history",
+            "operator_attestation"
+          ]
+        },
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "issue_id": {"type": "integer", "minimum": 1},
+        "comment_id": {"type": "integer", "minimum": 1},
+        "quote": {"type": "string", "minLength": 1}
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": ["kind"],
+            "properties": {
+              "kind": {
+                "enum": [
+                  "operator_review",
+                  "operator_decision",
+                  "accepted_reference",
+                  "module_poetics_accepted"
+                ]
+              }
+            }
+          },
+          "then": {"required": ["path", "sha256"]}
+        },
+        {
+          "if": {
+            "required": ["kind"],
+            "properties": {"kind": {"const": "layer_approval"}}
+          },
+          "then": {"required": ["path", "sha256", "issue_id"]}
+        },
+        {
+          "if": {
+            "required": ["kind"],
+            "properties": {"kind": {"const": "issue_history"}}
+          },
+          "then": {"required": ["issue_id", "comment_id", "quote"]}
+        }
+      ]
+    }
+  }
+}
