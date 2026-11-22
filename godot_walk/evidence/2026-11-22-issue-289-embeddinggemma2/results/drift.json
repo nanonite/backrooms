@@ -1,0 +1,106 @@
+{
+  "cross_room_distance_from_v2": {
+    "max": 0.20729,
+    "mean": 0.13675,
+    "min": 0.10963
+  },
+  "interpretation": "1 - cosine; normalised drift is the v2->v3 matched-pose mean divided by the mean v2-to-other-room centroid distance.",
+  "matched_pose_drift": {
+    "slot-canyon-courtyard-v1 -> slot-canyon-courtyard-v2": {
+      "matched_poses": 4,
+      "max_cosine_distance": 0.01927,
+      "mean_cosine_distance": 0.01341,
+      "per_pose": [
+        {
+          "cosine_distance": 0.01436,
+          "pose": "bend_turn.png"
+        },
+        {
+          "cosine_distance": 0.00235,
+          "pose": "open_sky_slot.png"
+        },
+        {
+          "cosine_distance": 0.01764,
+          "pose": "spawn_up_corridor.png"
+        },
+        {
+          "cosine_distance": 0.01927,
+          "pose": "west_wall_strata.png"
+        }
+      ]
+    },
+    "slot-canyon-courtyard-v1 -> slot-canyon-courtyard-v3": {
+      "matched_poses": 4,
+      "max_cosine_distance": 0.04085,
+      "mean_cosine_distance": 0.01972,
+      "per_pose": [
+        {
+          "cosine_distance": 0.01239,
+          "pose": "bend_turn.png"
+        },
+        {
+          "cosine_distance": 0.00474,
+          "pose": "open_sky_slot.png"
+        },
+        {
+          "cosine_distance": 0.02092,
+          "pose": "spawn_up_corridor.png"
+        },
+        {
+          "cosine_distance": 0.04085,
+          "pose": "west_wall_strata.png"
+        }
+      ]
+    },
+    "slot-canyon-courtyard-v2 -> slot-canyon-courtyard-v3": {
+      "matched_poses": 9,
+      "max_cosine_distance": 0.01504,
+      "mean_cosine_distance": 0.00512,
+      "per_pose": [
+        {
+          "cosine_distance": 0.0029,
+          "pose": "bend_turn.png"
+        },
+        {
+          "cosine_distance": 0.00266,
+          "pose": "open_sky_slot.png"
+        },
+        {
+          "cosine_distance": 0.00238,
+          "pose": "spawn_up_corridor.png"
+        },
+        {
+          "cosine_distance": 0.00301,
+          "pose": "walk_00_spawn.png"
+        },
+        {
+          "cosine_distance": 0.00209,
+          "pose": "walk_01_forward.png"
+        },
+        {
+          "cosine_distance": 0.0019,
+          "pose": "walk_02_mid.png"
+        },
+        {
+          "cosine_distance": 0.00487,
+          "pose": "walk_03_bend.png"
+        },
+        {
+          "cosine_distance": 0.01119,
+          "pose": "walk_04_bend_exit.png"
+        },
+        {
+          "cosine_distance": 0.01504,
+          "pose": "west_wall_strata.png"
+        }
+      ]
+    }
+  },
+  "normalized_v2_to_v3_drift": 0.0374,
+  "schema_version": 1,
+  "within_module_mean_pairwise_distance": {
+    "slot-canyon-courtyard-v1": 0.09268,
+    "slot-canyon-courtyard-v2": 0.07164,
+    "slot-canyon-courtyard-v3": 0.07043
+  }
+}

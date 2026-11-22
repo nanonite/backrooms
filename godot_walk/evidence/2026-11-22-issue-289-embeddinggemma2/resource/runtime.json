@@ -1,0 +1,24 @@
+{
+  "checked_at_utc": "2026-11-22T20:25:38.028461+00:00",
+  "guard_source": "scripts/splat_pipeline/resource_budget.py VRAM_HEADROOM_FRACTION=0.20",
+  "host": {
+    "gpu": "NVIDIA GeForce RTX 4070 Ti",
+    "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3"
+  },
+  "model": {
+    "dtype": "bfloat16",
+    "id": "google/embeddinggemma-2",
+    "measured_parameters_millions": 744.371,
+    "revision": "f9972ac22e696a105c482202646979e33e4b5a1e",
+    "weights_bytes": 1488915288
+  },
+  "packages": {
+    "sentence_transformers": "6.3.0",
+    "torch": "2.15.0+cu132",
+    "torchcodec": "0.17.0+cu130",
+    "torchvision": "0.29.2+cu132",
+    "transformers": "5.24.0"
+  },
+  "schema_version": 1
+}
