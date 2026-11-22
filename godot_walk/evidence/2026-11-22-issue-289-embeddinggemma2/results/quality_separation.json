@@ -1,0 +1,53 @@
+{
+  "accepted_including_task_designated": {
+    "image_level_auc": 0.2093,
+    "module_level_auc": 0.3194,
+    "negative_modules": [
+      "video-102caf53423018b7__chevron-corridor-v2-north-south-socket",
+      "video-22909eb734e4d8e2__slot-canyon-courtyard-v3",
+      "video-2671b32f256a4ee7__chevron-corridor-v2-north-south-socket",
+      "video-61b91dbeb9026dc7__chevron-cross-corridor-v2-north-south-socket",
+      "video-ccf9722164a0bdc8__industrial-hall-panorama-v1",
+      "video-ccf9722164a0bdc8__industrial-hall-panorama-v2",
+      "video-d857abe7a94da9d1__nested-light-corridor-v2-north-south-socket",
+      "video-d92fc1fa764aa3a2__snow-garden-courtyard-v1"
+    ],
+    "positive_modules": [
+      "video-102caf53423018b7__chevron-corridor-v1",
+      "video-22909eb734e4d8e2__slot-canyon-courtyard-v1",
+      "video-22909eb734e4d8e2__slot-canyon-courtyard-v2",
+      "video-2671b32f256a4ee7__chevron-corridor-v1",
+      "video-61b91dbeb9026dc7__chevron-cross-corridor-v1",
+      "video-c9115d943f6c3fe4__wooden-verdure-hall-v1",
+      "video-ccf9722164a0bdc8__industrial-hall-panorama-v3",
+      "video-d857abe7a94da9d1__nested-light-corridor-v1",
+      "video-d92fc1fa764aa3a2__snow-garden-courtyard-v2"
+    ]
+  },
+  "caveat": "Pending rooms are mostly socket variants or later variants of accepted rooms, not operator-rejected rooms. This AUC measures variant-vs-reference separation, not aesthetic quality.",
+  "operator_accepted_only": {
+    "image_level_auc": 0.1886,
+    "module_level_auc": 0.2778,
+    "negative_modules": [
+      "video-102caf53423018b7__chevron-corridor-v2-north-south-socket",
+      "video-22909eb734e4d8e2__slot-canyon-courtyard-v3",
+      "video-2671b32f256a4ee7__chevron-corridor-v2-north-south-socket",
+      "video-61b91dbeb9026dc7__chevron-cross-corridor-v2-north-south-socket",
+      "video-ccf9722164a0bdc8__industrial-hall-panorama-v1",
+      "video-ccf9722164a0bdc8__industrial-hall-panorama-v2",
+      "video-d857abe7a94da9d1__nested-light-corridor-v2-north-south-socket",
+      "video-d92fc1fa764aa3a2__snow-garden-courtyard-v1"
+    ],
+    "positive_modules": [
+      "video-102caf53423018b7__chevron-corridor-v1",
+      "video-22909eb734e4d8e2__slot-canyon-courtyard-v1",
+      "video-2671b32f256a4ee7__chevron-corridor-v1",
+      "video-61b91dbeb9026dc7__chevron-cross-corridor-v1",
+      "video-c9115d943f6c3fe4__wooden-verdure-hall-v1",
+      "video-ccf9722164a0bdc8__industrial-hall-panorama-v3",
+      "video-d857abe7a94da9d1__nested-light-corridor-v1",
+      "video-d92fc1fa764aa3a2__snow-garden-courtyard-v2"
+    ]
+  },
+  "schema_version": 1
+}
