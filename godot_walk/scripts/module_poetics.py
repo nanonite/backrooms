@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 from typing import Any
@@ -43,7 +44,15 @@ DEFAULT_INDEX = Path(
 KIT_DRAFT_DIR = Path("godot_walk/room_catalog/module_poetics")
 SOURCE_ROOM_PREFIX = "godot_walk/source_library/sources/"
 SOURCE_DRAFT_NAME = "module_poetics_v1.json"
+SOURCE_ACCEPTED_NAME = "module_poetics_v2.json"
+CATALOG_VERSION_PATTERN = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
 LIGHT_NOTE = "not derived"
+
+
+def _checked_version(catalog_version: str) -> str:
+    if not isinstance(catalog_version, str) or CATALOG_VERSION_PATTERN.fullmatch(catalog_version) is None:
+        raise ValueError(f"Catalog version is not safe in a file name: {catalog_version!r}")
+    return catalog_version
 
 
 def draft_path(entry: dict[str, Any], root: Path = ROOT) -> Path:
@@ -51,6 +60,32 @@ def draft_path(entry: dict[str, Any], root: Path = ROOT) -> Path:
     if room_dir and room_dir.startswith(SOURCE_ROOM_PREFIX):
         return root / room_dir / SOURCE_DRAFT_NAME
     return root / KIT_DRAFT_DIR / f"{entry['module_id']}-v{entry['version']}.json"
+
+
+def versioned_draft_path(entry: dict[str, Any], catalog_version: str, root: Path = ROOT) -> Path:
+    """`module_poetics_v1.<catalog_version>.json` (plan section 5.2)."""
+    version = _checked_version(catalog_version)
+    room_dir = entry.get("room_dir")
+    if room_dir and room_dir.startswith(SOURCE_ROOM_PREFIX):
+        return root / room_dir / f"module_poetics_v1.{version}.json"
+    return root / KIT_DRAFT_DIR / f"{entry['module_id']}-v{entry['version']}.{version}.json"
+
+
+def accepted_path(entry: dict[str, Any], root: Path = ROOT) -> Path:
+    """The first accepted record; the name `module_poetics_v2.json` stays reserved."""
+    room_dir = entry.get("room_dir")
+    if room_dir and room_dir.startswith(SOURCE_ROOM_PREFIX):
+        return root / room_dir / SOURCE_ACCEPTED_NAME
+    return root / KIT_DRAFT_DIR / f"{entry['module_id']}-v{entry['version']}.accepted.json"
+
+
+def versioned_accepted_path(entry: dict[str, Any], catalog_version: str, root: Path = ROOT) -> Path:
+    """`module_poetics_v2.<catalog_version>.json` (plan section 5.2)."""
+    version = _checked_version(catalog_version)
+    room_dir = entry.get("room_dir")
+    if room_dir and room_dir.startswith(SOURCE_ROOM_PREFIX):
+        return root / room_dir / f"module_poetics_v2.{version}.json"
+    return root / KIT_DRAFT_DIR / f"{entry['module_id']}-v{entry['version']}.{version}.accepted.json"
 
 
 def tested_socket_map(
