@@ -540,6 +540,52 @@ def test_status_lists_stages_whose_preconditions_hold(lib: Library) -> None:
     assert sum(a.startswith("decide-integration --proposal") for a in actions) == 2
 
 
+def bump_catalog(lib: Library, version: str = "9.9.10") -> None:
+    """Add one catalog version and its index; the logged draft becomes stale."""
+    catalog = lib.root / "godot_walk/room_catalog/catalog.json"
+    document = json.loads(catalog.read_text(encoding="utf-8"))
+    document["catalog_version"] = version
+    catalog.write_text(json.dumps(document), encoding="utf-8")
+    snapshot = lib.root / f"godot_walk/room_catalog/catalog_snapshots/test_kit-{version}.json"
+    snapshot.write_text(json.dumps(document), encoding="utf-8")
+    lib.snapshot = snapshot
+    lib.index_path = lib.root / li.build_index(snapshot, root=lib.root)["index"]
+
+
+def test_status_offers_refresh_when_the_draft_is_stale(derived: Library) -> None:
+    bump_catalog(derived)
+    actions = runner.source_status(derived.source_id, derived.root)["next_worker_actions"]
+    assert any(a.startswith("refresh-module-metadata --room-id r1") for a in actions)
+    assert not any(a.startswith("propose-integrations --room-id r1") for a in actions)
+
+
+def test_status_hides_refresh_when_the_draft_is_current(derived: Library) -> None:
+    actions = runner.source_status(derived.source_id, derived.root)["next_worker_actions"]
+    assert not any(a.startswith("refresh-module-metadata") for a in actions)
+    assert any(a.startswith("propose-integrations --room-id r1") for a in actions)
+
+
+def test_decide_is_unchanged_by_a_refresh(derived: Library) -> None:
+    derived.accept()
+    derived.propose(derived.make_map(STANDARD))
+    recorded = derived.events()[-1]["payload"]["proposals"]
+    proposal = derived.root / recorded[0]["path"]
+    bump_catalog(derived)
+    assert runner.refresh_module_metadata(
+        derived.source_id, ROOM, "Refresh for the test bump.", derived.root
+    ) is not None
+    stray = derived.room_dir / "integration_proposals/stray.json"
+    stray.parent.mkdir(parents=True, exist_ok=True)
+    stray.write_text("{}\n", encoding="utf-8")
+    with pytest.raises(WorkflowGateError, match="not cited"):
+        runner.decide_integration(derived.source_id, stray, "accept", "Good fit.", derived.root)
+    sequence = runner.decide_integration(
+        derived.source_id, proposal, "accept", "Good fit.", derived.root
+    )
+    assert sequence == len(derived.events())
+    assert derived.events()[-1]["payload"]["recorded_event_sequence"] == 5
+
+
 def test_schema_enforces_accepted_record_rules(derived: Library) -> None:
     derived.accept()
     record = json.loads((derived.room_dir / "module_poetics_v2.json").read_text())

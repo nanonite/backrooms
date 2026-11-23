@@ -31,12 +31,14 @@ from module_metadata_accept import (
     AcceptFlags, accepted_record, check_schema, parse_unique_details, source_frame_prefix,
     validate_flags,
 )
+from module_metadata_refresh import (
+    ACCEPTED_IGNORED_ROOTS, accepted_target, content_changes, supersedes_accepted,
+)
 from module_poetics import derive_record, draft_path, load_index_context
 from poetics_geometry import open_ring, signed_area
 from source_ingestion_policy import WorkflowGateError
 
 MAP_SCHEMA = "godot_walk/room_catalog/generative_map.schema.json"
-V2_NAME = "module_poetics_v2.json"
 MAP_ID_SAFE = re.compile(r"^[A-Za-z0-9._-]+$")
 CHOICES = ("accept", "reject", "keep_standalone")
 
@@ -77,20 +79,33 @@ def plan_accept(
     entry = room_entry(source_id, room_id, index, root)
     require_admission(events, entry, root)
     draft, draft_rel, draft_sha = verified_draft(events, entry, index_sha, root)
-    target = root / entry["room_dir"] / V2_NAME
-    if target.exists() or target.is_symlink() or accepted_event(events, entry) is not None:
-        raise WorkflowGateError(f"Metadata already accepted for {entry['module_id']}; v2 is immutable")
+    target = accepted_target(entry, draft_rel, index["catalog_version"], root)
+    relative = repo_relative(target, root)
+    if target.exists() or target.is_symlink():
+        raise WorkflowGateError(f"Refusing to overwrite {relative}: accepted metadata is immutable")
+    prior = _accepted_draft(events, entry, root)
+    if prior is not None and prior[1] == relative:
+        raise WorkflowGateError(f"Refusing to overwrite {relative}: accepted metadata is immutable")
     details = parse_unique_details(flags.unique_details, source_frame_prefix(source_id), root)
     validate_flags(flags, details)
     record = accepted_record(draft, draft_rel, draft_sha, flags, details)
     check_schema(record, root)
     data = canonical_bytes(record)
     write_new(target, data)
-    return {
+    payload = {
         "module_id": entry["module_id"], "version": entry["version"],
-        "path": repo_relative(target, root), "sha256": sha256_bytes(data),
+        "path": relative, "sha256": sha256_bytes(data),
         "reason": flags.reason.strip(), "supersedes": record["supersedes"],
     }
+    if prior is not None:
+        prior_record, prior_relative = prior
+        payload["supersedes_accepted"] = supersedes_accepted(
+            prior_record, prior_relative, sha256_file(root / prior_relative)
+        )
+        payload["content_changed"] = content_changes(
+            prior_record, record, ACCEPTED_IGNORED_ROOTS
+        )
+    return payload
 
 
 def _accepted_draft(
@@ -222,10 +237,17 @@ def plan_decide(
     return payload
 
 
+def _draft_is_current(
+    events: list[dict[str, Any]], entry: dict[str, Any], index_sha256: str
+) -> bool:
+    event = derived_event(events, entry)
+    return event is not None and event["payload"].get("library_index_sha256") == index_sha256
+
+
 def available_stages(source_id: str, events: list[dict[str, Any]], root: Path = ROOT) -> list[str]:
     """Next-allowed module-integration stages whose preconditions hold (never raises)."""
     try:
-        _, index, _ = current_index(root)
+        _, index, index_sha = current_index(root)
     except (WorkflowGateError, OSError, KeyError, ValueError):
         return []
     stages: list[str] = []
@@ -237,6 +259,12 @@ def available_stages(source_id: str, events: list[dict[str, Any]], root: Path = 
         room = Path(entry["room_dir"]).name
         if derived_event(events, entry) is None:
             stages.append(f"derive-module-metadata --room-id {room}")
+            continue
+        if not _draft_is_current(events, entry, index_sha):
+            stages.append(
+                f'refresh-module-metadata --room-id {room} --reason "<reason for the '
+                f'refresh against {index["catalog_version"]}>"'
+            )
             continue
         if accepted_event(events, entry) is None:
             stages.append(f"accept-module-metadata --room-id {room}")

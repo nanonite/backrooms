@@ -15,6 +15,7 @@ from pathlib import Path, PurePosixPath
 from typing import Any
 
 import module_integration_stages as integration
+import module_metadata_refresh as refresh
 from module_metadata_accept import AcceptFlags, add_accept_flags, flags_from_args
 from picture_seed_review_v1 import (
     build_picture_seed_review,
@@ -1054,6 +1055,19 @@ def accept_module_metadata(
         return len(events) + 1
 
 
+def refresh_module_metadata(
+    source_id: str, room_id: str, reason: str, root: Path = ROOT
+) -> int | None:
+    """Write a versioned draft that supersedes a stale one; None when already current."""
+    with _source_lock(source_id, root):
+        _, events, _ = load_source(source_id, root)
+        payload = refresh.plan_refresh(source_id, room_id, reason, events, root)
+        if payload is not None:
+            append_event(source_id, "module_metadata_derived", payload, root)
+            return len(events) + 1
+    return None
+
+
 def propose_integrations(
     source_id: str, room_id: str, maps: list[Path], root: Path = ROOT
 ) -> list[int]:
@@ -1188,6 +1202,13 @@ def main() -> int:
     accept_parser.add_argument("source_id")
     accept_parser.add_argument("--room-id", required=True)
     add_accept_flags(accept_parser)
+    refresh_parser = commands.add_parser(
+        "refresh-module-metadata",
+        help="Worker step: supersede a stale derived draft with a versioned refreshed draft",
+    )
+    refresh_parser.add_argument("source_id")
+    refresh_parser.add_argument("--room-id", required=True)
+    refresh_parser.add_argument("--reason", required=True)
     propose_parser = commands.add_parser(
         "propose-integrations",
         help="Mechanically fit an admitted room against generative-map cells",
@@ -1263,6 +1284,9 @@ def main() -> int:
     elif args.action == "accept-module-metadata":
         flags = flags_from_args(args)
         print(json.dumps({"appended_sequence": accept_module_metadata(args.source_id, args.room_id, flags)}))
+    elif args.action == "refresh-module-metadata":
+        sequence = refresh_module_metadata(args.source_id, args.room_id, args.reason)
+        print(json.dumps({"appended_sequence": sequence}))
     elif args.action == "propose-integrations":
         sequences = propose_integrations(args.source_id, args.room_id, args.maps)
         print(json.dumps({"appended_sequences": sequences}))
