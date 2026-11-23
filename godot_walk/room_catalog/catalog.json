@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "catalog_id": "godot_psx_room_kit",
-  "catalog_version": "0.10.0",
+  "catalog_version": "0.11.0",
   "engine": "Godot 4.6.3",
   "registration_accepted": false,
   "scale_calibrated": false,
@@ -51,6 +51,59 @@
         "godot_walk/evidence/2026-10-22-issue-160/mechanics/assembly/physics_candidate.json"
       ],
       "scope": "This pair only; does not approve arbitrary placements or new openings."
+    },
+    {
+      "id": "chevron_v2_north__large_room_hall_end_v1",
+      "status": "operator_approved_tested_pair",
+      "from": [
+        "video_102caf53423018b7_chevron_corridor_v2_north_south_socket_v1",
+        "north"
+      ],
+      "to": [
+        "godot_source_textured_large_room_v1",
+        "hall_end"
+      ],
+      "compatibility_type": "level_doorway_2m_v1",
+      "mechanical_status": "tested_pair",
+      "operator_status": "approved",
+      "operator_approval": {
+        "issue": 282,
+        "comment_id": 697,
+        "date": "2026-11-22",
+        "note": "Approved as a tested pair; eligibility flips and any integration decision remain separate operator steps (issues 284/285)."
+      },
+      "placement": {
+        "from_socket_id": "north",
+        "from_origin_xyz": [
+          23.06,
+          0.0,
+          0.0
+        ],
+        "from_yaw_degrees": 90,
+        "to_socket_id": "hall_end",
+        "to_origin_xyz": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "to_yaw_degrees": 0
+      },
+      "limitations": [
+        "Appearance, lighting, scale and audio are not shown by the mechanical pair test; the operator has not judged them for this pair.",
+        "The independently authored jamb thicknesses overlap by about 0.06 m inside the doorway frame; no shared jamb geometry exists for this pair.",
+        "Source-video connectivity is not established: the connection is an authored game connection between two room adaptations.",
+        "Traversal is proven for one straight path along z = 0 only; jumping, sprinting, every approach angle and long dwell are not tested.",
+        "scale_calibrated and registration_accepted remain false; layout_eligible remains false for both modules."
+      ],
+      "evidence": [
+        "godot_walk/evidence/2026-11-19-issue-281-connector-pair/REPORT.md",
+        "godot_walk/evidence/2026-11-19-issue-281-connector-pair/connector_pair_contract.json",
+        "godot_walk/evidence/2026-11-19-issue-281-connector-pair/mechanics/traversal.json",
+        "godot_walk/evidence/2026-11-19-issue-281-connector-pair/captures/capture_manifest.json",
+        "godot_walk/evidence/2026-11-22-issue-282-connector-pair-admission/REPORT.md",
+        "godot_walk/evidence/2026-11-22-issue-282-connector-pair-admission/catalog_pair_admission_decision.json"
+      ],
+      "scope": "This exact socket pair and placement only. It does not approve arbitrary placements, general socket interchangeability, layout eligibility, registration or scale calibration."
     }
   ],
   "modules": [
@@ -800,8 +853,12 @@
           "floor_elevation_m": 0.0,
           "approach_clearance_m": 1.2,
           "compatibility_type": "level_doorway_2m_v1",
+          "test_status": "tested",
           "closure_behavior": "Potential authored socket only; the accepted baseline wall and collider remain closed."
         }
+      ],
+      "tested_connectors": [
+        "chevron_v2_north__large_room_hall_end_v1"
       ]
     },
     {
@@ -2679,7 +2736,7 @@
           "approach_clearance_m": 1.2,
           "compatibility_type": "level_doorway_2m_v1",
           "circulation_role": "through",
-          "test_status": "untested",
+          "test_status": "tested",
           "closure_behavior": "Open visual doorway with matching collider returns and header; untested, pair-only until the operator approves a connector pair."
         },
         {
@@ -2706,7 +2763,9 @@
           "closure_behavior": "Open visual doorway with matching collider returns and header; untested, pair-only until the operator approves a connector pair."
         }
       ],
-      "tested_connectors": [],
+      "tested_connectors": [
+        "chevron_v2_north__large_room_hall_end_v1"
+      ],
       "integration_scope": "Two sockets declared and UNTESTED. Excluded from automatic layout; no connector pair may be inferred or generated. Connector-pair testing against godot_source_textured_large_room_v1 hall_end is a separate operator step."
     },
     {
