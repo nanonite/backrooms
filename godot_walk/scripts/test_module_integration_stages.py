@@ -67,7 +67,7 @@ class Library:
         self.frame = frame.relative_to(root).as_posix()
         catalog_dir = root / "godot_walk/room_catalog"
         catalog_dir.mkdir(parents=True, exist_ok=True)
-        for name in ("module_poetics", "integration_proposal", "generative_map"):
+        for name in ("module_poetics", "integration_proposal", "generative_map_v2"):
             shutil.copy(CATALOG_DIR / f"{name}.schema.json", catalog_dir / f"{name}.schema.json")
         scene = f"res://source_library/sources/{self.source_id}/rooms/{ROOM}/room.tscn"
         catalog = {
@@ -111,7 +111,7 @@ class Library:
 
     def make_map(self, cells: list[dict], map_id: str = "gmap-1-test", **changes) -> Path:
         document = {
-            "schema_version": 1, "map_id": map_id, "generator_version": "gmap-test", "seed": 1,
+            "schema_version": 2, "map_id": map_id, "generator_version": "gmap-test", "seed": 1,
             "catalog_snapshot": {"path": self.snapshot.relative_to(self.root).as_posix(),
                                  "sha256": sha256_file(self.snapshot)},
             "library_index": {"path": self.index_path.relative_to(self.root).as_posix(),
@@ -387,8 +387,26 @@ def test_propose_requires_derived_event_and_current_map(derived: Library) -> Non
     with pytest.raises(WorkflowGateError, match="stale hash"):
         derived.propose(stale)
     broken = derived.make_map(STANDARD, map_id="gmap-2-broken", seed=-1)
-    with pytest.raises(WorkflowGateError, match="generative_map.schema.json"):
+    with pytest.raises(WorkflowGateError, match="generative_map_v2.schema.json"):
         derived.propose(broken)
+    assert types(derived)[-1] == "module_metadata_derived"
+    assert not (derived.room_dir / "integration_proposals").exists()
+
+
+def test_propose_accepts_a_map_on_the_current_map_schema(derived: Library) -> None:
+    path = derived.make_map(STANDARD)
+    assert json.loads(path.read_text())["schema_version"] == 2
+    assert derived.propose(path) == [4]
+    assert types(derived)[-1] == "integration_proposal_recorded"
+
+
+def test_propose_rejects_a_map_on_an_older_map_schema(derived: Library) -> None:
+    stale = derived.make_map(STANDARD, schema_version=1)
+    with pytest.raises(
+        WorkflowGateError,
+        match="Regenerate the map with the current generator",
+    ):
+        derived.propose(stale)
     assert types(derived)[-1] == "module_metadata_derived"
     assert not (derived.room_dir / "integration_proposals").exists()
 

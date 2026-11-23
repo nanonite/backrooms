@@ -38,7 +38,9 @@ from module_poetics import derive_record, draft_path, load_index_context
 from poetics_geometry import open_ring, signed_area
 from source_ingestion_policy import WorkflowGateError
 
-MAP_SCHEMA = "godot_walk/room_catalog/generative_map.schema.json"
+# Propose-integrations always reads maps with the newest map schema. There is no
+# per-version selection and no v1/downgrade support: older maps are regenerated.
+MAP_SCHEMA = "godot_walk/room_catalog/generative_map_v2.schema.json"
 MAP_ID_SAFE = re.compile(r"^[A-Za-z0-9._-]+$")
 CHOICES = ("accept", "reject", "keep_standalone")
 
@@ -121,6 +123,24 @@ def _accepted_draft(
     return load_json(target), path
 
 
+def _require_current_map_schema(
+    record: Any, relative: str, schema: dict[str, Any], schema_name: str
+) -> None:
+    """Reject any map that is not on the newest map schema (no version dispatch)."""
+    required = schema["properties"]["schema_version"]["const"]
+    if not isinstance(record, dict):
+        return  # let schema validation report the shape error
+    found = record.get("schema_version")
+    if found == required:
+        return
+    raise WorkflowGateError(
+        f"{relative} uses map schema_version {found}; the current generator writes "
+        f"schema_version {required} ({schema_name}). Regenerate the map with the current "
+        "generator (gmap_build.py) before proposing integrations; older map schemas are "
+        "not supported."
+    )
+
+
 def load_map(map_path: Path, index_path: Path, index: dict[str, Any], root: Path) -> tuple[dict, str, str]:
     path = resolve_cli_path(map_path, root)
     if not path.is_file():
@@ -128,9 +148,11 @@ def load_map(map_path: Path, index_path: Path, index: dict[str, Any], root: Path
     relative = repo_relative(path, root)
     record = load_json(path)
     schema = load_json(root / MAP_SCHEMA)
+    schema_name = Path(MAP_SCHEMA).name
+    _require_current_map_schema(record, relative, schema, schema_name)
     problems = [e.message for e in Draft202012Validator(schema).iter_errors(record)]
     if problems:
-        raise WorkflowGateError(f"{relative} fails generative_map.schema.json: {problems[0]}")
+        raise WorkflowGateError(f"{relative} fails {schema_name}: {problems[0]}")
     reference = record["library_index"]
     if reference["sha256"] != sha256_file(index_path) or reference["path"] != repo_relative(index_path, root):
         raise WorkflowGateError(f"{relative} was made against a different library index (stale hash)")
