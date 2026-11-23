@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "decision": "accepted_tested_connector_pair",
+  "issue": 282,
+  "parent_issue": 265,
+  "evidence_issue": 281,
+  "pair_id": "chevron_v2_north__large_room_hall_end_v1",
+  "from": [
+    "video_102caf53423018b7_chevron_corridor_v2_north_south_socket_v1",
+    "north"
+  ],
+  "to": [
+    "godot_source_textured_large_room_v1",
+    "hall_end"
+  ],
+  "compatibility_type": "level_doorway_2m_v1",
+  "mechanical_status": "tested_pair",
+  "operator_status": "approved",
+  "operator_approval": {
+    "issue": 282,
+    "comment_id": 697,
+    "date": "2026-11-22",
+    "text": "OPERATOR APPROVAL 2026-11-22: approved. Record the #175-variant north / large-room hall_end pair as tested (operator_status: approved), scope exactly as the 'What a catalog change would be' section of the #281 report. layout_eligible stays false for every module; registration_accepted and scale_calibrated stay false. The recorded limitations (appearance, lighting, scale and audio not shown; about 0.06 m jamb-thickness overlap inside the doorway frame) must be cited in the record. Eligibility flips are a separate later decision (#285) and are reversible via a newer catalog version."
+  },
+  "placement": {
+    "from_socket_id": "north",
+    "from_origin_xyz": [
+      23.06,
+      0.0,
+      0.0
+    ],
+    "from_yaw_degrees": 90,
+    "to_socket_id": "hall_end",
+    "to_origin_xyz": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "to_yaw_degrees": 0
+  },
+  "limitations": [
+    "Appearance, lighting, scale and audio are not shown by the mechanical pair test; the operator has not judged them for this pair.",
+    "The independently authored jamb thicknesses overlap by about 0.06 m inside the doorway frame; no shared jamb geometry exists for this pair.",
+    "Source-video connectivity is not established: the connection is an authored game connection between two room adaptations.",
+    "Traversal is proven for one straight path along z = 0 only; jumping, sprinting, every approach angle and long dwell are not tested.",
+    "scale_calibrated and registration_accepted remain false; layout_eligible remains false for both modules."
+  ],
+  "catalog_path": "godot_walk/room_catalog/catalog.json",
+  "catalog_version": "0.11.0",
+  "catalog_snapshot_path": "godot_walk/room_catalog/catalog_snapshots/godot_psx_room_kit-0.11.0.json",
+  "catalog_snapshot_sha256": "e4b0d7319d56c0eefc80ce01a5c7289de413480f9b24cbe91f19acdf01ca9f4a",
+  "library_index_path": "godot_walk/room_catalog/library_index/godot_psx_room_kit-0.11.0.json",
+  "library_index_sha256": "e03edc67a97ae01b9383cb6ebb3f5043caa75387d0e342c43d8f504dc26c9da6",
+  "evidence_artifacts": [
+    {
+      "path": "godot_walk/evidence/2026-11-19-issue-281-connector-pair/REPORT.md",
+      "sha256": "1421d11b65189cc4ff894ec01ab3865617f8aa5060fba09d1f7998392c1dc28d"
+    },
+    {
+      "path": "godot_walk/evidence/2026-11-19-issue-281-connector-pair/connector_pair_contract.json",
+      "sha256": "f80953028c39efe76231359d11ce1eb286460a504becf77333f935b7c7aca3fc"
+    },
+    {
+      "path": "godot_walk/evidence/2026-11-19-issue-281-connector-pair/mechanics/traversal.json",
+      "sha256": "33fdd53f6597b135b63c26fbbeca7fb52b6e8bec7f1fe0d3497facf135602f8d"
+    },
+    {
+      "path": "godot_walk/evidence/2026-11-19-issue-281-connector-pair/captures/capture_manifest.json",
+      "sha256": "d6b6128578e1f05fc467da172fd04621383294a8a01687d0645572cae0038577"
+    }
+  ],
+  "layout_eligible": false,
+  "registration_accepted": false,
+  "scale_calibrated": false,
+  "scope": "This exact socket pair and placement only. It does not approve arbitrary placements, general socket interchangeability, layout eligibility, registration or scale calibration, and it does not approve a map or an integration."
+}
