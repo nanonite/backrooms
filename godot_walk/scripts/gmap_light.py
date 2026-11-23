@@ -188,7 +188,7 @@ def _cell_light(
 def assign_light(document: dict[str, Any], library: Library) -> None:
     """Attach the v0.8 light layer without consuming any geometry/layout RNG stream."""
     rng = rng_for(document["seed"], document.get("attempt", 0))
-    keyed = document.get("generator_version") == "gmap-0.13.0"
+    keyed = document.get("generator_version") in ("gmap-0.13.0", "gmap-0.14.0")
     dark_wing = (
         _draw_dark_wing_keyed(document) if keyed else _draw_dark_wing(document, rng)
     )

@@ -1,0 +1,44 @@
+{
+  "label": "issue293-large-cell-capture",
+  "command": [
+    "godot4",
+    "--path",
+    "godot_walk",
+    "--rendering-driver",
+    "vulkan",
+    "--resolution",
+    "960x540",
+    "--script",
+    "res://evidence/2026-11-23-issue-293/capture_large_cells.gd",
+    "--",
+    "--map=res://room_catalog/generative_maps/gmap-2027-gmap-0.14.0.json",
+    "--rooms=res://room_catalog/shape_rooms/gmap-2027-gmap-0.14.0/index.json",
+    "--out=res://evidence/2026-11-23-issue-293/captures"
+  ],
+  "output_dir": "godot_walk/evidence/2026-11-23-issue-293/captures",
+  "timeout_seconds": 240,
+  "return_code": 0,
+  "timed_out": false,
+  "error": null,
+  "elapsed_seconds": 2.914,
+  "finished_at_utc": "2026-11-23T05:45:11.222853+00:00",
+  "preflight": {
+    "guard_policy_version": "2.1.0",
+    "free_vram_bytes": 11373903872,
+    "total_vram_bytes": 12878610432,
+    "utilization_pct": 0,
+    "compute_apps": [],
+    "ram_available_bytes": 15221469184,
+    "vram_after_headroom_bytes": 9099123097,
+    "ram_after_headroom_bytes": 11416101888,
+    "vram_headroom_fraction": 0.2,
+    "ram_headroom_fraction": 0.25
+  },
+  "peak_resources": {
+    "peak_child_rss_bytes": 619896832,
+    "gpu_memory_start_bytes": 1072693248,
+    "peak_gpu_memory_used_bytes": 1254096896,
+    "peak_gpu_memory_delta_bytes": 181403648,
+    "gpu_sample_period_ms": 500
+  }
+}

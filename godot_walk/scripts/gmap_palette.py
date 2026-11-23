@@ -39,7 +39,7 @@ FLOOR_REGION_RULE = "floor_region_layer"
 FULL_DISTANCE = 1
 COIN_DISTANCE = 2
 COIN_PROBABILITY = 0.5
-REGION_VERSIONS = ("gmap-0.12.0", "gmap-0.13.0")
+REGION_VERSIONS = ("gmap-0.12.0", "gmap-0.13.0", "gmap-0.14.0")
 REGISTRY_VERSION_V3 = "0.3.0"
 
 
@@ -53,6 +53,8 @@ def palette_rng(seed: int, attempt: int, version: str) -> random.Random:
         "gmap-0.12.0",
     ):
         version = "gmap-0.7.0"  # v0.8 lighting, v0.9 surfaces, v0.10 elevation, v0.11 reverb, v0.12 floor regions; anchor draws unchanged.
+    if version == "gmap-0.14.0":
+        version = "gmap-0.13.0"  # v0.14 changes cell sizes only; every layer draw is still the 0.13.0 keyed stream.
     digest = hashlib.sha256(f"{seed}:{attempt}:palette:{version}".encode()).digest()
     return random.Random(int.from_bytes(digest, "big"))
 
@@ -163,7 +165,7 @@ def palette_assignment(
                 cell["cell_id"],
                 "anchor-choice",
             ).random()
-            if version == "gmap-0.13.0"
+            if version in ("gmap-0.13.0", "gmap-0.14.0")
             else rng.random()
         )
         near = [

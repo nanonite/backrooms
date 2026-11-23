@@ -58,10 +58,13 @@ def generate(
     out_dir: Path | None = None,
     version: str = GENERATOR_VERSION,
     degenerate_max: int = DEFAULT_DEGENERATE_MAX,
+    large_cells: bool = False,
 ) -> dict[str, Any]:
     """Generate and write map/fill(/svg); refuses to overwrite different content."""
     library = load_library(index_path, root)
-    document = build_map(seed, library, cells, stage_max, version, degenerate_max)
+    document = build_map(
+        seed, library, cells, stage_max, version, degenerate_max, large_cells
+    )
     map_bytes = canonical_bytes(document)
     fill = build_fill(document, sha256_bytes(map_bytes), library)
     target = out_dir or root / OUT_DIR
@@ -135,6 +138,10 @@ def main(argv: list[str] | None = None) -> int:
         "--degenerate-max", type=int, default=DEFAULT_DEGENERATE_MAX,
         help="gmap-0.2.0: most degenerate (corner-doorway) cells; 0 disables",
     )
+    gen.add_argument(
+        "--large-cells", action="store_true",
+        help="gmap-0.14.0 only: opt in to cells sized for the largest socket variants",
+    )
     val = commands.add_parser("validate", help="Schema plus all rule checks for a map")
     val.add_argument("map", type=Path)
     arguments = parser.parse_args(argv)
@@ -150,6 +157,7 @@ def main(argv: list[str] | None = None) -> int:
                 arguments.svg,
                 version=arguments.generator_version,
                 degenerate_max=arguments.degenerate_max,
+                large_cells=arguments.large_cells,
             )
             print(json.dumps(result, sort_keys=True))
             return 0

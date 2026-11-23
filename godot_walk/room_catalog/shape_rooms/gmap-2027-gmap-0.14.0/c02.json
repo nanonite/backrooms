@@ -1,0 +1,344 @@
+{
+  "area_m2": 72.375,
+  "arm_width_m": 3,
+  "arms_xz": [
+    [
+      27.5,
+      -10.5,
+      30.5,
+      -7.5
+    ],
+    [
+      21.0,
+      -9.0,
+      24.0,
+      0.0
+    ],
+    [
+      21.0,
+      -10.5,
+      30.5,
+      -7.5
+    ],
+    [
+      21.0,
+      -10.5,
+      29.0,
+      -7.5
+    ],
+    [
+      27.5,
+      -10.5,
+      30.5,
+      -7.5
+    ],
+    [
+      33.5,
+      -12.0,
+      36.5,
+      -9.0
+    ],
+    [
+      27.5,
+      -10.5,
+      36.5,
+      -7.5
+    ]
+  ],
+  "ceiling_height_m": 2.9,
+  "cell_id": "c02",
+  "chamfers": [
+    {
+      "corner": [
+        36.5,
+        -7.5
+      ],
+      "length_m": 1.5
+    }
+  ],
+  "construction": "arms",
+  "degenerate_features": [],
+  "degenerate_port_ids": [],
+  "doorways": [
+    {
+      "compatibility_type": "level_doorway_2m_v1",
+      "height_m": 2.1,
+      "kind": "open",
+      "normal": [
+        0,
+        1
+      ],
+      "port_id": "c02:p0",
+      "pos_xz": [
+        22.5,
+        0.0
+      ],
+      "sill_height_m": 0.0,
+      "to_cell_id": "c00",
+      "to_port_id": "c00:p1",
+      "width_m": 2.0
+    },
+    {
+      "compatibility_type": "level_doorway_2m_v1",
+      "height_m": 2.1,
+      "kind": "open",
+      "normal": [
+        -1,
+        0
+      ],
+      "port_id": "c02:p1",
+      "pos_xz": [
+        21.0,
+        -9.0
+      ],
+      "sill_height_m": 0.0,
+      "to_cell_id": "c04",
+      "to_port_id": "c04:p0",
+      "width_m": 2.0
+    },
+    {
+      "compatibility_type": "level_doorway_2m_v1",
+      "height_m": 2.1,
+      "kind": "open",
+      "normal": [
+        0,
+        -1
+      ],
+      "port_id": "c02:p2",
+      "pos_xz": [
+        35.0,
+        -12.0
+      ],
+      "sill_height_m": 0.0,
+      "to_cell_id": "c06",
+      "to_port_id": "c06:p0",
+      "width_m": 2.0
+    }
+  ],
+  "envelope_xz": [
+    [
+      21.0,
+      -12.0
+    ],
+    [
+      41.0,
+      -12.0
+    ],
+    [
+      41.0,
+      0.0
+    ],
+    [
+      21.0,
+      0.0
+    ]
+  ],
+  "features": [
+    {
+      "feature_id": "floor",
+      "kind": "floor",
+      "sign": "symbol"
+    },
+    {
+      "feature_id": "walls",
+      "kind": "walls",
+      "sign": "symbol"
+    },
+    {
+      "feature_id": "ceiling",
+      "kind": "ceiling",
+      "sign": "symbol"
+    },
+    {
+      "feature_id": "ceiling_lamp_grid",
+      "kind": "ceiling_lamp_grid",
+      "sign": "symbol"
+    },
+    {
+      "feature_id": "doorway:c02:p0",
+      "kind": "doorway",
+      "sign": "symbol"
+    },
+    {
+      "feature_id": "doorway:c02:p1",
+      "kind": "doorway",
+      "sign": "symbol"
+    },
+    {
+      "feature_id": "doorway:c02:p2",
+      "kind": "doorway",
+      "sign": "symbol"
+    }
+  ],
+  "floor_y": 0.0,
+  "generator_version": "shape-room-0.10.0",
+  "lamps_xz": [
+    [
+      22.5,
+      -6.5
+    ],
+    [
+      22.5,
+      -2.5
+    ],
+    [
+      34.5,
+      -10.5
+    ]
+  ],
+  "light": {
+    "color_temp_k": 3851,
+    "lamps": [
+      {
+        "flicker_seed": 173603111,
+        "lamp_index": 0,
+        "state": "on"
+      },
+      {
+        "flicker_seed": 1870584591,
+        "lamp_index": 1,
+        "state": "on"
+      },
+      {
+        "flicker_seed": 1179987874,
+        "lamp_index": 2,
+        "state": "on"
+      }
+    ],
+    "tier": "normal"
+  },
+  "map_id": "gmap-2027-gmap-0.14.0",
+  "map_sha256": "24f9300787e941f5565c0a5360e1af2838472c4755a3123ea9caacc53a426f37",
+  "material_source": "palette_registry",
+  "materials": {
+    "acoustic": {
+      "ceiling": "tile",
+      "floor": "carpet",
+      "trim": "metal",
+      "wall": "plaster"
+    },
+    "ceiling": {
+      "acoustic": "tile",
+      "texture": "res://assets/psx_extension/textures/surfaces/backrooms_yellow_ceiling_worn.png",
+      "tile_m": 4.0,
+      "variant": "worn"
+    },
+    "floor": {
+      "acoustic": "carpet",
+      "texture": "res://assets/psx_extension/textures/surfaces/backrooms_yellow_floor_worn.png",
+      "tile_m": 4.0,
+      "variant": "worn"
+    },
+    "lamp_color": [
+      1.0,
+      0.97,
+      0.76
+    ],
+    "palette_id": "backrooms_yellow",
+    "registry_version": "0.3.0",
+    "trim_color": [
+      0.32,
+      0.29,
+      0.19
+    ],
+    "variants": {
+      "ceiling": "worn",
+      "floor": "worn",
+      "trim": "worn",
+      "wall": "damaged"
+    },
+    "wall": {
+      "acoustic": "plaster",
+      "texture": "res://assets/psx_extension/textures/surfaces/backrooms_yellow_wall_damaged.png",
+      "tile_m": 1.5,
+      "variant": "damaged"
+    },
+    "wear": 2
+  },
+  "mode": "standard",
+  "original_cell_status": "module_candidates",
+  "outline_xz": [
+    [
+      21.0,
+      -10.5
+    ],
+    [
+      33.5,
+      -10.5
+    ],
+    [
+      33.5,
+      -12.0
+    ],
+    [
+      36.5,
+      -12.0
+    ],
+    [
+      36.5,
+      -9.0
+    ],
+    [
+      35.0,
+      -7.5
+    ],
+    [
+      24.0,
+      -7.5
+    ],
+    [
+      24.0,
+      0.0
+    ],
+    [
+      21.0,
+      0.0
+    ]
+  ],
+  "primitive": "t_shape",
+  "primitive_class": "chamfered_polyomino",
+  "rarity_tier": 1,
+  "rects": [
+    [
+      33.5,
+      -12.0,
+      36.5,
+      -10.5
+    ],
+    [
+      21.0,
+      -10.5,
+      36.5,
+      -9.0
+    ],
+    [
+      21.0,
+      -9.0,
+      36.0,
+      -8.5
+    ],
+    [
+      21.0,
+      -8.5,
+      35.5,
+      -8.0
+    ],
+    [
+      21.0,
+      -8.0,
+      35.0,
+      -7.5
+    ],
+    [
+      21.0,
+      -7.5,
+      24.0,
+      0.0
+    ]
+  ],
+  "registration_accepted": false,
+  "role": "ground",
+  "scale_calibrated": false,
+  "schema_version": 1,
+  "shape_stage": 2
+}

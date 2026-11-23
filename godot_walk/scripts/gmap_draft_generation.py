@@ -21,7 +21,14 @@ from gmap_build import (
 )
 from gmap_degenerate import assign_degenerate, degenerate_rng
 from gmap_geometry import DOORWAY_HALF_M, STANDARD_MARGIN_M
-from gmap_grow import Draft, GenerationError, RetryAttempt, grow
+from gmap_grow import (
+    CellPolicy,
+    Draft,
+    GenerationError,
+    RetryAttempt,
+    grow,
+    uncovered_footprints,
+)
 from gmap_library import Library
 from gmap_modules import OVERHANG_MARGIN_M, attach_modules
 
@@ -48,6 +55,7 @@ def attempt_once(
     diagonal_budget: int = 0,
     landmark_plan: dict | None = None,
     landmark_rng: random.Random | None = None,
+    policy: CellPolicy | None = None,
 ) -> Draft:
     v2 = version in MARGIN_VERSIONS
     draft = grow(
@@ -59,6 +67,7 @@ def attempt_once(
         site_budget=diagonal_budget,
         landmark_plan=landmark_plan if version == GENERATOR_VERSION_V7 else None,
         landmark_rng=landmark_rng,
+        ground_classes=policy.ground_classes if policy is not None else None,
     )
     draft.diagonal_budget = diagonal_budget
     assign_tiers(rng, draft, classes)
@@ -73,6 +82,11 @@ def attempt_once(
             OVERHANG_MARGIN_M if version in STAGE2_VERSIONS else 0.0,
         )
     add_voids(rng, draft)
+    if policy is not None and policy.required_footprints:
+        rects = [cell.rect for cell in draft.walkable() if cell.module is None]
+        missing = uncovered_footprints(rects, policy.required_footprints)
+        if missing:
+            raise RetryAttempt(f"cell_footprint_coverage: no cell holds {missing}")
     return draft
 
 
@@ -83,6 +97,7 @@ def generate_draft(
     version: str,
     degenerate_max: int = DEFAULT_DEGENERATE_MAX,
     library: Library | None = None,
+    policy: CellPolicy | None = None,
 ) -> tuple[Draft, int, int]:
     """Return a valid draft, the successful attempt number, and degenerate count."""
     if not CELL_RANGE[0] <= cells <= CELL_RANGE[1]:
@@ -92,21 +107,26 @@ def generate_draft(
     for attempt in range(MAX_ATTEMPTS):
         if version == GENERATOR_VERSION_V61:
             draft_result = _generate_v61(
-                seed, attempt, cells, classes, version, degenerate_max, library
+                seed, attempt, cells, classes, version, degenerate_max, library, policy
             )
             if draft_result is not None:
                 return draft_result
             continue
         if version == GENERATOR_VERSION_V7:
             draft_result = _generate_v70(
-                seed, attempt, cells, classes, version, degenerate_max, library
+                seed, attempt, cells, classes, version, degenerate_max, library, policy
             )
             if draft_result is not None:
                 return draft_result
             continue
         try:
             draft = attempt_once(
-                attempt_rng(seed, attempt), cells, classes, version, library
+                attempt_rng(seed, attempt),
+                cells,
+                classes,
+                version,
+                library,
+                policy=policy,
             )
             used = _degenerate_count(seed, attempt, draft, degenerate_max, version)
             return draft, attempt, used
@@ -125,6 +145,7 @@ def _generate_v70(
     version: str,
     degenerate_max: int,
     library: Library | None,
+    policy: CellPolicy | None = None,
 ) -> tuple[Draft, int, int] | None:
     from gmap_diagonal import rng_for, sampled_budget
     from gmap_diagonal_sites import rng_for as site_rng_for
@@ -142,6 +163,7 @@ def _generate_v70(
                 layout_rng, cells, classes, version, library,
                 site_rng_for(seed, attempt, variant), budget,
                 plan, landmark_rng_for(seed, attempt),
+                policy,
             )
             draft.layout_variant = variant
             used = _degenerate_count(
@@ -177,6 +199,7 @@ def _generate_v61(
     version: str,
     degenerate_max: int,
     library: Library | None,
+    policy: CellPolicy | None = None,
 ) -> tuple[Draft, int, int] | None:
     from gmap_diagonal import rng_for, sampled_budget
     from gmap_diagonal_sites import rng_for as site_rng_for
@@ -199,6 +222,7 @@ def _generate_v61(
                 library,
                 site_rng_for(seed, attempt, variant),
                 budget,
+                policy=policy,
             )
             draft.layout_variant = variant
             used = _degenerate_count(
