@@ -1,10 +1,220 @@
-# Issue 284 — propose integrations for the new socket variants (blocked)
+# Issue 284 — propose integrations for the new socket variants
 
-Date: 2026-11-22
+Date of latest attempt: 2026-11-23
 Issue: #284 (child of #265, step 4 of its plan)
-Status: **BLOCKED — the propose-integrations stage rejects every admitted room
-and every committed generative map. No proposal record was written. Operator
-decision required.**
+Status: **PARTIAL / BLOCKED at the map loader.** The #277 variant now passes
+the admission, derived-draft, accepted-metadata and geometry preconditions. The
+only committed map bound to catalog 0.11.0 is `gmap-2027-gmap-0.14.0.json`, and
+the `propose-integrations` stage loads every map with the version-1 schema
+(`generative_map.schema.json`), which rejects a version-2 map before any cell is
+fitted. No proposal record was written. Operator decision required.
+
+## 2026-11-23 restart — scope followed
+
+- Ran only the existing runner stage:
+  `python3 godot_walk/scripts/source_ingestion_runner.py propose-integrations …`.
+- Scoped the stage to the #277 variant
+  (`video-d857abe7a94da9d1` / `nested-light-corridor-v2-north-south-socket`)
+  against `gmap-2027-gmap-0.14.0.json`.
+- Checked every committed structural map for acceptance by the stage; the
+  accepted set is empty (see below).
+- `decide-integration` was **not** run. `accept-module-metadata` was **not**
+  run. `refresh-module-metadata` was **not** run.
+- No proposal was written by hand. No proposal folder or event was created.
+- `catalog.json`, every map, every module and every frozen record were left
+  unchanged. `layout_eligible` was not flipped;
+  `registration_accepted` and `scale_calibrated` stay `false`.
+- No map was generated, no map was edited and no map was copied or converted.
+- No model call. No push.
+
+## Preconditions that pass for #277
+
+The failure occurs inside the map loop, after all room preconditions have
+passed. The ledger for `video-d857abe7a94da9d1` records:
+
+| Sequence | Event | Artifact | Library index |
+|---|---|---|---|
+| 19 | `module_metadata_derived` | `…/module_poetics_v1.0.11.0.json` | `godot_psx_room_kit-0.11.0.json` |
+| 20 | `module_metadata_accepted` | `…/module_poetics_v2.0.11.0.json` (`sha256 e46fe9525905a60b9af616c418aa97a337ca8868ddc24903017d9730b4ca941f`) | 0.11.0 |
+
+`require_admission`, `verified_draft`, `_accepted_draft` and `module_geometry`
+therefore all returned before `load_map` was reached.
+
+## Exact blocker — the map loader is version-1-schema only
+
+Command:
+
+```
+$ python3 godot_walk/scripts/source_ingestion_runner.py propose-integrations \
+    video-d857abe7a94da9d1 --room-id nested-light-corridor-v2-north-south-socket \
+    --map godot_walk/room_catalog/generative_maps/gmap-2027-gmap-0.14.0.json
+```
+
+Output (exit 1):
+
+```
+Traceback (most recent call last):
+  File "/mnt/sharedOs/backrooms-workspace/godot_walk/scripts/source_ingestion_runner.py", line 1300, in <module>
+    raise SystemExit(main())
+  File "/mnt/sharedOs/backrooms-workspace/godot_walk/scripts/source_ingestion_runner.py", line 1291, in main
+    sequences = propose_integrations(args.source_id, args.room_id, args.maps)
+  File "/mnt/sharedOs/backrooms-workspace/godot_walk/scripts/source_ingestion_runner.py", line 1077, in propose_integrations
+    payloads = integration.plan_propose(source_id, room_id, maps, events, root)
+  File "/mnt/sharedOs/backrooms-workspace/godot_walk/scripts/module_integration_stages.py", line 178, in plan_propose
+    record_map, map_rel, map_sha = load_map(map_path, index_path, index, root)
+  File "/mnt/sharedOs/backrooms-workspace/godot_walk/scripts/module_integration_stages.py", line 133, in load_map
+    raise WorkflowGateError(f"{relative} fails generative_map.schema.json: {problems[0]}")
+source_ingestion_policy.WorkflowGateError: godot_walk/room_catalog/generative_maps/gmap-2027-gmap-0.14.0.json fails generative_map.schema.json: 1 was expected
+exit=1
+```
+
+Why: `module_integration_stages.py` hard-codes
+
+```
+MAP_SCHEMA = "godot_walk/room_catalog/generative_map.schema.json"
+```
+
+and that schema pins `schema_version` to `const: 1`. The committed 0.11.0 map
+declares `"schema_version": 2`. It validates cleanly against
+`generative_map_v2.schema.json` (0 errors), and the project's own validator,
+which dispatches on the version (`gmap_validate.py:555`), reports it valid:
+
+```
+$ python3 godot_walk/scripts/generative_map.py validate \
+    godot_walk/room_catalog/generative_maps/gmap-2027-gmap-0.14.0.json
+{"errors": [], "map": "gmap-2027-gmap-0.14.0.json", …, "valid": true}
+```
+
+The map is therefore not malformed; the propose-integrations loader simply has
+no version-2 branch.
+
+## Maps the runner accepts
+
+Every committed structural map (the non-`.fill.json` files) was inspected
+read-only and classified by `schema_version` and library-index SHA-256:
+
+| Maps | Schema version | Library-index SHA-256 (prefix) | Loadable by the current stage? |
+|---|---|---|---|
+| 63 | 1 | `147b1cb9daaa` (0.5.0) | No — stale library index |
+| 5 | 2 | `147b1cb9daaa` (0.5.0) | No — stale library index (and v2 schema) |
+| 1 | 2 | `e03edc67a97a` (0.11.0) | No — fails the v1 schema check |
+| **0** | | | **yes** |
+
+`gmap-2027-gmap-0.14.0.json` is the only map bound to the current index. A
+representative older map fails at the index check (after the v1 schema check
+passes), confirming there is no alternative current-index map:
+
+```
+$ python3 godot_walk/scripts/source_ingestion_runner.py propose-integrations \
+    video-d857abe7a94da9d1 --room-id nested-light-corridor-v2-north-south-socket \
+    --map godot_walk/room_catalog/generative_maps/gmap-11-gmap-0.9.0.json
+…
+source_ingestion_policy.WorkflowGateError: godot_walk/room_catalog/generative_maps/gmap-11-gmap-0.9.0.json was made against a different library index (stale hash)
+exit=1
+```
+
+## Runner-reported outcomes
+
+None. The stage raised inside `load_map` before `top_fits` ran, so it reported
+no `propose`, `adapter_required` or `no_fit`/`keep_standalone` outcome, and no
+`work_required`, `assumptions` or `unknowns`. No
+`integration_proposal_recorded` event was appended (the ledger still ends at
+sequence 20) and no `integration_proposals/` folder was created.
+
+Observed but **not** a runner outcome: the accepted #277 record
+(`module_poetics_v2.0.11.0.json`) still has `ports.tested_sockets: []`, with
+`north` and `south` listed as `untested_sockets`, and only the closed east/west
+`edge-1`/`edge-3` port slots. Passing the loader is therefore necessary but may
+not be sufficient for a socket-connected `propose`; the stage's fit would decide
+that, and it did not run.
+
+## Rooms reported outside this stage
+
+| Issue | Room | Status in this attempt |
+|---|---|---|
+| #172 | `slot-canyon-courtyard-v1` (`video-22909eb734e4d8e2`) | **Standalone.** Operator comment 646 admitted it as an open-world stand-in with no sockets; blocked on the open-world contract (#267). Accepted metadata exists at 0.11.0 (`module_poetics_v2.0.11.0.json`) but it has no sockets to integrate. |
+| #174 | `snow-garden-courtyard-v2` (`video-d92fc1fa764aa3a2`) | **Standalone.** Same operator decision and the same open-world blocker (#267). Accepted metadata exists at 0.11.0; no sockets. |
+| #275 | `chevron-corridor-v2-north-south-socket` (`video-102caf53423018b7`) | **Metadata not accepted.** Only `module_poetics_v1.json` and the derived `module_poetics_v1.0.11.0.json` exist; there is no `module_poetics_v2.0.11.0.json`. Operator walk-review 2026-11-23 labelled it `needs-work` (`low_signal`). |
+| #278 | `chevron-corridor-v2-north-south-socket` (`video-2671b32f256a4ee7`) | **Metadata not accepted.** Only the v1 drafts exist; no accepted v2 record. Labelled `needs-work`. |
+| #279 | `chevron-cross-corridor-v2-north-south-socket` (`video-61b91dbeb9026dc7`) | **Metadata not accepted.** Only the v1 drafts exist; no accepted v2 record. Labelled `needs-work`. |
+| #277 | `nested-light-corridor-v2-north-south-socket` (`video-d857abe7a94da9d1`) | **Metadata accepted** (`module_poetics_v2.0.11.0.json`); stage blocked by the map loader as above. |
+
+The three unaccepted variants were not run through the stage, per the operator
+scope; doing so would stop at `verified_draft`/`_accepted_draft` or fit only
+closed port slots.
+
+## What was not done
+
+- No `decide-integration`; no accept/reject/keep_standalone choice.
+- No `accept-module-metadata` and no `refresh-module-metadata`.
+- No `layout_eligible` flip, no catalog edit, no snapshot edit, no index edit.
+- No map edit, no map generation, no map conversion and no proposal written by
+  hand.
+- No `registration_accepted` or `scale_calibrated` change.
+- No socket pair declared tested beyond what catalog 0.11.0 already records.
+
+## Blocker and operator decision needed
+
+`propose-integrations` cannot load the only current-index map because
+`load_map` validates against the version-1 schema unconditionally. Possible
+directions (operator choices, not worker choices):
+
+1. Authorise a follow-up code change that makes `load_map` dispatch on
+   `schema_version`, exactly as `gmap_validate.py` and `template_validate.py`
+   already do, with tests for a v2 map (this issue's scope says stop rather than
+   improvise a stage fix).
+2. Or commit a version-1-schema map bound to catalog 0.11.0 (map generation,
+   which this issue prohibits).
+3. Or defer #284 until one of the above lands.
+
+Once the loader accepts the map, the operator should also confirm whether an
+outcome limited to the closed east/west port slots (because the accepted #277
+record has no tested north/south socket) is acceptable, or whether the north/
+south connector pair must be tested first.
+
+## Verification run in this attempt
+
+| Command | Result |
+|---|---|
+| `python3 godot_walk/scripts/library_upgrade.py postcheck` (before) | exit 1; 42 failures, all `stale for the current library index and not pinned`; seals 1687 checked / 0 problems; pins 0; groups `current 11, for_older_index 136, frozen 71, pinned 0, superseded 8, unbound 71` |
+| `python3 godot_walk/scripts/library_upgrade.py postcheck` (after) | exit 1; 42 failures, same reason; see the after table below |
+| `python3 -m pytest -q godot_walk/scripts` | `1649 passed, 5 skipped, 94 subtests passed in 287.18s` (exit 0) |
+| `python3 godot_walk/scripts/register_video_sources.py validate` | `{"valid": true, "registered_count": 13}` (exit 0) |
+| `propose-integrations` against `gmap-2027-gmap-0.14.0.json` | exit 1, `… fails generative_map.schema.json: 1 was expected` |
+| `propose-integrations` against `gmap-11-gmap-0.9.0.json` | exit 1, `… was made against a different library index (stale hash)` |
+| `generative_map.py validate` on `gmap-2027-gmap-0.14.0.json` | `"valid": true`, `"errors": []` |
+| `git status --short` before this report | clean (no stage wrote anything) |
+
+Postcheck before and after this attempt:
+
+| Field | Before | After |
+|---|---|---|
+| Exit code | 1 | 1 |
+| Failures | 42 | 42 |
+| Failure reason | `stale for the current library index and not pinned` | same |
+| Seals checked / problems | 1687 / 0 | 1687 / 0 |
+| Pins | 0 | 0 |
+| `current` | 11 | 11 |
+| `for_older_index` | 136 | 136 |
+| `frozen` | 71 | 71 |
+| `pinned` | 0 | 0 |
+| `superseded` | 8 | 8 |
+| `unbound` | 71 | 71 |
+
+No change; the only edited file is this report.
+
+Long commands ran under explicit timeouts (180 s per runner call and per
+postcheck, 590 s for pytest, 120 s for the map validator and the source
+validator); none hung.
+
+## Files changed
+
+Modified: `godot_walk/evidence/2026-11-19-issue-284-integration-proposals/REPORT.md`.
+No other file was modified.
+
+---
+
+# Historical record — 2026-11-22 escalation (kept as history)
 
 ## Scope followed
 
