@@ -153,3 +153,21 @@ def figure_classes(library: Library) -> list[tuple[int, int]]:
         x0, z0, x1, z1 = bbox(module.footprint)
         sizes.add((math.ceil(round(x1 - x0, 6)), math.ceil(round(z1 - z0, 6))))
     return sorted(sizes)
+
+
+def cell_footprint_classes(library: Library) -> list[tuple[int, int]]:
+    """Canonical (short, long) sizes of modules that must stand inside a generated cell.
+
+    A module with sockets that is not layout-usable cannot enter a map as a leaf
+    cell through a tested socket. It therefore needs a cell large enough to hold
+    its footprint, at yaw 0 or 90 degrees, so #285 can place it.
+    """
+    sizes = set()
+    for module in library.modules:
+        if not module.sockets or module.layout_usable:
+            continue
+        x0, z0, x1, z1 = bbox(module.footprint)
+        width = math.ceil(round(x1 - x0, 6))
+        depth = math.ceil(round(z1 - z0, 6))
+        sizes.add((min(width, depth), max(width, depth)))
+    return sorted(sizes)

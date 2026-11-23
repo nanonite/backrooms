@@ -323,7 +323,7 @@ def assign_elevation(document: dict[str, Any]) -> None:
     changes: dict[tuple[str, str], float] = {}
     planned_footprints: dict[str, list[tuple[float, float, float, float]]] = {}
     seed, attempt = int(document["seed"]), int(document.get("attempt", 0))
-    keyed = document.get("generator_version") == "gmap-0.13.0"
+    keyed = document.get("generator_version") in ("gmap-0.13.0", "gmap-0.14.0")
     rng = rng_for(seed, attempt)
 
     for parent, child in order:
@@ -658,7 +658,7 @@ def add_loop_edges(
     """
     candidates = _loop_candidates(document, floors)
     planned = _planned_ramp_footprints(document, changes)
-    if document.get("generator_version") == "gmap-0.13.0":
+    if document.get("generator_version") in ("gmap-0.13.0", "gmap-0.14.0"):
         seed, attempt = int(document["seed"]), int(document.get("attempt", 0))
         candidates.sort(
             key=lambda edge: keyed_rank(

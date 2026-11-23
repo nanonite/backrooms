@@ -80,7 +80,7 @@ def _variants(palette: dict[str, Any], wear: int, rng: random.Random) -> dict[st
 def assign_surface(document: dict[str, Any], registry: dict[str, Any]) -> None:
     """Attach wear and surface variants without consuming any geometry/light/palette stream."""
     rng = rng_for(document["seed"], document.get("attempt", 0))
-    keyed = document.get("generator_version") == "gmap-0.13.0"
+    keyed = document.get("generator_version") in ("gmap-0.13.0", "gmap-0.14.0")
     default_id = next(
         palette["palette_id"]
         for palette in registry["palettes"]

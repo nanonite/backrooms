@@ -62,6 +62,7 @@ def diagonal_errors(document: dict[str, Any]) -> Errors:
             "gmap-0.11.0",
             "gmap-0.12.0",
             "gmap-0.13.0",
+            "gmap-0.14.0",
         )
         else "seeded weighted draw 0:3, 1:5, 2:2; eligible pairs sorted then seeded shuffle"
     )

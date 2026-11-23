@@ -18,16 +18,24 @@ import gmap_library as library
 from deterministic_json import ROOT, DeterministicWriteError
 from gmap_assign import add_voids
 from gmap_geometry import contact_port, flush_rects, overlaps
-from gmap_grow import Cell, Draft, GenerationError, connect
+from gmap_grow import Cell, Draft, GenerationError, connect, fits_footprint
 from gmap_validate import validate_document
 
 INDEX = ROOT / "godot_walk/room_catalog/library_index/godot_psx_room_kit-0.5.0.json"
+INDEX_011 = (
+    ROOT / "godot_walk/room_catalog/library_index/godot_psx_room_kit-0.11.0.json"
+)
 MAP_DIR = ROOT / "godot_walk/room_catalog/generative_maps"
 
 
 @pytest.fixture(scope="module")
 def lib() -> library.Library:
     return library.load_library(INDEX)
+
+
+@pytest.fixture(scope="module")
+def lib_011() -> library.Library:
+    return library.load_library(INDEX_011)
 
 
 def codes(document: dict) -> set[str]:
@@ -281,3 +289,72 @@ def test_committed_seed_outputs_are_current(seed, tmp_path):
         committed = MAP_DIR / f"{stem}{suffix}"
         assert committed.read_bytes() == (tmp_path / f"{stem}{suffix}").read_bytes(), suffix
     assert gm.validate_path(MAP_DIR / f"{stem}.json") == []
+
+
+def test_default_0130_generation_still_matches_the_committed_bytes(tmp_path):
+    """The opt-in v0.14.0 work must not move any default generator output."""
+    gm.generate(1, INDEX, svg=True, out_dir=tmp_path, version="gmap-0.13.0")
+    stem = "gmap-1-gmap-0.13.0"
+    for suffix in (".json", ".fill.json", ".svg"):
+        committed = MAP_DIR / f"{stem}{suffix}"
+        assert committed.read_bytes() == (tmp_path / f"{stem}{suffix}").read_bytes(), (
+            suffix
+        )
+
+
+# --- gmap-0.14.0 opt-in large cells (issue 293) -----------------------------------
+
+
+def test_gmap_014_is_opt_in_and_cannot_change_older_versions(lib_011):
+    with pytest.raises(GenerationError):
+        build.build_map(1, lib_011, version="gmap-0.14.0")
+    with pytest.raises(GenerationError):
+        build.build_map(1, lib_011, version="gmap-0.13.0", large_cells=True)
+    with pytest.raises(GenerationError):
+        build.build_map(
+            1, lib_011, version="gmap-0.14.0", large_cells=True, stage_max=2
+        )
+
+
+def test_gmap_014_keeps_the_map_id_scheme():
+    assert build.map_id_for(2027, "gmap-0.14.0") == "gmap-2027-gmap-0.14.0"
+
+
+def test_gmap_014_large_cells_cover_every_socket_variant_footprint(lib_011):
+    document = build.build_map(2027, lib_011, version="gmap-0.14.0", large_cells=True)
+    assert document["generator_version"] == "gmap-0.14.0"
+    assert document["map_id"] == "gmap-2027-gmap-0.14.0"
+    assert "cell_footprint_coverage" in document["rules"]
+    assert document["library_index"]["path"].endswith("godot_psx_room_kit-0.11.0.json")
+    assert document["catalog_snapshot"]["path"].endswith(
+        "godot_psx_room_kit-0.11.0.json"
+    )
+    assert validate_document(document) == []
+    footprints = set(library.cell_footprint_classes(lib_011))
+    assert {(12, 20), (10, 24), (16, 20)} <= footprints
+    rects = [
+        (
+            c["envelope_xz"][0][0],
+            c["envelope_xz"][0][1],
+            c["envelope_xz"][2][0],
+            c["envelope_xz"][2][1],
+        )
+        for c in document["cells"]
+        if c["role"] != "void" and not c.get("module")
+    ]
+    for footprint in footprints:
+        assert any(fits_footprint(rect, footprint) for rect in rects), footprint
+
+
+def test_gmap_014_generation_is_deterministic(lib_011):
+    first = build.build_map(2027, lib_011, version="gmap-0.14.0", large_cells=True)
+    second = build.build_map(2027, lib_011, version="gmap-0.14.0", large_cells=True)
+    assert first == second
+
+
+def test_gmap_014_validator_reports_an_uncovered_footprint(monkeypatch, lib_011):
+    import gmap_library
+
+    document = build.build_map(2027, lib_011, version="gmap-0.14.0", large_cells=True)
+    monkeypatch.setattr(gmap_library, "cell_footprint_classes", lambda library: [(99, 99)])
+    assert "cell_footprint_uncovered" in {error["code"] for error in validate_document(document)}

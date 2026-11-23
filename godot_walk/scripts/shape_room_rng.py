@@ -52,16 +52,23 @@ MAP_VERSION_V10 = "gmap-0.10.0"
 MAP_VERSION_V11 = "gmap-0.11.0"
 MAP_VERSION_V12 = "gmap-0.12.0"
 MAP_VERSION_V13 = "gmap-0.13.0"
+MAP_VERSION_V14 = "gmap-0.14.0"
 
 
 def version_for_map(document: dict) -> str:
-    """shape-room-0.10.0 for gmap-0.10.0 through gmap-0.12.0 (elevation and
+    """shape-room-0.10.0 for gmap-0.10.0 through gmap-0.14.0 (elevation and
     material-only layers), shape-room-0.5.0 for gmap-0.5.0 (palette materials),
     shape-room-0.4.0 for gmap-0.4.0 (45-degree walls), shape-room-0.3.0 for
     gmap-0.3.0 (per-port doorway sizes), shape-room-0.2.0 for gmap-0.2.0
     (strict doorway margins), else shape-room-0.1.0."""
     version = document.get("generator_version")
-    if version in (MAP_VERSION_V10, MAP_VERSION_V11, MAP_VERSION_V12, MAP_VERSION_V13):
+    if version in (
+        MAP_VERSION_V10,
+        MAP_VERSION_V11,
+        MAP_VERSION_V12,
+        MAP_VERSION_V13,
+        MAP_VERSION_V14,
+    ):
         return GENERATOR_VERSION_V10
     if version == MAP_VERSION_V7:
         return GENERATOR_VERSION_V7

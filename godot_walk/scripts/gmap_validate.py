@@ -22,6 +22,7 @@ from gmap_build import (
     GENERATOR_VERSION_V11,
     GENERATOR_VERSION_V12,
     GENERATOR_VERSION_V13,
+    GENERATOR_VERSION_V14,
     GENERATOR_VERSION_V61,
     MARGIN_VERSIONS,
     MODULE_VERSIONS,
@@ -87,7 +88,10 @@ def check_hashes(document: dict[str, Any], root: Path) -> Errors:
             errors.append(
                 err(key, code, f"{ref['path']} no longer matches its recorded hash")
             )
-    if document.get("generator_version") == GENERATOR_VERSION_V13:
+    if document.get("generator_version") in (
+        GENERATOR_VERSION_V13,
+        GENERATOR_VERSION_V14,
+    ):
         from gmap_template import consolidated_records
 
         references = [("template", document["template"])]
@@ -278,6 +282,7 @@ def rule_errors(document: dict[str, Any], root: Path = ROOT) -> Errors:
         GENERATOR_VERSION_V11,
         GENERATOR_VERSION_V12,
         GENERATOR_VERSION_V13,
+        GENERATOR_VERSION_V14,
     ):
         light_library, library_errors = _load_library_for_validation(document, root)
         errors += library_errors
@@ -290,9 +295,33 @@ def rule_errors(document: dict[str, Any], root: Path = ROOT) -> Errors:
             GENERATOR_VERSION_V11,
             GENERATOR_VERSION_V12,
             GENERATOR_VERSION_V13,
+            GENERATOR_VERSION_V14,
         )
         and light_library is None
     )
+    if (
+        document["generator_version"] == GENERATOR_VERSION_V14
+        and light_library is not None
+    ):
+        from gmap_grow import uncovered_footprints
+        from gmap_library import cell_footprint_classes
+
+        host_rects = [
+            rects[cell["cell_id"]]
+            for cell in cells
+            if cell["role"] != "void"
+            and not cell.get("module")
+            and cell["cell_id"] in rects
+        ]
+        required = tuple(cell_footprint_classes(light_library))
+        errors += [
+            err(
+                "cell_footprint_coverage",
+                "cell_footprint_uncovered",
+                f"{width}x{depth}",
+            )
+            for width, depth in uncovered_footprints(host_rects, required)
+        ]
     map_cells = [c for c in cells if not c.get("diagonal_passage")]
     map_rects = {
         key: value
@@ -319,6 +348,7 @@ def rule_errors(document: dict[str, Any], root: Path = ROOT) -> Errors:
             GENERATOR_VERSION_V11,
             GENERATOR_VERSION_V12,
             GENERATOR_VERSION_V13,
+    GENERATOR_VERSION_V14,
         ):
             margin_cells = [
                 {
@@ -349,6 +379,7 @@ def rule_errors(document: dict[str, Any], root: Path = ROOT) -> Errors:
             GENERATOR_VERSION_V11,
             GENERATOR_VERSION_V12,
             GENERATOR_VERSION_V13,
+    GENERATOR_VERSION_V14,
         ):
             base = {
                 **document,
@@ -372,6 +403,7 @@ def rule_errors(document: dict[str, Any], root: Path = ROOT) -> Errors:
         GENERATOR_VERSION_V11,
         GENERATOR_VERSION_V12,
         GENERATOR_VERSION_V13,
+    GENERATOR_VERSION_V14,
     ):
         errors += landmark_errors(document)
     palette_issues: Errors = []
@@ -388,6 +420,7 @@ def rule_errors(document: dict[str, Any], root: Path = ROOT) -> Errors:
             GENERATOR_VERSION_V11,
             GENERATOR_VERSION_V12,
             GENERATOR_VERSION_V13,
+    GENERATOR_VERSION_V14,
         )
         and not library_unavailable
     ):
@@ -397,6 +430,7 @@ def rule_errors(document: dict[str, Any], root: Path = ROOT) -> Errors:
             GENERATOR_VERSION_V11,
             GENERATOR_VERSION_V12,
             GENERATOR_VERSION_V13,
+    GENERATOR_VERSION_V14,
         ):
             from gmap_elevation import strip_elevation
 
@@ -421,6 +455,7 @@ def rule_errors(document: dict[str, Any], root: Path = ROOT) -> Errors:
             GENERATOR_VERSION_V11,
             GENERATOR_VERSION_V12,
             GENERATOR_VERSION_V13,
+    GENERATOR_VERSION_V14,
         )
         and not library_unavailable
         and not palette_registry_blocked
@@ -450,6 +485,7 @@ def rule_errors(document: dict[str, Any], root: Path = ROOT) -> Errors:
         GENERATOR_VERSION_V11,
         GENERATOR_VERSION_V12,
         GENERATOR_VERSION_V13,
+    GENERATOR_VERSION_V14,
     ):
         tree_walkable = [
             c
@@ -470,6 +506,7 @@ def rule_errors(document: dict[str, Any], root: Path = ROOT) -> Errors:
             GENERATOR_VERSION_V11,
             GENERATOR_VERSION_V12,
             GENERATOR_VERSION_V13,
+    GENERATOR_VERSION_V14,
         ):
             errors += reservation_errors(document)
     else:
@@ -487,6 +524,7 @@ def rule_errors(document: dict[str, Any], root: Path = ROOT) -> Errors:
             GENERATOR_VERSION_V11,
             GENERATOR_VERSION_V12,
             GENERATOR_VERSION_V13,
+    GENERATOR_VERSION_V14,
         )
         and light_library is not None
     ):
@@ -496,6 +534,7 @@ def rule_errors(document: dict[str, Any], root: Path = ROOT) -> Errors:
         GENERATOR_VERSION_V11,
         GENERATOR_VERSION_V12,
         GENERATOR_VERSION_V13,
+    GENERATOR_VERSION_V14,
     ):
         from gmap_elevation import elevation_errors
 
@@ -504,6 +543,7 @@ def rule_errors(document: dict[str, Any], root: Path = ROOT) -> Errors:
         GENERATOR_VERSION_V11,
         GENERATOR_VERSION_V12,
         GENERATOR_VERSION_V13,
+    GENERATOR_VERSION_V14,
     ):
         errors += reverb_errors(document)
     return errors

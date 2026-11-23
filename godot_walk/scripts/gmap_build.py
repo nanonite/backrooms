@@ -27,6 +27,7 @@ GENERATOR_VERSION_V10 = "gmap-0.10.0"
 GENERATOR_VERSION_V11 = "gmap-0.11.0"
 GENERATOR_VERSION_V12 = "gmap-0.12.0"
 GENERATOR_VERSION_V13 = "gmap-0.13.0"
+GENERATOR_VERSION_V14 = "gmap-0.14.0"
 VERSIONS = (
     GENERATOR_VERSION,
     GENERATOR_VERSION_V2,
@@ -42,6 +43,7 @@ VERSIONS = (
     GENERATOR_VERSION_V11,
     GENERATOR_VERSION_V12,
     GENERATOR_VERSION_V13,
+    GENERATOR_VERSION_V14,
 )
 MARGIN_VERSIONS = (
     GENERATOR_VERSION_V2,
@@ -55,6 +57,7 @@ MARGIN_VERSIONS = (
     GENERATOR_VERSION_V9,
     GENERATOR_VERSION_V10,
     GENERATOR_VERSION_V13,
+    GENERATOR_VERSION_V14,
 )  # standard margins + degenerate cells
 MODULE_VERSIONS = (
     GENERATOR_VERSION_V3,
@@ -67,6 +70,7 @@ MODULE_VERSIONS = (
     GENERATOR_VERSION_V9,
     GENERATOR_VERSION_V10,
     GENERATOR_VERSION_V13,
+    GENERATOR_VERSION_V14,
 )  # library modules as leaf cells
 STAGE2_VERSIONS = (
     GENERATOR_VERSION_V4,
@@ -78,6 +82,7 @@ STAGE2_VERSIONS = (
     GENERATOR_VERSION_V9,
     GENERATOR_VERSION_V10,
     GENERATOR_VERSION_V13,
+    GENERATOR_VERSION_V14,
 )  # 45-degree classes, library-room overhang margin
 DEFAULT_DEGENERATE_MAX = 1
 MAX_ATTEMPTS = 50
@@ -122,6 +127,7 @@ RULE_IDS_V13 = sorted(
         "runtime_policy_placeholders",
     ]
 )
+RULE_IDS_V14 = sorted([*RULE_IDS_V13, "cell_footprint_coverage"])
 CEILING = {
     "figure": [3.0, 6.0],
     "ground": [2.6, 4.8],
@@ -150,6 +156,8 @@ def layout_version(version: str) -> str:
 
 
 def rule_ids(version: str) -> list[str]:
+    if version == GENERATOR_VERSION_V14:
+        return RULE_IDS_V14
     if version == GENERATOR_VERSION_V13:
         return RULE_IDS_V13
     if version == GENERATOR_VERSION_V12:
@@ -231,13 +239,57 @@ def build_map(
     stage_max: int | None = None,
     version: str = GENERATOR_VERSION,
     degenerate_max: int = DEFAULT_DEGENERATE_MAX,
+    large_cells: bool = False,
+    _policy: Any = None,
 ) -> dict[str, Any]:
     if version not in VERSIONS:
         raise GenerationError(f"generator version must be one of {', '.join(VERSIONS)}")
+    if large_cells and version != GENERATOR_VERSION_V14:
+        raise GenerationError(
+            "large cells are opt-in and only gmap-0.14.0 supports them"
+        )
+    if version == GENERATOR_VERSION_V14:
+        if not large_cells:
+            raise GenerationError("gmap-0.14.0 requires --large-cells")
+        if stage_max not in (None, 3):
+            raise GenerationError("gmap-0.14.0 requires --stage-max=3")
+        from gmap_grow import LARGE_GROUND_CLASSES, CellPolicy
+        from gmap_library import cell_footprint_classes
+
+        policy = CellPolicy(
+            tuple((width, depth) for width, depth in LARGE_GROUND_CLASSES),
+            tuple(cell_footprint_classes(library)),
+        )
+        document = build_map(
+            seed,
+            library,
+            cells,
+            3,
+            GENERATOR_VERSION_V7,
+            degenerate_max,
+            _policy=policy,
+        )
+        _build_v13_layers(document, library)
+        document["generator_version"] = GENERATOR_VERSION_V14
+        document["map_id"] = map_id_for(seed, GENERATOR_VERSION_V14)
+        document["rules"] = list(rule_ids(GENERATOR_VERSION_V14))
+        from gmap_template import add_template_fields
+
+        add_template_fields(document)
+        document["schema_version"] = 2
+        return document
     if version == GENERATOR_VERSION_V13:
         if stage_max not in (None, 3):
             raise GenerationError("gmap-0.13.0 requires --stage-max=3")
-        document = build_map(seed, library, cells, 3, GENERATOR_VERSION_V7, degenerate_max)
+        document = build_map(
+            seed,
+            library,
+            cells,
+            3,
+            GENERATOR_VERSION_V7,
+            degenerate_max,
+            _policy=_policy,
+        )
         _build_v13_layers(document, library)
         from gmap_template import add_template_fields
 
@@ -248,7 +300,13 @@ def build_map(
         if stage_max not in (None, 3):
             raise GenerationError("gmap-0.12.0 requires --stage-max=3")
         document = build_map(
-            seed, library, cells, 3, GENERATOR_VERSION_V11, degenerate_max
+            seed,
+            library,
+            cells,
+            3,
+            GENERATOR_VERSION_V11,
+            degenerate_max,
+            _policy=_policy,
         )
         document["generator_version"] = GENERATOR_VERSION_V12
         document["map_id"] = map_id_for(seed, GENERATOR_VERSION_V12)
@@ -271,7 +329,13 @@ def build_map(
         if stage_max not in (None, 3):
             raise GenerationError("gmap-0.11.0 requires --stage-max=3")
         document = build_map(
-            seed, library, cells, 3, GENERATOR_VERSION_V10, degenerate_max
+            seed,
+            library,
+            cells,
+            3,
+            GENERATOR_VERSION_V10,
+            degenerate_max,
+            _policy=_policy,
         )
         document["generator_version"] = GENERATOR_VERSION_V11
         document["map_id"] = map_id_for(seed, GENERATOR_VERSION_V11)
@@ -284,7 +348,13 @@ def build_map(
         if stage_max not in (None, 3):
             raise GenerationError("gmap-0.10.0 requires --stage-max=3")
         document = build_map(
-            seed, library, cells, 3, GENERATOR_VERSION_V9, degenerate_max
+            seed,
+            library,
+            cells,
+            3,
+            GENERATOR_VERSION_V9,
+            degenerate_max,
+            _policy=_policy,
         )
         document["generator_version"] = GENERATOR_VERSION_V10
         document["map_id"] = map_id_for(seed, GENERATOR_VERSION_V10)
@@ -302,7 +372,13 @@ def build_map(
         if stage_max not in (None, 3):
             raise GenerationError("gmap-0.9.0 requires --stage-max=3")
         document = build_map(
-            seed, library, cells, 3, GENERATOR_VERSION_V8, degenerate_max
+            seed,
+            library,
+            cells,
+            3,
+            GENERATOR_VERSION_V8,
+            degenerate_max,
+            _policy=_policy,
         )
         document["generator_version"] = GENERATOR_VERSION_V9
         document["map_id"] = map_id_for(seed, GENERATOR_VERSION_V9)
@@ -317,7 +393,13 @@ def build_map(
         if stage_max not in (None, 3):
             raise GenerationError("gmap-0.8.0 requires --stage-max=3")
         document = build_map(
-            seed, library, cells, 3, GENERATOR_VERSION_V7, degenerate_max
+            seed,
+            library,
+            cells,
+            3,
+            GENERATOR_VERSION_V7,
+            degenerate_max,
+            _policy=_policy,
         )
         document["generator_version"] = GENERATOR_VERSION_V8
         document["map_id"] = map_id_for(seed, GENERATOR_VERSION_V8)
@@ -346,7 +428,13 @@ def build_map(
     from gmap_draft_generation import generate_draft
 
     draft, attempt, used = generate_draft(
-        seed, cells, figure_classes(library), base_version, degenerate_max, library
+        seed,
+        cells,
+        figure_classes(library),
+        base_version,
+        degenerate_max,
+        library,
+        _policy,
     )
     primitives = PRIMITIVES_BY_STAGE[min(stage_max, 1)]
     v2 = version in MARGIN_VERSIONS

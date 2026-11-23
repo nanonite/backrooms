@@ -22,8 +22,51 @@ from gmap_geometry import (
 PORT_TYPE = "level_doorway_2m_v1"
 GROUND_CLASSES = [(3, 6), (3, 10), (6, 6), (8, 8), (8, 12)]
 SITE_CLASSES = [(6, 6), (8, 8), (8, 12), (10, 10), (10, 14), (12, 12)]
+# gmap-0.14.0 opt-in: ground cells large enough to hold the largest unauthorised
+# socket variants (10 x 24 m rotated). Repetition is a weight: the generator draws
+# a class index uniformly, so more entries make a footprint more likely.
+LARGE_GROUND_CLASSES = [
+    (10, 24),
+    (10, 24),
+    (12, 20),
+    (12, 20),
+    (16, 20),
+    (16, 20),
+    (20, 16),
+    (20, 16),
+    (16, 16),
+    (12, 12),
+]
 DEGREE_WEIGHTS = {0: 3, 1: 3, 2: 2, 3: 1}
 TRIES_PER_FRONTIER = 50
+
+
+def fits_footprint(rect: Rect, footprint: tuple[int, int]) -> bool:
+    """A rectangle holds a footprint at yaw 0 or 90 degrees."""
+    width, depth = rect[2] - rect[0], rect[3] - rect[1]
+    other_width, other_depth = footprint
+    return (width >= other_width and depth >= other_depth) or (
+        width >= other_depth and depth >= other_width
+    )
+
+
+def uncovered_footprints(
+    rects: list[Rect], footprints: tuple[tuple[int, int], ...]
+) -> list[tuple[int, int]]:
+    """Footprints that no rectangle can hold."""
+    return [
+        footprint
+        for footprint in footprints
+        if not any(fits_footprint(rect, footprint) for rect in rects)
+    ]
+
+
+@dataclass(frozen=True)
+class CellPolicy:
+    """Opt-in growth classes plus the footprints this map must be able to host."""
+
+    ground_classes: tuple[tuple[int, int], ...] = tuple(GROUND_CLASSES)
+    required_footprints: tuple[tuple[int, int], ...] = ()
 
 
 class GenerationError(ValueError):
@@ -75,6 +118,9 @@ class Draft:
     layout_variant: int = 0
     landmark_plan: dict | None = None
     landmark_cell_id: str | None = None
+    ground_classes: list[tuple[int, int]] = field(
+        default_factory=lambda: list(GROUND_CLASSES)
+    )
 
     def walkable(self) -> list[Cell]:
         return [cell for cell in self.cells.values() if cell.role != "void"]
@@ -185,7 +231,7 @@ def _landmark_port_is_midpoint(parent: Cell, position: Vec) -> bool:
 
 def try_place(rng: random.Random, draft: Draft, parent: Cell) -> bool:
     normal = rng.choice(SIDES)
-    size = rng.choice(GROUND_CLASSES)
+    size = rng.choice(draft.ground_classes)
     width, depth = rng.choice(oriented_sizes(size))
     options = placements(draft, parent, normal, (width, depth))
     if not options:
@@ -246,11 +292,18 @@ def grow(
     site_budget: int = 0,
     landmark_plan: dict | None = None,
     landmark_rng: random.Random | None = None,
+    ground_classes: list[tuple[int, int]] | None = None,
 ) -> Draft:
     draft = Draft(centred=centred, margin=margin, landmark_plan=landmark_plan)
-    root_classes = (
-        SITE_CLASSES if site_rng is not None and site_budget > 0 else GROUND_CLASSES
-    )
+    if ground_classes is not None:
+        draft.ground_classes = list(ground_classes)
+    custom_classes = ground_classes is not None
+    if custom_classes:
+        root_classes = draft.ground_classes
+    elif site_rng is not None and site_budget > 0:
+        root_classes = SITE_CLASSES
+    else:
+        root_classes = GROUND_CLASSES
     width, depth = rng.choice(oriented_sizes(rng.choice(root_classes)))
     draft.cells["c00"] = Cell("c00", (0, 0, width, depth))
     while len(draft.cells) < cell_target:
