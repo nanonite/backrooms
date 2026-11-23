@@ -1,0 +1,64 @@
+{
+  "adapter_required": {
+    "description": "Authored adapter geometry at edge-1, edge-3 for ports c00:p0, c00:p1; no source opening is implied.",
+    "port_slot_ids": [
+      "edge-1",
+      "edge-3"
+    ]
+  },
+  "assumptions": [
+    "No video connectivity inferred",
+    "Map coordinates are unregistered and unscaled (registration_accepted=false, scale_calibrated=false)",
+    "Adapter work requires a new module version, separate collision, bidirectional traversal tests and operator review"
+  ],
+  "catalog_snapshot_sha256": "e4b0d7319d56c0eefc80ce01a5c7289de413480f9b24cbe91f19acdf01ca9f4a",
+  "cell_id": "c00",
+  "confidence": 0.5,
+  "evidence": [
+    "godot_walk/source_library/sources/video-d857abe7a94da9d1/rooms/nested-light-corridor-v2-north-south-socket/module_poetics_v2.0.11.0.json",
+    "godot_walk/room_catalog/generative_maps/gmap-2060-gmap-0.14.0.json",
+    "godot_walk/room_catalog/catalog_snapshots/godot_psx_room_kit-0.11.0.json"
+  ],
+  "fit_result": {
+    "footprint_fits": true,
+    "notes": "mechanical fit score, not a visual judgement",
+    "ports_covered": false
+  },
+  "library_index_sha256": "e03edc67a97ae01b9383cb6ebb3f5043caa75387d0e342c43d8f504dc26c9da6",
+  "map_id": "gmap-2060-gmap-0.14.0",
+  "module": {
+    "module_id": "video_d857abe7a94da9d1_nested_light_corridor_v2_north_south_socket_v1",
+    "version": 1
+  },
+  "outcome": "propose",
+  "placement": {
+    "position_xz": [
+      14.0,
+      5.0
+    ],
+    "yaw_deg": 90
+  },
+  "proposal_id": "c7c066806d062590",
+  "rationale": "At yaw 90 and translation (14.0, 5.0) the placed footprint lies inside the envelope of cell c00; 0 of 2 required ports match tested sockets and 2 need adapter work. Mechanical score 0.500 (envelope slack 0.0 m2 of 240.0 m2).",
+  "schema_version": 1,
+  "sockets_used": [],
+  "source_id": "video-d857abe7a94da9d1",
+  "targets": [],
+  "unknowns": [
+    "Light, scale and the connecting geometry beyond this module are not derived."
+  ],
+  "work_required": {
+    "clearance": [
+      "Verify clearance around the new opening at port slot edge-3 for port c00:p0.",
+      "Verify clearance around the new opening at port slot edge-1 for port c00:p1."
+    ],
+    "collision": [
+      "Author matching collision for the adapter opening at port slot edge-3.",
+      "Author matching collision for the adapter opening at port slot edge-1."
+    ],
+    "junction": [
+      "Test bidirectional traversal across the adapter at port c00:p0.",
+      "Test bidirectional traversal across the adapter at port c00:p1."
+    ]
+  }
+}
