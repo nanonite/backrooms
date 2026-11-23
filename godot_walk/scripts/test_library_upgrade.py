@@ -107,7 +107,7 @@ class Upgrade:
         self.frame = frame.relative_to(root).as_posix()
         catalog_dir = root / "godot_walk/room_catalog"
         catalog_dir.mkdir(parents=True, exist_ok=True)
-        for name in ("module_poetics", "integration_proposal", "generative_map", "library_index_pins"):
+        for name in ("module_poetics", "integration_proposal", "generative_map_v2", "library_index_pins"):
             shutil.copy(CATALOG_DIR / f"{name}.schema.json", catalog_dir / f"{name}.schema.json")
         self.maps_dir = root / MAP_DIR
         self.maps_dir.mkdir(parents=True, exist_ok=True)
@@ -208,7 +208,7 @@ class Upgrade:
 
     def make_map(self, cells: list[dict], map_id: str = "gmap-1-test", **changes) -> Path:
         document = {
-            "schema_version": 1, "map_id": map_id, "generator_version": "gmap-test", "seed": 1,
+            "schema_version": 2, "map_id": map_id, "generator_version": "gmap-test", "seed": 1,
             "catalog_snapshot": {"path": self.relative(self.snapshot),
                                  "sha256": sha256_file(self.snapshot)},
             "library_index": {"path": self.relative(self.index_path),
