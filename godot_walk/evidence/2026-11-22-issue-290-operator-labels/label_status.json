@@ -1,7 +1,7 @@
 {
   "blockers": [
     "only 0 operator-rejected rooms; 20 required before any supervised probe",
-    "only 18 room-level labels; 200 required before any supervised probe",
+    "only 22 room-level labels; 200 required before any supervised probe",
     "no pairwise preferences recorded yet",
     "9 labelled modules have no capture images"
   ],
@@ -18,23 +18,23 @@
     },
     {
       "accepted": 2,
-      "labeled": 2,
+      "labeled": 4,
       "modules": 4,
-      "needs-work": 0,
+      "needs-work": 2,
       "rejected": 0,
       "room_family": "chevron-corridor",
       "tabled": 0,
-      "unlabeled": 2
+      "unlabeled": 0
     },
     {
       "accepted": 1,
-      "labeled": 1,
+      "labeled": 2,
       "modules": 2,
-      "needs-work": 0,
+      "needs-work": 1,
       "rejected": 0,
       "room_family": "chevron-cross-corridor",
       "tabled": 0,
-      "unlabeled": 1
+      "unlabeled": 0
     },
     {
       "accepted": 1,
@@ -127,14 +127,14 @@
       "unlabeled": 0
     },
     {
-      "accepted": 1,
-      "labeled": 1,
+      "accepted": 2,
+      "labeled": 2,
       "modules": 2,
       "needs-work": 0,
       "rejected": 0,
       "room_family": "nested-light-corridor",
       "tabled": 0,
-      "unlabeled": 1
+      "unlabeled": 0
     },
     {
       "accepted": 1,
@@ -167,7 +167,7 @@
       "unlabeled": 0
     }
   ],
-  "generated_on": "2026-11-22",
+  "generated_on": "2026-11-23",
   "modules": [
     {
       "capture_images": 0,
@@ -282,13 +282,13 @@
     {
       "capture_images": 4,
       "evidence": [],
-      "label_date": null,
-      "label_source": null,
+      "label_date": "2026-11-23",
+      "label_source": "operator",
       "module_id": "video-102caf53423018b7__chevron-corridor-v2-north-south-socket",
       "module_version": "v2",
       "origin": "source_room",
       "room_family": "chevron-corridor",
-      "verdict": "unlabeled"
+      "verdict": "needs-work"
     },
     {
       "capture_images": 4,
@@ -341,13 +341,13 @@
     {
       "capture_images": 4,
       "evidence": [],
-      "label_date": null,
-      "label_source": null,
+      "label_date": "2026-11-23",
+      "label_source": "operator",
       "module_id": "video-2671b32f256a4ee7__chevron-corridor-v2-north-south-socket",
       "module_version": "v2",
       "origin": "source_room",
       "room_family": "chevron-corridor",
-      "verdict": "unlabeled"
+      "verdict": "needs-work"
     },
     {
       "capture_images": 4,
@@ -365,13 +365,13 @@
     {
       "capture_images": 4,
       "evidence": [],
-      "label_date": null,
-      "label_source": null,
+      "label_date": "2026-11-23",
+      "label_source": "operator",
       "module_id": "video-61b91dbeb9026dc7__chevron-cross-corridor-v2-north-south-socket",
       "module_version": "v2",
       "origin": "source_room",
       "room_family": "chevron-cross-corridor",
-      "verdict": "unlabeled"
+      "verdict": "needs-work"
     },
     {
       "capture_images": 0,
@@ -498,13 +498,13 @@
     {
       "capture_images": 4,
       "evidence": [],
-      "label_date": null,
-      "label_source": null,
+      "label_date": "2026-11-23",
+      "label_source": "operator",
       "module_id": "video-d857abe7a94da9d1__nested-light-corridor-v2-north-south-socket",
       "module_version": "v2",
       "origin": "source_room",
       "room_family": "nested-light-corridor",
-      "verdict": "unlabeled"
+      "verdict": "accepted"
     },
     {
       "capture_images": 4,
@@ -540,9 +540,9 @@
       "target": 20
     },
     "room_level_labels": {
-      "current": 18,
-      "fraction": 0.09,
-      "remaining": 182,
+      "current": 22,
+      "fraction": 0.11,
+      "remaining": 178,
       "target": 200
     }
   },
@@ -552,38 +552,35 @@
     "room_level_labels": 200
   },
   "totals": {
-    "accepted": 17,
+    "accepted": 18,
     "by_verdict": {
-      "accepted": 17,
-      "needs-work": 0,
+      "accepted": 18,
+      "needs-work": 3,
       "rejected": 0,
       "tabled": 1
     },
     "capture_images": 80,
-    "labeled": 18,
+    "labeled": 22,
     "labels_by_source": {
       "issue_history_backfill": 1,
       "module_poetics_backfill": 6,
+      "operator": 4,
       "receipt_backfill": 11
     },
     "modules": 28,
     "modules_with_captures": 17,
-    "needs-work": 0,
+    "needs-work": 3,
     "pairwise_preferences": 0,
     "rejected": 0,
     "tabled": 1,
-    "unlabeled": 10
+    "unlabeled": 6
   },
   "unlabeled_modules": [
-    "video-102caf53423018b7__chevron-corridor-v2-north-south-socket",
     "video-22909eb734e4d8e2__slot-canyon-courtyard-v2",
-    "video-2671b32f256a4ee7__chevron-corridor-v2-north-south-socket",
-    "video-61b91dbeb9026dc7__chevron-cross-corridor-v2-north-south-socket",
     "video-ccf9722164a0bdc8__debris-window-rock-room-v2-north-socket",
     "video-ccf9722164a0bdc8__industrial-hall-panorama-v1",
     "video-ccf9722164a0bdc8__industrial-hall-panorama-v2",
     "video-ccf9722164a0bdc8__industrial-hall-panorama-v4-south-socket",
-    "video-d857abe7a94da9d1__nested-light-corridor-v2-north-south-socket",
     "video-d92fc1fa764aa3a2__snow-garden-courtyard-v1"
   ]
 }
