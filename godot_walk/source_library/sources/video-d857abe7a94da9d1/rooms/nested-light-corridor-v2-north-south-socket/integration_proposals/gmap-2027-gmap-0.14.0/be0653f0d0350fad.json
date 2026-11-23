@@ -1,0 +1,48 @@
+{
+  "adapter_required": null,
+  "assumptions": [
+    "No video connectivity inferred",
+    "Map coordinates are unregistered and unscaled (registration_accepted=false, scale_calibrated=false)"
+  ],
+  "catalog_snapshot_sha256": "e4b0d7319d56c0eefc80ce01a5c7289de413480f9b24cbe91f19acdf01ca9f4a",
+  "cell_id": null,
+  "confidence": 0.0,
+  "evidence": [
+    "godot_walk/source_library/sources/video-d857abe7a94da9d1/rooms/nested-light-corridor-v2-north-south-socket/module_poetics_v2.0.11.0.json",
+    "godot_walk/room_catalog/generative_maps/gmap-2027-gmap-0.14.0.json",
+    "godot_walk/room_catalog/catalog_snapshots/godot_psx_room_kit-0.11.0.json"
+  ],
+  "fit_result": {
+    "footprint_fits": false,
+    "notes": "mechanical fit score, not a visual judgement",
+    "ports_covered": null
+  },
+  "library_index_sha256": "e03edc67a97ae01b9383cb6ebb3f5043caa75387d0e342c43d8f504dc26c9da6",
+  "map_id": "gmap-2027-gmap-0.14.0",
+  "module": {
+    "module_id": "video_d857abe7a94da9d1_nested_light_corridor_v2_north_south_socket_v1",
+    "version": 1
+  },
+  "outcome": "keep_standalone",
+  "placement": null,
+  "proposal_id": "be0653f0d0350fad",
+  "rationale": "Of 0 walkable cells, none admits this module: the footprint fits no cell envelope at any tested rotation or translation.",
+  "schema_version": 1,
+  "sockets_used": [],
+  "source_id": "video-d857abe7a94da9d1",
+  "targets": [],
+  "unknowns": [
+    "Whether a different map, a new module version or an adapter would fit is not assessed."
+  ],
+  "work_required": {
+    "clearance": [
+      "None proposed."
+    ],
+    "collision": [
+      "None proposed."
+    ],
+    "junction": [
+      "None proposed."
+    ]
+  }
+}

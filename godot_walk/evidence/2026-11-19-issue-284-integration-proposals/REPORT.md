@@ -1,15 +1,196 @@
 # Issue 284 — propose integrations for the new socket variants
 
-Date of latest attempt: 2026-11-23
+Date of latest attempt: 2026-11-23 (restart after #294)
 Issue: #284 (child of #265, step 4 of its plan)
-Status: **PARTIAL / BLOCKED at the map loader.** The #277 variant now passes
-the admission, derived-draft, accepted-metadata and geometry preconditions. The
-only committed map bound to catalog 0.11.0 is `gmap-2027-gmap-0.14.0.json`, and
-the `propose-integrations` stage loads every map with the version-1 schema
-(`generative_map.schema.json`), which rejects a version-2 map before any cell is
-fitted. No proposal record was written. Operator decision required.
+Status: **OUTCOME RECORDED — `keep_standalone` (no fit) for #277.** #294 fixed
+the v1-only map loader, so the stage now loads
+`gmap-2027-gmap-0.14.0.json` and records one proposal. The outcome is
+`keep_standalone` with `fit_result.footprint_fits: false`, because the accepted
+#277 metadata is `poetics.form_role: "figure"` and this map has no `figure`
+cells. `decide-integration` was not run. Everything below the first section is
+kept as history.
 
-## 2026-11-23 restart — scope followed
+## 2026-11-23 restart after #294 — outcome recorded
+
+### Scope followed
+
+- Ran only the existing runner stage (`propose-integrations`) for the #277
+  variant (`video-d857abe7a94da9d1` /
+  `nested-light-corridor-v2-north-south-socket`) against
+  `godot_walk/room_catalog/generative_maps/gmap-2027-gmap-0.14.0.json`.
+- Inspected every committed structural map read-only for acceptance by the
+  stage; exactly one map is accepted (see "Maps the runner accepts" below).
+- No `decide-integration`, no `accept-module-metadata`, no
+  `refresh-module-metadata`.
+- No hand-written proposal. No `catalog.json`, map, module-metadata or frozen
+  record was edited. No `layout_eligible` flip. No map was generated, copied or
+  converted. `registration_accepted` and `scale_calibrated` stay `false`.
+- No model call. No push.
+
+### Command and exact output
+
+```
+$ python3 godot_walk/scripts/source_ingestion_runner.py propose-integrations \
+    video-d857abe7a94da9d1 \
+    --room-id nested-light-corridor-v2-north-south-socket \
+    --map godot_walk/room_catalog/generative_maps/gmap-2027-gmap-0.14.0.json
+{"appended_sequences": [21]}
+exit=0
+```
+
+The stage wrote one proposal file and appended one
+`integration_proposal_recorded` event:
+
+| Artifact | Path / SHA-256 |
+|---|---|
+| Proposal | `godot_walk/source_library/sources/video-d857abe7a94da9d1/rooms/nested-light-corridor-v2-north-south-socket/integration_proposals/gmap-2027-gmap-0.14.0/be0653f0d0350fad.json` (`c98614e7ec7704ffb26933f89a9d3a1a01e1e4a4f7cea99c1e9d4bef22d6262e`) |
+| Event | `video-d857abe7a94da9d1/events.jsonl`, sequence 21, `integration_proposal_recorded` |
+| Map | `godot_walk/room_catalog/generative_maps/gmap-2027-gmap-0.14.0.json` (`24f9300787e941f5565c0a5360e1af2838472c4755a3123ea9caacc53a426f37`) |
+
+Repeating the identical command is a no-op, because the map SHA and module are
+already recorded:
+
+```
+$ python3 godot_walk/scripts/source_ingestion_runner.py propose-integrations \
+    video-d857abe7a94da9d1 \
+    --room-id nested-light-corridor-v2-north-south-socket \
+    --map godot_walk/room_catalog/generative_maps/gmap-2027-gmap-0.14.0.json
+{"appended_sequences": []}
+exit=0
+```
+
+The ledger stayed at sequence 21; no duplicate proposal was written.
+
+### Recorded outcome — `keep_standalone` (no fit)
+
+The proposal schema's outcome enum is `propose` / `keep_standalone` /
+`abstain`. The stage's no-fit outcome is `keep_standalone` with
+`fit_result.footprint_fits: false`; `adapter_required` is `null`, so this is
+neither a `propose` nor an adapter outcome.
+
+| Field | Value |
+|---|---|
+| `outcome` | `keep_standalone` (no fit) |
+| `fit_result.footprint_fits` | `false` |
+| `fit_result.ports_covered` | `null` |
+| `fit_result.notes` | `mechanical fit score, not a visual judgement` |
+| `cell_id` / `placement` | `null` / `null` |
+| `sockets_used` / `targets` | `[]` / `[]` |
+| `adapter_required` | `null` |
+| `confidence` | `0.0` |
+| `rationale` | `Of 0 walkable cells, none admits this module: the footprint fits no cell envelope at any tested rotation or translation.` |
+
+`work_required`, `assumptions` and `unknowns` as recorded:
+
+```json
+{
+  "work_required": {
+    "clearance": ["None proposed."],
+    "collision": ["None proposed."],
+    "junction": ["None proposed."]
+  },
+  "assumptions": [
+    "No video connectivity inferred",
+    "Map coordinates are unregistered and unscaled (registration_accepted=false, scale_calibrated=false)"
+  ],
+  "unknowns": [
+    "Whether a different map, a new module version or an adapter would fit is not assessed."
+  ]
+}
+```
+
+### Why the result is "0 walkable cells"
+
+The accepted #277 record (`module_poetics_v2.0.11.0.json`) carries the parent
+room's values, including `poetics.form_role: "figure"`. `plan_propose` sets
+`figure_only = True` for an accepted `figure` module, and `_records_for_map`
+then keeps only cells whose `role` is `figure`.
+
+`gmap-2027-gmap-0.14.0.json` has 16 cells: 13 `ground`, 2 `threshold` and 1
+`void`. It contains **no `figure` cell**, so the stage passed an empty cell
+list to `top_fits` and correctly produced the no-fit record above. The room's
+footprint is 10.0 × 24.0 m (`shape.area_m2 240.0`).
+
+Observed but **not** a runner outcome and not acted on: cell `c08` has a 10.0 ×
+24.0 m envelope, exactly the room's footprint, so a `ground`-role version of
+this room might fit that cell at zero slack. No such run was made, and
+`form_role` was not changed: that is a metadata/operator decision, not a
+worker-side workaround. The stage was used exactly as written.
+
+### Maps the runner accepts
+
+Read-only classification of the 69 committed structural maps (the
+non-`.fill.json` files):
+
+| Maps | Schema version | Library-index SHA-256 (prefix) | Loadable by the stage? |
+|---|---|---|---|
+| 63 | 1 | `147b1cb9daaa` (0.5.0) | No — stale library index |
+| 5 | 2 | `147b1cb9daaa` (0.5.0) | No — stale library index |
+| 1 | 2 | `e03edc67a97a` (0.11.0) | **Yes** — `gmap-2027-gmap-0.14.0.json` |
+| **1** | | | **accepted** |
+
+`gmap-2027-gmap-0.14.0.fill.json` also cites the 0.11.0 index, but it is a
+`schema_version 1` map-fill artifact listing per-cell module candidates; it has
+no cell envelopes or required ports and is not a structural map, so it is not a
+candidate for this stage. No other committed map is bound to catalog 0.11.0,
+and map generation is out of scope here.
+
+### Rooms reported outside this stage
+
+| Issue | Room | Status in this attempt |
+|---|---|---|
+| #172 | `slot-canyon-courtyard-v1` (`video-22909eb734e4d8e2`) | **Standalone.** Operator comment 646 admitted it as an open-world stand-in with no sockets; blocked on the open-world contract (#267). Accepted 0.11.0 metadata exists, with no sockets to integrate. |
+| #174 | `snow-garden-courtyard-v2` (`video-d92fc1fa764aa3a2`) | **Standalone.** Same operator decision and the same #267 blocker. Accepted 0.11.0 metadata exists, with no sockets. |
+| #275 | `chevron-corridor-v2-north-south-socket` (`video-102caf53423018b7`) | **Metadata not accepted.** Only `module_poetics_v1.json` and `module_poetics_v1.0.11.0.json` exist; there is no accepted v2 record. Operator walk-review 2026-11-23 labelled it `needs-work` (`low_signal`). |
+| #278 | `chevron-corridor-v2-north-south-socket` (`video-2671b32f256a4ee7`) | **Metadata not accepted.** Only the v1 drafts exist; no accepted v2 record. Labelled `needs-work`. |
+| #279 | `chevron-cross-corridor-v2-north-south-socket` (`video-61b91dbeb9026dc7`) | **Metadata not accepted.** Only the v1 drafts exist; no accepted v2 record. Labelled `needs-work`. |
+| #277 | `nested-light-corridor-v2-north-south-socket` (`video-d857abe7a94da9d1`) | **Metadata accepted**; stage ran and recorded `keep_standalone` as above. |
+
+The three unaccepted variants were not run through the stage, per operator
+scope; their preconditions (`verified_draft` / `_accepted_draft`) do not admit
+them.
+
+### What was not done
+
+- No `decide-integration`; no accept/reject/keep_standalone choice.
+- No `accept-module-metadata` and no `refresh-module-metadata`.
+- No `layout_eligible` flip, no catalog edit, no snapshot edit, no index edit.
+- No map edit, no map generation, no map conversion and no hand-written
+  proposal.
+- No `registration_accepted` or `scale_calibrated` change.
+- No socket pair declared tested; `ports.tested_sockets` is still `[]` with
+  `north`/`south` as `untested_sockets`.
+
+### Verification run in this attempt
+
+| Command | Result |
+|---|---|
+| `python3 godot_walk/scripts/library_upgrade.py postcheck` (before) | exit 1; 42 failures, all `stale for the current library index and not pinned`; seals 1687 checked / 0 problems; pins 0; groups `current 11, for_older_index 136, frozen 71, pinned 0, superseded 8, unbound 71` |
+| `propose-integrations` against `gmap-2027-gmap-0.14.0.json` | exit 0, `{"appended_sequences": [21]}` |
+| `propose-integrations` repeat (idempotence) | exit 0, `{"appended_sequences": []}` |
+| `generative_map.py validate` on `gmap-2027-gmap-0.14.0.json` | `"valid": true`, `"errors": []` |
+| `python3 godot_walk/scripts/register_video_sources.py validate` | `{"valid": true, "registered_count": 13}` (exit 0) |
+| `python3 -m pytest -q godot_walk/scripts` | `1651 passed, 5 skipped, 94 subtests passed in 305.79s` (exit 0) |
+| `python3 godot_walk/scripts/library_upgrade.py postcheck` (after) | exit 1; 42 failures, the **same 42 paths** and the same reason as before; seals 1689 checked / 0 problems; pins 0; groups `current 12, for_older_index 136, frozen 71, pinned 0, superseded 8, unbound 71` |
+
+The 42 postcheck failures are pre-existing stale records (the expected exit 1);
+this attempt added none. The `current` group grew by exactly one entry, the new
+proposal `…/integration_proposals/gmap-2027-gmap-0.14.0/be0653f0d0350fad.json`.
+
+Long commands ran under explicit external timeouts (900 s for pytest, 180 s for
+each postcheck); none hung. The runner and validator invocations returned in a
+few seconds.
+
+### Files changed
+
+Added: the proposal
+`…/integration_proposals/gmap-2027-gmap-0.14.0/be0653f0d0350fad.json`.
+Modified: `godot_walk/source_library/sources/video-d857abe7a94da9d1/events.jsonl`
+(sequence 21) and this report. No other file changed.
+
+---
+
+## 2026-11-23 restart before #294 — blocked at the map loader (history)
 
 - Ran only the existing runner stage:
   `python3 godot_walk/scripts/source_ingestion_runner.py propose-integrations …`.
