@@ -31,6 +31,7 @@ const MAZE_DOORS := preload("res://scripts/maze_doors.gd")
 const DOOR_RUNTIME := preload("res://scripts/maze_door_runtime.gd")
 const REWIRE_RUNTIME := preload("res://scripts/maze_rewire_runtime.gd")
 const RUN_SAVE := preload("res://scripts/maze_run_save.gd")
+const LOOPINESS := preload("res://scripts/maze_loopiness_experiment.gd")
 const PLAYER_SCENE := preload("res://scenes/player.tscn")
 const WALK_PLAYER := preload("res://scripts/walk_player.gd")
 const PSX_PRESET := preload("res://scripts/library_psx_preset.gd")
@@ -159,6 +160,9 @@ func _ready() -> void:
 	add_child(cue_driver)
 	cue_driver.setup(self, player, follower, door_driver)
 	set_meta("maze_follower_cues", cue_driver)
+	var loopiness_mode := LOOPINESS.mode_from_args(OS.get_cmdline_user_args())
+	install_loopiness_runtime(loopiness_mode,
+		LOOPINESS.log_path_from_args(OS.get_cmdline_user_args(), loopiness_mode))
 	_apply_psx_preset()
 	set_meta("walkthrough_ready", true)
 	set_meta("operator_approved", false)
@@ -283,6 +287,30 @@ func load_run_save(path: String) -> Dictionary:
 	if not bool(loaded.get("ok", false)):
 		return loaded
 	return restore_run(loaded.get("save", {}))
+
+
+## Opt-in #299 prototype.  An empty mode is the flag-off path and changes
+## nothing: the follower keeps its normal cadence and no experiment node or
+## marker is added.  A selected mode disables the autonomous follower so the
+## only change in the run is the experiment's logged overlay.
+func install_loopiness_runtime(mode: String, log_path: String) -> Node:
+	if mode.is_empty():
+		return null
+	var follower: Node = get_meta("maze_follower_runtime", null) \
+		if has_meta("maze_follower_runtime") else null
+	if follower != null:
+		follower.set("enabled", false)
+	if mode == "C":
+		var doors: Node = get_meta("maze_door_runtime", null) \
+			if has_meta("maze_door_runtime") else null
+		if doors != null:
+			doors.set("enabled", false)
+	var experiment := LOOPINESS.new()
+	experiment.name = "MazeLoopinessExperiment"
+	add_child(experiment)
+	experiment.setup(self, player, mode, log_path)
+	set_meta("maze_loopiness_experiment", experiment)
+	return experiment
 
 
 func passage_revision(cell_id: String) -> int:
