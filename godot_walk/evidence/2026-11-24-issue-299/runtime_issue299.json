@@ -1,0 +1,69 @@
+{
+  "a0": {
+    "log": "res://evidence/2026-11-24-issue-299/loopiness-A0-test.jsonl",
+    "mutations": 0,
+    "ok": true,
+    "triggers": 2
+  },
+  "a1": {
+    "log": "res://evidence/2026-11-24-issue-299/loopiness-A1-test.jsonl",
+    "mutations": 2,
+    "ok": true,
+    "repaired": true,
+    "triggers": 1
+  },
+  "b": {
+    "eligible": 3,
+    "log": "res://evidence/2026-11-24-issue-299/loopiness-B-test.jsonl",
+    "markers": 2,
+    "ok": true,
+    "usable": 2,
+    "usable_crossings": [
+      {
+        "from_cell": "c11",
+        "threshold_id": "c02|c11",
+        "to_cell": "c02"
+      },
+      {
+        "from_cell": "c06",
+        "threshold_id": "c06|c11",
+        "to_cell": "c11"
+      }
+    ]
+  },
+  "c": {
+    "log": "res://evidence/2026-11-24-issue-299/loopiness-C-test.jsonl",
+    "mutations": 2,
+    "ok": true,
+    "proxy_cell_after_revert": "c00",
+    "repaired": true,
+    "triggers": 1
+  },
+  "failures": [],
+  "flag": {
+    "a0": true,
+    "a1": true,
+    "b": true,
+    "c": true,
+    "c_proxy": true,
+    "default_log_off": true,
+    "invalid": true,
+    "off": true
+  },
+  "flag_off": {
+    "driver": false,
+    "follower_after_off": true,
+    "follower_after_on": false,
+    "markers": 0,
+    "ok": true
+  },
+  "issue": 299,
+  "map_sha256_2060_after": "b5e1cd84fb633f5efb8088f6a910d9cd8fecdc90cbbf65be3187c4dda5fcc2ec",
+  "map_sha256_2060_before": "b5e1cd84fb633f5efb8088f6a910d9cd8fecdc90cbbf65be3187c4dda5fcc2ec",
+  "map_sha256_279_after": "51d296d0113d2c01852845389cbc6d64ac85f232e04d0cf7a8116e9bd05e995c",
+  "map_sha256_279_before": "51d296d0113d2c01852845389cbc6d64ac85f232e04d0cf7a8116e9bd05e995c",
+  "maps": {
+    "2060": "gmap-2060-gmap-0.14.0",
+    "279": "gmap-279-gmap-0.13.0"
+  }
+}

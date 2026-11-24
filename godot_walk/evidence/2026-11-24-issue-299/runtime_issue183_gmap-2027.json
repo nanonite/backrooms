@@ -1,0 +1,453 @@
+{
+	"contract": {
+		"specs_checked": 14
+	},
+	"failures": [],
+	"map_id": "gmap-2027-gmap-0.14.0",
+	"mode": "all_walkable",
+	"negative_controls": {
+		"diagonal_collision_removed": {
+			"applicable": true,
+			"failed_as_expected": true,
+			"push_samples": 49,
+			"push_stopped": 0,
+			"wall_failures": 6
+		},
+		"diagonal_floor_without_declared_link": {
+			"applicable": true,
+			"failed_as_expected": true,
+			"first_failure": "c04: floor present at 10 samples outside the polygon and unconnected",
+			"unconnected_floor_failures": 6
+		},
+		"diagonal_frame_unaligned": {
+			"applicable": true,
+			"diagonal_headers": 4,
+			"failed_as_expected": true,
+			"removed_failures": 1,
+			"unrotated_failures": 1
+		},
+		"diagonal_link_doorway_removed": {
+			"applicable": true,
+			"edge_failures": 2,
+			"failed_as_expected": true,
+			"first_failure": "dp00:b -> c09:d0 forward: blocked by Wall_01_0 at (-0.967157, -4.032843)",
+			"passage": "dp00"
+		},
+		"diagonal_passage_collision_removed": {
+			"applicable": true,
+			"failed_as_expected": true,
+			"push_samples": 49,
+			"push_stopped": 0
+		},
+		"doorway_removed": {
+			"applicable": true,
+			"edge_failures": 2,
+			"failed_as_expected": true,
+			"first_failure": "c00:p0 -> c01:p0 forward: blocked by Wall_01_0 at (23.6, 8.5)",
+			"flood_failures": 0,
+			"removed_doorway": "c00:p0"
+		},
+		"floor_rect_removed": {
+			"applicable": true,
+			"failed_as_expected": true,
+			"failure_count": 6,
+			"first_failure": "c03: floor missing at 1056 of 1056 polygon samples",
+			"room": "c03"
+		},
+		"module_joint_recess_removed": {
+			"applicable": true,
+			"failed_as_expected": true,
+			"module_check_failures": 4,
+			"reveal_coplanar_faces": 4
+		},
+		"module_socket_closed": {
+			"applicable": true,
+			"edge_failures": 2,
+			"failed_as_expected": true,
+			"first_failure": "c08:p1 -> c12:p0 forward: blocked by Wall at (-8.6, -21.0)",
+			"module_cell": "c12",
+			"module_check_failures": 2
+		},
+		"unmitred_joint": {
+			"applicable": true,
+			"failed_as_expected": true,
+			"joint_samples": 3502,
+			"joint_uncovered": 1304
+		},
+		"wrong_palette": {
+			"applicable": true,
+			"failed_as_expected": true,
+			"first_failure": "c00: floor FloorRect does not match palette backrooms_yellow",
+			"mismatches": 234,
+			"rooms": 14,
+			"surfaces": 234
+		}
+	},
+	"positive": {
+		"diagonal": {
+			"coplanar_faces": 0,
+			"diagonal_edges": 19,
+			"failures": [],
+			"floor_missing": 0,
+			"floor_samples": 174530,
+			"joint_samples": 3502,
+			"joint_uncovered": 0,
+			"module_overhang_samples": 0,
+			"push_samples": 49,
+			"push_stopped": 49
+		},
+		"diagonal_links": {
+			"diagonal_edges": 4,
+			"failures": [],
+			"frames_checked": 4,
+			"lane_sweeps": 24,
+			"lane_sweeps_passed": 24,
+			"links": 2,
+			"passage_wall_colliders": 12
+		},
+		"edges": {
+			"closed_blocked": 1,
+			"closed_edges": 1,
+			"direct_edges": 16,
+			"direct_edges_checked": 16,
+			"failures": [],
+			"passed_forward": 16,
+			"passed_reverse": 16
+		},
+		"flood": {
+			"clear_samples": 9563,
+			"enclosed_clear_samples_in_module_cells": 0,
+			"expected_cells": 15,
+			"failures": [],
+			"reached_cells": 15,
+			"reached_samples": 9563,
+			"unreached_clear_samples_in_expected_cells": 0,
+			"void_cells_reached": 0
+		},
+		"modules": {
+			"apertures_clear": 1,
+			"clearance_control_conflicts": 5,
+			"failures": [],
+			"floors_supported": 1,
+			"joints": [
+				{
+					"aperture_clear": true,
+					"cell_id": "c12",
+					"floors_supported": true,
+					"landed": true,
+					"landing_miss_m": 0.0199995040893555,
+					"module_id": "godot_early_pocket_single_west_v1",
+					"open": true
+				}
+			],
+			"module_cells": 1,
+			"reveal_coplanar_faces": 0,
+			"sockets_landed": 1,
+			"sockets_open": 1,
+			"wall_coplanar_conflicts": 0
+		},
+		"palette": {
+			"failures": [],
+			"mismatches": 0,
+			"palettes": {
+				"backrooms_yellow": 13,
+				"tiled_institutional": 1
+			},
+			"rooms": 14,
+			"surfaces": 234
+		},
+		"ramps": {
+			"failures": [],
+			"passed": 1,
+			"ramps": 1,
+			"samples": 609,
+			"worst_slope_ratio": 0.461560487747192,
+			"worst_step_m": 0.0
+		},
+		"rooms": [
+			{
+				"approach_clear": 106,
+				"approach_samples": 106,
+				"cell_id": "c00",
+				"closed_blocked": 0,
+				"closed_doorways": 0,
+				"failures": [],
+				"floor_inside": 960,
+				"floor_inside_supported": 960,
+				"floor_outside": 0,
+				"floor_outside_connector_supported": 0,
+				"floor_outside_supported": 0,
+				"open_clear": 3,
+				"open_doorways": 3,
+				"open_failures": [],
+				"wall_blocked": 118,
+				"wall_samples": 118
+			},
+			{
+				"approach_clear": 99,
+				"approach_samples": 99,
+				"cell_id": "c01",
+				"closed_blocked": 0,
+				"closed_doorways": 0,
+				"failures": [],
+				"floor_inside": 1245,
+				"floor_inside_supported": 1245,
+				"floor_outside": 22,
+				"floor_outside_connector_supported": 0,
+				"floor_outside_supported": 0,
+				"open_clear": 2,
+				"open_doorways": 2,
+				"open_failures": [],
+				"wall_blocked": 125,
+				"wall_samples": 125
+			},
+			{
+				"approach_clear": 65,
+				"approach_samples": 65,
+				"cell_id": "c02",
+				"closed_blocked": 0,
+				"closed_doorways": 0,
+				"failures": [],
+				"floor_inside": 288,
+				"floor_inside_supported": 288,
+				"floor_outside": 669,
+				"floor_outside_connector_supported": 0,
+				"floor_outside_supported": 0,
+				"open_clear": 3,
+				"open_doorways": 3,
+				"open_failures": [],
+				"wall_blocked": 90,
+				"wall_samples": 90
+			},
+			{
+				"approach_clear": 104,
+				"approach_samples": 104,
+				"cell_id": "c03",
+				"closed_blocked": 0,
+				"closed_doorways": 0,
+				"failures": [],
+				"floor_inside": 1056,
+				"floor_inside_supported": 1056,
+				"floor_outside": 224,
+				"floor_outside_connector_supported": 0,
+				"floor_outside_supported": 0,
+				"open_clear": 2,
+				"open_doorways": 2,
+				"open_failures": [],
+				"wall_blocked": 118,
+				"wall_samples": 118
+			},
+			{
+				"approach_clear": 106,
+				"approach_samples": 106,
+				"cell_id": "c04",
+				"closed_blocked": 0,
+				"closed_doorways": 0,
+				"failures": [],
+				"floor_inside": 1265,
+				"floor_inside_supported": 1265,
+				"floor_outside": 10,
+				"floor_outside_connector_supported": 10,
+				"floor_outside_supported": 10,
+				"open_clear": 3,
+				"open_doorways": 3,
+				"open_failures": [],
+				"wall_blocked": 124,
+				"wall_samples": 124
+			},
+			{
+				"approach_clear": 103,
+				"approach_samples": 103,
+				"cell_id": "c05",
+				"closed_blocked": 0,
+				"closed_doorways": 0,
+				"failures": [],
+				"floor_inside": 1244,
+				"floor_inside_supported": 1244,
+				"floor_outside": 25,
+				"floor_outside_connector_supported": 0,
+				"floor_outside_supported": 0,
+				"open_clear": 2,
+				"open_doorways": 2,
+				"open_failures": [],
+				"wall_blocked": 125,
+				"wall_samples": 125
+			},
+			{
+				"approach_clear": 106,
+				"approach_samples": 106,
+				"cell_id": "c06",
+				"closed_blocked": 0,
+				"closed_doorways": 0,
+				"failures": [],
+				"floor_inside": 1265,
+				"floor_inside_supported": 1265,
+				"floor_outside": 10,
+				"floor_outside_connector_supported": 10,
+				"floor_outside_supported": 10,
+				"open_clear": 3,
+				"open_doorways": 3,
+				"open_failures": [],
+				"wall_blocked": 124,
+				"wall_samples": 124
+			},
+			{
+				"approach_clear": 54,
+				"approach_samples": 54,
+				"cell_id": "c07",
+				"closed_blocked": 0,
+				"closed_doorways": 0,
+				"failures": [],
+				"floor_inside": 336,
+				"floor_inside_supported": 336,
+				"floor_outside": 240,
+				"floor_outside_connector_supported": 0,
+				"floor_outside_supported": 0,
+				"open_clear": 1,
+				"open_doorways": 1,
+				"open_failures": [],
+				"wall_blocked": 70,
+				"wall_samples": 70
+			},
+			{
+				"approach_clear": 64,
+				"approach_samples": 64,
+				"cell_id": "c08",
+				"closed_blocked": 1,
+				"closed_doorways": 1,
+				"failures": [],
+				"floor_inside": 960,
+				"floor_inside_supported": 960,
+				"floor_outside": 0,
+				"floor_outside_connector_supported": 0,
+				"floor_outside_supported": 0,
+				"open_clear": 2,
+				"open_doorways": 2,
+				"open_failures": [],
+				"wall_blocked": 118,
+				"wall_samples": 118
+			},
+			{
+				"approach_clear": 43,
+				"approach_samples": 43,
+				"cell_id": "c09",
+				"closed_blocked": 0,
+				"closed_doorways": 0,
+				"failures": [],
+				"floor_inside": 369,
+				"floor_inside_supported": 369,
+				"floor_outside": 10,
+				"floor_outside_connector_supported": 10,
+				"floor_outside_supported": 10,
+				"open_clear": 3,
+				"open_doorways": 3,
+				"open_failures": [],
+				"wall_blocked": 60,
+				"wall_samples": 60
+			},
+			{
+				"approach_clear": 64,
+				"approach_samples": 64,
+				"cell_id": "c10",
+				"closed_blocked": 0,
+				"closed_doorways": 0,
+				"failures": [],
+				"floor_inside": 545,
+				"floor_inside_supported": 545,
+				"floor_outside": 10,
+				"floor_outside_connector_supported": 10,
+				"floor_outside_supported": 10,
+				"open_clear": 2,
+				"open_doorways": 2,
+				"open_failures": [],
+				"wall_blocked": 82,
+				"wall_samples": 82
+			},
+			{
+				"approach_clear": 106,
+				"approach_samples": 106,
+				"cell_id": "c11",
+				"closed_blocked": 0,
+				"closed_doorways": 0,
+				"failures": [],
+				"floor_inside": 1027,
+				"floor_inside_supported": 1027,
+				"floor_outside": 231,
+				"floor_outside_connector_supported": 0,
+				"floor_outside_supported": 0,
+				"open_clear": 1,
+				"open_doorways": 1,
+				"open_failures": [],
+				"wall_blocked": 125,
+				"wall_samples": 125
+			},
+			{
+				"approach_clear": 12,
+				"approach_samples": 12,
+				"cell_id": "dp00",
+				"closed_blocked": 0,
+				"closed_doorways": 0,
+				"failures": [],
+				"floor_inside": 39,
+				"floor_inside_supported": 39,
+				"floor_outside": 48,
+				"floor_outside_connector_supported": 6,
+				"floor_outside_supported": 6,
+				"open_clear": 2,
+				"open_doorways": 2,
+				"open_failures": [],
+				"wall_blocked": 20,
+				"wall_samples": 20
+			},
+			{
+				"approach_clear": 12,
+				"approach_samples": 12,
+				"cell_id": "dp01",
+				"closed_blocked": 0,
+				"closed_doorways": 0,
+				"failures": [],
+				"floor_inside": 49,
+				"floor_inside_supported": 49,
+				"floor_outside": 51,
+				"floor_outside_connector_supported": 9,
+				"floor_outside_supported": 9,
+				"open_clear": 2,
+				"open_doorways": 2,
+				"open_failures": [],
+				"wall_blocked": 20,
+				"wall_samples": 20
+			}
+		],
+		"surface": {
+			"failures": [],
+			"floor_colliders": 14,
+			"resolved_floors": 14,
+			"rooms": 14,
+			"surface_tags": 56
+		},
+		"trim": {
+			"back_to_back_contacts": 124,
+			"degenerate_conflicts": 0,
+			"degenerate_trim_boxes": 0,
+			"floor_underside_contacts": 10,
+			"negative_controls": {
+				"old_outside_trim_detected": true,
+				"shared_plane_detected": true
+			},
+			"pairs_checked": 255,
+			"same_facing": [],
+			"same_facing_count": 0,
+			"solid_boxes": 144,
+			"trim_boxes": 85
+		}
+	},
+	"rooms_checked": 14,
+	"scene": {
+		"origin_cell": "c00",
+		"player_spawned": true,
+		"reset_restores_spawn": true,
+		"safety_net_present": true,
+		"spawn_floor_supported": true,
+		"spawn_inside_origin_polygon": true
+	}
+}
