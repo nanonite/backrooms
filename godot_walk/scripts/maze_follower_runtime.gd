@@ -71,6 +71,47 @@ func apply_map(runtime_map: Dictionary) -> void:
 		spawn_cell = String(map.cells[0].cell_id)
 
 
+## Fresh-run reset: undo every accepted edit through the assembly's existing
+## override setters, then forget the visit history and the re-roll handoff map.
+## The assembly restores ``enabled`` from its load value.
+func reset_run() -> void:
+	for position in range(edit_events.size() - 1, -1, -1):
+		_revert_edit(edit_events[position])
+	current_cell = ""
+	last_edited_cell = ""
+	event_index = 0
+	visited.clear()
+	cell_overrides = {}
+	edit_events.clear()
+	apply_map(assembly.map)
+	assembly.set_meta("maze_visited_cells", [])
+
+
+## Put one recorded edit's ``before`` value back. Lamp records run through the
+## folded-override path so a seed or state reset is one call.
+func _revert_edit(event: Dictionary) -> void:
+	var target_raw: Variant = event.get("target")
+	var change_raw: Variant = event.get("change")
+	if not target_raw is Dictionary or not change_raw is Dictionary:
+		return
+	var target := String((target_raw as Dictionary).get("cell_id", ""))
+	var change: Dictionary = change_raw
+	if target.is_empty():
+		return
+	var before: Variant = change.get("before")
+	match String(change.get("class", "")):
+		"reverb":
+			assembly.set_room_reverb(target, bool(before))
+		"wear":
+			assembly.set_room_wear(target, int(before))
+		"surface_variant":
+			assembly.set_cell_surface_variants(target, before)
+		"lamp_state":
+			assembly.apply_cell_light_override(target, {"lamp_state": before})
+		"lamp_flicker":
+			assembly.apply_cell_light_override(target, {"lamp_flicker": before})
+
+
 func _physics_process(_delta: float) -> void:
 	if not enabled or assembly == null or player == null:
 		return

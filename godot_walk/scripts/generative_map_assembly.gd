@@ -85,6 +85,11 @@ var player: CharacterBody3D
 var spawn_position := Vector3.ZERO
 var spawn_yaw := 0.0
 var origin_cell := ""
+## The current run's log id. A restart keeps the map and seed and mints a new id (#301).
+var run_id := ""
+var run_serial := 0
+## Enabled flags captured at load. A restart re-arms the runtimes to these values.
+var run_baseline: Dictionary = {}
 
 
 static func load_json(path: String) -> Variant:
@@ -134,7 +139,18 @@ func _ready() -> void:
 		return
 	_build_environment(String(map_data.get("generator_version", "")) in LIT_VERSIONS)
 	assemble(map_data, room_specs)
-	_build_player()
+	install_runtimes()
+	_apply_psx_preset()
+	set_meta("walkthrough_ready", true)
+	set_meta("operator_approved", false)
+
+
+## Create the live drivers on top of an assembled map and arm the #301 restart
+## baseline. ``_ready`` calls this with no arguments; a headless check passes the
+## loopiness mode explicitly so it does not depend on the process arguments.
+func install_runtimes(loopiness_mode: String = "", loopiness_log: String = "") -> void:
+	if player == null:
+		_build_player()
 	var follower := FOLLOWER_RUNTIME.new()
 	follower.name = "MazeFollowerRuntime"
 	add_child(follower)
@@ -160,12 +176,18 @@ func _ready() -> void:
 	add_child(cue_driver)
 	cue_driver.setup(self, player, follower, door_driver)
 	set_meta("maze_follower_cues", cue_driver)
-	var loopiness_mode := LOOPINESS.mode_from_args(OS.get_cmdline_user_args())
-	install_loopiness_runtime(loopiness_mode,
-		LOOPINESS.log_path_from_args(OS.get_cmdline_user_args(), loopiness_mode))
-	_apply_psx_preset()
-	set_meta("walkthrough_ready", true)
-	set_meta("operator_approved", false)
+	if loopiness_mode.is_empty():
+		loopiness_mode = LOOPINESS.mode_from_args(OS.get_cmdline_user_args())
+	if loopiness_log.is_empty():
+		loopiness_log = LOOPINESS.log_path_from_args(
+			OS.get_cmdline_user_args(), loopiness_mode)
+	install_loopiness_runtime(loopiness_mode, loopiness_log)
+	capture_run_baseline()
+	run_serial = 1
+	run_id = _make_run_id()
+	exit_driver.begin_run(run_id)
+	set_meta("run_id", run_id)
+	_log_run("start", "", run_id)
 
 
 func assemble(map_data: Dictionary, room_specs: Dictionary) -> void:
@@ -287,6 +309,110 @@ func load_run_save(path: String) -> Dictionary:
 	if not bool(loaded.get("ok", false)):
 		return loaded
 	return restore_run(loaded.get("save", {}))
+
+
+## Fresh run (#301): the same map and the same seed, with every runtime overlay
+## back at its load state and a new run id in the log. The seed and attempt are
+## not advanced. R during a run and R after the run ended both call this.
+##
+## Reset order matters: the follower and the experiment put their own visual
+## overlays back first, then the re-roll driver rebuilds its derived rooms from
+## the base specs, then the door and cue logs are dropped, and only then does
+## the exit driver forget the run and the end card.
+func restart_run() -> Dictionary:
+	var exit_runtime := run_runtime("maze_exit_runtime")
+	if exit_runtime == null:
+		return {"ok": false, "reason": "no_exit_runtime"}
+	var previous_run_id := run_id
+	var follower := run_runtime("maze_follower_runtime")
+	if follower != null:
+		follower.reset_run()
+	var loopiness := run_runtime("maze_loopiness_experiment")
+	if loopiness != null:
+		loopiness.reset_for_new_run()
+	var rewire := run_runtime("maze_rewire_runtime")
+	if rewire != null:
+		var reset: Dictionary = rewire.reset_run()
+		if not bool(reset.get("ok", false)):
+			return {"ok": false, "reason": "rewire_reset_failed",
+				"detail": String(reset.get("reason", ""))}
+	var doors := run_runtime("maze_door_runtime")
+	if doors != null:
+		doors.reset_run()
+	var cues := run_runtime("maze_follower_cues")
+	if cues != null:
+		cues.reset_run()
+	exit_runtime.reset_run()
+	_restore_run_baseline()
+	_reset_player()
+	run_serial += 1
+	run_id = _make_run_id()
+	exit_runtime.begin_run(run_id)
+	set_meta("run_id", run_id)
+	_log_run("restart", previous_run_id, run_id)
+	return {
+		"ok": true,
+		"previous_run_id": previous_run_id,
+		"run_id": run_id,
+		"seed": int(map.get("seed", 0)),
+		"attempt": int(map.get("attempt", 0)),
+		"baseline": run_baseline.duplicate(true),
+	}
+
+
+## Liveness and load-order helper: return the driver under ``meta_key`` or null.
+func run_runtime(meta_key: String) -> Node:
+	return get_meta(meta_key, null) if has_meta(meta_key) else null
+
+
+## Remember which drivers the fresh load leaves enabled. The loopiness install
+## may switch the follower or the doors off, so the capture must happen after it.
+func capture_run_baseline() -> void:
+	run_baseline = {
+		"follower": _runtime_enabled(run_runtime("maze_follower_runtime")),
+		"doors": _runtime_enabled(run_runtime("maze_door_runtime")),
+		"cues": _runtime_enabled(run_runtime("maze_follower_cues")),
+	}
+	set_meta("run_baseline", run_baseline.duplicate(true))
+
+
+func _restore_run_baseline() -> void:
+	if run_baseline.is_empty():
+		return
+	_set_runtime_enabled(run_runtime("maze_follower_runtime"),
+		bool(run_baseline.get("follower", true)))
+	_set_runtime_enabled(run_runtime("maze_door_runtime"),
+		bool(run_baseline.get("doors", true)))
+	_set_runtime_enabled(run_runtime("maze_follower_cues"),
+		bool(run_baseline.get("cues", true)))
+
+
+static func _runtime_enabled(runtime: Node) -> bool:
+	if runtime == null or runtime.get("enabled") == null:
+		return false
+	return bool(runtime.get("enabled"))
+
+
+static func _set_runtime_enabled(runtime: Node, enabled: bool) -> void:
+	if runtime != null and runtime.get("enabled") != null:
+		runtime.set("enabled", enabled)
+
+
+func _make_run_id() -> String:
+	return "run-%s-%d-%d" % [String(map.get("map_id", "")),
+		int(Time.get_unix_time_from_system()), run_serial]
+
+
+## One console line per run, in the MAZE_DOORS/MAZE_FOLLOWER style, so an
+## operator walk shows the new id a restart mints. The run log carries the same
+## id on every record.
+func _log_run(event: String, previous_run_id: String, current_run_id: String) -> void:
+	var line := "MAZE_RUN %s run_id=%s map=%s seed=%d attempt=%d" % [
+		event, current_run_id, String(map.get("map_id", "")),
+		int(map.get("seed", 0)), int(map.get("attempt", 0))]
+	if not previous_run_id.is_empty():
+		line += " previous_run_id=%s" % previous_run_id
+	print(line)
 
 
 ## Opt-in #299 prototype.  An empty mode is the flag-off path and changes
@@ -1029,4 +1155,6 @@ func _reset_player() -> void:
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_R:
-		_reset_player()
+		var restarted := restart_run()
+		if not bool(restarted.get("ok", false)):
+			push_error("R could not start a fresh run: %s" % String(restarted.get("reason", "")))

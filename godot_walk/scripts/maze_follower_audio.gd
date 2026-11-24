@@ -171,6 +171,14 @@ func stop_all() -> void:
 		player.stop()
 
 
+## Fresh-run reset: stop playback and forget the play log and the clock, so a
+## restarted run's audio snapshot matches a freshly loaded one.
+func reset_run() -> void:
+	stop_all()
+	played.clear()
+	clock_s = 0.0
+
+
 ## True when this driver contains no renderable node at all.
 func visible_node_count() -> int:
 	if pool_root == null:

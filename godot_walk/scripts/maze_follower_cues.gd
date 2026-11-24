@@ -436,6 +436,22 @@ func disable() -> void:
 		audio.stop_all()
 
 
+## Fresh-run reset: stop any pending cue, forget the cue log, and re-read the
+## base map so a reset after a re-roll sees the graph a fresh load sees. The
+## assembly restores ``enabled`` from its load value.
+func reset_run() -> void:
+	apply_map(assembly.map)
+	current_cell = ""
+	visit_count = 0
+	clock_s = 0.0
+	next_allowed_s = 0.0
+	cue_index = 0
+	cue_events.clear()
+	pending_step.clear()
+	if audio != null:
+		audio.reset_run()
+
+
 func snapshot() -> Dictionary:
 	var kinds := {}
 	for event: Dictionary in cue_events:

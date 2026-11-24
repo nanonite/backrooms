@@ -127,6 +127,14 @@ func hide_card() -> void:
 	shown = false
 
 
+## Fresh-run reset: hide the card and clear the show bookkeeping, so a restarted
+## run reports the same card state a freshly loaded one does.
+func reset() -> void:
+	values = {}
+	show_count = 0
+	hide_card()
+
+
 ## There is no button, link or other progression affordance on the card.
 func action_count() -> int:
 	if root == null:
