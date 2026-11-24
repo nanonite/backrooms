@@ -14,6 +14,7 @@ const DIAGONAL_CHECKS := preload("res://scripts/issue190_diagonal_checks.gd")
 const PALETTE_CHECKS := preload("res://scripts/issue192_palette_checks.gd")
 const SURFACE_CHECKS := preload("res://scripts/issue199_surface_checks.gd")
 const DIAGONAL_LINK_CHECKS := preload("res://scripts/issue193_diagonal_link_checks.gd")
+const RAMP_CHECKS := preload("res://scripts/issue297_ramp_checks.gd")
 const DIAGONAL := preload("res://scripts/shape_room_diagonal.gd")
 const PROBE := preload("res://scripts/shape_room_probe.gd")
 const SCENE_PATH := "res://scenes/generative_map_walkthrough.tscn"
@@ -59,6 +60,10 @@ func _run() -> void:
 		modules.get("apertures_clear", 0), modules.get("wall_coplanar_conflicts", 0),
 		modules.get("reveal_coplanar_faces", 0), diagonal.diagonal_edges, diagonal.push_stopped, diagonal.push_samples,
 		diagonal.floor_missing, diagonal.floor_samples, diagonal.joint_uncovered, diagonal.joint_samples, diagonal.coplanar_faces, str(report.negative_controls.keys())]
+	var ramps: Dictionary = positive.get("ramps", {"ramps": 0, "passed": 0, "worst_step_m": 0.0})
+	if ramps.ramps > 0:
+		summary += " ramp_thresholds=%d/%d ramp_step_cm=%.1f" % [
+			ramps.passed, ramps.ramps, float(ramps.worst_step_m) * 100.0]
 	var palette: Dictionary = positive.get("palette", {"rooms": 0})
 	if palette.rooms > 0:  # shape-room-0.5.0 maps only: older maps print the line they always did
 		summary += " palette_rooms=%d palette_surfaces=%d palette_mismatch=%d palettes=%s" % [
@@ -167,10 +172,14 @@ func _run_positive() -> Dictionary:
 	_fail_all(palette.failures)
 	var surface := SURFACE_CHECKS.check(assembly, specs)
 	_fail_all(surface.failures)
+	# #297: a ramp or stair must meet its door sill flush; a lip over the ramp
+	# fails the surface profile even when the map data is flush.
+	var ramps := RAMP_CHECKS.check_ramp_thresholds(assembly)
+	_fail_all(ramps.failures)
 	var lighting := _check_lighting(assembly) if map.get("generator_version", "") in ["gmap-0.8.0", "gmap-0.9.0", "gmap-0.10.0", "gmap-0.11.0", "gmap-0.12.0"] else {}
 	await _release(assembly)
 	var positive := {"rooms": rooms.rooms, "edges": edges, "flood": flood, "trim": trim, "modules": modules, "diagonal": diagonal,
-		"diagonal_links": diagonal_links}
+		"diagonal_links": diagonal_links, "ramps": ramps}
 	if not lighting.is_empty():
 		positive["lighting"] = lighting
 	if palette.rooms > 0:  # only shape-room-0.5.0 maps: older reports keep their keys

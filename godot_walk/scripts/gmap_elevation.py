@@ -896,6 +896,8 @@ def elevation_errors(document: dict[str, Any]) -> list[dict[str, str]]:
     if not strongly_connected(walkable, directed_edges(document)):
         errors.append(_error("elevation_graph_not_strongly_connected", "directed walk graph"))
 
+    errors += ramp_door_flush_errors(document)
+
     expected = strip_elevation(document)
     assign_elevation(expected)
     expected_cells = {cell["cell_id"]: cell for cell in expected["cells"]}
@@ -921,6 +923,47 @@ def elevation_errors(document: dict[str, Any]) -> list[dict[str, str]]:
     for field in ("stream", "levels_m", "change_probability", "drop_probability", "ramp_rise_m", "ramp_min_run_m", "clearance_m"):
         if document.get("elevation", {}).get(field) != expected.get("elevation", {}).get(field):
             errors.append(_error("elevation_metadata_mismatch", field))
+    return errors
+
+
+def ramp_door_flush_errors(document: dict[str, Any]) -> list[dict[str, str]]:
+    """A stair or ramp must end at the shared door threshold, flush with the upper floor.
+
+    The ramp record names the lower and upper cell, not the geometry: the shape
+    room builds the ramp from the lower cell's port, so that port must sit on the
+    same point as the upper cell's port and the ramped rise must span the full
+    floor difference. A map that breaks either makes the stair end short of (or
+    above) the door sill and the player has to jump (#297).
+    """
+    cells = {cell["cell_id"]: cell for cell in document["cells"]}
+    errors: list[dict[str, str]] = []
+    for edge in document["edges"]:
+        if edge.get("vertical") != "ramp":
+            continue
+        record = edge.get("ramp")
+        if not isinstance(record, dict):
+            continue
+        lower_id = str(record.get("lower_cell_id", ""))
+        upper_id = str(record.get("upper_cell_id", ""))
+        if lower_id not in cells or upper_id not in cells or lower_id == upper_id:
+            continue
+        lower_port = _port_record(document, _port_for_cell(edge, lower_id))
+        upper_port = _port_record(document, _port_for_cell(edge, upper_id))
+        if not lower_port or not upper_port:
+            errors.append(_error("elevation_ramp_door_missing", edge["from"]))
+            continue
+        lower_x, lower_z = (float(value) for value in lower_port["pos_xz"])
+        upper_x, upper_z = (float(value) for value in upper_port["pos_xz"])
+        rise = float(record.get("rise_m", 0.0))
+        floor_drop = float(cells[upper_id].get("floor_y", 0.0)) - float(
+            cells[lower_id].get("floor_y", 0.0)
+        )
+        if (
+            abs(lower_x - upper_x) > EPS
+            or abs(lower_z - upper_z) > EPS
+            or abs(rise - floor_drop) > EPS
+        ):
+            errors.append(_error("elevation_ramp_door_flush", edge["from"]))
     return errors
 
 

@@ -164,6 +164,31 @@ def test_ramps_fit_their_lower_cell_and_keep_ceiling_clearance(library):
     assert ramps >= 2
 
 
+def test_ramp_threshold_must_be_flush_with_the_door(library):
+    """#297: a ramp whose top leaves the shared door point is a step to jump."""
+    document = build.build_map(279, library, cells=12, version=build.GENERATOR_VERSION_V10)
+    altered = copy.deepcopy(document)
+    picked = next(edge for edge in changed_edges(altered) if edge["vertical"] == "ramp")
+    ramp = picked["ramp"]
+    upper = cells(altered)[ramp["upper_cell_id"]]
+    port_id = (
+        picked["from"]
+        if picked["from"].split(":")[0] == ramp["upper_cell_id"]
+        else picked["to"]
+    )
+    port = next(item for item in upper["required_ports"] if item["port_id"] == port_id)
+    port["pos_xz"][1] = float(port["pos_xz"][1]) + 1.0
+    assert "elevation_ramp_door_flush" in codes(altered)
+
+
+def test_ramp_rise_must_span_the_floor_difference(library):
+    document = build.build_map(279, library, cells=12, version=build.GENERATOR_VERSION_V10)
+    altered = copy.deepcopy(document)
+    picked = next(edge for edge in changed_edges(altered) if edge["vertical"] == "ramp")
+    picked["ramp"]["rise_m"] = 1.4
+    assert "elevation_ramp_door_flush" in codes(altered)
+
+
 def test_drops_are_one_way_and_clear_the_lower_ceiling(library):
     document = build.build_map(279, library, cells=12, version=build.GENERATOR_VERSION_V10)
     by_id = cells(document)
