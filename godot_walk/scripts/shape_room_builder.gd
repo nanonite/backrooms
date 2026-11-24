@@ -134,6 +134,13 @@ static func _add_floor_seam(body: StaticBody3D, doorway: Dictionary) -> void:
 	var normal := Vector2(float(doorway.normal[0]), float(doorway.normal[1]))
 	if absf(normal.x) > 0.5 and absf(normal.y) > 0.5:
 		return  # triangulated diagonal floors overlap under the opening; an axis-aligned seam box would be wrong.
+	if String(doorway.get("vertical", "level")) == "ramp" and float(doorway.get("sill", 0.0)) <= EPSILON:
+		# Upper side of a ramp: the ramp already reaches the door threshold, and its
+		# start is the door plane. A seam straddles that plane by SEAM_REACH, so its
+		# square top edge would stand above the descending ramp by
+		# rise * SEAM_REACH / run: a vertical lip the player must jump (#297;
+		# player.gd has no step-up). The lower side keeps its seam under the ramp.
+		return
 	var width: float = doorway.door_width
 	var size := Vector3(width, FLOOR_COLLIDER_THICKNESS, 2.0 * SEAM_REACH)
 	if absf(normal.x) > 0.5:
