@@ -21,6 +21,9 @@ signal run_ended(card: Dictionary)
 var enabled := true
 var assembly: Node3D
 var player: CharacterBody3D
+## Id of the current run; a restart mints a new one and stamps it on every
+## record, so one log file can hold consecutive runs of the same map and seed.
+var run_id := ""
 var exit_record: Dictionary = {}
 var exit_cell := ""
 var current_cell := ""
@@ -37,9 +40,11 @@ var _synced_doors := 0
 var _synced_cues := 0
 
 
-func setup(assembly_node: Node3D, player_node: CharacterBody3D) -> void:
+func setup(assembly_node: Node3D, player_node: CharacterBody3D,
+		new_run_id: String = "") -> void:
 	assembly = assembly_node
 	player = player_node
+	run_id = new_run_id
 	exit_record = assembly.get_meta("maze_exit", {})
 	exit_cell = String(exit_record.get("cell_id", ""))
 	end_card = END_CARD.new()
@@ -78,6 +83,8 @@ func _append_trigger(kind: String, player_cell: String, from_cell: String) -> Di
 		"event_index": run_log.size() + 1,
 		"player_cell": player_cell,
 	}
+	if not run_id.is_empty():
+		record["run_id"] = run_id
 	if not from_cell.is_empty():
 		record["from_cell"] = from_cell
 	run_log.append(record)
@@ -104,6 +111,7 @@ func end_run(from_cell: String = "") -> Dictionary:
 		"target": {"cell_id": exit_cell, "threshold_id": String(exit_record.get("threshold_id", ""))},
 		"stream": RUN_STREAM,
 	})
+	_stamp_run_id(run_log[run_log.size() - 1])
 	ended = true
 	if follower_runtime != null and follower_runtime.get("enabled") != null:
 		follower_runtime.set("enabled", false)
@@ -155,6 +163,7 @@ func _sync_edits() -> void:
 		record["event_type"] = "follower_edit"
 		record["follower_event_index"] = int(source.get("event_index", 0))
 		record["event_index"] = run_log.size() + 1
+		_stamp_run_id(record)
 		run_log.append(record)
 		_synced_edits += 1
 
@@ -171,6 +180,7 @@ func _sync_doors() -> void:
 		record["record_kind"] = "mutation"
 		record["door_event_index"] = int(source.get("event_index", 0))
 		record["event_index"] = run_log.size() + 1
+		_stamp_run_id(record)
 		run_log.append(record)
 		_synced_doors += 1
 
@@ -188,8 +198,35 @@ func _sync_cues() -> void:
 		record["event_type"] = "follower_cue"
 		record["cue_event_index"] = int(source.get("event_index", 0))
 		record["event_index"] = run_log.size() + 1
+		_stamp_run_id(record)
 		run_log.append(record)
 		_synced_cues += 1
+
+
+## Fresh-run reset: forget the run log and the end state and hide the end card.
+## The assembly restores the follower/door/cue enables to their load values.
+func reset_run() -> void:
+	ended = false
+	current_cell = ""
+	previous_cell = ""
+	counters = {}
+	run_log.clear()
+	_synced_edits = 0
+	_synced_doors = 0
+	_synced_cues = 0
+	if end_card != null:
+		end_card.reset()
+
+
+## Name the next run. Called after ``reset_run`` so every new record carries the
+## new id.
+func begin_run(new_run_id: String) -> void:
+	run_id = new_run_id
+
+
+func _stamp_run_id(record: Dictionary) -> void:
+	if not run_id.is_empty():
+		record["run_id"] = run_id
 
 
 func _counters() -> Dictionary:

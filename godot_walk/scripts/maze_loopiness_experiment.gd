@@ -197,6 +197,33 @@ func state_hash_without_experiment_changes() -> String:
 	return log.state_hash_without_experiment_changes()
 
 
+## Fresh-run reset: put back the experiment's own change (the append-only log
+## keeps its chain and records the repair), forget the visit history, and put
+## the proxy and the markers back where a load places them.
+func reset_for_new_run() -> void:
+	if not enabled:
+		return
+	if not last_change.is_empty():
+		revert_last_change()
+	visited.clear()
+	current_cell = String(assembly.origin_cell)
+	if not current_cell.is_empty():
+		visited.append(current_cell)
+	previous_cell = ""
+	changed = false
+	last_change = {}
+	door_events_seen = 0
+	door_triggers_logged = {}
+	if mode == "B":
+		for marker: Node3D in markers:
+			if marker != null:
+				marker.queue_free()
+		markers.clear()
+		_install_findability()
+	elif mode == "C" and proxy != null:
+		proxy.global_position = _proxy_position(PROXY_CELL)
+
+
 func validate_log_chain() -> Dictionary:
 	return log.validate_chain()
 

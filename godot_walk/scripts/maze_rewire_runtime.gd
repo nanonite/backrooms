@@ -27,6 +27,7 @@ const DOORS := preload("res://scripts/maze_doors.gd")
 const LEAF := preload("res://scripts/maze_door_leaf.gd")
 const VISIBILITY := preload("res://scripts/maze_visibility.gd")
 const LIGHT := preload("res://scripts/maze_light_controller.gd")
+const SURFACE := preload("res://scripts/maze_surface_controller.gd")
 const ROOM_CACHE := preload("res://scripts/maze_room_cache.gd")
 
 const VISIBILITY_DEPTH := 2
@@ -372,6 +373,19 @@ func restore_events(events: Array, player_cell: String = "") -> Dictionary:
 	}
 
 
+## Fresh-run reset used by the assembly's restart: rebuild every derived room
+## from the base specs and drop every re-roll, pending list, block and cache
+## entry. Returns the same receipt as the save/restore reset. The final door
+## refresh reads the committed map, not the rebuilt passage view, so the plan
+## matches the one a fresh load derives.
+func reset_run() -> Dictionary:
+	var receipt := _reset_runtime()
+	if not bool(receipt.get("ok", false)):
+		return receipt
+	_refresh_doors_from(assembly.map if assembly != null else map)
+	return receipt
+
+
 func _reset_runtime() -> Dictionary:
 	var mutated: Array = []
 	for cell_id: String in specs:
@@ -400,7 +414,7 @@ func _reset_runtime() -> Dictionary:
 	blocked = {}
 	accepted_events = []
 	if room_cache != null:
-		room_cache.clear()
+		room_cache.reset()
 	_refresh_doors()
 	return {"ok": true, "reason": "", "state_hash": state_hash()}
 
@@ -579,6 +593,7 @@ func _build_room(cell_id: String, spec: Dictionary) -> Node3D:
 		room.set_meta("room_volume_m3", assembly.nominal_room_volume_m3(cell))
 	var materials: Dictionary = assembly.materials_for(spec)
 	LIGHT.tag_room(room, spec, materials.get("lamp"))
+	SURFACE.tag_room(room, spec)
 	if not _reapply_lamps(old_room, room):
 		room.queue_free()
 		return null
@@ -643,9 +658,12 @@ func _free_rooms(rooms: Dictionary) -> void:
 
 
 func _refresh_doors() -> void:
+	_refresh_doors_from(current_map())
+
+
+func _refresh_doors_from(runtime_map: Dictionary) -> void:
 	if assembly == null or door_runtime == null:
 		return
-	var runtime_map := current_map()
 	var new_plan: Dictionary = assembly.refresh_door_plan(runtime_map)
 	door_runtime.apply_rewire_plan(runtime_map, new_plan)
 	var follower: Node = assembly.get_meta("maze_follower_runtime", null)

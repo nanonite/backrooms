@@ -282,6 +282,22 @@ func export_log() -> Array[Dictionary]:
 	return result
 
 
+## Fresh-run reset: remove every procedural leaf, return every door to open and
+## drop the door event log. The assembly restores ``enabled`` from its load value.
+func reset_run() -> void:
+	for threshold: String in leaves.keys():
+		var leaf := leaves[threshold] as Node3D
+		if leaf != null:
+			leaf.queue_free()
+	leaves.clear()
+	states = DOORS.states_from_overlay(plan, {})
+	door_events.clear()
+	event_index = 0
+	current_cell = ""
+	previous_cell = ""
+	_publish_states()
+
+
 func state_of(threshold: String) -> String:
 	return String(states.get(threshold, "open"))
 

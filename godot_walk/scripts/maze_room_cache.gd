@@ -49,6 +49,14 @@ func clear() -> void:
 	entries.clear()
 
 
+## Fresh-run reset: drop the entries and the hit/miss counters so a restarted
+## assembly reports the same cache stats as a freshly loaded one.
+func reset() -> void:
+	entries.clear()
+	hits = 0
+	misses = 0
+
+
 func stats() -> Dictionary:
 	return {
 		"version": VERSION,
