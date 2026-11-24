@@ -2,9 +2,13 @@ extends SceneTree
 
 ## Headless checks for the #299 loopiness walk prototype.
 ## godot4 --headless --path godot_walk --script res://scripts/test_issue299_loopiness.gd \
-##   [--out-dir=res://evidence/2026-11-24-issue-299]
+##   [-- --out-dir=user://issue299_loopiness_test]
 ##
-## The checks drive cell entries directly through ``observe_entry`` so the
+## The checks write their scratch logs and report to ``user://`` by default; a
+## requested out-dir inside the project tree (``res://``) is refused so a run
+## never rewrites the committed evidence under
+## ``res://evidence/2026-11-24-issue-299``.  The checks drive cell entries
+## directly through ``observe_entry`` so the
 ## "saw it" predicate is exercised without a simulated walk.  They assert:
 ##   * A0 writes the two observation triggers and no mutation;
 ##   * A1 fires only after both rooms were seen and both are hidden, logs one
@@ -23,7 +27,7 @@ const MAP_2060 := "res://room_catalog/generative_maps/gmap-2060-gmap-0.14.0.json
 const ROOMS_2060 := "res://room_catalog/shape_rooms/gmap-2060-gmap-0.14.0/index.json"
 const MAP_279 := "res://room_catalog/generative_maps/gmap-279-gmap-0.13.0.json"
 const ROOMS_279 := "res://room_catalog/shape_rooms/gmap-279-gmap-0.13.0/index.json"
-const DEFAULT_OUT_DIR := "res://evidence/2026-11-24-issue-299"
+const DEFAULT_OUT_DIR := "user://issue299_loopiness_test"
 
 var failures: Array[String] = []
 var out_dir := ""
@@ -38,9 +42,7 @@ func _initialize() -> void:
 
 
 func _run() -> void:
-	out_dir = ASSEMBLY.argument("--out-dir=")
-	if out_dir.is_empty():
-		out_dir = DEFAULT_OUT_DIR
+	out_dir = _scratch_out_dir(ASSEMBLY.argument("--out-dir="))
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(out_dir))
 	var loaded_2060: Variant = ASSEMBLY.load_json(MAP_2060)
 	var loaded_279: Variant = ASSEMBLY.load_json(MAP_279)
@@ -82,6 +84,21 @@ func _run() -> void:
 		"unchanged" if report.map_sha256_2060_after == hash_2060 else "CHANGED",
 		"unchanged" if report.map_sha256_279_after == hash_279 else "CHANGED"])
 	quit(0 if failures.is_empty() else 1)
+
+
+## The test only writes scratch data: refuse an out-dir inside the project tree
+## so a run can never rewrite the committed evidence files.
+func _scratch_out_dir(requested: String) -> String:
+	var candidate := requested.strip_edges()
+	if candidate.is_empty():
+		return DEFAULT_OUT_DIR
+	var project_root := ProjectSettings.globalize_path("res://")
+	var global_candidate := ProjectSettings.globalize_path(candidate)
+	if global_candidate.begins_with(project_root):
+		print("ISSUE299: refusing out-dir %s inside the project tree; using %s" %
+			[candidate, DEFAULT_OUT_DIR])
+		return DEFAULT_OUT_DIR
+	return candidate
 
 
 func _check_flag_helpers() -> Dictionary:
