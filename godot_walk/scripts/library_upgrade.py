@@ -33,6 +33,7 @@ from deterministic_json import (
     write_deterministic,
 )
 from integration_preconditions import current_index
+from kit_metadata_ledger import load_kit_events
 from library_index import (
     LibraryIndexError,
     build_index_document,
@@ -52,6 +53,8 @@ from library_upgrade_inventory import (
     COMMITTED_MAP,
     EVIDENCE_LAYOUT,
     INDEX_DIR,
+    KIT_ACCEPTED,
+    KIT_DRAFT,
     MAP_CLASSES,
     MAP_FILL,
     SNAPSHOT_DIR,
@@ -73,8 +76,17 @@ POSTCHECK_REPORT = "POSTCHECK.json"
 EXIT_OK = 0
 EXIT_HAZARD = 1
 EXIT_INVALID_INPUT = 2
-# Classes whose older instances a newer ledger event can supersede.
-SUPERSESSION_CLASSES = (SOURCE_DRAFT, SOURCE_ACCEPTED)
+# Classes whose older instances a newer ledger record can supersede.
+SUPERSESSION_CLASSES = (SOURCE_DRAFT, SOURCE_ACCEPTED, KIT_DRAFT, KIT_ACCEPTED)
+# The stage that binds a refreshed artifact to the index in use (section 5.4).
+WORKER_STAGES = {
+    SOURCE_DRAFT: "refresh-module-metadata <source_id> --room-id <room> --reason <reason>",
+    KIT_DRAFT: "refresh-kit --module-id <module_id> --reason <reason>",
+}
+OPERATOR_STAGES = {
+    SOURCE_ACCEPTED: "accept-module-metadata <source_id> --room-id <room> ...",
+    KIT_ACCEPTED: "accept-kit --module-id <module_id> ...",
+}
 
 
 def _error(code: str, message: str) -> dict[str, str]:
@@ -246,6 +258,7 @@ def preflight(
         "removed_identifiers": removed,
         "groups": groups,
         "classes": class_counts(artifacts),
+        "refresh_stages": {"worker": WORKER_STAGES, "operator": OPERATOR_STAGES},
         "seals": {"checked": seals_checked, "would_break": [], "existing_problems": seal_list},
     }
     if candidate_state["catalog_version"] == live_index["catalog_version"]:
@@ -332,13 +345,9 @@ def _decided_accept_modules(root: Path) -> set[str]:
     return modules
 
 
-def _supersession_map(root: Path) -> dict[str, str]:
-    """Old path -> newest logged path, for draft and accepted supersession chains.
-
-    The newest event decides (plan section 5.1.5). An older file that a newer
-    event of the same type supersedes is history: no stage reads it.
-    """
-    chains: dict[tuple[str, Any, Any], list[str]] = {}
+def _ledger_events(root: Path) -> list[dict[str, Any]]:
+    """Every draft/accepted event from the source ledgers and the kit ledger."""
+    events: list[dict[str, Any]] = []
     for ledger in sorted((root / "godot_walk/source_library/sources").glob("*/events.jsonl")):
         for line in ledger.read_text(encoding="utf-8").splitlines():
             if not line:
@@ -347,22 +356,67 @@ def _supersession_map(root: Path) -> dict[str, str]:
                 event = json.loads(line)
             except json.JSONDecodeError:
                 continue
-            kind = event.get("event_type")
-            if kind not in ("module_metadata_derived", "module_metadata_accepted"):
-                continue
-            payload = event.get("payload") or {}
-            path = payload.get("draft_path") if kind == "module_metadata_derived" else payload.get("path")
-            if not isinstance(path, str):
-                continue
-            key = (kind, payload.get("module_id"), payload.get("version"))
-            chains.setdefault(key, []).append(path)
+            if isinstance(event, dict):
+                events.append(event)
+    try:
+        events.extend(load_kit_events(root))
+    except (OSError, ValueError):
+        pass
+    return events
+
+
+def _event_links(event: dict[str, Any]) -> tuple[str | None, str | None]:
+    """(current path, superseded path) for one derived or accepted event."""
+    payload = event.get("payload")
+    record = payload if isinstance(payload, dict) else event
+    kind = event.get("event_type")
+    if kind == "module_metadata_derived":
+        supersedes = record.get("supersedes") or {}
+        return record.get("draft_path"), supersedes.get("draft_path")
+    if kind == "module_metadata_accepted":
+        supersedes = record.get("supersedes_accepted") or {}
+        return record.get("path"), supersedes.get("path")
+    return None, None
+
+
+def _supersession_map(root: Path) -> dict[str, str]:
+    """Old path -> newest logged path, for the source and kit supersession chains.
+
+    The newest record decides (plan section 5.1.5). A derived record supersedes
+    the draft it replaces; an accepted record supersedes the prior accepted
+    record in `supersedes_accepted`. An older file that a newer record
+    supersedes is history: no stage reads it.
+    """
+    chains: dict[tuple[str, Any, Any], list[str]] = {}
     superseded: dict[str, str] = {}
+    for event in _ledger_events(root):
+        kind = event.get("event_type")
+        if kind not in ("module_metadata_derived", "module_metadata_accepted"):
+            continue
+        payload = event.get("payload")
+        record = payload if isinstance(payload, dict) else event
+        current, prior = _event_links(event)
+        if not isinstance(current, str):
+            continue
+        if isinstance(prior, str) and prior != current:
+            superseded[prior] = current
+        key = (kind, record.get("module_id"), record.get("version"))
+        chains.setdefault(key, []).append(current)
     for paths in chains.values():
         newest = paths[-1]
         for path in paths[:-1]:
             if path != newest:
                 superseded[path] = newest
     return superseded
+
+
+def _newest_target(path: str, superseded: dict[str, str]) -> str | None:
+    """Follow the supersession links to the newest path (None when not superseded)."""
+    seen: set[str] = set()
+    while path in superseded and path not in seen:
+        seen.add(path)
+        path = superseded[path]
+    return path if seen else None
 
 
 def _map_state(
@@ -467,7 +521,7 @@ def postcheck(
     current_paths = {entry["path"] for entry in groups["current"]}
     remaining: list[dict[str, str]] = []
     for failure in failures:
-        target = superseded_by.get(str(failure.get("path", "")))
+        target = _newest_target(str(failure.get("path", "")), superseded_by)
         if failure.get("artifact_class") in SUPERSESSION_CLASSES and target in current_paths:
             groups["superseded"].append({
                 "path": failure["path"], "artifact_class": failure["artifact_class"],

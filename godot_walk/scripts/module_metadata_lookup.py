@@ -16,7 +16,7 @@ from typing import Any
 
 from deterministic_json import ROOT, repo_relative
 from library_index import load_json
-from module_poetics import accepted_path, versioned_accepted_path
+from module_poetics_paths import accepted_path, versioned_accepted_path
 
 ACCEPTED_STATUS = "operator_accepted"
 

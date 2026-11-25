@@ -17,10 +17,13 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import generative_map as gm
+import kit_metadata_ledger as kit_ledger
+import kit_metadata_refresh as kit_stage
 import library_index as li
 import library_upgrade as lu
 import module_metadata_accept as accept
 import module_poetics as mp
+import module_poetics_paths as mp_paths
 import source_ingestion_runner as runner
 from deterministic_json import ROOT, DeterministicWriteError, sha256_file
 from integration_preconditions import current_index, room_entry, verified_draft
@@ -245,6 +248,24 @@ class Upgrade:
         }
         pin.update(changes)
         return pin
+
+    def kit_draft(self, module: str = KIT, catalog_version: str = VERSION) -> Path:
+        kit_dir = self.root / mp_paths.KIT_DRAFT_DIR
+        if catalog_version == VERSION:
+            return kit_dir / f"{module}-v1.json"
+        return kit_dir / f"{module}-v1.{catalog_version}.json"
+
+    def kit_refresh(self, module: str = KIT, reason: str = REASON) -> int | None:
+        return kit_stage.refresh_kit(self.index_path, module, reason, self.root)
+
+    def kit_accept(self, module: str = KIT) -> dict[str, str]:
+        flags = accept.AcceptFlags(
+            "ground", 0, 0.5, 0.5, ("kit",), (), "the plain walls", "Kit baseline."
+        )
+        return accept.accept_kit(self.index_path, module, flags, mp.draft_path, self.root)
+
+    def kit_events(self) -> list[dict]:
+        return kit_ledger.load_kit_events(self.root)
 
 
 @pytest.fixture
@@ -700,3 +721,224 @@ def test_map_generation_with_a_new_seed_binds_the_current_index(tmp_path: Path) 
                          version="gmap-0.9.0", cells=6)
     document = json.loads((upgrade.maps_dir / f"{result['map_id']}.json").read_text())
     assert document["library_index"]["sha256"] == upgrade.index_sha()
+
+
+# --- kit module refresh (#309) -----------------------------------------------------
+
+
+def test_preflight_lists_a_kit_draft_and_its_refresh_stage(upgrade: Upgrade) -> None:
+    mp.derive_all(upgrade.index_path, upgrade.root)
+    upgrade.bump(pair=True)
+    report, code = lu.preflight(
+        upgrade.candidate("11.0.0"), root=upgrade.root, issue=309, date="2026-11-25",
+        report_path=upgrade.root / "PREFLIGHT.json",
+    )
+    assert code == 0
+    stale = {entry["path"] for entry in report["groups"]["already_stale"]}
+    assert upgrade.relative(upgrade.kit_draft()) in stale
+    assert "refresh-kit" in report["refresh_stages"]["worker"]["kit_derived_draft"]
+    assert "accept-kit" in report["refresh_stages"]["operator"]["kit_accepted_metadata"]
+
+
+def test_refresh_kit_writes_a_versioned_draft(upgrade: Upgrade) -> None:
+    mp.derive_all(upgrade.index_path, upgrade.root)
+    upgrade.bump(pair=True)
+    assert upgrade.kit_refresh() == 1
+    target = upgrade.kit_draft(catalog_version=BUMPED)
+    assert target.is_file() and BUMPED in target.name
+    draft = json.loads(target.read_text(encoding="utf-8"))
+    assert draft["library_index"]["sha256"] == upgrade.index_sha()
+
+
+def test_refresh_kit_keeps_the_old_draft_bytes(upgrade: Upgrade) -> None:
+    mp.derive_all(upgrade.index_path, upgrade.root)
+    old = upgrade.kit_draft().read_bytes()
+    upgrade.bump(pair=True)
+    upgrade.kit_refresh()
+    assert upgrade.kit_draft().read_bytes() == old
+
+
+def test_refresh_kit_logs_one_supersession_record_with_both_hashes_and_both_indices(
+    upgrade: Upgrade,
+) -> None:
+    mp.derive_all(upgrade.index_path, upgrade.root)
+    old_sha = sha256_file(upgrade.kit_draft())
+    old_index_sha = upgrade.index_sha()
+    upgrade.bump(pair=True)
+    upgrade.kit_refresh()
+    record = upgrade.kit_events()[-1]
+    new = upgrade.kit_draft(catalog_version=BUMPED)
+    assert record["event_type"] == "module_metadata_derived"
+    assert record["module_id"] == KIT
+    assert record["draft_path"] == upgrade.relative(new)
+    assert record["draft_sha256"] == sha256_file(new)
+    assert record["supersedes"]["draft_path"] == upgrade.relative(upgrade.kit_draft())
+    assert record["supersedes"]["draft_sha256"] == old_sha
+    assert record["library_index_sha256"] == upgrade.index_sha()
+    assert record["supersedes"]["library_index_sha256"] == old_index_sha
+    assert record["library_index_path"].endswith(f"test_kit-{BUMPED}.json")
+    assert record["supersedes"]["library_index_path"].endswith(f"test_kit-{VERSION}.json")
+    assert record["reason"] == REASON
+
+
+def test_refresh_kit_is_idempotent(upgrade: Upgrade) -> None:
+    mp.derive_all(upgrade.index_path, upgrade.root)
+    upgrade.bump(pair=True)
+    upgrade.kit_refresh()
+    new = upgrade.kit_draft(catalog_version=BUMPED)
+    bytes_before = new.read_bytes()
+    events_before = len(upgrade.kit_events())
+    assert upgrade.kit_refresh() is None
+    assert new.read_bytes() == bytes_before
+    assert len(upgrade.kit_events()) == events_before
+
+
+def test_refresh_kit_refuses_a_source_module(upgrade: Upgrade) -> None:
+    mp.derive_all(upgrade.index_path, upgrade.root)
+    upgrade.bump(pair=True)
+    with pytest.raises(WorkflowGateError, match="has a source video"):
+        upgrade.kit_refresh(MODULE)
+
+
+def test_refresh_kit_stops_when_the_module_is_not_in_the_current_index(upgrade: Upgrade) -> None:
+    mp.derive_all(upgrade.index_path, upgrade.root)
+    upgrade.bump(pair=False, modules=[MODULE, MODULE2])
+    with pytest.raises(WorkflowGateError, match="Unknown module in index"):
+        upgrade.kit_refresh()
+
+
+def test_refresh_kit_records_content_changed_when_a_socket_becomes_tested(
+    upgrade: Upgrade,
+) -> None:
+    mp.derive_all(upgrade.index_path, upgrade.root)
+    old = json.loads(upgrade.kit_draft().read_text(encoding="utf-8"))
+    assert old["ports"]["tested_sockets"] == [] and old["ports"]["untested_sockets"] == ["south"]
+    upgrade.bump(pair=True)
+    upgrade.kit_refresh()
+    record = upgrade.kit_events()[-1]
+    assert record["content_changed"] == ["ports.tested_sockets", "ports.untested_sockets"]
+
+
+def test_refresh_kit_refuses_a_draft_that_does_not_match_its_recorded_index(
+    upgrade: Upgrade,
+) -> None:
+    mp.derive_all(upgrade.index_path, upgrade.root)
+    draft = json.loads(upgrade.kit_draft().read_text(encoding="utf-8"))
+    draft["deriver_version"] = "a different deriver"
+    upgrade.kit_draft().write_text(json.dumps(draft), encoding="utf-8")
+    upgrade.bump(pair=True)
+    with pytest.raises(WorkflowGateError, match="does not match a derivation"):
+        upgrade.kit_refresh()
+
+
+def test_postcheck_reports_a_superseded_kit_draft_as_superseded(upgrade: Upgrade) -> None:
+    mp.derive_all(upgrade.index_path, upgrade.root)
+    old = upgrade.relative(upgrade.kit_draft())
+    upgrade.bump(pair=True)
+    upgrade.kit_refresh()
+    report, _ = lu.postcheck(root=upgrade.root)
+    entries = {entry["path"]: entry for entry in report["groups"]["superseded"]}
+    assert old in entries
+    assert entries[old]["superseded_by"].endswith(f"{KIT}-v1.{BUMPED}.json")
+    assert all(failure.get("path") != old for failure in report["failures"])
+
+
+def test_accept_kit_after_refresh_writes_the_versioned_accepted_path(upgrade: Upgrade) -> None:
+    mp.derive_all(upgrade.index_path, upgrade.root)
+    upgrade.kit_accept()
+    upgrade.bump(pair=True)
+    upgrade.kit_refresh()
+    result = upgrade.kit_accept()
+    target = upgrade.root / mp_paths.KIT_DRAFT_DIR / f"{KIT}-v1.{BUMPED}.accepted.json"
+    assert result["accepted"] == upgrade.relative(target)
+    assert json.loads(target.read_text(encoding="utf-8"))["library_index"]["sha256"] == (
+        upgrade.index_sha()
+    )
+
+
+def test_accept_kit_after_refresh_records_supersedes_accepted(upgrade: Upgrade) -> None:
+    mp.derive_all(upgrade.index_path, upgrade.root)
+    upgrade.kit_accept()
+    old_accepted = upgrade.root / mp_paths.KIT_DRAFT_DIR / f"{KIT}-v1.accepted.json"
+    old_bytes, old_sha = old_accepted.read_bytes(), sha256_file(old_accepted)
+    old_index_sha = upgrade.index_sha()
+    upgrade.bump(pair=True)
+    upgrade.kit_refresh()
+    upgrade.kit_accept()
+    record = upgrade.kit_events()[-1]
+    superseded = record["supersedes_accepted"]
+    assert superseded["path"] == upgrade.relative(old_accepted)
+    assert superseded["sha256"] == old_sha
+    assert superseded["library_index_sha256"] == old_index_sha
+    assert superseded["library_index_path"].endswith(f"test_kit-{VERSION}.json")
+    assert "ports.tested_sockets" in record["content_changed"]
+    assert old_accepted.read_bytes() == old_bytes
+
+
+def test_accept_kit_after_a_second_bump_refuses_without_a_new_refresh(upgrade: Upgrade) -> None:
+    mp.derive_all(upgrade.index_path, upgrade.root)
+    upgrade.bump(pair=True)
+    upgrade.kit_refresh()
+    upgrade.bump("11.0.0", pair=True)
+    with pytest.raises(accept.AcceptError, match="stale"):
+        upgrade.kit_accept()
+
+
+def test_accept_kit_refuses_a_versioned_draft_that_is_not_logged(upgrade: Upgrade) -> None:
+    mp.derive_all(upgrade.index_path, upgrade.root)
+    upgrade.bump(pair=True)
+    target = upgrade.kit_draft(catalog_version=BUMPED)
+    source = json.loads(upgrade.kit_draft().read_text(encoding="utf-8"))
+    source["library_index"]["sha256"] = upgrade.index_sha()
+    target.write_text(json.dumps(source), encoding="utf-8")
+    with pytest.raises(accept.AcceptError, match="no module_metadata_derived record cites it"):
+        upgrade.kit_accept()
+
+
+def test_postcheck_fails_when_a_kit_ledger_citation_changed(upgrade: Upgrade) -> None:
+    mp.derive_all(upgrade.index_path, upgrade.root)
+    upgrade.kit_accept()
+    accepted = upgrade.root / mp_paths.KIT_DRAFT_DIR / f"{KIT}-v1.accepted.json"
+    accepted.write_text(accepted.read_text(encoding="utf-8") + "\n", encoding="utf-8")
+    report, code = lu.postcheck(root=upgrade.root)
+    assert code == 1
+    assert any(
+        failure.get("kind") == "ledger_citation"
+        and failure.get("path", "").endswith("decisions.jsonl")
+        and failure.get("target") == upgrade.relative(accepted)
+        for failure in report["failures"]
+    )
+
+
+def test_refresh_kit_after_a_second_bump_follows_the_chain(upgrade: Upgrade) -> None:
+    mp.derive_all(upgrade.index_path, upgrade.root)
+    upgrade.bump(pair=True)
+    upgrade.kit_refresh()
+    upgrade.bump("11.0.0", pair=True)
+    upgrade.kit_refresh()
+    records = [record for record in upgrade.kit_events() if record["module_id"] == KIT]
+    assert [record["draft_path"] for record in records] == [
+        upgrade.relative(upgrade.kit_draft(catalog_version=BUMPED)),
+        upgrade.relative(upgrade.kit_draft(catalog_version="11.0.0")),
+    ]
+    assert records[-1]["supersedes"]["draft_path"] == records[0]["draft_path"]
+    report, _ = lu.postcheck(root=upgrade.root)
+    superseded = {entry["path"]: entry for entry in report["groups"]["superseded"]}
+    fixed = upgrade.relative(upgrade.kit_draft())
+    assert superseded[fixed]["superseded_by"] == records[-1]["draft_path"]
+
+
+def test_postcheck_reports_a_superseded_kit_accepted_record(upgrade: Upgrade) -> None:
+    mp.derive_all(upgrade.index_path, upgrade.root)
+    upgrade.kit_accept()
+    old_accepted = upgrade.relative(upgrade.root / mp_paths.KIT_DRAFT_DIR / f"{KIT}-v1.accepted.json")
+    upgrade.bump(pair=True)
+    upgrade.kit_refresh()
+    upgrade.kit_accept()
+    report, _ = lu.postcheck(root=upgrade.root)
+    superseded = {entry["path"]: entry for entry in report["groups"]["superseded"]}
+    assert old_accepted in superseded
+    assert superseded[old_accepted]["superseded_by"].endswith(f"{KIT}-v1.{BUMPED}.accepted.json")
+    current = {entry["path"] for entry in report["groups"]["current"]}
+    assert any(path.endswith(f"{KIT}-v1.{BUMPED}.accepted.json") for path in current)
+    assert all(failure.get("path") != old_accepted for failure in report["failures"])
