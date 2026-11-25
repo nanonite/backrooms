@@ -88,32 +88,38 @@ def test_loader_reads_accepted_records_and_marks_exactly_the_four_modules_usable
         assert module.form_role in ("ground", "figure")  # all eleven rooms are accepted
 
 
-def test_loader_prefers_accepted_over_the_draft_and_falls_back_to_the_draft(tmp_path):
+def test_loader_reads_the_accepted_record_and_never_falls_back_to_the_draft(tmp_path):
+    index = load_json(INDEX)
+    index_sha = sha256_file(INDEX)
     entry = next(
-        e for e in load_json(INDEX)["modules"] if e["module_id"] == "godot_early_pocket_single_west_v1"
+        e for e in index["modules"] if e["module_id"] == "godot_early_pocket_single_west_v1"
     )
     poetics_dir = tmp_path / "godot_walk/room_catalog/module_poetics"
     poetics_dir.mkdir(parents=True)
     name = "godot_early_pocket_single_west_v1-v1"
     draft_file = poetics_dir / f"{name}.json"
     shutil.copy(CATALOG / "module_poetics" / f"{name}.json", draft_file)
-    only_draft = library.load_module(entry, tmp_path)
+    only_draft = library.load_module(entry, index, index_sha, tmp_path)
     assert not only_draft.layout_usable and only_draft.form_role is None and only_draft.rarity_tier is None
-    assert only_draft.style_tags == () and only_draft.metadata_record["path"].endswith(f"{name}.json")
+    assert only_draft.style_tags == () and only_draft.metadata_record is None
+    assert "no accepted metadata record for catalog version 0.5.0" in only_draft.usability_reason
     accepted_file = poetics_dir / f"{name}.accepted.json"
     shutil.copy(CATALOG / "module_poetics" / f"{name}.accepted.json", accepted_file)
-    both = library.load_module(entry, tmp_path)
+    both = library.load_module(entry, index, index_sha, tmp_path)
     assert both.layout_usable and both.form_role == "ground"
     assert both.metadata_record["path"].endswith(f"{name}.accepted.json")
+    assert both.usability_reason == ""
     assert both.footprint == only_draft.footprint and both.legacy_layout_usable is False
     record = json.loads(accepted_file.read_text(encoding="utf-8"))
     record["metadata_status"] = "draft_mechanical"  # an accepted-named file that is not accepted
     accepted_file.write_text(json.dumps(record), encoding="utf-8")
-    assert not library.load_module(entry, tmp_path).layout_usable
+    not_accepted = library.load_module(entry, index, index_sha, tmp_path)
+    assert not not_accepted.layout_usable and "is not operator_accepted" in not_accepted.usability_reason
     record["metadata_status"] = "operator_accepted"
     record["eligibility"]["layout_eligible_derived"] = False  # accepted but not layout eligible
     accepted_file.write_text(json.dumps(record), encoding="utf-8")
-    assert not library.load_module(entry, tmp_path).layout_usable
+    ineligible = library.load_module(entry, index, index_sha, tmp_path)
+    assert not ineligible.layout_usable and ineligible.usability_reason == ""
 
 
 def test_metadata_records_are_listed_sorted_with_matching_hashes(lib, maps):
