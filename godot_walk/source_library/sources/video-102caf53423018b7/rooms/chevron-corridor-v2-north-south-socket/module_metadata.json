@@ -1,0 +1,251 @@
+{
+  "acoustics": {
+    "committed_block": {
+      "absorption": {
+        "ceiling": null,
+        "confidence": 0.0,
+        "floor": null,
+        "source": "#213",
+        "status": "unknown",
+        "trim": null,
+        "wall": null
+      },
+      "acoustic": "default",
+      "probe": {
+        "ceiling_height_m": null,
+        "damping": null,
+        "evidence": [],
+        "max_distance_m": null,
+        "mean_distance_m": null,
+        "openness": null,
+        "predelay_msec": null,
+        "probe_version": null,
+        "room_size": null,
+        "sample_points": [],
+        "wet": null
+      }
+    }
+  },
+  "limitations": [
+    "Map-template projection only: no measured acoustic probe exists for this module.",
+    "No module_surface_palette_v1 or module_profile_t6_v1 sidecar exists for this module.",
+    "The strict module-metadata-1.0.0 record remains a follow-up once those layers exist."
+  ],
+  "metadata_version": "module-metadata-map-projection-0.1.0",
+  "module_id": "video_102caf53423018b7_chevron_corridor_v2_north_south_socket_v1",
+  "origin": "source_room",
+  "poetics_ref": {
+    "path": "godot_walk/source_library/sources/video-102caf53423018b7/rooms/chevron-corridor-v2-north-south-socket/module_poetics_v2.0.11.0.json",
+    "sha256": "c7a7ebd085955b074711c38af98dd198f6df529721ba7bff9ca3f34b78bd54fe"
+  },
+  "profile": {
+    "acoustics": {
+      "absorption": {
+        "ceiling": null,
+        "confidence": 0.0,
+        "floor": null,
+        "source": "#213",
+        "status": "unknown",
+        "trim": null,
+        "wall": null
+      },
+      "probe": {
+        "ceiling_height_m": null,
+        "damping": null,
+        "evidence": [],
+        "max_distance_m": null,
+        "mean_distance_m": null,
+        "openness": null,
+        "predelay_msec": null,
+        "probe_version": null,
+        "room_size": null,
+        "sample_points": [],
+        "wet": null
+      },
+      "status": "tag_only",
+      "tag": "default"
+    },
+    "catalog_snapshot_sha256": "e4b0d7319d56c0eefc80ce01a5c7289de413480f9b24cbe91f19acdf01ca9f4a",
+    "eligibility": {
+      "catalog_layout_eligible": false,
+      "layout_eligible_derived": true
+    },
+    "exits": [
+      {
+        "circulation_role": "connector",
+        "compatibility_type": "level_doorway_2m_v1",
+        "elevation_m": 0.0,
+        "kind": "tested",
+        "provenance": "godot_walk/source_library/sources/video-102caf53423018b7/rooms/chevron-corridor-v2-north-south-socket/module_poetics_v2.0.11.0.json; socket data from the library index; circulation_role is an unreviewed placeholder (#219)",
+        "socket_id": "north",
+        "tested_pair_ids": [
+          "chevron_v2_north__large_room_hall_end_v1"
+        ],
+        "width_m": 2.0
+      },
+      {
+        "circulation_role": "connector",
+        "compatibility_type": "level_doorway_2m_v1",
+        "elevation_m": 0.0,
+        "kind": "untested",
+        "provenance": "godot_walk/source_library/sources/video-102caf53423018b7/rooms/chevron-corridor-v2-north-south-socket/module_poetics_v2.0.11.0.json; socket data from the library index; circulation_role is an unreviewed placeholder (#219)",
+        "socket_id": "south",
+        "tested_pair_ids": [],
+        "width_m": 2.0
+      }
+    ],
+    "lighting": {
+      "color_temp_k": null,
+      "evidence": [],
+      "fixtures": [],
+      "illuminance_lux": null,
+      "status": "unknown",
+      "tier": null
+    },
+    "module_id": "video_102caf53423018b7_chevron_corridor_v2_north_south_socket_v1",
+    "mood": {
+      "anomaly": null,
+      "curiosity": null,
+      "dread": null,
+      "evidence": [],
+      "safety": null,
+      "tags": [],
+      "tension": null
+    },
+    "origin": "source_video",
+    "poetics_ref": {
+      "path": "godot_walk/source_library/sources/video-102caf53423018b7/rooms/chevron-corridor-v2-north-south-socket/module_poetics_v2.0.11.0.json",
+      "sha256": "c7a7ebd085955b074711c38af98dd198f6df529721ba7bff9ca3f34b78bd54fe"
+    },
+    "profile_version": "module-profile-0.1.0",
+    "roles": {
+      "circulation_role": "branch",
+      "form_role": "ground",
+      "map_role": "ground",
+      "semantic_tags": [],
+      "sightline_tags": []
+    },
+    "runtime": {
+      "breadcrumb_policy": "none",
+      "follower_visibility": "visible",
+      "mutation_classes": [],
+      "mutation_eligible": false
+    },
+    "scale": {
+      "anchor": null,
+      "confidence": 0.0,
+      "evidence": [],
+      "status": "uncalibrated"
+    },
+    "schema_version": 1,
+    "shape": {
+      "area_m2": 240.0,
+      "aspect": 1.666667,
+      "bbox_xz": {
+        "max": [
+          6.0,
+          10.0
+        ],
+        "min": [
+          -6.0,
+          -10.0
+        ]
+      },
+      "ceiling_height_m": 3.6,
+      "ceiling_kind": "unknown",
+      "ceiling_max_m": 3.6,
+      "ceiling_min_m": 3.6,
+      "convexity": 1.0,
+      "footprint_xz": [
+        [
+          -6.0,
+          -10.0
+        ],
+        [
+          6.0,
+          -10.0
+        ],
+        [
+          6.0,
+          10.0
+        ],
+        [
+          -6.0,
+          10.0
+        ]
+      ],
+      "primitive": "box",
+      "rectilinear": true,
+      "shape_stage": 0,
+      "symmetry": "D2",
+      "vertex_count": 4,
+      "volume_measured_m3": null,
+      "volume_nominal_m3": 864.0,
+      "volume_source": "envelope_area_x_max_ceiling"
+    },
+    "source_id": "video-102caf53423018b7",
+    "surfaces": {
+      "ceiling": {
+        "acoustic": "default",
+        "material_id": "default_ceiling_material",
+        "palette_id": null,
+        "provenance": "godot_walk/source_library/sources/video-102caf53423018b7/rooms/chevron-corridor-v2-north-south-socket/module_poetics_v2.0.11.0.json; acoustic tag derived from accepted style_tags; material_id and palette_id are unreviewed placeholders (#217)",
+        "sign": "symbol",
+        "texture_refs": []
+      },
+      "floor": {
+        "acoustic": "default",
+        "material_id": "default_floor_material",
+        "palette_id": null,
+        "provenance": "godot_walk/source_library/sources/video-102caf53423018b7/rooms/chevron-corridor-v2-north-south-socket/module_poetics_v2.0.11.0.json; acoustic tag derived from accepted style_tags; material_id and palette_id are unreviewed placeholders (#217)",
+        "sign": "icon",
+        "texture_refs": []
+      },
+      "trim": {
+        "acoustic": "default",
+        "material_id": "default_trim_material",
+        "palette_id": null,
+        "provenance": "godot_walk/source_library/sources/video-102caf53423018b7/rooms/chevron-corridor-v2-north-south-socket/module_poetics_v2.0.11.0.json; acoustic tag derived from accepted style_tags; material_id and palette_id are unreviewed placeholders (#217)",
+        "sign": "symbol",
+        "texture_refs": []
+      },
+      "wall": {
+        "acoustic": "default",
+        "material_id": "default_wall_material",
+        "palette_id": null,
+        "provenance": "godot_walk/source_library/sources/video-102caf53423018b7/rooms/chevron-corridor-v2-north-south-socket/module_poetics_v2.0.11.0.json; acoustic tag derived from accepted style_tags; material_id and palette_id are unreviewed placeholders (#217)",
+        "sign": "icon",
+        "texture_refs": []
+      }
+    },
+    "template_ref": {
+      "path": "docs/GENERATIVE_MAP_TEMPLATE_PROPOSAL.md",
+      "sha256": "931d76540c8a989c0df474bc5fac6880ae730e2f504a88b0c7366d0fff8694e8",
+      "version": "generation-template-0.1.0"
+    },
+    "translation_chain": [
+      {
+        "evidence": [
+          "godot_walk/source_library/sources/video-102caf53423018b7/frames/issue175-quarter-s-a/frame_0013.png"
+        ],
+        "stage": "direct_frame"
+      },
+      {
+        "evidence": [
+          "res://source_library/sources/video-102caf53423018b7/rooms/chevron-corridor-v2-north-south-socket/room.tscn"
+        ],
+        "stage": "godot_room"
+      }
+    ],
+    "version": 1
+  },
+  "registration_accepted": false,
+  "scale_calibrated": false,
+  "source_layers": {
+    "poetics": {
+      "path": "godot_walk/source_library/sources/video-102caf53423018b7/rooms/chevron-corridor-v2-north-south-socket/module_poetics_v2.0.11.0.json",
+      "sha256": "c7a7ebd085955b074711c38af98dd198f6df529721ba7bff9ca3f34b78bd54fe"
+    }
+  },
+  "space_kind": "enclosed"
+}

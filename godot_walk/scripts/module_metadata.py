@@ -24,6 +24,11 @@ CATALOG = Path("godot_walk/room_catalog")
 OUTPUT = CATALOG / "module_metadata"
 SCHEMA = CATALOG / "module_metadata.schema.json"
 ACOUSTICS = CATALOG / "module_acoustics_v0.2.0.json"
+# The strict module-metadata record needs measured acoustics and the full layer
+# set. A source room that only has accepted poetics gets a map-template
+# projection instead; it is the same file the template layer reads, but it
+# carries its own version so the eleven-record contract is not widened.
+MAP_PROJECTION_VERSION = "module-metadata-map-projection-0.1.0"
 ACOUSTIC_FIELDS = (
     "mean_distance_m",
     "max_distance_m",
@@ -70,12 +75,80 @@ def _output_path(item: dict[str, Any], root: Path) -> Path:
     return (root / relative_profile).parent / "module_metadata.json"
 
 
-def record_paths(root: Path = ROOT) -> list[Path]:
+def build_map_projection(
+    entry: dict[str, Any], poetics_path: Path, root: Path = ROOT
+) -> dict[str, Any]:
+    """The map-template record for a source room that has accepted poetics only.
+
+    It carries the profile the template layer reads (shape, mood and the
+    absorption placeholder) and points at the accepted poetics record. It is
+    deliberately not a `module-metadata-1.0.0` record: the measured acoustics,
+    surface descriptor and T6 overlay do not exist for the module yet.
+    """
+    from module_profile import build_profile
+
+    poetics = _load(poetics_path)
+    profile = build_profile(
+        poetics,
+        _relative(poetics_path, root),
+        entry,
+        poetics["catalog_snapshot_sha256"],
+        root,
+    )
+    poetics_ref = _reference(poetics_path, root)
+    return {
+        "metadata_version": MAP_PROJECTION_VERSION,
+        "module_id": entry["module_id"],
+        "origin": "source_room",
+        "space_kind": "enclosed",
+        "registration_accepted": False,
+        "scale_calibrated": False,
+        "poetics_ref": poetics_ref,
+        "source_layers": {"poetics": poetics_ref},
+        "profile": profile,
+        "acoustics": {
+            "committed_block": {
+                "acoustic": profile["acoustics"]["tag"],
+                "absorption": profile["acoustics"]["absorption"],
+                "probe": profile["acoustics"]["probe"],
+            }
+        },
+        "limitations": [
+            "Map-template projection only: no measured acoustic probe exists for this module.",
+            "No module_surface_palette_v1 or module_profile_t6_v1 sidecar exists for this module.",
+            "The strict module-metadata-1.0.0 record remains a follow-up once those layers exist.",
+        ],
+    }
+
+
+def _record_candidates(root: Path = ROOT) -> list[Path]:
     authored = (root / OUTPUT).glob("*-v1.json")
     sources = root.glob(
         "godot_walk/source_library/sources/*/rooms/*/module_metadata.json"
     )
     return sorted([*authored, *sources])
+
+
+def _record_version(path: Path) -> str | None:
+    try:
+        record = _load(path)
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+        return None
+    version = record.get("metadata_version") if isinstance(record, dict) else None
+    return version if isinstance(version, str) else None
+
+
+def projection_paths(root: Path = ROOT) -> list[Path]:
+    """Map-template projections, which are not the strict eleven-record set."""
+    return [
+        path for path in _record_candidates(root)
+        if _record_version(path) == MAP_PROJECTION_VERSION
+    ]
+
+
+def record_paths(root: Path = ROOT) -> list[Path]:
+    projections = set(projection_paths(root))
+    return [path for path in _record_candidates(root) if path not in projections]
 
 
 def _record_coverage_errors(

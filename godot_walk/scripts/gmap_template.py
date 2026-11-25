@@ -8,16 +8,20 @@ from typing import Any
 
 from deterministic_json import ROOT, repo_relative, sha256_file
 from gmap_reverb import polygon_area_m2
-from module_metadata import record_paths
+from module_metadata import projection_paths, record_paths
 
 TEMPLATE_PATH = Path("docs/GENERATIVE_MAP_TEMPLATE_PROPOSAL.md")
 TEMPLATE_VERSION = "generation-template-0.1.0"
 
 
 def consolidated_records(root: Path = ROOT) -> dict[str, dict[str, Any]]:
-    """Load the single authoritative consolidated record for each module."""
+    """Load one authoritative record for each module.
+
+    Strict `module-metadata-1.0.0` records come first; a source room that only
+    has accepted poetics contributes a map-template projection instead.
+    """
     records: dict[str, dict[str, Any]] = {}
-    for path in record_paths(root):
+    for path in [*record_paths(root), *projection_paths(root)]:
         record = json.loads(path.read_text(encoding="utf-8"))
         module_id = record.get("module_id")
         if not isinstance(module_id, str) or module_id in records:
