@@ -307,6 +307,14 @@ def generation_ready(upgrade: Upgrade) -> None:
     accept.accept_kit(upgrade.index_path, KIT, flags, mp.draft_path, upgrade.root)
 
 
+def bind_new_index(upgrade: Upgrade) -> None:
+    """Follow bump -> refresh -> accept so source and kit records name the new index."""
+    upgrade.refresh()
+    upgrade.accept()
+    upgrade.kit_refresh()
+    upgrade.kit_accept()
+
+
 # --- preflight ---------------------------------------------------------------------
 
 
@@ -706,6 +714,7 @@ def test_map_generation_refuses_a_rebound_seed(tmp_path: Path) -> None:
     gm.generate(seed=7, index_path=upgrade.index_path, root=upgrade.root,
                 version="gmap-0.9.0", cells=6)
     upgrade.bump()
+    bind_new_index(upgrade)
     with pytest.raises(DeterministicWriteError):
         gm.generate(seed=7, index_path=upgrade.index_path, root=upgrade.root,
                     version="gmap-0.9.0", cells=6)
@@ -717,6 +726,7 @@ def test_map_generation_with_a_new_seed_binds_the_current_index(tmp_path: Path) 
     gm.generate(seed=7, index_path=upgrade.index_path, root=upgrade.root,
                 version="gmap-0.9.0", cells=6)
     upgrade.bump()
+    bind_new_index(upgrade)
     result = gm.generate(seed=8, index_path=upgrade.index_path, root=upgrade.root,
                          version="gmap-0.9.0", cells=6)
     document = json.loads((upgrade.maps_dir / f"{result['map_id']}.json").read_text())
