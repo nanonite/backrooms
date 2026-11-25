@@ -331,7 +331,10 @@ def test_gmap_014_large_cells_cover_every_socket_variant_footprint(lib_011):
     )
     assert validate_document(document) == []
     footprints = set(library.cell_footprint_classes(lib_011))
-    assert {(12, 20), (10, 24), (16, 20)} <= footprints
+    # (12, 20) needed a cell until #285 accepted the 102caf chevron v2 record,
+    # which makes that module usable as a tested-socket leaf. The remaining
+    # socket variants still need a cell large enough for their footprint.
+    assert {(10, 20), (10, 24), (16, 20)} <= footprints
     rects = [
         (
             c["envelope_xz"][0][0],

@@ -99,6 +99,11 @@ def test_an_unusable_versioned_record_never_falls_back_to_the_fixed_name(tmp_pat
     assert "is not operator_accepted" in resolved.reason
 
 
+def is_versioned_011_record(path: str) -> bool:
+    """A source or kit record written for catalog 0.11.0 (issue 309 adds kit names)."""
+    return path.endswith(("module_poetics_v2.0.11.0.json", "-v1.0.11.0.accepted.json"))
+
+
 def test_catalog_011_reads_the_versioned_record_and_rejects_older_bindings():
     lib = load_library(INDEX_011)
     chevron = next(
@@ -112,11 +117,16 @@ def test_catalog_011_reads_the_versioned_record_and_rejects_older_bindings():
     for module in lib.modules:
         if module.module_id == chevron.module_id:
             continue
-        assert module.metadata_record is None or module.metadata_record[
-            "path"
-        ].endswith("module_poetics_v2.0.11.0.json")
-    older = next(
-        m for m in lib.modules if m.module_id == "godot_early_pocket_single_west_v1"
+        assert module.metadata_record is None or is_versioned_011_record(
+            module.metadata_record["path"]
+        )
+    missing = next(
+        m
+        for m in lib.modules
+        if m.module_id
+        == "video_61b91dbeb9026dc7_chevron_cross_corridor_v2_north_south_socket_v1"
     )
-    assert not older.layout_usable and older.metadata_record is None
-    assert "catalog version 0.11.0" in older.usability_reason
+    assert not missing.layout_usable and missing.metadata_record is None
+    assert "no accepted metadata record for catalog version 0.11.0" in (
+        missing.usability_reason
+    )
