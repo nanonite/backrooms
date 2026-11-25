@@ -65,6 +65,10 @@ FROZEN_CLASSES = (
 BOUND_CLASSES = (SOURCE_DRAFT, KIT_DRAFT, SOURCE_ACCEPTED, KIT_ACCEPTED, COMMITTED_MAP, MAP_FILL)
 FLAT_BOUND_CLASSES = (INTEGRATION_PROPOSAL,)
 MAP_CLASSES = (COMMITTED_MAP, MAP_FILL)
+# Artifacts that are immutable decisions rather than a current library view. An
+# integration proposal is history: it stays valid while the index it cites is
+# present and unchanged (issue #307, Option A).
+IMMUTABLE_HISTORY_CLASSES = (INTEGRATION_PROPOSAL,)
 
 
 @dataclass(frozen=True)
@@ -146,6 +150,14 @@ def _class_paths(root: Path) -> dict[str, list[Path]]:
     }
 
 
+def _index_paths_by_sha(root: Path) -> dict[str, str]:
+    """`{sha256: relative index path}` for every library index on disk."""
+    return {
+        sha256_file(path): repo_relative(path, root)
+        for path in _sorted(root, f"{INDEX_DIR}/*.json")
+    }
+
+
 def _bound_artifact(
     path: Path, root: Path, artifact_class: str, document: dict[str, Any] | None, kind: str
 ) -> Artifact:
@@ -169,6 +181,7 @@ def collect_artifacts(root: Path = ROOT) -> tuple[list[Artifact], list[dict[str,
     """Every artifact of section 4.2, plus the files that could not be read."""
     class_paths = _class_paths(root)
     maps = {path.name: path for path in class_paths[COMMITTED_MAP]}
+    index_paths = _index_paths_by_sha(root)
     artifacts: list[Artifact] = []
     problems: list[dict[str, str]] = []
     for artifact_class, paths in class_paths.items():
@@ -199,9 +212,11 @@ def collect_artifacts(root: Path = ROOT) -> tuple[list[Artifact], list[dict[str,
             if artifact_class in FLAT_BOUND_CLASSES:
                 digest = document.get("library_index_sha256")
                 snapshot = document.get("catalog_snapshot_sha256")
+                index_sha256 = digest if isinstance(digest, str) else None
                 artifacts.append(Artifact(
                     relative, artifact_class, "bound",
-                    index_sha256=digest if isinstance(digest, str) else None,
+                    index_sha256=index_sha256,
+                    index_path=index_paths.get(index_sha256) if index_sha256 else None,
                     snapshot_sha256=snapshot if isinstance(snapshot, str) else None,
                 ))
                 continue
@@ -356,6 +371,7 @@ __all__ = [
     "EVIDENCE_LAYOUT",
     "FROZEN_CLASSES",
     "HASH_PIN_FILE",
+    "IMMUTABLE_HISTORY_CLASSES",
     "INDEX_DIR",
     "INTEGRATION_PROPOSAL",
     "KIT_ACCEPTED",

@@ -32,7 +32,7 @@ from gmap_build import (
 from gmap_diagonal_rules import diagonal_errors
 from gmap_diagonal_site_rules import reservation_errors
 from gmap_landmark_rules import landmark_errors
-from gmap_library import Library, load_library
+from gmap_library import Library, load_pinned_library
 from gmap_light import light_errors
 from gmap_margin_rules import check_lattice_ports, margin_errors
 from gmap_module_rules import module_errors
@@ -239,7 +239,12 @@ def check_rules_listed(document: dict[str, Any]) -> Errors:
 def _load_library_for_validation(
     document: dict[str, Any], root: Path
 ) -> tuple[Library | None, Errors]:
-    """Load the V0.8 dependency once, reporting a blocked library instead of raising."""
+    """Load the library a committed map pinned, reporting a blocked one instead of raising.
+
+    A map is immutable history, so validation reads the index and the metadata
+    records the map names, never the newest records the live library reads
+    (issue #307). Generation keeps using `load_library()`.
+    """
     ref = document["library_index"]
     path = root / ref["path"]
     if not path.is_file():
@@ -251,7 +256,7 @@ def _load_library_for_validation(
             )
         ]
     try:
-        return load_library(path, root), []
+        return load_pinned_library(document, root), []
     except (
         OSError,
         ValueError,

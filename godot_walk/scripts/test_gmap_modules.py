@@ -33,6 +33,8 @@ from library_index import load_json
 from shape_room_spec import build_spec
 
 INDEX = ROOT / "godot_walk/room_catalog/library_index/godot_psx_room_kit-0.5.0.json"
+INDEX_011 = ROOT / "godot_walk/room_catalog/library_index/godot_psx_room_kit-0.11.0.json"
+COMMITTED_011 = "gmap-2027-gmap-0.14.0.json"
 CATALOG = ROOT / "godot_walk/room_catalog"
 MAP_DIR = CATALOG / "generative_maps"
 V3 = "gmap-0.3.0"
@@ -493,6 +495,74 @@ def test_control_stale_metadata_record(good):
     other = copy.deepcopy(good)
     other["library_index"]["metadata_records"][0]["sha256"] = "1" * 64
     assert "stale_metadata_record" in codes(other)
+
+
+# --- committed maps validate against the records they pin (issue #307) -----------------------
+
+
+def committed_011() -> dict:
+    return load_json(MAP_DIR / COMMITTED_011)
+
+
+def pinned_record(document: dict, module_id: str) -> dict:
+    record = next(
+        record
+        for record in document["library_index"]["metadata_records"]
+        if record["module_id"] == module_id
+    )
+    return {"path": record["path"], "sha256": record["sha256"]}
+
+
+def test_committed_map_validates_against_the_record_it_pins():
+    """gmap-2027 pins the record its cell was built from; the live lookup moved on."""
+    document = committed_011()
+    placement = module_cells(document)[0]["module"]
+    live = library.load_library(INDEX_011)
+    newest = next(m for m in live.modules if m.module_id == placement["module_id"])
+    assert pinned_record(document, placement["module_id"]) == placement["metadata_record"]
+    assert newest.metadata_record != placement["metadata_record"]
+    assert validate_document(document) == []
+
+
+def test_validator_rejects_a_cell_record_that_is_not_the_pinned_one():
+    document = committed_011()
+    cell = module_cells(document)[0]
+    live = library.load_library(INDEX_011)
+    newest = next(m for m in live.modules if m.module_id == cell["module"]["module_id"])
+    # The newest record exists and hashes correctly; it is simply not the pinned one.
+    assert sha256_file(ROOT / newest.metadata_record["path"]) == newest.metadata_record["sha256"]
+    cell["module"]["metadata_record"] = dict(newest.metadata_record)
+    assert "stale_metadata_record" in codes(document)
+
+
+def test_validator_rejects_a_pinned_record_whose_hash_was_altered():
+    document = committed_011()
+    placement = module_cells(document)[0]["module"]
+    record = next(
+        record
+        for record in document["library_index"]["metadata_records"]
+        if record["module_id"] == placement["module_id"]
+    )
+    record["sha256"] = "0" * 64
+    assert "stale_metadata_record" in codes(document)
+
+
+def test_validator_rejects_a_cell_whose_module_is_not_pinned():
+    document = committed_011()
+    placement = module_cells(document)[0]["module"]
+    document["library_index"]["metadata_records"] = [
+        record
+        for record in document["library_index"]["metadata_records"]
+        if record["module_id"] != placement["module_id"]
+    ]
+    assert "stale_metadata_record" in codes(document)
+
+
+def test_new_maps_are_still_built_from_the_newest_accepted_records():
+    """Only validation reads pins; generation keeps the newest-only lookup."""
+    live = library.load_library(INDEX_011)
+    document = build.build_map(2027, live, version="gmap-0.14.0", large_cells=True)
+    assert document["library_index"]["metadata_records"] == library.metadata_records(live)
 
 
 def test_control_edge_status_must_be_proposed_untested(good):

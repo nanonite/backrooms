@@ -2,9 +2,11 @@
 
 Date: 2026-11-25
 Issue: #307 (child of #304; blocked by #306 and #309)
-Status: **implementation complete for the test/fixture fixes.** One committed-map
-test and the 12 stale integration proposals remain by design; section 5 is the
-operator decision request. Nothing in section 5 was implemented.
+Status: **implemented.** Sections 1-4 and 6 describe attempt 1, the
+test/fixture fixes. The operator approved both proposals in section 5 (comment
+717, 2026-11-25). Section 8 records the implementation of those decisions and
+the final verification; it supersedes the "not implemented" wording in the
+section 5 headings and the attempt-1 status that this paragraph replaces.
 
 ## 1. Scope and invariants
 
@@ -191,7 +193,7 @@ changed. The two tests now prove:
 
 This strengthens, rather than removes, the newest-only assertions.
 
-## 5. Operator decision requested (not implemented)
+## 5. Operator decision requested (approved; implemented in section 8)
 
 ### 5.1 Committed-map validation: validate against the history the map pins
 
@@ -358,3 +360,190 @@ python -m pytest \
 
 No production code, committed map, shape room, catalog, snapshot, index, pin
 register, frozen file, metadata record or integration proposal was edited.
+
+## 8. Implementation of the approved decisions
+
+Operator approval: issue comment 717 (2026-11-25) approved both proposals —
+section 5.1 (committed maps validate against the records they pin; generation
+stays newest-only) and section 5.2 Option A (an integration proposal citing a
+present, unchanged older index is `for_older_index`). This section is the
+implementation and final verification. Sections 1-4 and 6 describe attempt 1
+and are unchanged history.
+
+### 8.1 Committed maps validate against the records they pin (5.1)
+
+`godot_walk/scripts/gmap_library.py`
+
+- `load_module()` now delegates to a new `_module_from_resolved(entry,
+  resolved, root)` so a module can be built from a resolved record instead of
+  always calling `resolve_accepted_metadata()`.
+- New `_pinned_record(entry, pinned, catalog_version, root)` returns the record
+  the map pinned for one module, or an `AcceptedMetadata` that is not found
+  (with the reason) when the module is unpinned or the pinned file is missing.
+- New `load_pinned_library(document, root)` verifies the index named by
+  `document["library_index"]["path"]` with `load_verified_index()`, builds
+  `{module_id: {path, sha256}}` from
+  `document["library_index"]["metadata_records"]`, and builds every module from
+  that pinned record. A module the map did not pin is not layout-usable.
+- `load_library()` is untouched and remains the newest-only lookup of #304.
+
+`godot_walk/scripts/gmap_validate.py`
+
+- `_load_library_for_validation()` calls `load_pinned_library(document, root)`
+  instead of `load_library(path, root)`. `rule_errors()` already passes that
+  `Library` to `module_errors()`, so `check_cell()` compares each cell's
+  `metadata_record` with the map's own pinned record.
+
+No generation path changed. `generative_map.generate()`, `gmap_build`,
+`gmap_palette`, `module_acoustics` and `module_acoustics_v2` still import and
+call `load_library()`; `resolve_accepted_metadata()` still has no fallback to an
+older catalog version and no fallback to the v1 draft. The no-downgrade rule of
+#294 is unchanged.
+
+Stale detection is strict, not relaxed:
+
+- a cell record that differs from the pinned one → `stale_metadata_record`
+  (`check_cell`);
+- a pinned record whose recorded `sha256` no longer matches the file, or whose
+  file is altered → `stale_metadata_record` (`check_records`);
+- a cell whose module has no pin → `stale_metadata_record` and
+  `module_not_layout_usable`;
+- an altered library index → `stale_index_hash` (`check_hashes`).
+
+### 8.2 Integration proposals citing a present unchanged older index (5.2 A)
+
+`godot_walk/scripts/library_upgrade_inventory.py`
+
+- `IMMUTABLE_HISTORY_CLASSES = (INTEGRATION_PROPOSAL,)`.
+- `_index_paths_by_sha(root)` maps every index hash on disk to its relative
+  path; `collect_artifacts()` sets `index_path` on flat-bound artifacts when
+  their `library_index_sha256` matches an index that is present.
+
+`godot_walk/scripts/library_upgrade.py`
+
+- `_proposal_map_problem()` requires the named `map_id` map to exist and to be
+  bound to the same library index and catalog snapshot the proposal cites.
+- `_proposal_state()` returns `current` when the proposal cites the current
+  index and its map is intact; `for_older_index` when the cited index is not
+  current, is present, and still hashes to `library_index_sha256`; a failure
+  reason otherwise.
+- `postcheck()` routes `IMMUTABLE_HISTORY_CLASSES` through `_proposal_state()`
+  before the pin register. `_pin_or_fail()` keeps the old pin-or-fail behaviour
+  for every other class.
+
+An unknown, missing or altered cited index still fails. A missing map, or a map
+bound to another index or snapshot, still fails even when the proposal cites the
+current index. Nothing is edited, pinned or deleted.
+
+### 8.3 Tests added
+
+`godot_walk/scripts/test_gmap_modules.py` (5.1):
+
+- `test_committed_map_validates_against_the_record_it_pins` — gmap-2027 pins a
+  record that differs from the live newest record and validates clean.
+- `test_validator_rejects_a_cell_record_that_is_not_the_pinned_one` — the live
+  newest record is correctly hashed but not the pinned one, and fails.
+- `test_validator_rejects_a_pinned_record_whose_hash_was_altered` — a map
+  pinning a record whose hash was altered still fails with
+  `stale_metadata_record`.
+- `test_validator_rejects_a_cell_whose_module_is_not_pinned`.
+- `test_new_maps_are_still_built_from_the_newest_accepted_records` — a newly
+  generated `gmap-0.14.0` document pins exactly the live newest lookup result.
+
+`godot_walk/scripts/test_library_upgrade.py` (5.2 A):
+
+- `test_postcheck_reports_an_old_integration_proposal_as_for_older_index` —
+  exit 0 and the proposal in `for_older_index` after bump → refresh → accept.
+- `test_postcheck_fails_a_proposal_bound_to_an_unknown_index`.
+- `test_postcheck_fails_a_proposal_when_the_old_index_changed`.
+- `test_postcheck_still_fails_a_current_index_proposal_with_a_bad_map`.
+
+`test_template_schema.py::test_committed_maps_still_validate_unchanged` now
+passes with no map edit.
+
+### 8.4 Verification
+
+Failing tests, full suite (`cd godot_walk && python -m pytest scripts -q`):
+
+| | Before (HEAD `ec6db02` plus attempt-1 test fixes) | After |
+|---|---|---|
+| Result | 1 failed: `test_template_schema.py::test_committed_maps_still_validate_unchanged` | 1686 passed, 5 skipped, 94 subtests passed in 300.15s |
+| Failing tests | 1 | 0 |
+
+Targeted run:
+
+```
+python -m pytest \
+  scripts/test_gmap_modules.py \
+  scripts/test_library_upgrade.py \
+  scripts/test_template_schema.py -q
+396 passed in 18.07s
+```
+
+Postcheck (`python godot_walk/scripts/library_upgrade.py postcheck`):
+
+| | Before | After |
+|---|---|---|
+| Exit code | 1 | 0 |
+| Failures | 12 | 0 |
+| Failure classes | 12 `integration_proposal` | none |
+| `current` | 47 | 47 |
+| `for_older_index` | 136 | 148 |
+| `frozen` | 72 | 72 |
+| `pinned` | 0 | 0 |
+| `superseded` | 38 | 38 |
+| `unbound` | 71 | 71 |
+| Seal problems | 0 | 0 |
+
+The "before" numbers were measured by running the same command against HEAD
+`ec6db02` sources in a scratch copy of the workspace inputs; they match the
+attempt-1 measurement in section 6. The 12 proposals move to
+`for_older_index`; no other group changes.
+
+Validate output (`python3 godot_walk/scripts/template_validate.py`):
+
+```
+{"valid": true, "source_manifests": 46, "module_profiles": 22,
+ "generative_maps": 70, "errors": []}
+```
+
+Lint (`python -m ruff check` on the six changed Python files): 6 findings
+before and 6 after, the same six (`RUF100` noqa notes in `gmap_library.py` and
+`I001`/`RUF015` in `test_gmap_modules.py`), so 0 new findings.
+
+Docs: `docs/LIBRARY_INDEX_UPGRADE_PROCESS.md` now documents both rules in
+section 7.1 (committed-map validation against pinned records, generation
+newest-only) and section 9.4 (immutable integration proposals, Option A), and
+the section 9.1/9.2 wording now says "for an older index" rather than only
+"map".
+
+### 8.5 Live paths that still reference an old library version (#295, list only)
+
+The live (non-test) code paths that still name the retired `0.5.0` index
+instead of deriving the current one are `module_poetics.py:44`
+(`DEFAULT_INDEX`, the default for its `validate`, `kit` and `refresh`
+subcommands), `template_batch_ingest.py:50` (`LIBRARY_INDEX_PATH`, used to
+validate and replay the issue-195 batch), `module_acoustics.py:28` (`INDEX`,
+used by its own `main()`), `module_acoustics_v2.py:12,50` (which imports that
+`INDEX` and loads the library from it) and `backfill_module_profiles.py:42`
+(`INDEX`); separately, `gmap_module_rules.module_errors()` (line 333),
+`gmap_palette.py:277` and the legacy map-validation path load the index a map
+cites with the newest-only lookup, which for pre-0.8 maps is `0.5.0` by design
+because a map is bound to its own index. None of these is fixed here, as
+directed; they are listed for #295.
+
+### 8.6 Files touched in this attempt
+
+- `godot_walk/scripts/gmap_library.py`
+- `godot_walk/scripts/gmap_validate.py`
+- `godot_walk/scripts/library_upgrade.py`
+- `godot_walk/scripts/library_upgrade_inventory.py`
+- `godot_walk/scripts/test_gmap_modules.py`
+- `godot_walk/scripts/test_library_upgrade.py`
+- `docs/LIBRARY_INDEX_UPGRADE_PROCESS.md`
+- `godot_walk/evidence/2026-11-25-issue-307/REPORT.md`
+
+No committed map, shape room, `catalog.json`, catalog snapshot, library index,
+`library_index_pins.json`, frozen file, metadata record or integration proposal
+was edited. `accept-kit`, `accept-module-metadata` and `decide-integration` were
+not run.
