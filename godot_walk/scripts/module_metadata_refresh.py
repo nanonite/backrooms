@@ -31,51 +31,28 @@ from integration_preconditions import (
     room_entry,
 )
 from library_index import load_json, resolve_pointer
-from module_poetics import (
+from module_metadata_diff import (
+    ACCEPTED_IGNORED_ROOTS,
+    BINDING_ROOTS,
+    EXPLAINED_ROOTS,
+    content_changes,
+    leaf_changes,
+    supersedes_accepted,
+)
+from module_poetics import derive_record, load_index_context
+from module_poetics_paths import (
     accepted_path,
-    derive_record,
     draft_path,
-    load_index_context,
     versioned_accepted_path,
     versioned_draft_path,
 )
 from source_ingestion_policy import WorkflowGateError
 
-# Binding fields are reported separately in the event payload, not in
-# `content_changed`. `supersedes` is the accepted record's own chain.
-BINDING_ROOTS = ("library_index", "catalog_snapshot_sha256")
-ACCEPTED_IGNORED_ROOTS = BINDING_ROOTS + ("supersedes",)
-# A catalog bump can explain a change in these content areas only.
-EXPLAINED_ROOTS = (
-    "ports", "shape", "features", "voids", "layers", "translation_chain", "eligibility",
-)
 
-
-def _leaf_changes(first: Any, second: Any, prefix: str = "") -> list[str]:
-    if isinstance(first, dict) and isinstance(second, dict):
-        found: list[str] = []
-        for key in sorted(set(first) | set(second)):
-            child = f"{prefix}.{key}" if prefix else key
-            found.extend(_leaf_changes(first.get(key), second.get(key), child))
-        return found
-    if first != second:
-        return [prefix or "<root>"]
-    return []
-
-
-def content_changes(
-    first: dict[str, Any], second: dict[str, Any], ignored: tuple[str, ...] | None = None
-) -> list[str]:
-    """Leaf paths whose content changed, minus the binding fields."""
-    skip = BINDING_ROOTS if ignored is None else ignored
-    return sorted(
-        path for path in _leaf_changes(first, second)
-        if path.split(".", 1)[0] not in skip
-    )
-
-
-def _require_explained(changes: list[str], relative: str) -> None:
-    unexplained = [field for field in changes if field.split(".", 1)[0] not in EXPLAINED_ROOTS]
+def require_explained(changes: list[str], relative: str) -> None:
+    unexplained = [
+        field for field in changes if field.split(".", 1)[0] not in EXPLAINED_ROOTS
+    ]
     if unexplained:
         raise WorkflowGateError(
             f"Refusing to refresh {relative}: {unexplained} changed and the catalog change "
@@ -83,7 +60,7 @@ def _require_explained(changes: list[str], relative: str) -> None:
         )
 
 
-def _require_reproducible(old_record: dict[str, Any], relative: str, root: Path) -> None:
+def require_reproducible(old_record: dict[str, Any], relative: str, root: Path) -> None:
     """The logged draft must equal a derivation from its own recorded index."""
     reference = old_record.get("library_index") or {}
     old_index = root / str(reference.get("path", ""))
@@ -106,7 +83,7 @@ def _require_reproducible(old_record: dict[str, Any], relative: str, root: Path)
         entries[0], module, index["connector_pairs"], ref, index["snapshot_sha256"]
     )
     if expected != old_record:
-        changed = ", ".join(_leaf_changes(old_record, expected)) or "bytes differ"
+        changed = ", ".join(leaf_changes(old_record, expected)) or "bytes differ"
         raise WorkflowGateError(
             f"Refusing to refresh {relative}: it does not match a derivation from its "
             f"recorded index ({changed})"
@@ -139,12 +116,12 @@ def plan_refresh(
     if old.get("library_index_sha256") == index_sha:
         return None
     old_record = load_json(root / old["draft_path"])
-    _require_reproducible(old_record, old["draft_path"], root)
+    require_reproducible(old_record, old["draft_path"], root)
     _, snapshot, ref = load_index_context(index_path, root)
     module = resolve_pointer(snapshot, entry["location"])
     record = derive_record(entry, module, index["connector_pairs"], ref, index["snapshot_sha256"])
     changes = content_changes(old_record, record)
-    _require_explained(changes, old["draft_path"])
+    require_explained(changes, old["draft_path"])
     target = versioned_draft_path(entry, index["catalog_version"], root)
     data = canonical_bytes(record)
     if plan_write(target, data) == "create":
@@ -177,23 +154,15 @@ def accepted_target(
     return versioned_accepted_path(entry, catalog_version, root)
 
 
-def supersedes_accepted(record: dict[str, Any], relative: str, digest: str) -> dict[str, Any]:
-    """The `supersedes_accepted` block: the old record, its hash and the index it cites."""
-    reference = record.get("library_index") or {}
-    return {
-        "path": relative,
-        "sha256": digest,
-        "library_index_path": reference.get("path"),
-        "library_index_sha256": reference.get("sha256"),
-    }
-
-
 __all__ = [
     "ACCEPTED_IGNORED_ROOTS",
     "BINDING_ROOTS",
     "EXPLAINED_ROOTS",
     "accepted_target",
     "content_changes",
+    "leaf_changes",
     "plan_refresh",
+    "require_explained",
+    "require_reproducible",
     "supersedes_accepted",
 ]

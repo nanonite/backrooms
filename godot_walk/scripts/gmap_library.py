@@ -12,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from deterministic_json import ROOT, repo_relative, sha256_file  # noqa: E402
 from library_index import load_json, load_verified_index  # noqa: E402
 from module_metadata_lookup import resolve_accepted_metadata  # noqa: E402
-from module_poetics import accepted_path, draft_path  # noqa: E402
+from module_poetics_paths import accepted_path, draft_path  # noqa: E402
 
 Point = tuple[float, float]
 

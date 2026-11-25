@@ -15,6 +15,7 @@ import integration_fit as fit
 import library_index as li
 import module_metadata_accept as accept
 import module_poetics as mp
+import module_poetics_paths as mp_paths
 import source_ingestion_runner as runner
 from deterministic_json import ROOT, DeterministicWriteError, sha256_file
 from integration_preconditions import admission_sequence, current_index
@@ -351,7 +352,7 @@ def test_accept_rejects_out_of_range_scores(derived: Library) -> None:
 
 def test_kit_accept_writes_accepted_file_and_decision_log(lib: Library) -> None:
     mp.derive_all(lib.index_path, lib.root)
-    kit_dir = lib.root / mp.KIT_DRAFT_DIR
+    kit_dir = lib.root / mp_paths.KIT_DRAFT_DIR
     flags = accept.AcceptFlags("ground", 0, 0.5, 0.5, ("kit",), (), "the plain walls", "Kit baseline.")
     result = accept.accept_kit(lib.index_path, "kit_room_v1", flags, mp.draft_path, lib.root)
     target = kit_dir / "kit_room_v1-v1.accepted.json"

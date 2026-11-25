@@ -34,6 +34,7 @@ SOURCE_DRAFT = "source_derived_draft"
 KIT_DRAFT = "kit_derived_draft"
 SOURCE_ACCEPTED = "source_accepted_metadata"
 KIT_ACCEPTED = "kit_accepted_metadata"
+KIT_LEDGER = "kit_metadata_ledger"
 COMMITTED_MAP = "committed_map"
 MAP_FILL = "map_fill"
 MAP_DRAWING = "map_drawing"
@@ -48,15 +49,17 @@ EVIDENCE_LAYOUT = "evidence_layout"
 SOURCE_LEDGER = "source_ledger"
 
 CLASS_LABELS = (
-    SOURCE_DRAFT, KIT_DRAFT, SOURCE_ACCEPTED, KIT_ACCEPTED, COMMITTED_MAP,
-    MAP_FILL, MAP_DRAWING, CATALOG_SNAPSHOT, LIBRARY_INDEX, LIVE_CATALOG,
-    INTEGRATION_PROPOSAL, APPROVAL_RECEIPT, HASH_PIN_FILE, CATALOG_EVIDENCE,
-    EVIDENCE_LAYOUT, SOURCE_LEDGER,
+    SOURCE_DRAFT, KIT_DRAFT, SOURCE_ACCEPTED, KIT_ACCEPTED, KIT_LEDGER,
+    COMMITTED_MAP, MAP_FILL, MAP_DRAWING, CATALOG_SNAPSHOT, LIBRARY_INDEX,
+    LIVE_CATALOG, INTEGRATION_PROPOSAL, APPROVAL_RECEIPT, HASH_PIN_FILE,
+    CATALOG_EVIDENCE, EVIDENCE_LAYOUT, SOURCE_LEDGER,
 )
-# Rows 8, 9, 12, 13, 14, 15 and 16 of section 4.2. A bump must not touch them.
+# Rows 8, 9, 12, 13, 14, 15, 16 and 17 of section 4.2. A bump must not touch
+# them. The two ledgers are append-only history, so a new record is not a bump
+# change and never makes them stale.
 FROZEN_CLASSES = (
     CATALOG_SNAPSHOT, LIBRARY_INDEX, APPROVAL_RECEIPT, HASH_PIN_FILE,
-    CATALOG_EVIDENCE, EVIDENCE_LAYOUT, SOURCE_LEDGER,
+    CATALOG_EVIDENCE, EVIDENCE_LAYOUT, SOURCE_LEDGER, KIT_LEDGER,
 )
 # Classes that record a library-index hash of their own.
 BOUND_CLASSES = (SOURCE_DRAFT, KIT_DRAFT, SOURCE_ACCEPTED, KIT_ACCEPTED, COMMITTED_MAP, MAP_FILL)
@@ -111,7 +114,8 @@ def _class_paths(root: Path) -> dict[str, list[Path]]:
             if not path.name.endswith(".accepted.json")
         ],
         SOURCE_ACCEPTED: _sorted(root, f"{LIBRARY}/sources/*/rooms/*/module_poetics_v2*.json"),
-        KIT_ACCEPTED: _sorted(root, f"{KIT_DIR}/*-v*.accepted.json", f"{KIT_DIR}/decisions.jsonl"),
+        KIT_ACCEPTED: _sorted(root, f"{KIT_DIR}/*-v*.accepted.json"),
+        KIT_LEDGER: _sorted(root, f"{KIT_DIR}/decisions.jsonl"),
         COMMITTED_MAP: [
             path for path in _sorted(root, f"{MAP_DIR}/*.json")
             if not path.name.endswith(".fill.json")
@@ -183,12 +187,6 @@ def collect_artifacts(root: Path = ROOT) -> tuple[list[Artifact], list[dict[str,
                 artifacts.append(Artifact(
                     relative, artifact_class, "unbound",
                     note="A drawing records no hash; redraw it with the map.",
-                ))
-                continue
-            if path.name == "decisions.jsonl":
-                artifacts.append(Artifact(
-                    relative, artifact_class, "unbound",
-                    note="Append-only kit decision log; each record is cited by its accepted file.",
                 ))
                 continue
             document = read_document(path)
@@ -318,7 +316,7 @@ def seal_problems(
                     _seal(problems, "map_metadata", artifact.path, str(record.get("path")), "cited metadata is missing")
                 elif sha256_file(target) != record.get("sha256"):
                     _seal(problems, "map_metadata", artifact.path, str(record.get("path")), "cited metadata hash changed")
-        elif artifact.artifact_class == SOURCE_LEDGER:
+        elif artifact.artifact_class in (SOURCE_LEDGER, KIT_LEDGER):
             for line in seal.read_text(encoding="utf-8").splitlines():
                 if not line:
                     continue
@@ -328,7 +326,9 @@ def seal_problems(
                     _seal(problems, "ledger_citation", artifact.path, "", "event line is not valid JSON")
                     checked += 1
                     continue
-                for path, digest in _citation_pairs(event.get("payload") or {}):
+                payload = event.get("payload")
+                cited = payload if isinstance(payload, dict) else event
+                for path, digest in _citation_pairs(cited):
                     checked += 1
                     target = root / path
                     if not target.is_file():
@@ -361,6 +361,7 @@ __all__ = [
     "KIT_ACCEPTED",
     "KIT_DIR",
     "KIT_DRAFT",
+    "KIT_LEDGER",
     "LIBRARY_INDEX",
     "LIVE_CATALOG",
     "MAP_CLASSES",

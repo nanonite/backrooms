@@ -1,25 +1,41 @@
 """Operator acceptance of a mechanical module_poetics draft (writes the v2 record).
 
 Pure record building plus the kit-module path. Source-room acceptance (which
-also appends a ledger event) lives in module_integration_stages.py.
+also appends a ledger event) lives in module_integration_stages.py. Since #309 a
+kit module has an append-only metadata ledger; `accept-kit` reads the newest
+logged draft (a versioned draft after a refresh) and never downgrades to the
+fixed first draft.
 """
 
 from __future__ import annotations
 
 import argparse
 import copy
-import fcntl
-import json
 import posixpath
 from dataclasses import dataclass
-from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable
 
 from jsonschema import Draft202012Validator
 
-from deterministic_json import ROOT, canonical_bytes, repo_relative, sha256_bytes, sha256_file, write_new
+from deterministic_json import (
+    ROOT,
+    canonical_bytes,
+    repo_relative,
+    sha256_bytes,
+    sha256_file,
+    write_new,
+)
+from kit_metadata_ledger import (
+    EVENT_ACCEPTED,
+    EVENT_DERIVED,
+    append_kit_event,
+    load_kit_events,
+    newest_event,
+)
 from library_index import LibraryIndexError, load_json, load_verified_index
+from module_metadata_diff import ACCEPTED_IGNORED_ROOTS, content_changes, supersedes_accepted
+from module_poetics_paths import versioned_draft_path
 
 SCHEMA_PATH = "godot_walk/room_catalog/module_poetics.schema.json"
 KIT_DECISIONS = "godot_walk/room_catalog/module_poetics/decisions.jsonl"
@@ -135,11 +151,50 @@ def check_schema(record: dict[str, Any], root: Path) -> None:
         raise AcceptError("Accepted record fails module_poetics.schema.json: " + "; ".join(errors))
 
 
+def _logged_file(
+    event: dict[str, Any] | None, path_key: str, digest_key: str, root: Path
+) -> tuple[dict[str, Any], str] | None:
+    """Read a recorded file and prove its bytes; the newest record decides."""
+    if event is None:
+        return None
+    path, digest = event.get(path_key), event.get(digest_key)
+    target = root / str(path)
+    if not target.is_file() or target.is_symlink() or sha256_file(target) != digest:
+        raise AcceptError("Accepted metadata changed after it was logged")
+    return load_json(target), path
+
+
+def _newest_draft(
+    entry: dict[str, Any], catalog_version: str, events: list[dict[str, Any]],
+    draft_locator: Callable[[dict[str, Any], Path], Path], root: Path,
+) -> Path:
+    """The versioned draft for this catalog version, else the fixed first draft.
+
+    A versioned draft that exists always decides, so a stale record never
+    silently downgrades to the fixed name (newest only, no fallback).
+    """
+    versioned = versioned_draft_path(entry, catalog_version, root)
+    if versioned.is_symlink():
+        raise AcceptError(f"Refusing to accept through a symlink: {repo_relative(versioned, root)}")
+    if versioned.is_file():
+        relative, digest = repo_relative(versioned, root), sha256_file(versioned)
+        event = newest_event(events, EVENT_DERIVED, entry)
+        if event is None or event.get("draft_path") != relative or event.get("draft_sha256") != digest:
+            raise AcceptError(
+                f"Refusing {relative}: no module_metadata_derived record cites it"
+            )
+        return versioned
+    fixed = draft_locator(entry, root)
+    if not fixed.is_file():
+        raise AcceptError(f"No derived draft for {entry['module_id']}: {fixed}")
+    return fixed
+
+
 def accept_kit(
     index_path: Path, module_id: str, flags: AcceptFlags,
     draft_locator: Callable[[dict[str, Any], Path], Path], root: Path = ROOT,
 ) -> dict[str, str]:
-    """Accept a kit (no source video) module; append-only decisions.jsonl record."""
+    """Accept a kit (no source video) module; append-only ledger record."""
     index = load_verified_index(index_path, root)
     entries = [e for e in index["modules"] if e["module_id"] == module_id]
     if len(entries) != 1:
@@ -147,9 +202,8 @@ def accept_kit(
     entry = entries[0]
     if entry["source_id"] is not None:
         raise AcceptError(f"{module_id} has a source video; use the runner's accept-module-metadata")
-    draft_file = draft_locator(entry, root)
-    if not draft_file.is_file():
-        raise AcceptError(f"No derived draft for {module_id}: {draft_file}")
+    events = load_kit_events(root)
+    draft_file = _newest_draft(entry, index["catalog_version"], events, draft_locator, root)
     draft = load_json(draft_file)
     if draft["library_index"]["sha256"] != sha256_file(index_path):
         raise AcceptError("Draft is stale for the supplied library index")
@@ -160,18 +214,26 @@ def accept_kit(
     validate_flags(flags, details)
     record = accepted_record(draft, repo_relative(draft_file, root), sha256_file(draft_file), flags, details)
     check_schema(record, root)
+    prior = _logged_file(
+        newest_event(events, EVENT_ACCEPTED, entry), "path", "sha256", root
+    )
     data = canonical_bytes(record)
     write_new(target, data)
     decision = {
+        "event_type": EVENT_ACCEPTED,
         "module_id": entry["module_id"], "version": entry["version"],
         "path": repo_relative(target, root), "sha256": sha256_bytes(data),
         "supersedes": record["supersedes"], "reason": flags.reason.strip(),
-        "recorded_at_utc": datetime.now(timezone.utc).isoformat(),
     }
-    log = root / KIT_DECISIONS
-    with log.open("a", encoding="utf-8") as stream:
-        fcntl.flock(stream.fileno(), fcntl.LOCK_EX)
-        stream.write(json.dumps(decision, ensure_ascii=False, sort_keys=True) + "\n")
+    if prior is not None:
+        prior_record, prior_relative = prior
+        decision["supersedes_accepted"] = supersedes_accepted(
+            prior_record, prior_relative, sha256_file(root / prior_relative)
+        )
+        decision["content_changed"] = content_changes(
+            prior_record, record, ACCEPTED_IGNORED_ROOTS
+        )
+    append_kit_event(decision, root)
     return {"accepted": decision["path"], "sha256": decision["sha256"]}
 
 

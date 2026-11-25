@@ -5,8 +5,9 @@ Status: **proposal for operator review, not implemented.**
 Style: ASD-STE100. The sentences are short. One term has one meaning. There are
 no idioms.
 
-Issue: #291 (planning). Slice 2 is #292 (implementation).
-Related: #265, #282, #284, #285.
+Issue: #291 (planning). Slice 2 is #292 (implementation). Slice 3 is #309 (kit
+module refresh).
+Related: #265, #282, #284, #285, #306, #307.
 Date: 2026-11-23.
 
 This document is the only deliverable of #291. It changes no code, no schema, no
@@ -119,10 +120,10 @@ object.
 
 | # | Artifact | Binding | Stale when | Who may refresh |
 |---|---|---|---|---|
-| 1 | Source derived draft `module_poetics_v1.json` | `library_index.path`, `library_index.sha256`, `catalog_snapshot_sha256`; ledger event `module_metadata_derived` repeats them as `library_index_path`, `library_index_sha256`, `catalog_snapshot_sha256` | `library_index.sha256` ≠ the current index hash, or the event hash ≠ the same value | Worker, with the new refresh stage |
-| 2 | Kit draft `godot_walk/room_catalog/module_poetics/<module_id>-v<version>.json` | The same fields as #1 | The same test | Worker, with the new refresh stage |
+| 1 | Source derived draft `module_poetics_v1.json` | `library_index.path`, `library_index.sha256`, `catalog_snapshot_sha256`; ledger event `module_metadata_derived` repeats them as `library_index_path`, `library_index_sha256`, `catalog_snapshot_sha256` | `library_index.sha256` ≠ the current index hash, or the event hash ≠ the same value | Worker, with `refresh-module-metadata` |
+| 2 | Kit draft `godot_walk/room_catalog/module_poetics/<module_id>-v<version>.json` | The same fields as #1 | The same test | Worker, with `refresh-kit` |
 | 3 | Source accepted metadata `module_poetics_v2.json` | The same fields as #1, plus `supersedes.path` and `supersedes.sha256` (the draft it was built from); ledger event `module_metadata_accepted` records `path`, `sha256`, `supersedes` | `library_index.sha256` ≠ the current index hash | Operator only, by `accept-module-metadata` |
-| 4 | Kit accepted metadata `<module_id>-v<version>.accepted.json` and `godot_walk/room_catalog/module_poetics/decisions.jsonl` | The same fields as #3 | The same test | Operator only |
+| 4 | Kit accepted metadata `<module_id>-v<version>.accepted.json` (the ledger that records it is row 17) | The same fields as #3 | The same test | Operator only, by `accept-kit` |
 | 5 | Committed map `gmap-<seed>-<generator_version>.json` | `library_index.path`, `library_index.sha256`, `catalog_snapshot.path`, `catalog_snapshot.sha256`, plus `library_index.metadata_records[]` in 62 of 68 maps and `module_metadata[]` in 5 of 68 maps | `load_map()` finds a different index hash or a different snapshot hash | Nobody. Generate a new map (section 7) |
 | 6 | Map fill `gmap-*.fill.json` | `map_file.name`, `map_file.sha256`, `library_index.path`, `library_index.sha256` | The map hash differs, or the index hash differs | Nobody. Generate it with the map |
 | 7 | Map drawing `gmap-*.svg` | No field. The file records no hash | It is stale when it is not redrawn with the map. The system cannot detect this | Nobody. Draw it with the map |
@@ -135,9 +136,12 @@ object.
 | 14 | Catalog admission evidence `catalog_admission_decision.json`, `catalog_pair_admission_decision.json`, `adaptation_*accepted*.json` | `catalog_version`, `catalog_snapshot_path`, `catalog_snapshot_sha256`, plus the cited decision hashes. The #282 `catalog_pair_admission_decision.json` also records `library_index_path` and `library_index_sha256`. | Never. It records a decision that was made in the past | Nobody |
 | 15 | Evidence layout documents `godot_walk/evidence/**/layout_*.json` | `catalog_version`, `catalog_sha256` | Never. They are historical evidence | Nobody |
 | 16 | Source ledger `events.jsonl` | No binding of its own. It records the binding of every artifact that it cites. The file is append-only | Never. The system never rewrites an event | Nobody |
+| 17 | Kit metadata ledger `godot_walk/room_catalog/module_poetics/decisions.jsonl` | No binding of its own. It records the binding of every kit draft and kit accepted record that it cites. The file is append-only | Never. The system appends a record and never rewrites one | Nobody |
 
-Rows 8, 9, 12, 13, 14, 15 and 16 are frozen. A bump must not touch them. A
-refresh must not touch them.
+Rows 8, 9, 12, 13, 14, 15, 16 and 17 are frozen. A bump must not touch them. A
+refresh must not touch them. A refresh does append one record to the source
+ledger (row 16) or to the kit metadata ledger (row 17), because the ledger is the
+supersession record of the refresh.
 
 ### 4.3 Measured counts at catalog `0.11.0`
 
@@ -157,6 +161,12 @@ refresh must not touch them.
 The draft bindings are 5 at `0.5.0`, 6 at `0.6.0`, and 1 each at `0.7.0`,
 `0.8.0`, `0.9.0` and `0.10.0`. The accepted records are 5 at `0.5.0` and 6 at
 `0.6.0`. The kit files, the proposals and the maps are all at `0.5.0`.
+
+#309 measured the six kit drafts after the same bump. Five re-derive with an
+empty `content_changed`. `godot_source_textured_large_room_v1` changes
+`ports.tested_sockets` and `ports.untested_sockets`, because the #282 pair made
+its `hall_end` socket tested. The refresh stage records both fields (rule
+5.1.6).
 
 ## 5. Refresh rule: supersede, never overwrite
 
@@ -211,8 +221,17 @@ Rules for the names:
 - `integration_artifact_citations.py` checks the exact pattern
   `*/module_poetics_v2.json`. Slice 2 must extend the check to
   `*/module_poetics_v2.*.json`, and must add the two new draft patterns.
-- `draft_path()` in `module_poetics.py` returns a fixed name today. Slice 2 must
-  add a function that returns the versioned name.
+- `draft_path()` returns a fixed name. `versioned_draft_path()` returns the
+  versioned name. Both live in `module_poetics_paths.py`, because the accept
+  path, the refresh stages and the newest-only lookup all need them.
+
+The stage that writes the versioned draft is `refresh-module-metadata` for a
+source room and `refresh-kit` for an authored kit module. Both stages keep the
+old bytes and append one supersession record. The operator accepts the refreshed
+draft with `accept-module-metadata` (source room) or `accept-kit` (kit module).
+`accept-kit` reads the versioned kit draft for the catalog version when it
+exists. It never falls back to the fixed `-v1.json` draft after a refresh, so a
+stale record can never be accepted by downgrade.
 
 ### 5.3 Event payloads
 
@@ -267,15 +286,51 @@ name collision with the existing payload.
 }
 ```
 
+Kit draft refresh (#309). The kit metadata ledger
+`godot_walk/room_catalog/module_poetics/decisions.jsonl` is the kit equivalent of
+the source ledger. One record is one flat JSON object. `event_type` uses the same
+two type names. The first kit refresh supersedes the fixed `-v1.json` draft that
+no earlier record cited. A legacy `accept-kit` line has no `event_type`; the
+loader reads it as `module_metadata_accepted`.
+
+```json
+{
+  "event_type": "module_metadata_derived",
+  "module_id": "godot_early_pocket_single_west_v1",
+  "version": 1,
+  "draft_path": "godot_walk/room_catalog/module_poetics/godot_early_pocket_single_west_v1-v1.0.11.0.json",
+  "draft_sha256": "<sha256 of the new draft>",
+  "library_index_path": "godot_walk/room_catalog/library_index/godot_psx_room_kit-0.11.0.json",
+  "library_index_sha256": "<sha256 of the 0.11.0 index>",
+  "catalog_snapshot_sha256": "<sha256 of the 0.11.0 snapshot>",
+  "supersedes": {
+    "draft_path": "godot_walk/room_catalog/module_poetics/godot_early_pocket_single_west_v1-v1.json",
+    "draft_sha256": "<sha256 of the old draft>",
+    "library_index_path": "godot_walk/room_catalog/library_index/godot_psx_room_kit-0.5.0.json",
+    "library_index_sha256": "<sha256 of the 0.5.0 index>"
+  },
+  "content_changed": [],
+  "reason": "<worker reason>"
+}
+```
+
+Kit accepted metadata. `accept-kit` appends the same flat record with
+`event_type: "module_metadata_accepted"`, the accepted `path` and `sha256`, and
+`supersedes_accepted` when a prior accepted record exists. The old accepted
+record keeps its bytes.
+
 ### 5.4 The order of a refresh
 
 1. Preflight passes (section 8).
 2. The operator makes the bump. The system writes the new snapshot and the new
    index.
-3. The worker runs the new refresh stage for one room. It writes the versioned
-   draft and appends the `module_metadata_derived` event.
-4. The operator runs `accept-module-metadata` for that room. It writes the
-   versioned accepted record and appends the `module_metadata_accepted` event.
+3. The worker runs the new refresh stage for one room or one kit module. It
+   writes the versioned draft and appends the `module_metadata_derived` record.
+   The command is `refresh-module-metadata <source_id> --room-id <room>` for a
+   source room and `refresh-kit --module-id <module_id>` for a kit module.
+4. The operator runs `accept-module-metadata` for a source room, or `accept-kit`
+   for a kit module. It writes the versioned accepted record and appends the
+   `module_metadata_accepted` record.
 5. The worker runs `propose-integrations` with a map that cites the current
    index.
 6. The operator runs `decide-integration`.
@@ -291,6 +346,7 @@ approval that cites an issue comment.
 | Step | Command or field | Why |
 |---|---|---|
 | Accept module metadata | `accept-module-metadata` | Writes the authoritative record that proposals use |
+| Accept kit metadata | `accept-kit` | Writes the kit accepted record and its ledger record |
 | Decide an integration | `decide-integration` | Records an operator choice. `plan_decide()` already refuses a missing choice or reason |
 | Change `layout_eligible` | `catalog.json` module field | Changes which modules may be placed. It is a catalog change and needs a new catalog version |
 | Change `registration_accepted` | `catalog.json` top-level field | Approves the visual and scale registration of the whole kit |
@@ -364,6 +420,10 @@ JSON to standard output.
    receipt, a map `metadata_records[]` entry or a ledger citation that names a
    file whose bytes would change. A correct refresh changes no seal, because it
    writes a new path.
+6. It names the stage that binds each stale class to the index in use. The
+   worker stages are `refresh-module-metadata` for a source draft and
+   `refresh-kit` for a kit draft. The operator stages are
+   `accept-module-metadata` and `accept-kit`.
 
 ### 8.2 Exit codes
 
@@ -408,15 +468,17 @@ these states:
 |---|---|
 | `current` | The recorded index hash equals `sha256_file(current_index)`. |
 | `pinned` | The file appears in the pin register with the same path, the same SHA-256 and a reason. |
-| `frozen` | The file is one of rows 8, 9, 12, 13, 14, 15 or 16. |
+| `frozen` | The file is one of rows 8, 9, 12, 13, 14, 15, 16 or 17. |
 | `for_older_index` | A map. Section 7 says an old map stays valid for its own index. The postcheck lists it, and does not fail on it. |
+| `superseded` | A draft or an accepted record that a newer record of the same type names in `supersedes` or `supersedes_accepted`, when the newest target is `current`. The old bytes stay on disk and no stage reads them (#292 gap 2, extended to kit modules by #309). |
 
 The postcheck must also prove the seals:
 
 1. Every `*.sha256` file still matches its target.
 2. Every operator approval receipt still matches every `scope[]` entry.
 3. Every map `metadata_records[]` and `module_metadata[]` entry still matches.
-4. Every ledger citation with a hash still matches.
+4. Every ledger citation with a hash still matches. The source ledgers and the
+   kit metadata ledger are both checked.
 5. `validate_decision_event_coverage()` passes.
 6. `register_video_sources.py validate` passes.
 
@@ -424,7 +486,7 @@ The postcheck must also prove the seals:
 
 | Code | Meaning |
 |---|---|
-| 0 | Every artifact is current, pinned, frozen or a map for an older index. Every seal holds. |
+| 0 | Every artifact is current, pinned, frozen, superseded or a map for an older index. Every seal holds. |
 | 1 | At least one artifact is stale and not pinned, or one seal is broken. The report names each one. |
 | 2 | The current index is missing or invalid. |
 
@@ -567,6 +629,7 @@ Slice 2 is #292. It implements the process. It writes no map and no catalog bump
 | 5 | Extend `integration_artifact_citations.py`. | It checks the versioned draft and accepted names. |
 | 6 | Add the `map_id` decision from section 7.6. | Either a new-seed rule with a test, or `map_id_for()` includes the catalog version. |
 | 7 | Run the process on one real room. | The postcheck passes for that room, and the report is in `godot_walk/evidence/`. |
+| 8 | #309: add the kit refresh stage and the kit ledger rules. | `refresh-kit` writes a versioned kit draft and one ledger record. `accept-kit` reads the newest kit draft and writes `supersedes_accepted`. The postcheck reports a superseded kit draft as `superseded`, not stale. |
 
 Phases 1 and 2 need no schema change. Phases 3 and 4 reuse the existing event
 types. Phase 5 must land in the same commit as phase 4, or the citation check
@@ -620,6 +683,28 @@ Additions to `godot_walk/scripts/test_module_integration_stages.py`:
 | `test_status_hides_refresh_when_the_draft_is_current` | The refresh stage is absent. |
 | `test_decide_is_unchanged_by_a_refresh` | The operator gate still requires a recorded proposal with a matching hash. |
 
+#309 kit-module additions to `godot_walk/scripts/test_library_upgrade.py`:
+
+| Test | What it proves |
+|---|---|
+| `test_preflight_lists_a_kit_draft_and_its_refresh_stage` | The preflight lists a stale kit draft and names `refresh-kit` and `accept-kit`. |
+| `test_refresh_kit_writes_a_versioned_draft` | The new kit path contains the catalog version and cites the index in use. |
+| `test_refresh_kit_keeps_the_old_draft_bytes` | The fixed `-v1.json` draft is byte-identical after the refresh. |
+| `test_refresh_kit_logs_one_supersession_record_with_both_hashes_and_both_indices` | One ledger record cites both files, both hashes and both indices. |
+| `test_refresh_kit_is_idempotent` | A second run adds no record and changes no file. |
+| `test_refresh_kit_after_a_second_bump_follows_the_chain` | A second refresh supersedes the first refreshed draft, and the postcheck follows the chain to the newest path. |
+| `test_refresh_kit_refuses_a_source_module` | A source module needs the runner refresh stage. |
+| `test_refresh_kit_stops_when_the_module_is_not_in_the_current_index` | A removed kit module cannot be refreshed. |
+| `test_refresh_kit_records_content_changed_when_a_socket_becomes_tested` | The kit refresh records both port lists, like the source refresh. |
+| `test_refresh_kit_refuses_a_draft_that_does_not_match_its_recorded_index` | A hand-edited draft is not refreshed. |
+| `test_postcheck_reports_a_superseded_kit_draft_as_superseded` | The old kit draft is history, not a failure. |
+| `test_accept_kit_after_refresh_writes_the_versioned_accepted_path` | `accept-kit` writes the versioned accepted name. |
+| `test_accept_kit_after_refresh_records_supersedes_accepted` | The ledger record cites the old accepted record, and its bytes do not change. |
+| `test_postcheck_reports_a_superseded_kit_accepted_record` | After the operator accepts, the old kit accepted record is `superseded` and the new one is `current`. |
+| `test_accept_kit_after_a_second_bump_refuses_without_a_new_refresh` | No downgrade to an older draft. |
+| `test_accept_kit_refuses_a_versioned_draft_that_is_not_logged` | An unlogged versioned draft is refused. |
+| `test_postcheck_fails_when_a_kit_ledger_citation_changed` | A kit ledger citation is a seal. |
+
 ### 13.3 The exact commands
 
 ```
@@ -667,6 +752,59 @@ The pass conditions:
 8. May an old map be deleted after every current proposal cites a newer map?
    This plan says no.
 9. Does the postcheck run in CI, or only by hand before a commit?
+
+## 15. Kit module refresh (#309)
+
+Appendix A counts six authored kit drafts and six kit accepted records. Before
+#309 no stage refreshed a kit file: `refresh-module-metadata` needs a source room
+and `accept-module-metadata` needs a source room, so a catalog bump left the kit
+records stale and unusable under the newest-only lookup of #304.
+
+#309 adds the kit equivalent of the section 5 refresh:
+
+| Item | Where |
+|---|---|
+| Kit draft refresh stage | `godot_walk/scripts/kit_metadata_refresh.py`, `module_poetics.py refresh-kit` |
+| Kit metadata ledger loader and append | `godot_walk/scripts/kit_metadata_ledger.py` |
+| Newest-only kit draft selection and `supersedes_accepted` | `module_metadata_accept.py` |
+| Kit ledger class, frozen state and citation seals | `library_upgrade_inventory.py` |
+| Kit supersession in the postcheck | `library_upgrade.py` |
+| Versioned kit draft and accepted names shared by both paths | `godot_walk/scripts/module_poetics_paths.py` |
+
+The command is:
+
+```
+python3 godot_walk/scripts/module_poetics.py refresh-kit \
+  --index godot_walk/room_catalog/library_index/<catalog_id>-<version>.json \
+  --module-id <module_id> \
+  --reason "<reason>"
+```
+
+The rules:
+
+1. The stage derives the module from the index in use. It writes
+   `<module_id>-v<version>.<catalog_version>.json` and keeps the old draft bytes.
+2. It appends one `module_metadata_derived` record to
+   `godot_walk/room_catalog/module_poetics/decisions.jsonl`. The record cites both
+   files, both hashes and both indices.
+3. It refuses a content change that the catalog change does not explain. A new
+   tested socket is explained, so `content_changed` lists both port lists.
+4. A second run is idempotent: the newest draft already cites the index in use.
+5. `accept-kit` reads the versioned draft for the catalog version when it exists.
+   It never downgrades to the fixed `-v1.json` draft. It writes
+   `<module_id>-v<version>.<catalog_version>.accepted.json`, appends a
+   `module_metadata_accepted` record and, after a prior accepted record, records
+   `supersedes_accepted` and `content_changed`.
+6. The postcheck reports the old draft and the old accepted record as
+   `superseded` when the newest target is `current`. The newest-only reader of
+   #304 is unchanged: it reads the versioned accepted name for the catalog
+   version and never an older record.
+7. No catalog, snapshot, index, map, fill, drawing, shape room or accepted record
+   is written by the refresh stage. The operator accepts with `accept-kit`.
+
+The carry-over values are copied unchanged from each module's current accepted
+kit record. `godot_walk/evidence/2026-11-25-issue-309/accept_kit_carry_over.sh`
+holds the six commands. The worker did not run them.
 
 ## Appendix A: Measured facts
 

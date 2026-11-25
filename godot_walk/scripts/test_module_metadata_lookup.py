@@ -11,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from deterministic_json import ROOT
 from gmap_library import load_library
 from module_metadata_lookup import resolve_accepted_metadata
-from module_poetics import SOURCE_ROOM_PREFIX
+from module_poetics_paths import SOURCE_ROOM_PREFIX
 
 INDEX_011 = (
     ROOT / "godot_walk/room_catalog/library_index/godot_psx_room_kit-0.11.0.json"

@@ -1,14 +1,15 @@
 """Derive and validate mechanical module_poetics drafts from a library index.
 
 Only mechanical fields are filled. Poetics fields stay null or empty until an
-operator accepts them. Nothing here edits a module, the catalog or any event log.
+operator accepts them. Nothing here edits a module, the catalog or an earlier
+record. `refresh-kit` appends one record to the append-only kit metadata ledger
+and `accept-kit` appends one acceptance record (#309).
 """
 
 from __future__ import annotations
 
 import argparse
 import json
-import re
 import sys
 from pathlib import Path
 from typing import Any
@@ -33,7 +34,9 @@ from library_index import (  # noqa: E402
     resolve_pointer,
 )
 from module_metadata_accept import AcceptError, accept_kit, add_accept_flags, flags_from_args  # noqa: E402
+from module_poetics_paths import draft_path
 from poetics_geometry import analyze_shape, num, port_slots  # noqa: E402
+
 from poetics_signs import build_features, build_voids, translation_chain  # noqa: E402
 
 DERIVER_VERSION = "module-poetics-0.1.0"
@@ -41,51 +44,7 @@ SCHEMA_PATH = Path("godot_walk/room_catalog/module_poetics.schema.json")
 DEFAULT_INDEX = Path(
     "godot_walk/room_catalog/library_index/godot_psx_room_kit-0.5.0.json"
 )
-KIT_DRAFT_DIR = Path("godot_walk/room_catalog/module_poetics")
-SOURCE_ROOM_PREFIX = "godot_walk/source_library/sources/"
-SOURCE_DRAFT_NAME = "module_poetics_v1.json"
-SOURCE_ACCEPTED_NAME = "module_poetics_v2.json"
-CATALOG_VERSION_PATTERN = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
 LIGHT_NOTE = "not derived"
-
-
-def _checked_version(catalog_version: str) -> str:
-    if not isinstance(catalog_version, str) or CATALOG_VERSION_PATTERN.fullmatch(catalog_version) is None:
-        raise ValueError(f"Catalog version is not safe in a file name: {catalog_version!r}")
-    return catalog_version
-
-
-def draft_path(entry: dict[str, Any], root: Path = ROOT) -> Path:
-    room_dir = entry.get("room_dir")
-    if room_dir and room_dir.startswith(SOURCE_ROOM_PREFIX):
-        return root / room_dir / SOURCE_DRAFT_NAME
-    return root / KIT_DRAFT_DIR / f"{entry['module_id']}-v{entry['version']}.json"
-
-
-def versioned_draft_path(entry: dict[str, Any], catalog_version: str, root: Path = ROOT) -> Path:
-    """`module_poetics_v1.<catalog_version>.json` (plan section 5.2)."""
-    version = _checked_version(catalog_version)
-    room_dir = entry.get("room_dir")
-    if room_dir and room_dir.startswith(SOURCE_ROOM_PREFIX):
-        return root / room_dir / f"module_poetics_v1.{version}.json"
-    return root / KIT_DRAFT_DIR / f"{entry['module_id']}-v{entry['version']}.{version}.json"
-
-
-def accepted_path(entry: dict[str, Any], root: Path = ROOT) -> Path:
-    """The first accepted record; the name `module_poetics_v2.json` stays reserved."""
-    room_dir = entry.get("room_dir")
-    if room_dir and room_dir.startswith(SOURCE_ROOM_PREFIX):
-        return root / room_dir / SOURCE_ACCEPTED_NAME
-    return root / KIT_DRAFT_DIR / f"{entry['module_id']}-v{entry['version']}.accepted.json"
-
-
-def versioned_accepted_path(entry: dict[str, Any], catalog_version: str, root: Path = ROOT) -> Path:
-    """`module_poetics_v2.<catalog_version>.json` (plan section 5.2)."""
-    version = _checked_version(catalog_version)
-    room_dir = entry.get("room_dir")
-    if room_dir and room_dir.startswith(SOURCE_ROOM_PREFIX):
-        return root / room_dir / f"module_poetics_v2.{version}.json"
-    return root / KIT_DRAFT_DIR / f"{entry['module_id']}-v{entry['version']}.{version}.accepted.json"
 
 
 def tested_socket_map(
@@ -270,6 +229,13 @@ def main(argv: list[str] | None = None) -> int:
     kit.add_argument("--index", type=Path, default=ROOT / DEFAULT_INDEX)
     kit.add_argument("--module-id", required=True)
     add_accept_flags(kit)
+    refresh = commands.add_parser(
+        "refresh-kit",
+        help="Worker step: supersede a stale kit draft with a versioned refreshed draft",
+    )
+    refresh.add_argument("--index", type=Path, default=ROOT / DEFAULT_INDEX)
+    refresh.add_argument("--module-id", required=True)
+    refresh.add_argument("--reason", required=True)
     arguments = parser.parse_args(argv)
     index_path = resolve_cli_path(arguments.index)
     try:
@@ -279,6 +245,13 @@ def main(argv: list[str] | None = None) -> int:
         if arguments.command == "accept-kit":
             result = accept_kit(index_path, arguments.module_id, flags_from_args(arguments), draft_path)
             print(json.dumps(result, sort_keys=True))
+            return 0
+        if arguments.command == "refresh-kit":
+            # Imported here: the refresh stage derives drafts through this module.
+            from kit_metadata_refresh import refresh_kit
+
+            sequence = refresh_kit(index_path, arguments.module_id, arguments.reason)
+            print(json.dumps({"appended_sequence": sequence}, sort_keys=True))
             return 0
         result = validate_drafts(index_path)
     except (LibraryIndexError, AcceptError, ValueError, OSError, KeyError) as error:
