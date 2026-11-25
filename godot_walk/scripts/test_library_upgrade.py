@@ -433,6 +433,70 @@ def test_postcheck_reports_an_old_map_as_for_older_index(upgrade: Upgrade) -> No
     assert upgrade.relative(old_map) in {entry["path"] for entry in report["groups"]["for_older_index"]}
 
 
+def proposed_proposal(upgrade: Upgrade) -> str:
+    """Make a map, propose the room against it, and return the proposal path."""
+    map_path = upgrade.make_map(STANDARD, map_id="gmap-5-test")
+    assert upgrade.propose(map_path)
+    return upgrade.events()[-1]["payload"]["proposals"][0]["path"]
+
+
+def proposal_ready(upgrade: Upgrade) -> None:
+    """Accepted source metadata so `propose_integrations` can fit the room."""
+    upgrade.admit()
+    upgrade.derive()
+    upgrade.accept()
+
+
+def test_postcheck_reports_an_old_integration_proposal_as_for_older_index(
+    upgrade: Upgrade,
+) -> None:
+    proposal_ready(upgrade)
+    proposal = proposed_proposal(upgrade)
+    upgrade.bump()
+    upgrade.refresh()
+    upgrade.accept()
+    report, code = lu.postcheck(root=upgrade.root)
+    assert code == 0, report["failures"]
+    assert proposal in {entry["path"] for entry in report["groups"]["for_older_index"]}
+
+
+def test_postcheck_fails_a_proposal_bound_to_an_unknown_index(upgrade: Upgrade) -> None:
+    proposal_ready(upgrade)
+    proposal = proposed_proposal(upgrade)
+    document = json.loads((upgrade.root / proposal).read_text(encoding="utf-8"))
+    document["library_index_sha256"] = "0" * 64
+    (upgrade.root / proposal).write_text(json.dumps(document), encoding="utf-8")
+    report, code = lu.postcheck(root=upgrade.root)
+    assert code == 1
+    assert proposal in {failure.get("path") for failure in report["failures"]}
+
+
+def test_postcheck_fails_a_proposal_when_the_old_index_changed(upgrade: Upgrade) -> None:
+    proposal_ready(upgrade)
+    proposal = proposed_proposal(upgrade)
+    old_index = upgrade.index_path
+    upgrade.bump()
+    upgrade.refresh()
+    upgrade.accept()
+    old_index.write_text(old_index.read_text(encoding="utf-8") + "\n", encoding="utf-8")
+    report, code = lu.postcheck(root=upgrade.root)
+    assert code == 1
+    failure = next(f for f in report["failures"] if f.get("path") == proposal)
+    assert "missing or changed" in failure["reason"]
+
+
+def test_postcheck_still_fails_a_current_index_proposal_with_a_bad_map(
+    upgrade: Upgrade,
+) -> None:
+    proposal_ready(upgrade)
+    proposal = proposed_proposal(upgrade)
+    (upgrade.maps_dir / "gmap-5-test.json").unlink()
+    report, code = lu.postcheck(root=upgrade.root)
+    assert code == 1
+    failure = next(f for f in report["failures"] if f.get("path") == proposal)
+    assert "missing" in failure["reason"]
+
+
 def test_postcheck_reports_a_superseded_draft_as_superseded(upgrade: Upgrade) -> None:
     """A refreshed draft stays on disk; a newer derived event supersedes it.
 

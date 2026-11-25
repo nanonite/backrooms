@@ -11,7 +11,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from deterministic_json import ROOT, repo_relative, sha256_file  # noqa: E402
 from library_index import load_json, load_verified_index  # noqa: E402
-from module_metadata_lookup import resolve_accepted_metadata  # noqa: E402
+from module_metadata_lookup import (  # noqa: E402
+    AcceptedMetadata,
+    resolve_accepted_metadata,
+)
 from module_poetics_paths import accepted_path, draft_path  # noqa: E402
 
 Point = tuple[float, float]
@@ -25,6 +28,7 @@ __all__ = [
     "figure_classes",
     "load_library",
     "load_module",
+    "load_pinned_library",
     "metadata_records",
 ]
 
@@ -87,6 +91,18 @@ def load_module(
     resolved = resolve_accepted_metadata(
         entry, index["catalog_version"], index_sha256, root
     )
+    return _module_from_resolved(entry, resolved, root)
+
+
+def _module_from_resolved(
+    entry: dict, resolved: AcceptedMetadata, root: Path
+) -> LibraryModule:
+    """Build one module from the record that was resolved for it.
+
+    `resolved.record` is the body the caller decided to trust: the newest
+    accepted record for generation, or the record a committed map pinned for
+    validation (issue #307).
+    """
     draft = resolved.record if resolved.found else load_json(draft_path(entry, root))
     legacy = load_json(draft_path(entry, root))
     tested = {item["socket_id"] for item in draft["ports"]["tested_sockets"]}
@@ -127,6 +143,66 @@ def load_module(
         bool(legacy["eligibility"]["layout_eligible_derived"]),
         draft["shape"].get("ceiling_height_m"),
         resolved.reason,
+    )
+
+
+def _pinned_record(
+    entry: dict, pinned: dict[str, dict[str, str]], catalog_version: str, root: Path
+) -> AcceptedMetadata:
+    """The record a committed map pinned for one module, or why there is none."""
+    record = pinned.get(entry["module_id"])
+    if record is None:
+        return AcceptedMetadata(
+            None,
+            None,
+            catalog_version,
+            f"no metadata record is pinned for {entry['module_id']}",
+        )
+    path = root / record["path"]
+    if not path.is_file():
+        return AcceptedMetadata(
+            path,
+            None,
+            catalog_version,
+            f"the pinned record {record['path']} is missing",
+        )
+    return AcceptedMetadata(path, load_json(path), catalog_version, "")
+
+
+def load_pinned_library(document: dict, root: Path = ROOT) -> Library:
+    """The library a committed map pinned, not the newest one the library reads.
+
+    A committed map is immutable history: its `library_index` reference and
+    `library_index.metadata_records` list every accepted record it was built
+    from. Validation reads exactly those bodies so that a later library upgrade
+    cannot make the map stale (issue #307). A module the map did not pin has no
+    record and is not layout-usable. New generation keeps using
+    `load_library()` and its newest-only lookup.
+    """
+    reference = document["library_index"]
+    index_path = root / reference["path"]
+    index = load_verified_index(index_path, root)
+    pinned = {
+        record["module_id"]: record
+        for record in reference.get("metadata_records") or []
+    }
+    modules = tuple(
+        sorted(
+            (
+                _module_from_resolved(
+                    entry,
+                    _pinned_record(entry, pinned, index["catalog_version"], root),
+                    root,
+                )
+                for entry in index["modules"]
+            ),
+            key=lambda module: (module.module_id, module.version),
+        )
+    )
+    return Library(
+        {"path": reference["path"], "sha256": sha256_file(index_path)},
+        {"path": index["snapshot_path"], "sha256": index["snapshot_sha256"]},
+        modules,
     )
 
 

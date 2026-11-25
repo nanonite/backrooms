@@ -52,10 +52,12 @@ from library_upgrade_inventory import (
     CATALOG_PATH,
     COMMITTED_MAP,
     EVIDENCE_LAYOUT,
+    IMMUTABLE_HISTORY_CLASSES,
     INDEX_DIR,
     KIT_ACCEPTED,
     KIT_DRAFT,
     MAP_CLASSES,
+    MAP_DIR,
     MAP_FILL,
     SNAPSHOT_DIR,
     SOURCE_ACCEPTED,
@@ -63,6 +65,7 @@ from library_upgrade_inventory import (
     Artifact,
     class_counts,
     collect_artifacts,
+    read_document,
     seal_problems,
 )
 from source_event_reconciliation import validate_decision_event_coverage
@@ -455,6 +458,66 @@ def _failure(artifact: Artifact, state: str, reason: str) -> dict[str, str]:
     }
 
 
+def _proposal_map_problem(artifact: Artifact, root: Path) -> str | None:
+    """Why an integration proposal no longer matches the map it names, if it does not."""
+    document = read_document(root / artifact.path)
+    if document is None:
+        return "the proposal is not a readable JSON object"
+    map_id = document.get("map_id")
+    if not isinstance(map_id, str):
+        return "the proposal names no map"
+    map_path = root / MAP_DIR / f"{map_id}.json"
+    if not map_path.is_file():
+        return "the proposal cites a map that is missing"
+    committed = read_document(map_path)
+    if committed is None:
+        return "the proposal cites a map that is unreadable"
+    if (committed.get("library_index") or {}).get("sha256") != artifact.index_sha256:
+        return "the proposal cites a map bound to a different library index"
+    if (committed.get("catalog_snapshot") or {}).get("sha256") != artifact.snapshot_sha256:
+        return "the proposal cites a map bound to a different catalog snapshot"
+    return None
+
+
+def _proposal_state(
+    artifact: Artifact, current: dict[str, Any], root: Path
+) -> tuple[str | None, str]:
+    """State of an immutable integration proposal, plus the reason it is not history.
+
+    A proposal is a decided record, not a view of the live library: while the
+    index it cites is present and unchanged, and the map it names is still bound
+    to that index, it is `for_older_index`. An unknown or altered index, or a
+    map that is missing or rebound, still fails (issue #307, Option A).
+    """
+    problem = _proposal_map_problem(artifact, root)
+    if problem is not None:
+        return None, problem
+    if artifact.index_sha256 == current["index_sha256"]:
+        return "current", ""
+    cited = root / artifact.index_path if artifact.index_path else None
+    if cited is not None and cited.is_file() and sha256_file(cited) == artifact.index_sha256:
+        return "for_older_index", ""
+    return None, "the proposal cites a library index that is missing or changed"
+
+
+def _pin_or_fail(
+    artifact: Artifact,
+    pins: dict[str, dict[str, Any]],
+    accepted_modules: set[str],
+    reason: str,
+    failures: list[dict[str, str]],
+) -> str | None:
+    """`pinned`, or record one failure and return None."""
+    pinned = _pinned_state(artifact, pins, accepted_modules)
+    if pinned == "pinned":
+        return "pinned"
+    if pinned is not None:
+        failures.append(_failure(artifact, "stale", pinned.replace("_", " ")))
+    else:
+        failures.append(_failure(artifact, "stale", reason))
+    return None
+
+
 def postcheck(
     root: Path = ROOT, pins_path: Path | None = None, report_path: Path | None = None
 ) -> tuple[dict[str, Any], int]:
@@ -503,20 +566,26 @@ def postcheck(
             state = _map_state(artifact, current, root, failures)
             if state == "stale":
                 continue
+        elif artifact.artifact_class in IMMUTABLE_HISTORY_CLASSES:
+            state, reason = _proposal_state(artifact, current, root)
+            if state is None:
+                state = _pin_or_fail(
+                    artifact, by_path, accepted_modules, reason, failures
+                )
+                if state is None:
+                    continue
         elif artifact.index_sha256 == current["index_sha256"]:
             state = "current"
         else:
-            pinned = _pinned_state(artifact, by_path, accepted_modules)
-            if pinned == "pinned":
-                groups["pinned"].append(entry)
+            state = _pin_or_fail(
+                artifact,
+                by_path,
+                accepted_modules,
+                "stale for the current library index and not pinned",
+                failures,
+            )
+            if state is None:
                 continue
-            if pinned is not None:
-                failures.append(_failure(artifact, "stale", pinned.replace("_", " ")))
-                continue
-            failures.append(_failure(
-                artifact, "stale", "stale for the current library index and not pinned"
-            ))
-            continue
         groups[state].append(entry)
     current_paths = {entry["path"] for entry in groups["current"]}
     remaining: list[dict[str, str]] = []

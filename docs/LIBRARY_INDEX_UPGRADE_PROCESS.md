@@ -389,6 +389,32 @@ A worker may not do any of these steps, even when a test passes.
 8. A map that is not current is not "stale" in the sense of section 2. It is
    "for an older index". The postcheck reports it in its own group.
 
+### 7.1 Validating a committed map (#307)
+
+A committed map is immutable history, so validation reads the library view the
+map was built from, not the live one:
+
+1. `gmap_validate._load_library_for_validation()` calls
+   `gmap_library.load_pinned_library(document)`. That function verifies the
+   index named by `library_index.path` and builds every module from the record
+   the map lists in `library_index.metadata_records` (`{module_id, path,
+   sha256}`), not from the newest accepted record the live library reads.
+2. A cell whose `metadata_record` differs from the pinned record still fails
+   with `stale_metadata_record`. So does a pinned record whose hash no longer
+   matches (`check_records`), a module cell the map did not pin, and an altered
+   library index (`stale_index_hash`).
+3. The newest-only rule of #304 is unchanged for generation:
+   `gmap_library.load_library()` and
+   `module_metadata_lookup.resolve_accepted_metadata()` still read only the
+   newest accepted record for the catalog version of the index in use, with no
+   fallback to an older catalog version and no fallback to a v1 draft.
+   `generative_map.generate()`, `gmap_build` and every other generator path use
+   `load_library()`.
+4. A newly generated map pins the records generation resolved, so a map that is
+   valid when written stays valid when the library is upgraded. A library
+   upgrade never rewrites a map and never invalidates one for being bound to its
+   own index.
+
 ## 8. Preflight check, before a bump
 
 Command (proposed for slice 2):
@@ -469,7 +495,7 @@ these states:
 | `current` | The recorded index hash equals `sha256_file(current_index)`. |
 | `pinned` | The file appears in the pin register with the same path, the same SHA-256 and a reason. |
 | `frozen` | The file is one of rows 8, 9, 12, 13, 14, 15, 16 or 17. |
-| `for_older_index` | A map. Section 7 says an old map stays valid for its own index. The postcheck lists it, and does not fail on it. |
+| `for_older_index` | A map, section 7, or an integration proposal, section 9.4. Section 7 says an old map stays valid for its own index, and section 9.4 says a proposal stays valid while the index it cites is present and unchanged. The postcheck lists them, and does not fail on them. |
 | `superseded` | A draft or an accepted record that a newer record of the same type names in `supersedes` or `supersedes_accepted`, when the newest target is `current`. The old bytes stay on disk and no stage reads them (#292 gap 2, extended to kit modules by #309). |
 
 The postcheck must also prove the seals:
@@ -486,7 +512,7 @@ The postcheck must also prove the seals:
 
 | Code | Meaning |
 |---|---|
-| 0 | Every artifact is current, pinned, frozen, superseded or a map for an older index. Every seal holds. |
+| 0 | Every artifact is current, pinned, frozen, superseded or for an older index. Every seal holds. |
 | 1 | At least one artifact is stale and not pinned, or one seal is broken. The report names each one. |
 | 2 | The current index is missing or invalid. |
 
@@ -521,6 +547,25 @@ Rules for the register:
 4. The register is itself hash-pinned in the postcheck report, so a later change
    is visible.
 5. A pin does not change any artifact. It only records a decision.
+
+### 9.4 Immutable history: integration proposals (#307)
+
+An `integration_proposals/<map>/*.json` file is a decided record, not a view of
+the live library, so the postcheck reports it as `for_older_index` rather than
+a failure when all of these hold:
+
+1. its `library_index_sha256` is not the current index hash;
+2. that index file is present under `godot_walk/room_catalog/library_index/`
+   and still hashes to `library_index_sha256`;
+3. the map named by its `map_id` exists and is bound to the same
+   `library_index.sha256` and `catalog_snapshot.sha256`.
+
+`INTEGRATION_PROPOSAL` is listed in
+`library_upgrade_inventory.IMMUTABLE_HISTORY_CLASSES` for this reason. An
+unknown, missing or altered cited index still fails. A proposal whose map is
+missing or bound to another index or snapshot still fails. A proposal that
+cites the current index and names an intact map is `current`. Nothing is
+edited and no pin is written.
 
 ## 10. Rollback rule
 
