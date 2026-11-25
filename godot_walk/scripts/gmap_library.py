@@ -11,12 +11,22 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from deterministic_json import ROOT, repo_relative, sha256_file  # noqa: E402
 from library_index import load_json, load_verified_index  # noqa: E402
-from module_poetics import SOURCE_ROOM_PREFIX, draft_path  # noqa: E402
-
-ACCEPTED_SOURCE_NAME = "module_poetics_v2.json"
-ACCEPTED_STATUS = "operator_accepted"
+from module_metadata_lookup import resolve_accepted_metadata  # noqa: E402
+from module_poetics import accepted_path, draft_path  # noqa: E402
 
 Point = tuple[float, float]
+
+__all__ = [
+    "Library",
+    "LibraryModule",
+    "Socket",
+    "accepted_path",
+    "cell_footprint_classes",
+    "figure_classes",
+    "load_library",
+    "load_module",
+    "metadata_records",
+]
 
 
 @dataclass(frozen=True)
@@ -45,6 +55,8 @@ class LibraryModule:
     metadata_record: dict[str, str] | None = None  # {path, sha256} of the record that was read
     draft_layout_usable: bool | None = None  # the v1 draft's flag (gmap-0.1.0/0.2.0 fill files)
     ceiling_height_m: float | None = None
+    # Why this module is not layout-usable; empty when it is (issue 304).
+    usability_reason: str = ""
 
     @property
     def tested_socket_count(self) -> int:
@@ -68,27 +80,15 @@ def bbox(points: tuple[Point, ...]) -> tuple[float, float, float, float]:
     return min(xs), min(zs), max(xs), max(zs)
 
 
-def accepted_path(entry: dict, root: Path) -> Path:
-    """Where the operator-accepted record of this index entry lives (it may not exist)."""
-    room_dir = entry.get("room_dir")
-    if room_dir and room_dir.startswith(SOURCE_ROOM_PREFIX):
-        return root / room_dir / ACCEPTED_SOURCE_NAME
-    return draft_path(entry, root).with_name(f"{entry['module_id']}-v{entry['version']}.accepted.json")
-
-
-def resolve_record(entry: dict, root: Path) -> tuple[Path, dict, bool]:
-    """(path, record, accepted): the accepted record when it exists and says so, else the v1 draft."""
-    path = accepted_path(entry, root)
-    if path.is_file():
-        record = load_json(path)
-        if record.get("metadata_status") == ACCEPTED_STATUS:
-            return path, record, True
-    return draft_path(entry, root), load_json(draft_path(entry, root)), False
-
-
-def load_module(entry: dict, root: Path) -> LibraryModule:
-    path, draft, accepted = resolve_record(entry, root)
-    legacy = load_json(draft_path(entry, root)) if accepted else draft
+def load_module(
+    entry: dict, index: dict, index_sha256: str, root: Path
+) -> LibraryModule:
+    """One entry resolved against the catalog version and hash of the index in use."""
+    resolved = resolve_accepted_metadata(
+        entry, index["catalog_version"], index_sha256, root
+    )
+    draft = resolved.record if resolved.found else load_json(draft_path(entry, root))
+    legacy = load_json(draft_path(entry, root))
     tested = {item["socket_id"] for item in draft["ports"]["tested_sockets"]}
     sockets = tuple(
         Socket(
@@ -103,29 +103,39 @@ def load_module(entry: dict, root: Path) -> LibraryModule:
     footprint = tuple((float(x), float(z)) for x, z in draft["shape"]["footprint_xz"])
     poetics = draft.get("poetics") or {}
     eligible = bool(draft["eligibility"]["layout_eligible_derived"])
+    metadata_record = (
+        {
+            "path": repo_relative(resolved.path, root),
+            "sha256": sha256_file(resolved.path),
+        }
+        if resolved.found
+        else None
+    )
     return LibraryModule(
         entry["module_id"],
         entry["version"],
         entry["source_id"],
         footprint,
         sockets,
-        accepted and eligible,
-        poetics.get("form_role") if accepted else None,
-        poetics.get("rarity_tier") if accepted else None,
-        poetics.get("apollonian") if accepted else None,
-        poetics.get("dionysian") if accepted else None,
-        tuple(poetics.get("style_tags") or ()) if accepted else (),
-        {"path": repo_relative(path, root), "sha256": sha256_file(path)},
+        resolved.found and eligible,
+        poetics.get("form_role") if resolved.found else None,
+        poetics.get("rarity_tier") if resolved.found else None,
+        poetics.get("apollonian") if resolved.found else None,
+        poetics.get("dionysian") if resolved.found else None,
+        tuple(poetics.get("style_tags") or ()) if resolved.found else (),
+        metadata_record,
         bool(legacy["eligibility"]["layout_eligible_derived"]),
         draft["shape"].get("ceiling_height_m"),
+        resolved.reason,
     )
 
 
 def load_library(index_path: Path, root: Path = ROOT) -> Library:
     index = load_verified_index(index_path, root)
+    index_sha256 = sha256_file(index_path)
     modules = tuple(
         sorted(
-            (load_module(entry, root) for entry in index["modules"]),
+            (load_module(entry, index, index_sha256, root) for entry in index["modules"]),
             key=lambda module: (module.module_id, module.version),
         )
     )
