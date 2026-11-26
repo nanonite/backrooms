@@ -36,7 +36,7 @@ def test_builds_complete_surface_mappings_for_all_admitted_profiles():
     report = surfaces.coverage_report(descriptors)
     assert report["module_count"] == 12
     assert report["surface_count"] == 48
-    assert report["counts"] == {"resolved": 40, "null": 7, "bespoke": 1, "unresolved": 0}
+    assert report["counts"] == {"resolved": 44, "null": 3, "bespoke": 1, "unresolved": 0}
     assert report["counts"]["unresolved"] == 0
     assert report["operator_review"] == "pending"
 

@@ -17,6 +17,7 @@ import template_validate as tv
 from backfill_module_profiles import profile_path
 from deterministic_json import ROOT, repo_relative, sha256_file
 from jsonschema import Draft202012Validator
+from module_metadata import RECORD_VERSION as MODULE_METADATA_VERSION
 from module_metadata import SCHEMA as MODULE_METADATA_SCHEMA
 from module_metadata import acoustics_record
 from module_metadata import validate_record as validate_module_metadata
@@ -78,8 +79,12 @@ def _module_key(entry: dict[str, Any]) -> str:
 
 def _metadata_path(entry: dict[str, Any], profile: Path, root: Path) -> Path:
     if entry.get("room_dir"):
-        return profile.parent / "module_metadata.json"
-    return root / MODULE_METADATA_DIR / f"{entry['module_id']}-v{entry['version']}.json"
+        return profile.parent / f"module_metadata_v{MODULE_METADATA_VERSION}.json"
+    return (
+        root
+        / MODULE_METADATA_DIR
+        / f"{entry['module_id']}-v{MODULE_METADATA_VERSION}.json"
+    )
 
 
 def _profile_errors(entry: dict[str, Any], profile: Path, root: Path) -> list[str]:

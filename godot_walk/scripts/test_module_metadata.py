@@ -233,7 +233,7 @@ def test_material_approval_comes_from_shared_receipt_lookup() -> None:
     approval = metadata.receipts.operator_approval_for_field(
         path, "/surfaces/floor/material_id", ROOT
     )
-    assert approval is not None and approval["issue_id"] == 217
+    assert approval is not None and approval["issue_id"] == 311
     record = metadata._build(item, ROOT)
     assert not any(
         lock["source_field"].endswith("/palette_id")
@@ -241,7 +241,7 @@ def test_material_approval_comes_from_shared_receipt_lookup() -> None:
     )
     material_lock = record["locks"]["descriptor:/surfaces/floor/material_id"]
     assert material_lock["receipt"] == metadata._reference(
-        ROOT / metadata.receipts.RECEIPT_DIR / "issue-217.json", ROOT
+        ROOT / metadata.receipts.RECEIPT_DIR / "issue-311.json", ROOT
     )
 
 

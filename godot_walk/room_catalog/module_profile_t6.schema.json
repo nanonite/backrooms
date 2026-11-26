@@ -7,7 +7,7 @@
   "required": ["schema_version", "profile_version", "module_id", "base_profile", "template_ref", "ceiling_volume", "exits", "roles", "mood"],
   "properties": {
     "schema_version": {"const": 1},
-    "profile_version": {"const": "module-profile-t6-0.1.0"},
+    "profile_version": {"const": "module-profile-t6-0.2.0"},
     "module_id": {"type": "string", "minLength": 1},
     "base_profile": {"$ref": "#/$defs/reference"},
     "template_ref": {"$ref": "#/$defs/template_ref"},

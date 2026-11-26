@@ -1,4 +1,4 @@
-"""Build a module_profile_v1 sidecar from an accepted module_poetics record.
+"""Build the newest module profile sidecar from an accepted module_poetics record.
 
 The profile is a derived projection. It never edits the accepted poetics, the
 module scene, the catalog or a catalog snapshot. Source videos and picture sets
@@ -20,7 +20,7 @@ from video_source_library import (
     source_kind_for_id,
 )
 
-PROFILE_VERSION = "module-profile-0.1.0"
+PROFILE_VERSION = "module-profile-0.2.0"
 TEMPLATE_VERSION = "generation-template-0.1.0"
 TEMPLATE_PATH = Path("docs/GENERATIVE_MAP_TEMPLATE_PROPOSAL.md")
 SURFACES = ("wall", "floor", "ceiling", "trim")
@@ -46,7 +46,7 @@ def build_profile(
     catalog_snapshot_sha256: str,
     root: Path = ROOT,
 ) -> dict[str, Any]:
-    """Return a schema-v1 module profile for one operator-accepted poetics record."""
+    """Return a schema-v1 chain-2 module profile for one accepted poetics record."""
     if poetics.get("metadata_status") != "operator_accepted":
         raise SourceLibraryError("A module profile needs an accepted poetics record")
     if poetics.get("catalog_snapshot_sha256") != catalog_snapshot_sha256:

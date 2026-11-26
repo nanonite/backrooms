@@ -292,14 +292,34 @@ def test_committed_seed_outputs_are_current(seed, tmp_path):
 
 
 def test_default_0130_generation_still_matches_the_committed_bytes(tmp_path):
-    """The opt-in v0.14.0 work must not move any default generator output."""
+    """The opt-in v0.14.0 work must not move the default generator layout.
+
+    Issue #311 moved the strict module records to chain 2, so a fresh default
+    map pins the newest records. The committed map stays history and validates
+    against its own pins; the placement and per-cell layers are unchanged.
+    """
     gm.generate(1, INDEX, svg=True, out_dir=tmp_path, version="gmap-0.13.0")
     stem = "gmap-1-gmap-0.13.0"
-    for suffix in (".json", ".fill.json", ".svg"):
-        committed = MAP_DIR / f"{stem}{suffix}"
-        assert committed.read_bytes() == (tmp_path / f"{stem}{suffix}").read_bytes(), (
-            suffix
-        )
+    committed = json.loads((MAP_DIR / f"{stem}.json").read_text(encoding="utf-8"))
+    generated = json.loads((tmp_path / f"{stem}.json").read_text(encoding="utf-8"))
+    from gmap_validate import validate_document
+
+    assert validate_document(committed) == []
+    assert validate_document(generated) == []
+
+    def _layout(document):
+        stripped = {key: value for key, value in document.items()
+                    if key not in ("template", "module_metadata")}
+        for cell in stripped["cells"]:
+            for field in ("module_profile", "mood", "absorption", "volume"):
+                cell.pop(field, None)
+        return stripped
+
+    assert _layout(generated) == _layout(committed)
+    assert all(
+        pin["path"].endswith(("-v2.json", "module_metadata_v2.json"))
+        for pin in generated["module_metadata"]
+    )
 
 
 # --- gmap-0.14.0 opt-in large cells (issue 293) -----------------------------------

@@ -1,13 +1,17 @@
-"""Backfill module_profile_v1 sidecars for the admitted library modules (#215, #308).
+"""Backfill the newest module profile sidecars for the admitted library modules.
 
 The profile is a derived projection of an operator-accepted module_poetics record.
 This script never edits a poetics record, a module scene, the catalog or a
 catalog snapshot. Kit modules get a flat sidecar in ``room_catalog/module_profiles``;
-source-room modules get ``module_profile_v1.json`` beside their ``module_poetics_v2.json``.
+source-room modules get ``module_profile_v2.json`` beside their newest accepted
+poetics record.
 
-The contract is twelve modules: the eleven modules of the frozen 0.5.0 index
-plus chevron v2 from the 0.11.0 index (#308). ``legacy_profiles()`` still exposes
-the original eleven for readers that are bound to the 0.5.0 measurements.
+Issue #311 rebuilt the strict chain for all twelve admitted modules against the
+``0.12.0`` index and its accepted poetics. Every profile now lives under the
+chain-2 name (``module_profile_v2.json`` or ``<module_id>-v2.json``); the old
+chain-1 profiles stay byte-identical as history. ``frozen_legacy_profiles()``
+still exposes the original eleven chain-1 profiles because the pinned
+``module_acoustics_v0.2.0.json`` measurement is reproduced from them.
 
 Only mechanical fields are derived here. Semantic fields (roles, mood, lighting,
 scale, absorption) are written as explicit unreviewed placeholders and are the
@@ -37,26 +41,44 @@ from deterministic_json import (
     plan_write,
     repo_relative,
     sha256_bytes,
+    sha256_file,
     write_new,
 )
 from gmap_library import accepted_path
 from library_index import load_json, load_verified_index
-from module_poetics_paths import versioned_accepted_path
+from module_metadata_lookup import resolve_accepted_metadata
+from module_poetics_paths import SOURCE_ROOM_PREFIX
 from module_profile import SURFACES, build_profile
 
-INDEX = Path("godot_walk/room_catalog/library_index/godot_psx_room_kit-0.5.0.json")
-EXTENSION_INDEX = Path(
-    "godot_walk/room_catalog/library_index/godot_psx_room_kit-0.11.0.json"
+INDEX = Path("godot_walk/room_catalog/library_index/godot_psx_room_kit-0.12.0.json")
+CATALOG_VERSION = "0.12.0"
+FROZEN_INDEX = Path(
+    "godot_walk/room_catalog/library_index/godot_psx_room_kit-0.5.0.json"
 )
-EXTENSION_MODULE_ID = (
+CHEVRON_V2_MODULE_ID = (
     "video_102caf53423018b7_chevron_corridor_v2_north_south_socket_v1"
 )
+LEGACY_MODULE_IDS = (
+    "godot_early_pocket_pass_through_v1",
+    "godot_early_pocket_single_west_v1",
+    "godot_early_pocket_three_way_v1",
+    "godot_later_bay_column_bounded_v1",
+    "godot_source_textured_large_room_hall_end_v1",
+    "godot_source_textured_large_room_v1",
+    "godot_gopro_industrial_hall_frame1097_v1",
+    "godot_gopro_industrial_hall_south_socket_v1",
+    "video_b9161c467ed2d30a_bill_viola_single_room_v1",
+    "video_ccf9722164a0bdc8_debris_window_rock_room_v1",
+    "video_ccf9722164a0bdc8_debris_window_rock_north_socket_v1",
+)
+ADMITTED_MODULE_IDS = (*LEGACY_MODULE_IDS, CHEVRON_V2_MODULE_ID)
 PROFILE_DIR = Path("godot_walk/room_catalog/module_profiles")
-SOURCE_ROOM_PREFIX = "godot_walk/source_library/sources/"
-SOURCE_PROFILE_NAME = "module_profile_v1.json"
-# #308 widened the template contract from eleven to twelve modules. The eleven
-# legacy profiles stay bound to the frozen 0.5.0 index; only the twelfth
-# (chevron v2) is admitted through the 0.11.0 index.
+LEGACY_PROFILE_DIR = PROFILE_DIR
+CHAIN_VERSION = 2
+SOURCE_PROFILE_NAME = "module_profile_v2.json"
+FROZEN_SOURCE_PROFILE_NAME = "module_profile_v1.json"
+# The eleven legacy modules keep chain-1 frozen profiles for the pinned 0.2.0
+# acoustic projection; the newest chain is chain 2 for all twelve modules.
 LEGACY_MODULE_COUNT = 11
 ADMITTED_MODULE_COUNT = 12
 SHAPE_MECHANICAL_FIELDS = (
@@ -97,40 +119,82 @@ class ExpectedProfile:
 
 
 def profile_path(entry: dict[str, Any], root: Path = ROOT) -> Path:
-    """Where a module profile lives; mirrors the two locations in section 4.2."""
+    """Newest chain profile; mirrors the two locations in section 4.2."""
     room_dir = entry.get("room_dir")
     if room_dir and room_dir.startswith(SOURCE_ROOM_PREFIX):
         return root / room_dir / SOURCE_PROFILE_NAME
-    return root / PROFILE_DIR / f"{entry['module_id']}-v{entry['version']}.json"
+    return root / PROFILE_DIR / f"{entry['module_id']}-v{CHAIN_VERSION}.json"
 
 
-def _accepted_poetics(
-    entry: dict[str, Any], root: Path
+def frozen_profile_path(entry: dict[str, Any], root: Path = ROOT) -> Path:
+    """Chain-1 profile, kept byte-identical for the pinned 0.2.0 measurement."""
+    room_dir = entry.get("room_dir")
+    if room_dir and room_dir.startswith(SOURCE_ROOM_PREFIX):
+        return root / room_dir / FROZEN_SOURCE_PROFILE_NAME
+    return root / LEGACY_PROFILE_DIR / f"{entry['module_id']}-v1.json"
+
+
+def _checked_poetics(
+    entry: dict[str, Any], index: dict[str, Any], index_sha256: str, root: Path
 ) -> tuple[dict[str, Any], str]:
-    source = accepted_path(entry, root)
-    if not source.is_file():
+    resolved = resolve_accepted_metadata(
+        entry, index["catalog_version"], index_sha256, root
+    )
+    if not resolved.found:
         raise BackfillError(
-            f"{entry['module_id']} has no operator-accepted poetics record"
+            f"{entry['module_id']} has no operator-accepted poetics record: "
+            f"{resolved.reason}"
         )
-    record = load_json(source)
-    if record.get("metadata_status") != "operator_accepted":
-        raise BackfillError(f"{entry['module_id']} poetics is not operator-accepted")
+    record = resolved.record
     if (
         record.get("module_id") != entry["module_id"]
         or record.get("version") != entry["version"]
     ):
         raise BackfillError(f"{entry['module_id']} poetics identity does not match the index")
-    return record, repo_relative(source, root)
+    if record.get("catalog_snapshot_sha256") != index["snapshot_sha256"]:
+        raise BackfillError(f"{entry['module_id']} poetics cites another snapshot")
+    return record, repo_relative(resolved.path, root)
+
+
+def _profiles_from_index(
+    index_path: Path, module_ids: tuple[str, ...], path_for, root: Path
+) -> list[ExpectedProfile]:
+    index = load_verified_index(root / index_path, root)
+    index_sha256 = sha256_file(root / index_path)
+    by_id = {entry["module_id"]: entry for entry in index["modules"]}
+    missing = [module_id for module_id in module_ids if module_id not in by_id]
+    if missing:
+        raise BackfillError(
+            f"{index_path.as_posix()} does not admit {', '.join(missing)}"
+        )
+    expected = []
+    for module_id in module_ids:
+        entry = by_id[module_id]
+        poetics, poetics_path = _checked_poetics(entry, index, index_sha256, root)
+        record = build_profile(
+            poetics, poetics_path, entry, index["snapshot_sha256"], root
+        )
+        expected.append(
+            ExpectedProfile(
+                entry["module_id"], entry["version"], path_for(entry, root), record
+            )
+        )
+    return expected
 
 
 def expected_profiles(root: Path = ROOT) -> list[ExpectedProfile]:
-    """Derive every admitted module profile from the frozen indexes and poetics."""
-    return legacy_profiles(root) + [extension_profile(root)]
+    """Derive the newest profile for every admitted module from catalog 0.12.0."""
+    expected = _profiles_from_index(INDEX, ADMITTED_MODULE_IDS, profile_path, root)
+    if len(expected) != ADMITTED_MODULE_COUNT:
+        raise BackfillError(
+            f"expected {ADMITTED_MODULE_COUNT} profiles, found {len(expected)}"
+        )
+    return expected
 
 
-def legacy_profiles(root: Path = ROOT) -> list[ExpectedProfile]:
-    """The eleven modules of the frozen 0.5.0 index that #215 backfilled."""
-    index = load_verified_index(root / INDEX, root)
+def frozen_legacy_profiles(root: Path = ROOT) -> list[ExpectedProfile]:
+    """The original eleven chain-1 profiles, reproduced from the frozen 0.5.0 index."""
+    index = load_verified_index(root / FROZEN_INDEX, root)
     entries = index["modules"]
     if len(entries) != LEGACY_MODULE_COUNT:
         raise BackfillError(
@@ -138,63 +202,36 @@ def legacy_profiles(root: Path = ROOT) -> list[ExpectedProfile]:
         )
     expected = []
     for entry in entries:
-        poetics, poetics_path = _accepted_poetics(entry, root)
-        record = build_profile(poetics, poetics_path, entry, index["snapshot_sha256"], root)
+        source = accepted_path(entry, root)
+        if not source.is_file():
+            raise BackfillError(
+                f"{entry['module_id']} has no operator-accepted poetics record"
+            )
+        poetics = load_json(source)
+        if poetics.get("metadata_status") != "operator_accepted":
+            raise BackfillError(f"{entry['module_id']} poetics is not operator-accepted")
+        poetics_path = repo_relative(source, root)
+        record = build_profile(
+            poetics, poetics_path, entry, index["snapshot_sha256"], root
+        )
         expected.append(
             ExpectedProfile(
                 entry["module_id"],
                 entry["version"],
-                profile_path(entry, root),
+                frozen_profile_path(entry, root),
                 record,
             )
         )
     return expected
 
 
-def _extension_entry(root: Path) -> tuple[dict[str, Any], str]:
-    """The 0.11.0 index entry that widens the contract to twelve modules (#308)."""
-    index = load_verified_index(root / EXTENSION_INDEX, root)
-    entries = [
-        entry for entry in index["modules"] if entry["module_id"] == EXTENSION_MODULE_ID
-    ]
-    if len(entries) != 1:
-        raise BackfillError(
-            f"expected one {EXTENSION_MODULE_ID} entry in {EXTENSION_INDEX}, "
-            f"found {len(entries)}"
-        )
-    return entries[0], index["catalog_version"]
-
-
-def extension_profile(root: Path = ROOT) -> ExpectedProfile:
-    """Build the twelfth profile from the accepted 0.11.0 chevron v2 poetics."""
-    entry, catalog_version = _extension_entry(root)
-    source = versioned_accepted_path(entry, catalog_version, root)
-    if not source.is_file():
-        raise BackfillError(
-            f"{entry['module_id']} has no accepted poetics record at {source}"
-        )
-    poetics = load_json(source)
-    if poetics.get("metadata_status") != "operator_accepted":
-        raise BackfillError(f"{entry['module_id']} poetics is not operator-accepted")
-    if (
-        poetics.get("module_id") != entry["module_id"]
-        or poetics.get("version") != entry["version"]
-    ):
-        raise BackfillError(f"{entry['module_id']} poetics identity does not match the index")
-    index = load_verified_index(root / EXTENSION_INDEX, root)
-    if poetics.get("catalog_snapshot_sha256") != index["snapshot_sha256"]:
-        raise BackfillError(f"{entry['module_id']} poetics cites another snapshot")
-    poetics_path = repo_relative(source, root)
-    record = build_profile(
-        poetics, poetics_path, entry, index["snapshot_sha256"], root
-    )
-    return ExpectedProfile(
-        entry["module_id"], entry["version"], profile_path(entry, root), record
-    )
+def legacy_profiles(root: Path = ROOT) -> list[ExpectedProfile]:
+    """Alias kept for the pinned 0.2.0 acoustic generator; frozen chain 1 only."""
+    return frozen_legacy_profiles(root)
 
 
 def build(root: Path = ROOT) -> list[dict[str, str]]:
-    """Write missing profiles; refuse to overwrite different content."""
+    """Write missing chain-2 profiles; refuse to overwrite different content."""
     results = []
     for expected in expected_profiles(root):
         data = canonical_bytes(expected.record)
@@ -252,7 +289,7 @@ def _projection_errors(actual: dict[str, Any], expected: dict[str, Any]) -> list
 
 
 def check(root: Path = ROOT) -> list[str]:
-    """Validate the committed profiles against the frozen inputs and the schema."""
+    """Validate the committed chain-2 profiles against the frozen inputs and the schema."""
     errors: list[str] = []
     try:
         expected = expected_profiles(root)

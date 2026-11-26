@@ -5,7 +5,7 @@
   "type": "object",
   "required": ["metadata_version", "module_id", "origin", "space_kind", "registration_accepted", "scale_calibrated", "poetics_ref", "source_layers", "inputs", "approval_refs", "locks", "profile", "surfaces", "lighting_scale", "t6", "acoustics"],
   "properties": {
-    "metadata_version": {"const": "module-metadata-1.0.0"},
+    "metadata_version": {"const": "module-metadata-1.1.0"},
     "module_id": {"type": "string", "minLength": 1},
     "origin": {"enum": ["authored_kit", "source_room"]},
     "space_kind": {"enum": ["enclosed", "open"]},
@@ -115,7 +115,7 @@
       "required": ["schema_version", "descriptor_version", "module_id", "profile_ref", "surfaces", "review"],
       "properties": {
         "schema_version": {"const": 1},
-        "descriptor_version": {"const": "module-surface-palette-0.1.0"},
+        "descriptor_version": {"const": "module-surface-palette-0.2.0"},
         "module_id": {"type": "string", "minLength": 1},
         "profile_ref": {"$ref": "#/$defs/reference"},
         "surfaces": {"$ref": "#/$defs/surface_set"},

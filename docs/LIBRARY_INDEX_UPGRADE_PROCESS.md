@@ -895,6 +895,65 @@ The rules that keep the change valid:
 The measured values, the probe settings and the before/after checks are in
 `godot_walk/evidence/2026-11-25-issue-308/REPORT.md`.
 
+## 17. Rebuilding the full strict chain (#311)
+
+Issue #311 applied the section 5 rule to the whole strict module chain. #310
+left eleven modules and chevron v2 bound to older indexes and older accepted
+poetics. The operator approved rebuilding all twelve on catalog `0.12.0` under
+new versioned names (approval comment 723 on #311). No chain-1 file was edited;
+the old chain stays as history.
+
+| Artifact | Chain 1 (history) | Chain 2 (current) | Version field |
+|---|---|---|---|
+| Source-room profile | `module_profile_v1.json` | `module_profile_v2.json` | `module-profile-0.2.0` |
+| Kit profile | `<module_id>-v1.json` | `<module_id>-v2.json` | `module-profile-0.2.0` |
+| Source-room T6 overlay | `module_profile_t6_v1.json` | `module_profile_t6_v2.json` | `module-profile-t6-0.2.0` |
+| Kit T6 overlay | `<module_id>-t6-v1.json` | `<module_id>-t6-v2.json` | `module-profile-t6-0.2.0` |
+| Source-room descriptor | `module_surface_palette_v1.json` | `module_surface_palette_v2.json` | `module-surface-palette-0.2.0` |
+| Kit descriptor | `<module_id>-v1_surface_palette_v1.json` | `<module_id>-v2_surface_palette_v2.json` | `module-surface-palette-0.2.0` |
+| Acoustic record | `v0.2.0` (11) + `v0.4.0` (chevron v2) | `module_acoustics_v0.5.0.json` (all 12) | schema 5 |
+| Strict metadata | `module_metadata.json` / `<module_id>-v1.json` | `module_metadata_v2.json` / `<module_id>-v2.json` | `module-metadata-1.1.0` |
+| Surface coverage report | `coverage_v0.2.0.json` | `coverage_v0.3.0.json` | `...-0.3.0` |
+| Surface mapping table | `mapping_v0.2.0.md` | `mapping_v0.3.0.md` | heading `(0.3.0)` |
+
+The rules that keep the rebuild valid:
+
+1. One index in use: every chain-2 record resolves through
+   `godot_psx_room_kit-0.12.0.json` and its accepted poetics. `expected_profiles()`
+   uses `resolve_accepted_metadata()`, so a missing or stale newest record is an
+   error, never a fallback to 0.11.0 or the v1 draft.
+2. The measured values are copied, not re-measured. `module_acoustics_v5.py`
+   reads the frozen `v0.2.0` and `v0.4.0` modules, proves every probe input
+   still matches, and records `measurement_carry_forward.values_changed: false`
+   per module. The reason: the 0.12.0 accepted poetics keep the scene,
+   footprint, ceiling hint and floor height identical. The only vocabulary
+   change is chevron v2's `carpet` -> `carpet_floor` style tag, which changes
+   the acoustic tag and palette resolution, not the measurement.
+3. Generators write only when the target is missing. The profile builder uses
+   `plan_write`; the T6, descriptor and acoustic builders use
+   `write_deterministic`; the strict metadata builder refuses to overwrite an
+   existing record and reports a new-name bump instead. A rebuild is therefore
+   a version bump, never an edit.
+4. Readers and validators use the chain-2 names only: `module_surface_palette`,
+   `module_profile_t6`, `module_metadata`, `template_module_contract`,
+   `template_validate` and `gmap_template` no longer glob chain-1 names.
+5. `module_chain_versions.py check` fails loudly when any module is missing a
+   chain-2 file or when a chain-2 file still names a superseded index, snapshot,
+   poetics record, profile, T6 overlay, descriptor or acoustic document.
+6. Committed maps are history. `gmap_validate` checks each map against the
+   strict records the map itself pins (`gmap_template.consolidated_records(...,
+   references=document["module_metadata"])`), so a chain bump never invalidates
+   an old map and never rewrites one. New map generation reads the newest
+   chain-2 records only.
+7. The reissued approvals live in `operator_approval_receipts/issue-311.json`,
+   citing #311 comment 723. It re-approves the unchanged acoustic values, the
+   chain-2 T6 mood/role values and the mapping-table-derived material fields.
+   The #216, #217 and #219 receipts remain frozen and valid; #217 keeps pinning
+   `mapping_v0.1.0.md`, which is still byte-identical.
+
+The per-file hashes, changed values and before/after checks are in
+`godot_walk/evidence/2026-11-26-issue-311/REPORT.md`.
+
 
 ## Appendix A: Measured facts
 

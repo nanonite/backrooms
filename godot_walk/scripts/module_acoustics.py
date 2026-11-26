@@ -9,6 +9,8 @@ Usage:
     python3 godot_walk/scripts/module_acoustics.py check
     python3 godot_walk/scripts/module_acoustics.py generate-v2
     python3 godot_walk/scripts/module_acoustics.py check-v2
+    python3 godot_walk/scripts/module_acoustics.py generate-v5
+    python3 godot_walk/scripts/module_acoustics.py check-v5
 """
 
 from __future__ import annotations
@@ -145,11 +147,34 @@ def check_v4(root: Path = ROOT) -> list[str]:
     return check_document(root)
 
 
+def generate_v5(root: Path = ROOT) -> dict[str, Any]:
+    """Generate the full-set chain-2 acoustic document (#311)."""
+    from module_acoustics_v5 import generate as generate_document
+
+    return generate_document(root)
+
+
+def check_v5(root: Path = ROOT) -> list[str]:
+    """Validate the full-set chain-2 acoustic document and its hash pin (#311)."""
+    from module_acoustics_v5 import check as check_document
+
+    return check_document(root)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "command",
-        choices=("generate", "check", "generate-v2", "check-v2", "generate-v4", "check-v4"),
+        choices=(
+            "generate",
+            "check",
+            "generate-v2",
+            "check-v2",
+            "generate-v4",
+            "check-v4",
+            "generate-v5",
+            "check-v5",
+        ),
     )
     arguments = parser.parse_args(argv)
     if arguments.command == "generate-v2":
@@ -164,6 +189,13 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if arguments.command == "check-v4":
         errors = check_v4()
+        print(json.dumps({"valid": not errors, "errors": errors}, sort_keys=True))
+        return 1 if errors else 0
+    if arguments.command == "generate-v5":
+        print(json.dumps(generate_v5(), sort_keys=True))
+        return 0
+    if arguments.command == "check-v5":
+        errors = check_v5()
         print(json.dumps({"valid": not errors, "errors": errors}, sort_keys=True))
         return 1 if errors else 0
     library = load_library(ROOT / INDEX)
