@@ -1,4 +1,4 @@
-"""Backfilled module profiles for the 11 admitted modules (issue 215)."""
+"""Backfilled module profiles for the 12 admitted modules (issue 215, issue 308)."""
 
 from __future__ import annotations
 
@@ -14,11 +14,11 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import backfill_module_profiles as backfill
+import module_metadata as metadata
 import template_validate as tv
 from deterministic_json import ROOT, sha256_file
 from module_profile import PLACEHOLDER_CIRCULATION_ROLE, PROFILE_VERSION, SURFACES
 
-MODULE_ACOUSTICS = ROOT / "godot_walk/room_catalog/module_acoustics.json"
 TEMPLATE = ROOT / "docs/GENERATIVE_MAP_TEMPLATE_PROPOSAL.md"
 SNAPSHOT_DIR = ROOT / "godot_walk/room_catalog/catalog_snapshots"
 SOURCE_ID = re.compile(r"^(video|picture-set)-[0-9a-f]{16}$")
@@ -26,7 +26,6 @@ SOURCE_ID = re.compile(r"^(video|picture-set)-[0-9a-f]{16}$")
 EXPECTED = backfill.expected_profiles()
 PROFILE_PATHS = [item.path for item in EXPECTED]
 PROFILES = {item.module_id: json.loads(item.path.read_text(encoding="utf-8")) for item in EXPECTED}
-ACOUSTICS = json.loads(MODULE_ACOUSTICS.read_text(encoding="utf-8"))["modules"]
 
 
 def profile(module_id: str) -> dict[str, Any]:
@@ -51,14 +50,15 @@ def accepted_flags(value: Any, path: tuple[str, ...] = ()) -> list[tuple[str, An
 # --- inventory ------------------------------------------------------------
 
 
-def test_exactly_eleven_admitted_modules_have_profiles() -> None:
-    assert len(EXPECTED) == backfill.ADMITTED_MODULE_COUNT == 11
-    assert len({item.module_id for item in EXPECTED}) == 11
+def test_exactly_twelve_admitted_modules_have_profiles() -> None:
+    assert len(EXPECTED) == backfill.ADMITTED_MODULE_COUNT == 12
+    assert len(backfill.legacy_profiles()) == backfill.LEGACY_MODULE_COUNT == 11
+    assert len({item.module_id for item in EXPECTED}) == 12
 
 
 def test_committed_profile_paths_are_exactly_the_expected_sidecars() -> None:
     assert set(tv.module_profile_paths()) == set(PROFILE_PATHS)
-    assert len(tv.module_profile_paths()) == 11
+    assert len(tv.module_profile_paths()) == 12
 
 
 def test_profile_locations_never_overwrite_frozen_records() -> None:
@@ -126,8 +126,11 @@ def test_mechanical_fields_still_match_the_frozen_inputs(module_id: str) -> None
 
 
 @pytest.mark.parametrize("module_id", sorted(PROFILES), ids=sorted(PROFILES))
-def test_surface_and_acoustic_tags_match_module_acoustics(module_id: str) -> None:
-    tag = ACOUSTICS[f"{module_id}@1"]["acoustic"]
+def test_surface_and_acoustic_tags_match_the_resolved_sidecar(module_id: str) -> None:
+    resolved = metadata.acoustics_record(f"{module_id}@1")
+    assert resolved is not None
+    _path, acoustic = resolved
+    tag = acoustic["acoustic"]
     record = profile(module_id)
     assert record["acoustics"]["tag"] == tag
     assert record["acoustics"]["status"] == "tag_only"
@@ -208,7 +211,7 @@ def test_backfill_check_is_clean() -> None:
 
 def test_backfill_build_is_idempotent() -> None:
     results = backfill.build()
-    assert len(results) == 11
+    assert len(results) == 12
     assert {result["status"] for result in results} == {"unchanged"}
 
 

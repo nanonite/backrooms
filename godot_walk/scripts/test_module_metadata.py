@@ -13,16 +13,16 @@ import module_metadata as metadata
 from deterministic_json import ROOT, canonical_bytes, sha256_file
 
 
-def _eleven_test_inputs(item: dict) -> list[dict]:
+def _admitted_test_inputs(item: dict) -> list[dict]:
     return [item] + [
-        {**item, "module_id": f"test_module_{index}"} for index in range(10)
+        {**item, "module_id": f"test_module_{index}"} for index in range(11)
     ]
 
 
 def test_committed_records_are_deterministic_and_validate() -> None:
     paths = metadata.record_paths(ROOT)
     before = {path: path.read_bytes() for path in paths}
-    assert len(paths) == 11
+    assert len(paths) == 12
     assert metadata.generate(ROOT) == []
     assert {path: path.read_bytes() for path in paths} == before
     assert metadata.validate_repository(ROOT) == []
@@ -42,7 +42,7 @@ def test_generation_refuses_to_change_a_locked_value(
     changed["surfaces"]["surfaces"]["floor"]["material_id"] = "edited-under-lock"
     target.write_bytes(canonical_bytes(changed))
     monkeypatch.setattr(
-        metadata, "_module_inputs", lambda _root: _eleven_test_inputs(item)
+        metadata, "_module_inputs", lambda _root: _admitted_test_inputs(item)
     )
     monkeypatch.setattr(metadata, "_build", lambda _item, _root: record)
     errors = metadata.generate(tmp_path)
@@ -63,7 +63,7 @@ def test_generation_refuses_removed_lock_with_changed_value(
     saved["surfaces"]["surfaces"]["floor"]["material_id"] = "edited-with-lock-removed"
     target.write_bytes(canonical_bytes(saved))
     monkeypatch.setattr(
-        metadata, "_module_inputs", lambda _root: _eleven_test_inputs(item)
+        metadata, "_module_inputs", lambda _root: _admitted_test_inputs(item)
     )
     monkeypatch.setattr(metadata, "_build", lambda _item, _root: record)
     errors = metadata.generate(tmp_path)
@@ -89,7 +89,7 @@ def test_generation_protects_both_acoustic_value_copies(
     saved["acoustics"]["committed_block"]["probe"]["mean_distance_m"] += 1
     target.write_bytes(canonical_bytes(saved))
     monkeypatch.setattr(
-        metadata, "_module_inputs", lambda _root: _eleven_test_inputs(item)
+        metadata, "_module_inputs", lambda _root: _admitted_test_inputs(item)
     )
     monkeypatch.setattr(metadata, "_build", lambda _item, _root: record)
     errors = metadata.generate(tmp_path)
@@ -157,7 +157,7 @@ def test_generation_rejects_edited_layer_files_for_each_locked_section(
     target.parent.mkdir(parents=True)
     target.write_bytes(canonical_bytes(saved))
     monkeypatch.setattr(
-        metadata, "_module_inputs", lambda _root: _eleven_test_inputs(item)
+        metadata, "_module_inputs", lambda _root: _admitted_test_inputs(item)
     )
 
     for section in ("descriptor", "t6", "acoustics", "lighting_scale"):
@@ -220,7 +220,7 @@ def test_invalidated_acoustics_approval_fails_as_a_locked_input(
     monkeypatch.setattr(metadata, "_approval", lambda *_args: None)
     candidate = metadata._build(item, ROOT)
     monkeypatch.setattr(
-        metadata, "_module_inputs", lambda _root: _eleven_test_inputs(item)
+        metadata, "_module_inputs", lambda _root: _admitted_test_inputs(item)
     )
     monkeypatch.setattr(metadata, "_build", lambda _item, _root: candidate)
     errors = metadata.generate(tmp_path)

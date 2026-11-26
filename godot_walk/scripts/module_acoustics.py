@@ -131,10 +131,25 @@ def check_v2(root: Path = ROOT) -> list[str]:
     return check_document(root)
 
 
+def generate_v4(root: Path = ROOT) -> dict[str, Any]:
+    """Generate the measured chevron v2 overlay (#308)."""
+    from module_acoustics_v4 import generate as generate_document
+
+    return generate_document(root)
+
+
+def check_v4(root: Path = ROOT) -> list[str]:
+    """Validate the measured chevron v2 overlay and its hash pins (#308)."""
+    from module_acoustics_v4 import check as check_document
+
+    return check_document(root)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "command", choices=("generate", "check", "generate-v2", "check-v2")
+        "command",
+        choices=("generate", "check", "generate-v2", "check-v2", "generate-v4", "check-v4"),
     )
     arguments = parser.parse_args(argv)
     if arguments.command == "generate-v2":
@@ -142,6 +157,13 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if arguments.command == "check-v2":
         errors = check_v2()
+        print(json.dumps({"valid": not errors, "errors": errors}, sort_keys=True))
+        return 1 if errors else 0
+    if arguments.command == "generate-v4":
+        print(json.dumps(generate_v4(), sort_keys=True))
+        return 0
+    if arguments.command == "check-v4":
+        errors = check_v4()
         print(json.dumps({"valid": not errors, "errors": errors}, sort_keys=True))
         return 1 if errors else 0
     library = load_library(ROOT / INDEX)

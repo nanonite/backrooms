@@ -68,6 +68,7 @@ def _copy_descriptor_rebuild_inputs(root: Path, descriptor_path: Path) -> dict[s
     inputs = [
         Path(descriptor["profile_ref"]["path"]),
         Path("godot_walk/room_catalog/module_acoustics_v0.2.0.json"),
+        Path("godot_walk/room_catalog/module_acoustics_v0.4.0.json"),
         Path("godot_walk/room_catalog/material_palettes/palettes-0.3.0.json"),
     ]
     for relative in inputs:

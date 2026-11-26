@@ -11,27 +11,179 @@
         "wall": null
       },
       "acoustic": "default",
+      "evidence": [],
+      "poetics": {
+        "path": "godot_walk/source_library/sources/video-102caf53423018b7/rooms/chevron-corridor-v2-north-south-socket/module_poetics_v2.0.11.0.json",
+        "sha256": "c7a7ebd085955b074711c38af98dd198f6df529721ba7bff9ca3f34b78bd54fe"
+      },
       "probe": {
-        "ceiling_height_m": null,
-        "damping": null,
-        "evidence": [],
-        "max_distance_m": null,
-        "mean_distance_m": null,
-        "openness": null,
-        "predelay_msec": null,
-        "probe_version": null,
-        "room_size": null,
-        "sample_points": [],
-        "wet": null
+        "ceiling_height_m": 3.6,
+        "damping": 0.737844534171255,
+        "evidence": [
+          {
+            "path": "godot_walk/evidence/2026-11-25-issue-308/module_acoustics_probe_results_chevron_v2.json",
+            "sha256": "eaf4d166be171a146fb4c1c433f1204e45b24eb64a71c2f7279da42812259db4"
+          }
+        ],
+        "max_distance_m": 20.0,
+        "mean_distance_m": 9.19851551453272,
+        "openness": 0.0833333333333333,
+        "predelay_msec": 26.8178294884336,
+        "probe_version": "room-acoustic-probe-#205",
+        "provenance": "measured",
+        "room_size": 0.861694736449342,
+        "sample_points": [
+          {
+            "ceiling_hint_m": 3.6,
+            "floor_y_m": 0.0,
+            "method": "accepted_footprint_area_centroid",
+            "position_m": [
+              0.0,
+              1.10000002384186,
+              0.0
+            ]
+          }
+        ],
+        "wet": 0.653475384380734
+      },
+      "profile": {
+        "path": "godot_walk/source_library/sources/video-102caf53423018b7/rooms/chevron-corridor-v2-north-south-socket/module_profile_v1.json",
+        "sha256": "b65d6c18fb876db0e97c9aa01de40c93eef74b994374cdabef2f8eafcc79be6f"
+      }
+    },
+    "fields": {
+      "ceiling_height_m": {
+        "committed_block_label": "measured",
+        "provenance": {
+          "kind": "measured",
+          "limitation": "The up-ray ceiling estimate is capped by the profile ceiling hint; it is not an uncapped ceiling measurement.",
+          "source": "godot_walk/room_catalog/module_acoustics_v0.4.0.json#/modules/video_102caf53423018b7_chevron_corridor_v2_north_south_socket_v1@1/probe/ceiling_height_m"
+        },
+        "value": 3.6
+      },
+      "damping": {
+        "committed_block_label": "measured",
+        "provenance": {
+          "basis": [
+            "mean_distance_m",
+            "ceiling_height_m",
+            "openness"
+          ],
+          "intermediate_definitions": {
+            "height_size": "clamp((ceiling_height_m - 2.2) / (6.0 - 2.2), 0, 1)",
+            "wall_size": "clamp(mean_distance_m / 10.0, 0, 1)"
+          },
+          "kind": "derived",
+          "mapping_source": "godot_walk/scripts/room_acoustic_probe.gd#map_metrics",
+          "method": "clamp(0.22 + 0.48 * wall_size + 0.18 * height_size + 0.12 * openness, 0, 1)",
+          "source": "godot_walk/room_catalog/module_acoustics_v0.4.0.json#/modules/video_102caf53423018b7_chevron_corridor_v2_north_south_socket_v1@1/probe/damping"
+        },
+        "value": 0.737844534171255
+      },
+      "max_distance_m": {
+        "committed_block_label": "measured",
+        "provenance": {
+          "kind": "measured",
+          "source": "godot_walk/room_catalog/module_acoustics_v0.4.0.json#/modules/video_102caf53423018b7_chevron_corridor_v2_north_south_socket_v1@1/probe/max_distance_m"
+        },
+        "value": 20.0
+      },
+      "mean_distance_m": {
+        "committed_block_label": "measured",
+        "provenance": {
+          "kind": "measured",
+          "source": "godot_walk/room_catalog/module_acoustics_v0.4.0.json#/modules/video_102caf53423018b7_chevron_corridor_v2_north_south_socket_v1@1/probe/mean_distance_m"
+        },
+        "value": 9.19851551453272
+      },
+      "openness": {
+        "committed_block_label": "measured",
+        "provenance": {
+          "kind": "measured",
+          "source": "godot_walk/room_catalog/module_acoustics_v0.4.0.json#/modules/video_102caf53423018b7_chevron_corridor_v2_north_south_socket_v1@1/probe/openness"
+        },
+        "value": 0.0833333333333333
+      },
+      "predelay_msec": {
+        "committed_block_label": "measured",
+        "provenance": {
+          "basis": [
+            "mean_distance_m"
+          ],
+          "kind": "derived",
+          "mapping_source": "godot_walk/scripts/room_acoustic_probe.gd#map_metrics",
+          "method": "clamp(mean_distance_m / 343.0 * 1000.0, 1.0, 50.0)",
+          "source": "godot_walk/room_catalog/module_acoustics_v0.4.0.json#/modules/video_102caf53423018b7_chevron_corridor_v2_north_south_socket_v1@1/probe/predelay_msec"
+        },
+        "value": 26.8178294884336
+      },
+      "room_size": {
+        "committed_block_label": "measured",
+        "provenance": {
+          "basis": [
+            "mean_distance_m",
+            "ceiling_height_m"
+          ],
+          "kind": "derived",
+          "mapping_source": "godot_walk/scripts/room_acoustic_probe.gd#map_metrics",
+          "method": "clamp(0.10 + 0.78 * clamp(mean_distance_m / 10.0, 0, 1) + 0.12 * clamp((ceiling_height_m - 2.2) / (6.0 - 2.2), 0, 1), 0, 1)",
+          "source": "godot_walk/room_catalog/module_acoustics_v0.4.0.json#/modules/video_102caf53423018b7_chevron_corridor_v2_north_south_socket_v1@1/probe/room_size"
+        },
+        "value": 0.861694736449342
+      },
+      "wet": {
+        "committed_block_label": "measured",
+        "provenance": {
+          "basis": [
+            "mean_distance_m",
+            "ceiling_height_m",
+            "openness"
+          ],
+          "intermediate_definitions": {
+            "height_size": "clamp((ceiling_height_m - 2.2) / (6.0 - 2.2), 0, 1)",
+            "wall_size": "clamp(mean_distance_m / 10.0, 0, 1)"
+          },
+          "kind": "derived",
+          "mapping_source": "godot_walk/scripts/room_acoustic_probe.gd#map_metrics",
+          "method": "clamp((0.18 + 0.48 * wall_size + 0.14 * height_size) * (1.0 - 0.35 * openness), 0, 0.75)",
+          "source": "godot_walk/room_catalog/module_acoustics_v0.4.0.json#/modules/video_102caf53423018b7_chevron_corridor_v2_north_south_socket_v1@1/probe/wet"
+        },
+        "value": 0.653475384380734
       }
     }
   },
-  "limitations": [
-    "Map-template projection only: no measured acoustic probe exists for this module.",
-    "No module_surface_palette_v1 or module_profile_t6_v1 sidecar exists for this module.",
-    "The strict module-metadata-1.0.0 record remains a follow-up once those layers exist."
-  ],
-  "metadata_version": "module-metadata-map-projection-0.1.0",
+  "approval_refs": {},
+  "inputs": {
+    "acoustics": {
+      "path": "godot_walk/room_catalog/module_acoustics_v0.4.0.json",
+      "sha256": "b9440d55537bf1cbadf5911c4468bd9fa3d5294fc6adbbf9d5d95df5aa5eb464"
+    },
+    "approval_refs": {},
+    "descriptor": {
+      "path": "godot_walk/source_library/sources/video-102caf53423018b7/rooms/chevron-corridor-v2-north-south-socket/module_surface_palette_v1.json",
+      "sha256": "6e14bc8717e389cd36e9fa121c9c72e60793e82b5fca5cd6ae5ba40a1846675c"
+    },
+    "poetics": {
+      "path": "godot_walk/source_library/sources/video-102caf53423018b7/rooms/chevron-corridor-v2-north-south-socket/module_poetics_v2.0.11.0.json",
+      "sha256": "c7a7ebd085955b074711c38af98dd198f6df529721ba7bff9ca3f34b78bd54fe"
+    },
+    "profile": {
+      "path": "godot_walk/source_library/sources/video-102caf53423018b7/rooms/chevron-corridor-v2-north-south-socket/module_profile_v1.json",
+      "sha256": "b65d6c18fb876db0e97c9aa01de40c93eef74b994374cdabef2f8eafcc79be6f"
+    },
+    "t6": {
+      "path": "godot_walk/source_library/sources/video-102caf53423018b7/rooms/chevron-corridor-v2-north-south-socket/module_profile_t6_v1.json",
+      "sha256": "563314c073eca75d2a46fea21287c397f2c769f6b201fef2c3424831c04fead6"
+    }
+  },
+  "lighting_scale": {
+    "overlay": null,
+    "registration_accepted": false,
+    "scale_calibrated": false,
+    "state": "not_reviewed_uncalibrated"
+  },
+  "locks": {},
+  "metadata_version": "module-metadata-1.0.0",
   "module_id": "video_102caf53423018b7_chevron_corridor_v2_north_south_socket_v1",
   "origin": "source_room",
   "poetics_ref": {
@@ -242,10 +394,208 @@
   "registration_accepted": false,
   "scale_calibrated": false,
   "source_layers": {
+    "acoustics": {
+      "path": "godot_walk/room_catalog/module_acoustics_v0.4.0.json",
+      "sha256": "b9440d55537bf1cbadf5911c4468bd9fa3d5294fc6adbbf9d5d95df5aa5eb464"
+    },
+    "descriptor": {
+      "path": "godot_walk/source_library/sources/video-102caf53423018b7/rooms/chevron-corridor-v2-north-south-socket/module_surface_palette_v1.json",
+      "sha256": "6e14bc8717e389cd36e9fa121c9c72e60793e82b5fca5cd6ae5ba40a1846675c"
+    },
     "poetics": {
       "path": "godot_walk/source_library/sources/video-102caf53423018b7/rooms/chevron-corridor-v2-north-south-socket/module_poetics_v2.0.11.0.json",
       "sha256": "c7a7ebd085955b074711c38af98dd198f6df529721ba7bff9ca3f34b78bd54fe"
+    },
+    "profile": {
+      "path": "godot_walk/source_library/sources/video-102caf53423018b7/rooms/chevron-corridor-v2-north-south-socket/module_profile_v1.json",
+      "sha256": "b65d6c18fb876db0e97c9aa01de40c93eef74b994374cdabef2f8eafcc79be6f"
+    },
+    "t6": {
+      "path": "godot_walk/source_library/sources/video-102caf53423018b7/rooms/chevron-corridor-v2-north-south-socket/module_profile_t6_v1.json",
+      "sha256": "563314c073eca75d2a46fea21287c397f2c769f6b201fef2c3424831c04fead6"
     }
   },
-  "space_kind": "enclosed"
+  "space_kind": "enclosed",
+  "surfaces": {
+    "descriptor_version": "module-surface-palette-0.1.0",
+    "module_id": "video_102caf53423018b7_chevron_corridor_v2_north_south_socket_v1",
+    "profile_ref": {
+      "path": "godot_walk/source_library/sources/video-102caf53423018b7/rooms/chevron-corridor-v2-north-south-socket/module_profile_v1.json",
+      "sha256": "b65d6c18fb876db0e97c9aa01de40c93eef74b994374cdabef2f8eafcc79be6f"
+    },
+    "review": {
+      "operator_review": "pending",
+      "surfaces": {
+        "ceiling": {
+          "basis": "godot_walk/source_library/sources/video-102caf53423018b7/rooms/chevron-corridor-v2-north-south-socket/module_profile_v1.json; godot_walk/room_catalog/module_acoustics_v0.4.0.json evidence []; no palettes-0.3.0 surface is evidenced for ceiling",
+          "bespoke_reason": "No supported palettes-0.3.0 mapping for this module's ceiling; retain an explicit unknown slot pending operator review.",
+          "evidence_status": "proposed",
+          "status": "null"
+        },
+        "floor": {
+          "basis": "godot_walk/source_library/sources/video-102caf53423018b7/rooms/chevron-corridor-v2-north-south-socket/module_profile_v1.json; godot_walk/room_catalog/module_acoustics_v0.4.0.json evidence []; no palettes-0.3.0 surface is evidenced for floor",
+          "bespoke_reason": "No supported palettes-0.3.0 mapping for this module's floor; retain an explicit unknown slot pending operator review.",
+          "evidence_status": "proposed",
+          "status": "null"
+        },
+        "trim": {
+          "basis": "godot_walk/source_library/sources/video-102caf53423018b7/rooms/chevron-corridor-v2-north-south-socket/module_profile_v1.json; godot_walk/room_catalog/module_acoustics_v0.4.0.json evidence []; no palettes-0.3.0 surface is evidenced for trim",
+          "bespoke_reason": "No supported palettes-0.3.0 mapping for this module's trim; retain an explicit unknown slot pending operator review.",
+          "evidence_status": "proposed",
+          "status": "null"
+        },
+        "wall": {
+          "basis": "godot_walk/source_library/sources/video-102caf53423018b7/rooms/chevron-corridor-v2-north-south-socket/module_profile_v1.json; godot_walk/room_catalog/module_acoustics_v0.4.0.json evidence []; no palettes-0.3.0 surface is evidenced for wall",
+          "bespoke_reason": "No supported palettes-0.3.0 mapping for this module's wall; retain an explicit unknown slot pending operator review.",
+          "evidence_status": "proposed",
+          "status": "null"
+        }
+      }
+    },
+    "schema_version": 1,
+    "surfaces": {
+      "ceiling": {
+        "acoustic": "unknown",
+        "material_id": "video_102caf53423018b7_chevron_corridor_v2_north_south_socket_v1.unknown_ceiling",
+        "palette_id": null,
+        "provenance": "godot_walk/source_library/sources/video-102caf53423018b7/rooms/chevron-corridor-v2-north-south-socket/module_profile_v1.json; godot_walk/room_catalog/module_acoustics_v0.4.0.json evidence []; no palettes-0.3.0 surface is evidenced for ceiling",
+        "sign": "symbol",
+        "texture_refs": []
+      },
+      "floor": {
+        "acoustic": "unknown",
+        "material_id": "video_102caf53423018b7_chevron_corridor_v2_north_south_socket_v1.unknown_floor",
+        "palette_id": null,
+        "provenance": "godot_walk/source_library/sources/video-102caf53423018b7/rooms/chevron-corridor-v2-north-south-socket/module_profile_v1.json; godot_walk/room_catalog/module_acoustics_v0.4.0.json evidence []; no palettes-0.3.0 surface is evidenced for floor",
+        "sign": "symbol",
+        "texture_refs": []
+      },
+      "trim": {
+        "acoustic": "unknown",
+        "material_id": "video_102caf53423018b7_chevron_corridor_v2_north_south_socket_v1.unknown_trim",
+        "palette_id": null,
+        "provenance": "godot_walk/source_library/sources/video-102caf53423018b7/rooms/chevron-corridor-v2-north-south-socket/module_profile_v1.json; godot_walk/room_catalog/module_acoustics_v0.4.0.json evidence []; no palettes-0.3.0 surface is evidenced for trim",
+        "sign": "symbol",
+        "texture_refs": []
+      },
+      "wall": {
+        "acoustic": "unknown",
+        "material_id": "video_102caf53423018b7_chevron_corridor_v2_north_south_socket_v1.unknown_wall",
+        "palette_id": null,
+        "provenance": "godot_walk/source_library/sources/video-102caf53423018b7/rooms/chevron-corridor-v2-north-south-socket/module_profile_v1.json; godot_walk/room_catalog/module_acoustics_v0.4.0.json evidence []; no palettes-0.3.0 surface is evidenced for wall",
+        "sign": "symbol",
+        "texture_refs": []
+      }
+    }
+  },
+  "t6": {
+    "base_profile": {
+      "path": "godot_walk/source_library/sources/video-102caf53423018b7/rooms/chevron-corridor-v2-north-south-socket/module_profile_v1.json",
+      "sha256": "b65d6c18fb876db0e97c9aa01de40c93eef74b994374cdabef2f8eafcc79be6f"
+    },
+    "ceiling_volume": {
+      "ceiling_height_m": {
+        "basis_status": "measured",
+        "source": "godot_walk/evidence/2026-11-25-issue-308/module_acoustics_probe_results_chevron_v2.json#/modules/video_102caf53423018b7_chevron_corridor_v2_north_south_socket_v1@1/metrics/ceiling_height_m; Issue 308 headless probe; same room-acoustic-probe 205 sample method as issue 216; up-ray result is capped by the profile ceiling hint",
+        "status": "measured",
+        "tolerance": 1e-06,
+        "value": 3.6
+      },
+      "ceiling_kind": {
+        "basis_status": "authored",
+        "source": "godot_walk/source_library/sources/video-102caf53423018b7/rooms/chevron-corridor-v2-north-south-socket/module_poetics_v2.0.11.0.json#/poetics/style_tags; ceiling-kind interpretation is a draft",
+        "status": "authored",
+        "value": "unknown"
+      },
+      "ceiling_max_m": {
+        "basis_status": "authored",
+        "source": "godot_walk/source_library/sources/video-102caf53423018b7/rooms/chevron-corridor-v2-north-south-socket/module_profile_v1.json#/shape/ceiling_max_m",
+        "status": "authored",
+        "value": 3.6
+      },
+      "ceiling_min_m": {
+        "basis_status": "authored",
+        "source": "godot_walk/source_library/sources/video-102caf53423018b7/rooms/chevron-corridor-v2-north-south-socket/module_profile_v1.json#/shape/ceiling_min_m",
+        "status": "authored",
+        "value": 3.6
+      },
+      "volume_measured_m3": {
+        "basis_status": "unmeasured",
+        "source": "No committed per-module volume measurement exists",
+        "status": "unmeasured",
+        "value": null
+      },
+      "volume_nominal_m3": {
+        "basis_status": "authored",
+        "derivation": "footprint area x authored maximum ceiling; nominal envelope heuristic",
+        "source": "godot_walk/source_library/sources/video-102caf53423018b7/rooms/chevron-corridor-v2-north-south-socket/module_profile_v1.json#/shape/area_m2; godot_walk/source_library/sources/video-102caf53423018b7/rooms/chevron-corridor-v2-north-south-socket/module_profile_v1.json#/shape/ceiling_max_m; authored inputs",
+        "status": "derived",
+        "value": 864.0
+      }
+    },
+    "exits": [
+      {
+        "circulation_role": "connector",
+        "compatibility_type": "level_doorway_2m_v1",
+        "elevation_m": 0.0,
+        "kind": "tested",
+        "provenance": "godot_walk/source_library/sources/video-102caf53423018b7/rooms/chevron-corridor-v2-north-south-socket/module_poetics_v2.0.11.0.json; accepted ports and library index socket data",
+        "socket_id": "north",
+        "tested_pair_ids": [
+          "chevron_v2_north__large_room_hall_end_v1"
+        ],
+        "width_m": 2.0
+      },
+      {
+        "circulation_role": "connector",
+        "compatibility_type": "level_doorway_2m_v1",
+        "elevation_m": 0.0,
+        "kind": "untested",
+        "provenance": "godot_walk/source_library/sources/video-102caf53423018b7/rooms/chevron-corridor-v2-north-south-socket/module_poetics_v2.0.11.0.json; accepted ports and library index socket data",
+        "socket_id": "south",
+        "tested_pair_ids": [],
+        "width_m": 2.0
+      }
+    ],
+    "module_id": "video_102caf53423018b7_chevron_corridor_v2_north_south_socket_v1",
+    "mood": {
+      "anomaly": 0.2,
+      "curiosity": 0.45,
+      "dread": 0.3,
+      "evidence": [
+        {
+          "path": "godot_walk/source_library/sources/video-102caf53423018b7/rooms/chevron-corridor-v2-north-south-socket/module_poetics_v2.0.11.0.json",
+          "sha256": "c7a7ebd085955b074711c38af98dd198f6df529721ba7bff9ca3f34b78bd54fe"
+        }
+      ],
+      "review_status": "agent_proposed_draft_pending_operator_review",
+      "safety": 0.55,
+      "tags": [
+        "repetitive",
+        "liminal"
+      ],
+      "tension": 0.35
+    },
+    "profile_version": "module-profile-t6-0.1.0",
+    "roles": {
+      "circulation_role": "through",
+      "form_role": "ground",
+      "map_role": "ground",
+      "review_status": "agent_proposed_draft_pending_operator_review",
+      "semantic_tags": [
+        "chevron_wall",
+        "carpeted",
+        "twin_socket"
+      ],
+      "sightline_tags": [
+        "long_view"
+      ]
+    },
+    "schema_version": 1,
+    "template_ref": {
+      "path": "docs/GENERATIVE_MAP_TEMPLATE_PROPOSAL.md",
+      "sha256": "931d76540c8a989c0df474bc5fac6880ae730e2f504a88b0c7366d0fff8694e8",
+      "version": "generation-template-0.1.0"
+    }
+  }
 }

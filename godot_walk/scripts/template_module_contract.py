@@ -18,10 +18,10 @@ from backfill_module_profiles import profile_path
 from deterministic_json import ROOT, repo_relative, sha256_file
 from jsonschema import Draft202012Validator
 from module_metadata import SCHEMA as MODULE_METADATA_SCHEMA
+from module_metadata import acoustics_record
 from module_metadata import validate_record as validate_module_metadata
 from module_surface_palette import descriptor_path, validate_descriptor
 
-MODULE_ACOUSTICS = Path("godot_walk/room_catalog/module_acoustics_v0.2.0.json")
 MODULE_METADATA_DIR = Path("godot_walk/room_catalog/module_metadata")
 PROBE_FIELDS = (
     "probe_version",
@@ -58,12 +58,6 @@ def _reference(path: Path, root: Path) -> dict[str, str]:
         "path": repo_relative(path, root),
         "sha256": sha256_file(path),
     }
-
-
-@lru_cache(maxsize=8)
-def _acoustics_document(path_text: str, mtime_ns: int, size: int) -> dict[str, Any]:
-    del mtime_ns, size
-    return _load(Path(path_text))
 
 
 @lru_cache(maxsize=8)
@@ -114,33 +108,27 @@ def _acoustics_errors(
     profile_exists: bool,
     root: Path,
 ) -> list[str]:
-    label = repo_relative(root / MODULE_ACOUSTICS, root)
-    path = root / MODULE_ACOUSTICS
-    try:
-        stat = path.stat()
-        modules = _acoustics_document(
-            str(path.resolve()), stat.st_mtime_ns, stat.st_size
-        ).get("modules", {})
-    except (ModuleContractError, OSError) as error:
-        return [str(error)]
-    record = modules.get(_module_key(entry))
-    if not isinstance(record, dict):
-        return [f"{label}: missing {_module_key(entry)}"]
+    key = _module_key(entry)
+    resolved = acoustics_record(key, root)
+    if resolved is None:
+        return [f"acoustics sidecars: missing {key}"]
+    path, record = resolved
+    label = repo_relative(root / path, root)
     errors = []
     for field in ("acoustic", "evidence", "probe", "absorption"):
         if field not in record:
-            errors.append(f"{label}: {_module_key(entry)} lacks {field}")
+            errors.append(f"{label}: {key} lacks {field}")
     probe = record.get("probe")
     if isinstance(probe, dict):
         errors.extend(
-            f"{label}: {_module_key(entry)} probe lacks {field}"
+            f"{label}: {key} probe lacks {field}"
             for field in PROBE_FIELDS
             if field not in probe
         )
     if profile_exists:
         expected = _reference(profile, root)
         if record.get("profile") != expected:
-            errors.append(f"{label}: {_module_key(entry)} profile reference is stale")
+            errors.append(f"{label}: {key} profile reference is stale")
     return errors
 
 
