@@ -24,11 +24,12 @@ CATALOG = Path("godot_walk/room_catalog")
 OUTPUT = CATALOG / "module_metadata"
 SCHEMA = CATALOG / "module_metadata.schema.json"
 ACOUSTICS = CATALOG / "module_acoustics_v0.2.0.json"
-# The strict module-metadata record needs measured acoustics and the full layer
-# set. A source room that only has accepted poetics gets a map-template
-# projection instead; it is the same file the template layer reads, but it
-# carries its own version so the eleven-record contract is not widened.
-MAP_PROJECTION_VERSION = "module-metadata-map-projection-0.1.0"
+ACOUSTICS_EXTENSION = CATALOG / "module_acoustics_v0.4.0.json"
+ACOUSTICS_PATHS = (ACOUSTICS, ACOUSTICS_EXTENSION)
+# #308 widened the strict record set from eleven to twelve modules. The
+# eleven legacy records keep their 0.2.0 acoustic reference; chevron v2 uses
+# the measured 0.4.0 additive overlay.
+ADMITTED_MODULE_COUNT = 12
 ACOUSTIC_FIELDS = (
     "mean_distance_m",
     "max_distance_m",
@@ -55,6 +56,31 @@ def _reference(path: Path, root: Path) -> dict[str, str]:
     return {"path": _relative(path, root), "sha256": sha256_file(path)}
 
 
+def acoustics_index(
+    root: Path = ROOT,
+) -> dict[str, tuple[Path, dict[str, Any]]]:
+    """Resolve every acoustic record across the pinned sidecars.
+
+    0.2.0 is authoritative for its eleven modules; 0.4.0 adds chevron v2.
+    A duplicate module key is a hard error, never a precedence decision.
+    """
+    records: dict[str, tuple[Path, dict[str, Any]]] = {}
+    for relative in ACOUSTICS_PATHS:
+        document = _load(root / relative)
+        for key, record in document["modules"].items():
+            if key in records:
+                raise ValueError(f"{key}: acoustic record is duplicated")
+            records[key] = (relative, record)
+    return records
+
+
+def acoustics_record(
+    module_key: str, root: Path = ROOT
+) -> tuple[Path, dict[str, Any]] | None:
+    """The acoustic sidecar and record that own one `module_id@version`."""
+    return acoustics_index(root).get(module_key)
+
+
 def _is_authored(item: dict[str, Any], root: Path) -> bool:
     if "origin" in item:
         return item["origin"] == "authored_kit"
@@ -75,52 +101,6 @@ def _output_path(item: dict[str, Any], root: Path) -> Path:
     return (root / relative_profile).parent / "module_metadata.json"
 
 
-def build_map_projection(
-    entry: dict[str, Any], poetics_path: Path, root: Path = ROOT
-) -> dict[str, Any]:
-    """The map-template record for a source room that has accepted poetics only.
-
-    It carries the profile the template layer reads (shape, mood and the
-    absorption placeholder) and points at the accepted poetics record. It is
-    deliberately not a `module-metadata-1.0.0` record: the measured acoustics,
-    surface descriptor and T6 overlay do not exist for the module yet.
-    """
-    from module_profile import build_profile
-
-    poetics = _load(poetics_path)
-    profile = build_profile(
-        poetics,
-        _relative(poetics_path, root),
-        entry,
-        poetics["catalog_snapshot_sha256"],
-        root,
-    )
-    poetics_ref = _reference(poetics_path, root)
-    return {
-        "metadata_version": MAP_PROJECTION_VERSION,
-        "module_id": entry["module_id"],
-        "origin": "source_room",
-        "space_kind": "enclosed",
-        "registration_accepted": False,
-        "scale_calibrated": False,
-        "poetics_ref": poetics_ref,
-        "source_layers": {"poetics": poetics_ref},
-        "profile": profile,
-        "acoustics": {
-            "committed_block": {
-                "acoustic": profile["acoustics"]["tag"],
-                "absorption": profile["acoustics"]["absorption"],
-                "probe": profile["acoustics"]["probe"],
-            }
-        },
-        "limitations": [
-            "Map-template projection only: no measured acoustic probe exists for this module.",
-            "No module_surface_palette_v1 or module_profile_t6_v1 sidecar exists for this module.",
-            "The strict module-metadata-1.0.0 record remains a follow-up once those layers exist.",
-        ],
-    }
-
-
 def _record_candidates(root: Path = ROOT) -> list[Path]:
     authored = (root / OUTPUT).glob("*-v1.json")
     sources = root.glob(
@@ -129,26 +109,9 @@ def _record_candidates(root: Path = ROOT) -> list[Path]:
     return sorted([*authored, *sources])
 
 
-def _record_version(path: Path) -> str | None:
-    try:
-        record = _load(path)
-    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
-        return None
-    version = record.get("metadata_version") if isinstance(record, dict) else None
-    return version if isinstance(version, str) else None
-
-
-def projection_paths(root: Path = ROOT) -> list[Path]:
-    """Map-template projections, which are not the strict eleven-record set."""
-    return [
-        path for path in _record_candidates(root)
-        if _record_version(path) == MAP_PROJECTION_VERSION
-    ]
-
-
 def record_paths(root: Path = ROOT) -> list[Path]:
-    projections = set(projection_paths(root))
-    return [path for path in _record_candidates(root) if path not in projections]
+    """Every committed strict `module-metadata-1.0.0` record."""
+    return _record_candidates(root)
 
 
 def _record_coverage_errors(
@@ -208,19 +171,21 @@ def _module_inputs(root: Path) -> list[dict[str, Any]]:
     )
     by_id = lambda paths: {_load(path)["module_id"]: path for path in paths}
     descriptor_by_id, t6_by_id = by_id(descriptors), by_id(t6_files)
-    acoustic_index = _load(root / ACOUSTICS)["modules"]
+    acoustic_index = acoustics_index(root)
     result = []
     for profile_path in sorted(profiles):
         profile = _load(profile_path)
         module_id = profile["module_id"]
         acoustic_key = f"{module_id}@1"
-        if acoustic_key not in acoustic_index:
+        resolved = acoustic_index.get(acoustic_key)
+        if resolved is None:
             continue
         descriptor_path = descriptor_by_id.get(module_id)
         if descriptor_path is None or module_id not in t6_by_id:
             continue
         base = profile_path.parent
-        poetics = acoustic_index[acoustic_key]["poetics"]["path"]
+        acoustic_path, acoustic_record = resolved
+        poetics = acoustic_record["poetics"]["path"]
         overlay = base / f"{module_id}-v1-lighting-scale-v1.json"
         if not overlay.exists():
             source_root = base.parents[1] if base.name != "module_profiles" else base
@@ -236,6 +201,8 @@ def _module_inputs(root: Path) -> list[dict[str, Any]]:
                 "poetics": root / poetics,
                 "overlay": overlay,
                 "acoustic_key": acoustic_key,
+                "acoustics_path": acoustic_path,
+                "acoustics": acoustic_record,
                 "origin": "authored_kit"
                 if profile_path.parent == root / CATALOG / "module_profiles"
                 else "source_room",
@@ -368,14 +335,14 @@ def _derive_layer_locks(
 
 def _build(item: dict[str, Any], root: Path) -> dict[str, Any]:
     paths = {key: item[key] for key in ("profile", "descriptor", "t6", "poetics")}
-    paths["acoustics"] = root / ACOUSTICS
+    paths["acoustics"] = root / item["acoustics_path"]
     if item["overlay"] is not None:
         paths["lighting_scale"] = item["overlay"]
     source_layers = {key: _reference(path, root) for key, path in paths.items()}
     profile, surfaces, t6 = (
         _load(item[key]) for key in ("profile", "descriptor", "t6")
     )
-    acoustic_record = _load(root / ACOUSTICS)["modules"][item["acoustic_key"]]
+    acoustic_record = item["acoustics"]
     probe = acoustic_record["probe"]
     poetics_ref = _reference(item["poetics"], root)
     approval_refs: dict[str, Any] = {}
@@ -617,10 +584,12 @@ def generate(root: Path = ROOT) -> list[str]:
         module_inputs = _module_inputs(root)
     except Exception as error:
         return [f"cannot determine admitted module set: {error}"]
-    if len(module_inputs) != 11:
-        return [
-            f"module_metadata generation requires 11 admitted modules, found {len(module_inputs)}"
-        ]
+    if len(module_inputs) != ADMITTED_MODULE_COUNT:
+        message = (
+            f"module_metadata generation requires {ADMITTED_MODULE_COUNT} "
+            f"admitted modules, found {len(module_inputs)}"
+        )
+        return [message]
     module_ids = [item["module_id"] for item in module_inputs]
     if len(set(module_ids)) != len(module_ids):
         return ["module_metadata generation found duplicate admitted module IDs"]
@@ -1008,10 +977,18 @@ def _validate_repository_cached(
             errors.append(f"duplicate admitted module ID: {item['module_id']}")
             continue
         expected[item["module_id"]] = _output_path(item, root)
-    if len(module_inputs) != 11 or len(expected) != 11:
-        errors.append(f"expected 11 distinct admitted modules, found {len(expected)}")
-    if len(paths) != 11:
-        errors.append(f"{OUTPUT}: expected 11 records, found {len(paths)}")
+    if (
+        len(module_inputs) != ADMITTED_MODULE_COUNT
+        or len(expected) != ADMITTED_MODULE_COUNT
+    ):
+        errors.append(
+            f"expected {ADMITTED_MODULE_COUNT} distinct admitted modules, "
+            f"found {len(expected)}"
+        )
+    if len(paths) != ADMITTED_MODULE_COUNT:
+        errors.append(
+            f"{OUTPUT}: expected {ADMITTED_MODULE_COUNT} records, found {len(paths)}"
+        )
     errors.extend(_record_coverage_errors(paths, expected, root))
     for path in paths:
         try:

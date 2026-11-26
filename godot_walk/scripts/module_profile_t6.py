@@ -1,4 +1,4 @@
-"""Build and check additive T6 descriptors for the 11 admitted modules."""
+"""Build and check additive T6 descriptors for the 12 admitted modules."""
 
 from __future__ import annotations
 
@@ -22,8 +22,17 @@ from deterministic_json import (
 
 PROFILE_VERSION = "module-profile-t6-0.1.0"
 PROBE_RESULTS = Path("godot_walk/evidence/2026-11-11-issue-216/module_acoustics_probe_results.json")
+EXTENSION_PROBE_RESULTS = Path(
+    "godot_walk/evidence/2026-11-25-issue-308/"
+    "module_acoustics_probe_results_chevron_v2.json"
+)
+PROBE_RESULTS_PATHS = (PROBE_RESULTS, EXTENSION_PROBE_RESULTS)
 REVIEW_STATUS = "agent_proposed_draft_pending_operator_review"
 PROBE_CEILING_NOTE = "Issue 216 headless probe; up-ray result is capped by the profile ceiling hint"
+EXTENSION_PROBE_CEILING_NOTE = (
+    "Issue 308 headless probe; same room-acoustic-probe 205 sample method as issue 216; "
+    "up-ray result is capped by the profile ceiling hint"
+)
 
 # These are taste drafts grounded in accepted poetics and source descriptions.
 # They do not claim operator or vision-model review.
@@ -39,7 +48,20 @@ DRAFTS: dict[str, dict[str, Any]] = {
     "video_ccf9722164a0bdc8_debris_window_rock_north_socket_v1": {"role": "terminal", "semantic": ["debris", "window_strip"], "sightline": ["threshold_glimpse"], "mood": [0.75, 0.65, 0.60, 0.15, 0.80], "tags": ["unstable", "exposed"]},
     "godot_gopro_industrial_hall_frame1097_v1": {"role": "terminal", "semantic": ["industrial_hall", "columns", "clerestory"], "sightline": ["long_view"], "mood": [0.55, 0.40, 0.55, 0.35, 0.45], "tags": ["monumental", "distant_light"]},
     "godot_gopro_industrial_hall_south_socket_v1": {"role": "terminal", "semantic": ["industrial_hall", "columns", "clerestory"], "sightline": ["long_view"], "mood": [0.55, 0.40, 0.55, 0.35, 0.45], "tags": ["monumental", "distant_light"]},
+    "video_102caf53423018b7_chevron_corridor_v2_north_south_socket_v1": {"role": "through", "semantic": ["chevron_wall", "carpeted", "twin_socket"], "sightline": ["long_view"], "mood": [0.35, 0.30, 0.45, 0.55, 0.20], "tags": ["repetitive", "liminal"]},
 }
+
+
+def _measurements(root: Path) -> dict[str, tuple[Path, dict[str, Any]]]:
+    """Resolve each measured probe record and the file that carries it."""
+    resolved: dict[str, tuple[Path, dict[str, Any]]] = {}
+    for relative in PROBE_RESULTS_PATHS:
+        document = json.loads((root / relative).read_text(encoding="utf-8"))
+        for key, record in document["modules"].items():
+            if key in resolved:
+                raise ValueError(f"{key}: probe record is duplicated")
+            resolved[key] = (relative, record)
+    return resolved
 
 
 def t6_path(base_path: Path) -> Path:
@@ -50,9 +72,8 @@ def t6_path(base_path: Path) -> Path:
 
 
 def build_records(root: Path = ROOT) -> list[tuple[Path, dict[str, Any]]]:
-    """Derive T6 files from frozen v1 profiles, the #216 measurements and drafts."""
-    raw_probe = json.loads((root / PROBE_RESULTS).read_text(encoding="utf-8"))
-    measurements = raw_probe["modules"]
+    """Derive T6 files from frozen v1 profiles, the headless measurements and drafts."""
+    measurements = _measurements(root)
     output = []
     for item in expected_profiles(root):
         base = json.loads(item.path.read_text(encoding="utf-8"))
@@ -60,7 +81,13 @@ def build_records(root: Path = ROOT) -> list[tuple[Path, dict[str, Any]]]:
         source = base["poetics_ref"]["path"]
         base_source = repo_relative(item.path, root)
         poetics = base["shape"]
-        probe = measurements[f"{item.module_id}@{item.version}"]
+        key = f"{item.module_id}@{item.version}"
+        probe_path, probe = measurements[key]
+        probe_note = (
+            EXTENSION_PROBE_CEILING_NOTE
+            if probe_path == EXTENSION_PROBE_RESULTS
+            else PROBE_CEILING_NOTE
+        )
         authored = lambda key: {
             "value": poetics[key],
             "status": "authored",
@@ -87,7 +114,7 @@ def build_records(root: Path = ROOT) -> list[tuple[Path, dict[str, Any]]]:
                     "status": "measured",
                     "basis_status": "measured",
                     "tolerance": 0.000001,
-                    "source": f"{PROBE_RESULTS.as_posix()}#/modules/{item.module_id}@{item.version}/metrics/ceiling_height_m; {PROBE_CEILING_NOTE}",
+                    "source": f"{probe_path.as_posix()}#/modules/{key}/metrics/ceiling_height_m; {probe_note}",
                 },
                 "ceiling_kind": {
                     "value": "beam_grid" if "beam" in " ".join(json.loads((root / source).read_text())["poetics"]["style_tags"]) or "grid_and_lamps" in json.loads((root / source).read_text())["poetics"]["style_tags"] else "unknown",

@@ -851,6 +851,51 @@ The carry-over values are copied unchanged from each module's current accepted
 kit record. `godot_walk/evidence/2026-11-25-issue-309/accept_kit_carry_over.sh`
 holds the six commands. The worker did not run them.
 
+## 16. Widening the template contract to twelve modules (#308)
+
+Chevron v2 (`video_102caf53423018b7_chevron_corridor_v2_north_south_socket_v1`)
+was admitted in catalog `0.11.0` but had no module profile, surface palette, T6
+overlay or measured acoustic record. #306 could only commit a
+`module-metadata-map-projection-0.1.0` file for it and the map template read
+that projection alongside the strict records.
+
+#308 measured the module and widened the contract. The change follows section 5:
+new files and versions only, no pinned file edited.
+
+| Item | Before | After |
+|---|---|---|
+| Module count | 11 | 12 |
+| Module profile | none | `godot_walk/source_library/sources/video-102caf53423018b7/rooms/chevron-corridor-v2-north-south-socket/module_profile_v1.json` |
+| Surface palette | none | the same room's `module_surface_palette_v1.json` |
+| T6 overlay | none | the same room's `module_profile_t6_v1.json` |
+| Measured acoustics | none | `module_acoustics_v0.4.0.json`, a measured additive overlay for the twelfth module |
+| Probe output | none | `godot_walk/evidence/2026-11-25-issue-308/module_acoustics_probe_results_chevron_v2.json` |
+| Strict metadata | projection `module-metadata-map-projection-0.1.0` | `module-metadata-1.0.0` at the canonical source-room path |
+| Surface coverage report | `…coverage_v0.1.0.json` | `…coverage_v0.2.0.json` |
+| Surface mapping table | `…mapping_v0.1.0.md` | `…mapping_v0.2.0.md` |
+
+The rules that keep the change valid:
+
+1. `module_acoustics_v0.2.0.json` and its probe output stay byte-identical and
+   pinned. They remain authoritative for the original eleven modules.
+2. `module_acoustics_v0.4.0.json` is an additive overlay. It lists only the
+   twelfth module and says so in `relationship_to_v0.2.0`. A duplicate module
+   key across the two documents is an error, never a precedence choice.
+3. The eleven existing profiles, descriptors, T6 overlays and strict metadata
+   records are unchanged. Their detached `.sha256` pins still match.
+4. The issue-217 approval receipt still pins
+   `module_surface_palette_mapping_v0.1.0.md`. The widened mapping is written to
+   `module_surface_palette_mapping_v0.2.0.md`, so the receipt seal holds.
+5. `gmap_template.consolidated_records()` reads strict records only. The
+   map-projection version and its reader are retired.
+6. No catalog, snapshot or index version changes. Chevron v2 already exists in
+   the `0.11.0` index, so no bump and no operator acceptance stage is needed.
+   `accept-module-metadata`, `accept-kit` and `decide-integration` are untouched.
+
+The measured values, the probe settings and the before/after checks are in
+`godot_walk/evidence/2026-11-25-issue-308/REPORT.md`.
+
+
 ## Appendix A: Measured facts
 
 Source: a read-only scan of this repository on 2026-11-23, at catalog `0.11.0`.

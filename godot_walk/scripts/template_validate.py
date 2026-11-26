@@ -38,6 +38,11 @@ MODULE_PROFILE_T6_SCHEMA = Path("godot_walk/room_catalog/module_profile_t6.schem
 T6_PROBE_RESULTS = Path(
     "godot_walk/evidence/2026-11-11-issue-216/module_acoustics_probe_results.json"
 )
+T6_PROBE_RESULTS_EXTENSION = Path(
+    "godot_walk/evidence/2026-11-25-issue-308/"
+    "module_acoustics_probe_results_chevron_v2.json"
+)
+T6_PROBE_RESULT_PATHS = (T6_PROBE_RESULTS, T6_PROBE_RESULTS_EXTENSION)
 MAX_MEASURED_METRIC_TOLERANCE = 0.000001
 GENERATIVE_MAP_SCHEMAS = {
     1: Path("godot_walk/room_catalog/generative_map.schema.json"),
@@ -530,11 +535,11 @@ def _citation_basis(
     base_path: str,
     poetics_path: str | None,
 ) -> str | None:
-    probe_path = T6_PROBE_RESULTS.as_posix()
     probe_key = f"/modules/{module_id}@{profile_version}"
-    if path_text == probe_path and pointer == f"{probe_key}/metrics/ceiling_height_m":
+    probe_paths = {path.as_posix() for path in T6_PROBE_RESULT_PATHS}
+    if path_text in probe_paths and pointer == f"{probe_key}/metrics/ceiling_height_m":
         return "measured"
-    if path_text == probe_path and pointer == f"{probe_key}/ceiling_hint_m":
+    if path_text in probe_paths and pointer == f"{probe_key}/ceiling_hint_m":
         return "authored"
     if path_text == base_path and pointer.startswith("/shape/"):
         return "authored"

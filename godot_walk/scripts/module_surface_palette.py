@@ -8,6 +8,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
+from backfill_module_profiles import ADMITTED_MODULE_COUNT
 from deterministic_json import ROOT, canonical_bytes, sha256_file, write_deterministic
 
 DESCRIPTOR_VERSION = "module-surface-palette-0.1.0"
@@ -18,12 +19,18 @@ SOURCE_PROFILE_GLOB = (
 )
 REGISTRY_PATH = Path("godot_walk/room_catalog/material_palettes/palettes-0.3.0.json")
 ACOUSTICS_PATH = Path("godot_walk/room_catalog/module_acoustics_v0.2.0.json")
+ACOUSTICS_EXTENSION_PATH = Path(
+    "godot_walk/room_catalog/module_acoustics_v0.4.0.json"
+)
+ACOUSTICS_PATHS = (ACOUSTICS_PATH, ACOUSTICS_EXTENSION_PATH)
 SCHEMA_PATH = Path("godot_walk/room_catalog/module_surface_palette.schema.json")
 PROFILE_SCHEMA_PATH = Path("godot_walk/room_catalog/module_profile.schema.json")
 REPORT_PATH = Path(
-    "godot_walk/room_catalog/module_surface_palette_coverage_v0.1.0.json"
+    "godot_walk/room_catalog/module_surface_palette_coverage_v0.2.0.json"
 )
-TABLE_PATH = Path("godot_walk/room_catalog/module_surface_palette_mapping_v0.1.0.md")
+TABLE_PATH = Path(
+    "godot_walk/room_catalog/module_surface_palette_mapping_v0.2.0.md"
+)
 SURFACES = ("wall", "floor", "ceiling", "trim")
 
 
@@ -83,6 +90,25 @@ def palette_for(
     return None
 
 
+def acoustics_records(
+    root: Path = ROOT,
+) -> dict[str, tuple[Path, dict[str, Any]]]:
+    """Resolve each module's acoustic record across the pinned sidecars.
+
+    The 0.2.0 sidecar is authoritative for its eleven modules. The 0.4.0
+    overlay adds the measured chevron v2 module (#308). A module may appear in
+    only one document; a duplicate is a hard error, not a precedence question.
+    """
+    records: dict[str, tuple[Path, dict[str, Any]]] = {}
+    for relative in ACOUSTICS_PATHS:
+        document = json.loads((root / relative).read_text(encoding="utf-8"))
+        for key, record in document["modules"].items():
+            if key in records:
+                raise ValueError(f"{key}: acoustic record is duplicated")
+            records[key] = (relative, record)
+    return records
+
+
 def surface_entry(
     module_id: str,
     surface: str,
@@ -90,6 +116,7 @@ def surface_entry(
     evidence: list[str],
     registry: dict[str, dict[str, Any]],
     profile_path: Path,
+    acoustics_path: Path,
     root: Path,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     profile_reference = profile_path.resolve().relative_to(root.resolve()).as_posix()
@@ -102,7 +129,7 @@ def surface_entry(
         )
         status = "bespoke" if label == "dark_carpet" else "null"
         basis = (
-            f"{profile_reference}; {ACOUSTICS_PATH.as_posix()} evidence {evidence}; "
+            f"{profile_reference}; {acoustics_path.as_posix()} evidence {evidence}; "
             f"no palettes-0.3.0 surface is evidenced for {surface}"
         )
         return (
@@ -139,7 +166,7 @@ def surface_entry(
         else "palette registry entry; per-surface assignment is a proposal"
     )
     basis = (
-        f"{profile_reference}; {ACOUSTICS_PATH.as_posix()} evidence {evidence}; "
+        f"{profile_reference}; {acoustics_path.as_posix()} evidence {evidence}; "
         f"{REGISTRY_PATH.as_posix()} {palette_id}.{surface} via {relation}"
     )
     return (
@@ -162,14 +189,12 @@ def surface_entry(
 
 def build_descriptor(profile_path: Path, root: Path = ROOT) -> dict[str, Any]:
     profile = json.loads(profile_path.read_text(encoding="utf-8"))
-    acoustics = json.loads((root / ACOUSTICS_PATH).read_text(encoding="utf-8"))[
-        "modules"
-    ]
-    acoustic_record = acoustics.get(f"{profile['module_id']}@{profile['version']}")
-    if acoustic_record is None:
-        raise ValueError(
-            f"no module acoustics record for {profile['module_id']}@{profile['version']}"
-        )
+    acoustics = acoustics_records(root)
+    acoustic_key = f"{profile['module_id']}@{profile['version']}"
+    resolved = acoustics.get(acoustic_key)
+    if resolved is None:
+        raise ValueError(f"no module acoustics record for {acoustic_key}")
+    acoustics_path, acoustic_record = resolved
     registry = registry_surfaces(root)
     palette_id = palette_for(
         profile["module_id"],
@@ -195,6 +220,7 @@ def build_descriptor(profile_path: Path, root: Path = ROOT) -> dict[str, Any]:
             evidence,
             registry,
             profile_path,
+            acoustics_path,
             root,
         )
         descriptor["surfaces"][surface] = profile_surface
@@ -398,8 +424,11 @@ def run(root: Path, build: bool) -> list[str]:
             errors.append(f"{TABLE_PATH}: mapping table missing")
         elif table_path.read_text(encoding="utf-8") != mapping_table(descriptors):
             errors.append(f"{TABLE_PATH}: differs from descriptor mappings; run build")
-    if len(profiles) != 11:
-        errors.append(f"expected 11 admitted module profiles, found {len(profiles)}")
+    if len(profiles) != ADMITTED_MODULE_COUNT:
+        errors.append(
+            f"expected {ADMITTED_MODULE_COUNT} admitted module profiles, "
+            f"found {len(profiles)}"
+        )
     if any(
         count
         for key, count in coverage_report(descriptors)["counts"].items()

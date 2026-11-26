@@ -54,9 +54,9 @@ def mapping_document(root: Path = ROOT) -> dict[str, Any]:
     if set(measurements) != expected_keys:
         raise ValueError("probe output module set differs from the admitted library")
 
-    from backfill_module_profiles import expected_profiles
+    from backfill_module_profiles import legacy_profiles
 
-    profiles = {item.module_id: item.path for item in expected_profiles(root)}
+    profiles = {item.module_id: item.path for item in legacy_profiles(root)}
     modules = {}
     for key in sorted(expected_keys):
         module_id = key.rsplit("@", 1)[0]
