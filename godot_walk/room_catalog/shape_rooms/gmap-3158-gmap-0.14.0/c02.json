@@ -1,0 +1,353 @@
+{
+  "area_m2": 115.754053,
+  "arm_width_m": null,
+  "arms_xz": [],
+  "ceiling_height_m": 4.8,
+  "cell_id": "c02",
+  "construction": "regular_polygon",
+  "degenerate_features": [],
+  "degenerate_port_ids": [],
+  "doorways": [
+    {
+      "compatibility_type": "level_doorway_2m_v1",
+      "height_m": 2.1,
+      "kind": "open",
+      "normal": [
+        0,
+        -1
+      ],
+      "port_id": "c02:p0",
+      "pos_xz": [
+        10.0,
+        16.0
+      ],
+      "sill_height_m": 0.0,
+      "to_cell_id": "c00",
+      "to_port_id": "c00:p1",
+      "width_m": 2.0
+    },
+    {
+      "compatibility_type": "level_doorway_2m_v1",
+      "height_m": 2.1,
+      "kind": "open",
+      "normal": [
+        0,
+        1
+      ],
+      "port_id": "c02:p1",
+      "pos_xz": [
+        10.0,
+        28.0
+      ],
+      "sill_height_m": 0.0,
+      "to_cell_id": "c05",
+      "to_port_id": "c05:p0",
+      "width_m": 2.0
+    },
+    {
+      "compatibility_type": "level_doorway_2m_v1",
+      "height_m": 2.1,
+      "kind": "open",
+      "normal": [
+        -1,
+        0
+      ],
+      "port_id": "c02:p2",
+      "pos_xz": [
+        4.0,
+        22.0
+      ],
+      "sill_height_m": 0.0,
+      "to_cell_id": "c06",
+      "to_port_id": "c06:p0",
+      "width_m": 2.0
+    }
+  ],
+  "envelope_xz": [
+    [
+      4.0,
+      16.0
+    ],
+    [
+      16.0,
+      16.0
+    ],
+    [
+      16.0,
+      28.0
+    ],
+    [
+      4.0,
+      28.0
+    ]
+  ],
+  "features": [
+    {
+      "feature_id": "floor",
+      "kind": "floor",
+      "sign": "symbol"
+    },
+    {
+      "feature_id": "walls",
+      "kind": "walls",
+      "sign": "symbol"
+    },
+    {
+      "feature_id": "ceiling",
+      "kind": "ceiling",
+      "sign": "symbol"
+    },
+    {
+      "feature_id": "ceiling_lamp_ring",
+      "kind": "ceiling_lamp_ring",
+      "sign": "symbol"
+    },
+    {
+      "feature_id": "doorway:c02:p0",
+      "kind": "doorway",
+      "sign": "symbol"
+    },
+    {
+      "feature_id": "doorway:c02:p1",
+      "kind": "doorway",
+      "sign": "symbol"
+    },
+    {
+      "feature_id": "doorway:c02:p2",
+      "kind": "doorway",
+      "sign": "symbol"
+    }
+  ],
+  "floor_y": 0.0,
+  "generator_version": "shape-room-0.10.0",
+  "lamps_xz": [
+    [
+      10.0,
+      22.0
+    ]
+  ],
+  "landmark": {
+    "circumradius_m": 6.211657,
+    "class": "dodecagon",
+    "inradius_m": 6.0,
+    "port_facet_indices": [
+      2,
+      5,
+      8,
+      11
+    ],
+    "rotation_deg": 0.0,
+    "status": "placed"
+  },
+  "light": {
+    "color_temp_k": 5158,
+    "lamps": [
+      {
+        "flicker_seed": 930981215,
+        "lamp_index": 0,
+        "state": "on"
+      }
+    ],
+    "tier": "bright"
+  },
+  "map_id": "gmap-3158-gmap-0.14.0",
+  "map_sha256": "4b32236c7dcaf255efc131424dcd9dcf1e7ded170e7c5842c945466cb575aab2",
+  "material_source": "palette_registry",
+  "materials": {
+    "acoustic": {
+      "ceiling": "tile",
+      "floor": "carpet",
+      "trim": "metal",
+      "wall": "plaster"
+    },
+    "ceiling": {
+      "acoustic": "tile",
+      "texture": "res://assets/psx_extension/textures/ceiling_source_video.png",
+      "tile_m": 4.0,
+      "variant": "clean"
+    },
+    "floor": {
+      "acoustic": "carpet",
+      "texture": "res://assets/psx_extension/textures/floor_source_video.png",
+      "tile_m": 4.0,
+      "variant": "clean"
+    },
+    "lamp_color": [
+      1.0,
+      0.97,
+      0.76
+    ],
+    "palette_id": "backrooms_yellow",
+    "registry_version": "0.3.0",
+    "trim_color": [
+      0.37,
+      0.34,
+      0.23
+    ],
+    "variants": {
+      "ceiling": "clean",
+      "floor": "clean",
+      "trim": "clean",
+      "wall": "clean"
+    },
+    "wall": {
+      "acoustic": "plaster",
+      "texture": "res://assets/psx_extension/textures/wallpaper_source_video.png",
+      "tile_m": 1.5,
+      "variant": "clean"
+    },
+    "wear": 0
+  },
+  "mode": "standard",
+  "original_cell_status": "shape_room_pending",
+  "outline_xz": [
+    [
+      16.0,
+      23.607695
+    ],
+    [
+      14.392305,
+      26.392305
+    ],
+    [
+      11.607695,
+      28.0
+    ],
+    [
+      8.392305,
+      28.0
+    ],
+    [
+      5.607695,
+      26.392305
+    ],
+    [
+      4.0,
+      23.607695
+    ],
+    [
+      4.0,
+      20.392305
+    ],
+    [
+      5.607695,
+      17.607695
+    ],
+    [
+      8.392305,
+      16.0
+    ],
+    [
+      11.607695,
+      16.0
+    ],
+    [
+      14.392305,
+      17.607695
+    ],
+    [
+      16.0,
+      20.392305
+    ]
+  ],
+  "primitive": "t_shape",
+  "primitive_class": "dodecagon",
+  "rarity_tier": 0,
+  "rects": [
+    [
+      8.5,
+      16.0,
+      11.5,
+      16.5
+    ],
+    [
+      8.0,
+      16.5,
+      12.0,
+      17.0
+    ],
+    [
+      7.0,
+      17.0,
+      13.0,
+      17.5
+    ],
+    [
+      6.0,
+      17.5,
+      14.0,
+      18.0
+    ],
+    [
+      5.5,
+      18.0,
+      14.5,
+      19.0
+    ],
+    [
+      5.0,
+      19.0,
+      15.0,
+      20.0
+    ],
+    [
+      4.5,
+      20.0,
+      15.5,
+      20.5
+    ],
+    [
+      4.0,
+      20.5,
+      16.0,
+      23.5
+    ],
+    [
+      4.5,
+      23.5,
+      15.5,
+      24.0
+    ],
+    [
+      5.0,
+      24.0,
+      15.0,
+      25.0
+    ],
+    [
+      5.5,
+      25.0,
+      14.5,
+      26.0
+    ],
+    [
+      6.0,
+      26.0,
+      14.0,
+      26.5
+    ],
+    [
+      7.0,
+      26.5,
+      13.0,
+      27.0
+    ],
+    [
+      8.0,
+      27.0,
+      12.0,
+      27.5
+    ],
+    [
+      8.5,
+      27.5,
+      11.5,
+      28.0
+    ]
+  ],
+  "registration_accepted": false,
+  "role": "ground",
+  "scale_calibrated": false,
+  "schema_version": 1,
+  "shape_stage": 3
+}

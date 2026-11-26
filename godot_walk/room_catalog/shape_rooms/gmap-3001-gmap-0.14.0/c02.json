@@ -1,0 +1,513 @@
+{
+  "area_m2": 257.25,
+  "arm_width_m": 7,
+  "arms_xz": [
+    [
+      20.5,
+      37.0,
+      27.5,
+      44.0
+    ],
+    [
+      15.0,
+      28.0,
+      22.0,
+      40.5
+    ],
+    [
+      15.0,
+      37.0,
+      27.5,
+      44.0
+    ],
+    [
+      12.0,
+      37.0,
+      24.0,
+      44.0
+    ],
+    [
+      20.5,
+      37.0,
+      27.5,
+      44.0
+    ],
+    [
+      25.0,
+      28.0,
+      32.0,
+      40.5
+    ],
+    [
+      20.5,
+      37.0,
+      32.0,
+      44.0
+    ]
+  ],
+  "ceiling_height_m": 3.3,
+  "cell_id": "c02",
+  "chamfers": [
+    {
+      "corner": [
+        12.0,
+        37.0
+      ],
+      "length_m": 1.5
+    },
+    {
+      "corner": [
+        25.0,
+        28.0
+      ],
+      "length_m": 2.5
+    },
+    {
+      "corner": [
+        32.0,
+        44.0
+      ],
+      "length_m": 3.0
+    }
+  ],
+  "construction": "arms",
+  "degenerate_features": [],
+  "degenerate_port_ids": [],
+  "doorways": [
+    {
+      "compatibility_type": "level_doorway_2m_v1",
+      "height_m": 2.1,
+      "kind": "open",
+      "normal": [
+        0,
+        -1
+      ],
+      "port_id": "c02:p0",
+      "pos_xz": [
+        18.5,
+        28.0
+      ],
+      "sill_height_m": 0.0,
+      "to_cell_id": "c01",
+      "to_port_id": "c01:p1",
+      "width_m": 2.0
+    },
+    {
+      "compatibility_type": "level_doorway_2m_v1",
+      "height_m": 2.1,
+      "kind": "open",
+      "normal": [
+        -1,
+        0
+      ],
+      "port_id": "c02:p1",
+      "pos_xz": [
+        12.0,
+        42.0
+      ],
+      "sill_height_m": 0.0,
+      "to_cell_id": "c03",
+      "to_port_id": "c03:p0",
+      "width_m": 2.0
+    },
+    {
+      "compatibility_type": "level_doorway_2m_v1",
+      "height_m": 2.1,
+      "kind": "open",
+      "normal": [
+        0,
+        -1
+      ],
+      "port_id": "c02:p2",
+      "pos_xz": [
+        29.5,
+        28.0
+      ],
+      "sill_height_m": 0.0,
+      "to_cell_id": "c06",
+      "to_port_id": "c06:p0",
+      "vertical": "drop",
+      "width_m": 2.0
+    }
+  ],
+  "envelope_xz": [
+    [
+      12.0,
+      28.0
+    ],
+    [
+      32.0,
+      28.0
+    ],
+    [
+      32.0,
+      44.0
+    ],
+    [
+      12.0,
+      44.0
+    ]
+  ],
+  "features": [
+    {
+      "feature_id": "floor",
+      "kind": "floor",
+      "sign": "symbol"
+    },
+    {
+      "feature_id": "walls",
+      "kind": "walls",
+      "sign": "symbol"
+    },
+    {
+      "feature_id": "ceiling",
+      "kind": "ceiling",
+      "sign": "symbol"
+    },
+    {
+      "feature_id": "ceiling_lamp_grid",
+      "kind": "ceiling_lamp_grid",
+      "sign": "symbol"
+    },
+    {
+      "feature_id": "doorway:c02:p0",
+      "kind": "doorway",
+      "sign": "symbol"
+    },
+    {
+      "feature_id": "doorway:c02:p1",
+      "kind": "doorway",
+      "sign": "symbol"
+    },
+    {
+      "feature_id": "doorway:c02:p2",
+      "kind": "doorway",
+      "sign": "symbol"
+    }
+  ],
+  "floor_y": 0.0,
+  "generator_version": "shape-room-0.10.0",
+  "lamps_xz": [
+    [
+      13.5,
+      41.5
+    ],
+    [
+      17.5,
+      29.5
+    ],
+    [
+      17.5,
+      33.5
+    ],
+    [
+      17.5,
+      37.5
+    ],
+    [
+      17.5,
+      41.5
+    ],
+    [
+      21.5,
+      41.5
+    ],
+    [
+      25.5,
+      41.5
+    ],
+    [
+      29.5,
+      29.5
+    ],
+    [
+      29.5,
+      33.5
+    ],
+    [
+      29.5,
+      37.5
+    ],
+    [
+      29.5,
+      41.5
+    ]
+  ],
+  "light": {
+    "color_temp_k": 4455,
+    "lamps": [
+      {
+        "flicker_seed": 627750492,
+        "lamp_index": 0,
+        "state": "on"
+      },
+      {
+        "flicker_seed": 494289547,
+        "lamp_index": 1,
+        "state": "on"
+      },
+      {
+        "flicker_seed": 194460669,
+        "lamp_index": 2,
+        "state": "flicker"
+      },
+      {
+        "flicker_seed": 667588000,
+        "lamp_index": 3,
+        "state": "on"
+      },
+      {
+        "flicker_seed": 724546465,
+        "lamp_index": 4,
+        "state": "on"
+      },
+      {
+        "flicker_seed": 1195354090,
+        "lamp_index": 5,
+        "state": "flicker"
+      },
+      {
+        "flicker_seed": 1708852690,
+        "lamp_index": 6,
+        "state": "on"
+      },
+      {
+        "flicker_seed": 1151056781,
+        "lamp_index": 7,
+        "state": "on"
+      },
+      {
+        "flicker_seed": 1529695455,
+        "lamp_index": 8,
+        "state": "on"
+      },
+      {
+        "flicker_seed": 1028998843,
+        "lamp_index": 9,
+        "state": "flicker"
+      },
+      {
+        "flicker_seed": 1175283297,
+        "lamp_index": 10,
+        "state": "on"
+      }
+    ],
+    "tier": "normal"
+  },
+  "map_id": "gmap-3001-gmap-0.14.0",
+  "map_sha256": "9461c1a6f731611be355b4ec5e194c1d29b26f5404c61ddf615f8245e37ca6df",
+  "material_source": "palette_registry",
+  "materials": {
+    "acoustic": {
+      "ceiling": "tile",
+      "floor": "carpet",
+      "trim": "metal",
+      "wall": "plaster"
+    },
+    "ceiling": {
+      "acoustic": "tile",
+      "texture": "res://assets/psx_extension/textures/ceiling_source_video.png",
+      "tile_m": 4.0,
+      "variant": "clean"
+    },
+    "floor": {
+      "acoustic": "carpet",
+      "texture": "res://assets/psx_extension/textures/floor_source_video.png",
+      "tile_m": 4.0,
+      "variant": "clean"
+    },
+    "lamp_color": [
+      1.0,
+      0.97,
+      0.76
+    ],
+    "palette_id": "backrooms_yellow",
+    "registry_version": "0.3.0",
+    "trim_color": [
+      0.37,
+      0.34,
+      0.23
+    ],
+    "variants": {
+      "ceiling": "clean",
+      "floor": "clean",
+      "trim": "clean",
+      "wall": "clean"
+    },
+    "wall": {
+      "acoustic": "plaster",
+      "texture": "res://assets/psx_extension/textures/wallpaper_source_video.png",
+      "tile_m": 1.5,
+      "variant": "clean"
+    },
+    "wear": 0
+  },
+  "mode": "standard",
+  "original_cell_status": "module_candidates",
+  "outline_xz": [
+    [
+      12.0,
+      38.5
+    ],
+    [
+      13.5,
+      37.0
+    ],
+    [
+      15.0,
+      37.0
+    ],
+    [
+      15.0,
+      28.0
+    ],
+    [
+      22.0,
+      28.0
+    ],
+    [
+      22.0,
+      37.0
+    ],
+    [
+      25.0,
+      37.0
+    ],
+    [
+      25.0,
+      30.5
+    ],
+    [
+      27.5,
+      28.0
+    ],
+    [
+      32.0,
+      28.0
+    ],
+    [
+      32.0,
+      41.0
+    ],
+    [
+      29.0,
+      44.0
+    ],
+    [
+      12.0,
+      44.0
+    ]
+  ],
+  "primitive": "u_shape",
+  "primitive_class": "chamfered_polyomino",
+  "rarity_tier": 1,
+  "rects": [
+    [
+      15.0,
+      28.0,
+      22.0,
+      37.0
+    ],
+    [
+      27.5,
+      28.0,
+      32.0,
+      28.5
+    ],
+    [
+      27.0,
+      28.5,
+      32.0,
+      29.0
+    ],
+    [
+      26.5,
+      29.0,
+      32.0,
+      29.5
+    ],
+    [
+      26.0,
+      29.5,
+      32.0,
+      30.0
+    ],
+    [
+      25.5,
+      30.0,
+      32.0,
+      30.5
+    ],
+    [
+      25.0,
+      30.5,
+      32.0,
+      37.0
+    ],
+    [
+      13.5,
+      37.0,
+      32.0,
+      37.5
+    ],
+    [
+      13.0,
+      37.5,
+      32.0,
+      38.0
+    ],
+    [
+      12.5,
+      38.0,
+      32.0,
+      38.5
+    ],
+    [
+      12.0,
+      38.5,
+      32.0,
+      41.0
+    ],
+    [
+      12.0,
+      41.0,
+      31.5,
+      41.5
+    ],
+    [
+      12.0,
+      41.5,
+      31.0,
+      42.0
+    ],
+    [
+      12.0,
+      42.0,
+      30.5,
+      42.5
+    ],
+    [
+      12.0,
+      42.5,
+      30.0,
+      43.0
+    ],
+    [
+      12.0,
+      43.0,
+      29.5,
+      43.5
+    ],
+    [
+      12.0,
+      43.5,
+      29.0,
+      44.0
+    ]
+  ],
+  "registration_accepted": false,
+  "role": "ground",
+  "scale_calibrated": false,
+  "schema_version": 1,
+  "shape_stage": 2
+}
