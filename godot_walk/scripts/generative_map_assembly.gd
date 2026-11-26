@@ -73,6 +73,9 @@ var door_plan: Dictionary = {}
 var module_info: Dictionary = {}
 ## False in the unopened-socket negative control.
 var open_modules := true
+## True everywhere except the #312 negative control that keeps a module's own
+## player. The walkthrough owns the only player, camera and position overlay.
+var strip_embedded_viewers := true
 ## False only in the negative control that rebuilds the pre-#189 joint geometry.
 var recess_joints := true
 ## #190 negative controls: diagonal walls without collision, diagonal walls pulled back from their joints.
@@ -773,6 +776,7 @@ func _place_module(cell: Dictionary, library_entries: Dictionary) -> void:
 	room.position = Vector3(float(placement.translation_xz[0]), float(cell.get("floor_y", 0.0)) + floor_offset, float(placement.translation_xz[1]))
 	room.rotation.y = -deg_to_rad(float(placement.rotation_deg))
 	add_child(room)
+	_strip_embedded_viewers(room)
 	_strip_world_environments(room)
 	_tag_module_floor(room, entry)
 	if String(map.get("generator_version", "")) in LIT_VERSIONS:
@@ -832,6 +836,34 @@ func _apply_module_switches(room: Node3D) -> void:
 	for switch_name: String in MODULE_SWITCHES:
 		if declared.has(switch_name):
 			room.set(switch_name, open_modules if switch_name == "connector_open" else MODULE_SWITCHES[switch_name])
+
+
+## A library room may spawn its own standalone player when it enters the tree.
+## Some modules expose `spawn_embedded_player`; the switch table turns that off
+## before the node is added. The chevron variants expose no switch, so their
+## `_ready` still adds a second CharacterBody3D, its camera and its position
+## overlay (#312). The walkthrough owns the only controller, so remove anything
+## the module brought with it before a frame is drawn. Standalone room scenes
+## are untouched because this runs only on an instantiated module.
+func _strip_embedded_viewers(room: Node3D) -> void:
+	if not strip_embedded_viewers:
+		return
+	var embedded_players := room.find_children("*", "CharacterBody3D", true, false)
+	if not embedded_players.is_empty():
+		# Every standalone library room resets its own player on R. Disable those
+		# module callbacks before the player is freed, so a later key event cannot
+		# reach a freed instance. The walkthrough keeps its own R handler.
+		room.set_process_input(false)
+		room.set_process_unhandled_input(false)
+		room.set_process_unhandled_key_input(false)
+	for node in embedded_players:
+		node.get_parent().remove_child(node)
+		node.free()
+	for node in room.find_children("*", "Camera3D", true, false):
+		var camera := node as Camera3D
+		camera.current = false
+		camera.get_parent().remove_child(camera)
+		camera.free()
 
 
 ## A library room may bring its own WorldEnvironment (the hall does); the assembly already

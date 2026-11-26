@@ -25,9 +25,14 @@ func _initialize() -> void:
 	root.add_child(scene)
 	await process_frame
 	await process_frame
-	var player: Node3D = null
-	for node in scene.find_children("*", "CharacterBody3D", true, false):
-		player = node
+	# The assembly owns the walkthrough player. Read it directly instead of
+	# taking the last CharacterBody3D in the tree: a module that spawns its own
+	# player would otherwise supply the capture camera (#312).
+	var player := scene.get_node_or_null("Player") as Node3D
+	if player == null:
+		push_error("Walkthrough scene did not expose its assembly player")
+		quit(2)
+		return
 	player.set_physics_process(false)
 	player.set_process_unhandled_input(false)
 	var head: Node3D = player.get_node("Head")

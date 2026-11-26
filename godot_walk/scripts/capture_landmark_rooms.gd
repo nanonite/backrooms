@@ -30,9 +30,11 @@ func _run() -> void:
 	root.add_child(scene)
 	await process_frame
 	await process_frame
-	var player := scene.find_child("Player", true, false) as CharacterBody3D
+	# The assembly names its own controller "Player" at the scene root. Read that
+	# node, not the first "Player" found anywhere: a module may carry its own.
+	var player := scene.get_node_or_null("Player") as CharacterBody3D
 	if player == null:
-		push_error("Walkthrough scene did not create its player")
+		push_error("Walkthrough scene did not create its assembly player")
 		quit(2)
 		return
 	player.set_physics_process(false)
