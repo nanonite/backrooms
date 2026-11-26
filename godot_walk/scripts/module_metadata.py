@@ -23,13 +23,14 @@ import operator_approval_receipts as receipts
 CATALOG = Path("godot_walk/room_catalog")
 OUTPUT = CATALOG / "module_metadata"
 SCHEMA = CATALOG / "module_metadata.schema.json"
-ACOUSTICS = CATALOG / "module_acoustics_v0.2.0.json"
-ACOUSTICS_EXTENSION = CATALOG / "module_acoustics_v0.4.0.json"
-ACOUSTICS_PATHS = (ACOUSTICS, ACOUSTICS_EXTENSION)
-# #308 widened the strict record set from eleven to twelve modules. The
-# eleven legacy records keep their 0.2.0 acoustic reference; chevron v2 uses
-# the measured 0.4.0 additive overlay.
+ACOUSTICS = CATALOG / "module_acoustics_v0.5.0.json"
+ACOUSTICS_PATHS = (ACOUSTICS,)
+# #311 rebuilt the strict chain for all twelve modules on catalog 0.12.0. The
+# newest strict record name carries chain version 2; the chain-1 records stay
+# untouched as history.
 ADMITTED_MODULE_COUNT = 12
+RECORD_VERSION = 2
+METADATA_VERSION = "module-metadata-1.1.0"
 ACOUSTIC_FIELDS = (
     "mean_distance_m",
     "max_distance_m",
@@ -61,8 +62,9 @@ def acoustics_index(
 ) -> dict[str, tuple[Path, dict[str, Any]]]:
     """Resolve every acoustic record across the pinned sidecars.
 
-    0.2.0 is authoritative for its eleven modules; 0.4.0 adds chevron v2.
-    A duplicate module key is a hard error, never a precedence decision.
+    0.5.0 is the only current acoustic document and covers all twelve
+    admitted modules. A duplicate module key is a hard error, never a
+    precedence decision.
     """
     records: dict[str, tuple[Path, dict[str, Any]]] = {}
     for relative in ACOUSTICS_PATHS:
@@ -93,24 +95,26 @@ def _is_authored(item: dict[str, Any], root: Path) -> bool:
 
 def _output_path(item: dict[str, Any], root: Path) -> Path:
     if _is_authored(item, root):
-        return root / OUTPUT / f"{item['module_id']}-v1.json"
+        return root / OUTPUT / f"{item['module_id']}-v{RECORD_VERSION}.json"
     try:
         relative_profile = item["profile"].resolve().relative_to(root.resolve())
     except ValueError:
         relative_profile = item["profile"].resolve().relative_to(ROOT.resolve())
-    return (root / relative_profile).parent / "module_metadata.json"
+    return (
+        root / relative_profile
+    ).parent / f"module_metadata_v{RECORD_VERSION}.json"
 
 
 def _record_candidates(root: Path = ROOT) -> list[Path]:
-    authored = (root / OUTPUT).glob("*-v1.json")
+    authored = (root / OUTPUT).glob(f"*-v{RECORD_VERSION}.json")
     sources = root.glob(
-        "godot_walk/source_library/sources/*/rooms/*/module_metadata.json"
+        f"godot_walk/source_library/sources/*/rooms/*/module_metadata_v{RECORD_VERSION}.json"
     )
     return sorted([*authored, *sources])
 
 
 def record_paths(root: Path = ROOT) -> list[Path]:
-    """Every committed strict `module-metadata-1.0.0` record."""
+    """Every committed newest strict module-metadata record."""
     return _record_candidates(root)
 
 
@@ -150,23 +154,28 @@ def _record_coverage_errors(
 
 
 def _module_inputs(root: Path) -> list[dict[str, Any]]:
-    profiles = list((root / CATALOG / "module_profiles").glob("*.json"))
     profiles = [
-        p for p in profiles if "-t6-" not in p.name and "-lighting-scale-" not in p.name
+        path
+        for path in (root / CATALOG / "module_profiles").glob("*-v2.json")
+        if "-t6-" not in path.name
     ]
     profiles.extend(
-        root.glob("godot_walk/source_library/sources/*/rooms/*/module_profile_v1.json")
+        root.glob("godot_walk/source_library/sources/*/rooms/*/module_profile_v2.json")
     )
-    descriptors = list((root / CATALOG / "module_surface_palettes").glob("*.json"))
-    descriptors.extend(
-        root.glob(
-            "godot_walk/source_library/sources/*/rooms/*/module_surface_palette_v1.json"
+    descriptors = list(
+        (root / CATALOG / "module_surface_palettes").glob(
+            "*_surface_palette_v2.json"
         )
     )
-    t6_files = list((root / CATALOG / "module_profiles").glob("*-t6-v1.json"))
+    descriptors.extend(
+        root.glob(
+            "godot_walk/source_library/sources/*/rooms/*/module_surface_palette_v2.json"
+        )
+    )
+    t6_files = list((root / CATALOG / "module_profiles").glob("*-t6-v2.json"))
     t6_files.extend(
         root.glob(
-            "godot_walk/source_library/sources/*/rooms/*/module_profile_t6_v1.json"
+            "godot_walk/source_library/sources/*/rooms/*/module_profile_t6_v2.json"
         )
     )
     by_id = lambda paths: {_load(path)["module_id"]: path for path in paths}
@@ -395,7 +404,7 @@ def _build(item: dict[str, Any], root: Path) -> dict[str, Any]:
         approval_refs[name] = lock["receipt"]
     inputs = {**source_layers, "approval_refs": approval_refs}
     if any(
-        lock["receipt"]["path"].endswith("issue-217.json") for lock in locks.values()
+        lock["receipt"]["path"].endswith("issue-311.json") for lock in locks.values()
     ):
         inputs["mapping_table"] = _mapping_table_ref(root)
     fields = {}
@@ -435,7 +444,7 @@ def _build(item: dict[str, Any], root: Path) -> dict[str, Any]:
             "committed_block_label": probe["provenance"],
         }
     return {
-        "metadata_version": "module-metadata-1.0.0",
+        "metadata_version": METADATA_VERSION,
         "module_id": item["module_id"],
         "origin": item["origin"]
         if "origin" in item
@@ -615,10 +624,16 @@ def generate(root: Path = ROOT) -> list[str]:
             and pin.read_text(encoding="ascii") == expected_pin
         ):
             continue
+        if target.exists():
+            errors.append(
+                f"{target}: refusing to overwrite an existing strict record; "
+                "bump the chain version and write a new name"
+            )
+            continue
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(data)
         pin.write_text(expected_pin, encoding="ascii")
-    return []
+    return errors
 
 
 def validate_record(
@@ -737,14 +752,14 @@ def _section_source_errors(record: dict[str, Any], root: Path) -> list[str]:
         errors.extend(_locked_source_errors(record, root))
         errors.extend(_expected_lock_errors(record, root))
         if any(
-            lock.get("receipt", {}).get("path", "").endswith("issue-217.json")
+            lock.get("receipt", {}).get("path", "").endswith("issue-311.json")
             for lock in record.get("locks", {}).values()
         ):
             if record.get("inputs", {}).get("mapping_table") != _mapping_table_ref(
                 root
             ):
                 errors.append(
-                    "inputs omits or has a stale issue-217 material mapping table reference"
+                    "inputs omits or has a stale issue-311 material mapping table reference"
                 )
     except (
         OSError,

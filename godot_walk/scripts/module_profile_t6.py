@@ -1,4 +1,4 @@
-"""Build and check additive T6 descriptors for the 12 admitted modules."""
+"""Build and check additive chain-2 T6 descriptors for the 12 admitted modules."""
 
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ from deterministic_json import (
     write_deterministic,
 )
 
-PROFILE_VERSION = "module-profile-t6-0.1.0"
+PROFILE_VERSION = "module-profile-t6-0.2.0"
 PROBE_RESULTS = Path("godot_walk/evidence/2026-11-11-issue-216/module_acoustics_probe_results.json")
 EXTENSION_PROBE_RESULTS = Path(
     "godot_walk/evidence/2026-11-25-issue-308/"
@@ -65,14 +65,14 @@ def _measurements(root: Path) -> dict[str, tuple[Path, dict[str, Any]]]:
 
 
 def t6_path(base_path: Path) -> Path:
-    if base_path.name == "module_profile_v1.json":
-        return base_path.with_name("module_profile_t6_v1.json")
+    if base_path.name == "module_profile_v2.json":
+        return base_path.with_name("module_profile_t6_v2.json")
     module_id = base_path.stem.rsplit("-v", 1)[0]
-    return base_path.with_name(f"{module_id}-t6-v1.json")
+    return base_path.with_name(f"{module_id}-t6-v2.json")
 
 
 def build_records(root: Path = ROOT) -> list[tuple[Path, dict[str, Any]]]:
-    """Derive T6 files from frozen v1 profiles, the headless measurements and drafts."""
+    """Derive chain-2 T6 files from chain-2 profiles, headless measurements and drafts."""
     measurements = _measurements(root)
     output = []
     for item in expected_profiles(root):
@@ -152,8 +152,8 @@ def check(root: Path = ROOT) -> list[str]:
     errors = []
     expected = build_records(root)
     expected_paths = {path for path, _ in expected}
-    existing = set((root / "godot_walk/room_catalog/module_profiles").glob("*-t6-v1.json"))
-    existing.update(root.glob("godot_walk/source_library/sources/*/rooms/*/module_profile_t6_v1.json"))
+    existing = set((root / "godot_walk/room_catalog/module_profiles").glob("*-t6-v2.json"))
+    existing.update(root.glob("godot_walk/source_library/sources/*/rooms/*/module_profile_t6_v2.json"))
     for path in sorted(expected_paths - existing):
         errors.append(f"{repo_relative(path, root)}: missing T6 sidecar")
     for path in sorted(existing - expected_paths):

@@ -1,0 +1,300 @@
+{
+  "schema_version": "operator-approval-receipt-1.0.0",
+  "issue_id": 311,
+  "approved_by": "operator",
+  "date": "2026-11-25",
+  "scope": [
+    {
+      "path": "godot_walk/room_catalog/module_acoustics_v0.5.0.json",
+      "sha256": "4ad04a2d0b1e84e364634b1bd96e56607d0896d5e045c15fc81ed170d723c343",
+      "fields": [
+        "/modules/*/acoustic",
+        "/modules/*/probe/ceiling_height_m",
+        "/modules/*/probe/mean_distance_m",
+        "/modules/*/probe/max_distance_m",
+        "/modules/*/probe/openness",
+        "/modules/*/probe/room_size",
+        "/modules/*/probe/wet",
+        "/modules/*/probe/damping",
+        "/modules/*/probe/predelay_msec",
+        "/modules/*/probe/provenance"
+      ]
+    },
+    {
+      "path": "godot_walk/room_catalog/module_surface_palette_mapping_v0.3.0.md",
+      "sha256": "129cb95d20fec7ba5d4d96cc4ea9a3705410d9a126eaafe4b7f45ec8bdcb0a70",
+      "fields": [
+        "/table/Module",
+        "/table/Surface",
+        "/table/Material ID",
+        "/table/Palette ID",
+        "/table/State",
+        "/table/Basis"
+      ],
+      "derived_from": {
+        "method": "module_surface_palette.mapping_table",
+        "files": [
+          {
+            "path": "godot_walk/room_catalog/module_surface_palettes/godot_early_pocket_pass_through_v1-v2_surface_palette_v2.json",
+            "sha256": "49019969111cdac97138448b1f42cdf58cd695fc783b2ee87ba3daa20a3006d0"
+          },
+          {
+            "path": "godot_walk/room_catalog/module_surface_palettes/godot_early_pocket_single_west_v1-v2_surface_palette_v2.json",
+            "sha256": "dd60a6af8dcbef94b2660edbc02289f520394ae4cfb9705e1c4bf85b1c637c30"
+          },
+          {
+            "path": "godot_walk/room_catalog/module_surface_palettes/godot_early_pocket_three_way_v1-v2_surface_palette_v2.json",
+            "sha256": "337863e19a51b2b8bc8ff849fa3b52f15b4d86035752197be1e33b4576d78846"
+          },
+          {
+            "path": "godot_walk/room_catalog/module_surface_palettes/godot_later_bay_column_bounded_v1-v2_surface_palette_v2.json",
+            "sha256": "bc9fa572b9df6b4862c8bd87b48c4a56f44b4a6d31e174503e90977d087a08f2"
+          },
+          {
+            "path": "godot_walk/room_catalog/module_surface_palettes/godot_source_textured_large_room_hall_end_v1-v2_surface_palette_v2.json",
+            "sha256": "03f69c6544b2e4167d3770419837357cb5bf33d90cce7e0eeb9447961a3b4b2f"
+          },
+          {
+            "path": "godot_walk/room_catalog/module_surface_palettes/godot_source_textured_large_room_v1-v2_surface_palette_v2.json",
+            "sha256": "1a2fe7ea092a5243d9e55c25d3ceec0bf8e96957277ae085e07fd870c1444b40"
+          },
+          {
+            "path": "godot_walk/source_library/sources/video-102caf53423018b7/rooms/chevron-corridor-v2-north-south-socket/module_surface_palette_v2.json",
+            "sha256": "fc5fd7ddfa33666e75564a6872c3b6763884c4c198c31ba567d4de2c39017fa9"
+          },
+          {
+            "path": "godot_walk/source_library/sources/video-b9161c467ed2d30a/rooms/bill-viola-single-room-v1/module_surface_palette_v2.json",
+            "sha256": "d004c558026bbb48dd4c1d0a77d5a0fbcd2dfb3007d5b23473414253b555aabe"
+          },
+          {
+            "path": "godot_walk/source_library/sources/video-ccf9722164a0bdc8/rooms/debris-window-rock-room-v1/module_surface_palette_v2.json",
+            "sha256": "094da1a9202fe73fad64bbd30509934a47d867adbf662f55770775ea4a7209e8"
+          },
+          {
+            "path": "godot_walk/source_library/sources/video-ccf9722164a0bdc8/rooms/debris-window-rock-room-v2-north-socket/module_surface_palette_v2.json",
+            "sha256": "2ee70d5bd6a6f78b59b589d7abd695d67b699245e91f3d8558beb1b0792e0571"
+          },
+          {
+            "path": "godot_walk/source_library/sources/video-ccf9722164a0bdc8/rooms/industrial-hall-panorama-v3/module_surface_palette_v2.json",
+            "sha256": "98ab622f178075af8cc4019936a015eaec06916259b99c9ffe27c06907640a98"
+          },
+          {
+            "path": "godot_walk/source_library/sources/video-ccf9722164a0bdc8/rooms/industrial-hall-panorama-v4-south-socket/module_surface_palette_v2.json",
+            "sha256": "598888641890bc6efba7536d73da5b4439e76976fe33b3b325fbdea5b5f16308"
+          }
+        ]
+      }
+    },
+    {
+      "path": "godot_walk/room_catalog/module_profiles/godot_early_pocket_pass_through_v1-t6-v2.json",
+      "sha256": "559fc219b15f02a87cf21e5910a80554e8530fd85cc6359d83f239c0b771659a",
+      "fields": [
+        "/mood/anomaly",
+        "/mood/curiosity",
+        "/mood/dread",
+        "/mood/safety",
+        "/mood/tags",
+        "/mood/tension",
+        "/roles/circulation_role",
+        "/roles/form_role",
+        "/roles/map_role",
+        "/roles/semantic_tags",
+        "/roles/sightline_tags"
+      ]
+    },
+    {
+      "path": "godot_walk/room_catalog/module_profiles/godot_early_pocket_single_west_v1-t6-v2.json",
+      "sha256": "f3ade01043e5abb617374a44a8db68d662f4b7c837dd3c72dbdee4eae9b222c3",
+      "fields": [
+        "/mood/anomaly",
+        "/mood/curiosity",
+        "/mood/dread",
+        "/mood/safety",
+        "/mood/tags",
+        "/mood/tension",
+        "/roles/circulation_role",
+        "/roles/form_role",
+        "/roles/map_role",
+        "/roles/semantic_tags",
+        "/roles/sightline_tags"
+      ]
+    },
+    {
+      "path": "godot_walk/room_catalog/module_profiles/godot_early_pocket_three_way_v1-t6-v2.json",
+      "sha256": "4402881304512fd79dd286b66f30d05d3a18080366a3baa5689a321f0303a952",
+      "fields": [
+        "/mood/anomaly",
+        "/mood/curiosity",
+        "/mood/dread",
+        "/mood/safety",
+        "/mood/tags",
+        "/mood/tension",
+        "/roles/circulation_role",
+        "/roles/form_role",
+        "/roles/map_role",
+        "/roles/semantic_tags",
+        "/roles/sightline_tags"
+      ]
+    },
+    {
+      "path": "godot_walk/room_catalog/module_profiles/godot_later_bay_column_bounded_v1-t6-v2.json",
+      "sha256": "5e8409b7253a64b942e231135364369fbab0fae624415c58351a2c445b1ca2b6",
+      "fields": [
+        "/mood/anomaly",
+        "/mood/curiosity",
+        "/mood/dread",
+        "/mood/safety",
+        "/mood/tags",
+        "/mood/tension",
+        "/roles/circulation_role",
+        "/roles/form_role",
+        "/roles/map_role",
+        "/roles/semantic_tags",
+        "/roles/sightline_tags"
+      ]
+    },
+    {
+      "path": "godot_walk/room_catalog/module_profiles/godot_source_textured_large_room_hall_end_v1-t6-v2.json",
+      "sha256": "a96d287ba21de3fd5271c1c1fb73a364ab38a2950e9dc51ab1daa845fe7dd911",
+      "fields": [
+        "/mood/anomaly",
+        "/mood/curiosity",
+        "/mood/dread",
+        "/mood/safety",
+        "/mood/tags",
+        "/mood/tension",
+        "/roles/circulation_role",
+        "/roles/form_role",
+        "/roles/map_role",
+        "/roles/semantic_tags",
+        "/roles/sightline_tags"
+      ]
+    },
+    {
+      "path": "godot_walk/room_catalog/module_profiles/godot_source_textured_large_room_v1-t6-v2.json",
+      "sha256": "3f9b467fcf189fa418651729b623b37ec7f3932162b2c841d631c1cd16855aee",
+      "fields": [
+        "/mood/anomaly",
+        "/mood/curiosity",
+        "/mood/dread",
+        "/mood/safety",
+        "/mood/tags",
+        "/mood/tension",
+        "/roles/circulation_role",
+        "/roles/form_role",
+        "/roles/map_role",
+        "/roles/semantic_tags",
+        "/roles/sightline_tags"
+      ]
+    },
+    {
+      "path": "godot_walk/source_library/sources/video-102caf53423018b7/rooms/chevron-corridor-v2-north-south-socket/module_profile_t6_v2.json",
+      "sha256": "f2a6280d8ecb0c0603307848e16b6d6986e31409d56f4da446763f0074fc5d23",
+      "fields": [
+        "/mood/anomaly",
+        "/mood/curiosity",
+        "/mood/dread",
+        "/mood/safety",
+        "/mood/tags",
+        "/mood/tension",
+        "/roles/circulation_role",
+        "/roles/form_role",
+        "/roles/map_role",
+        "/roles/semantic_tags",
+        "/roles/sightline_tags"
+      ]
+    },
+    {
+      "path": "godot_walk/source_library/sources/video-b9161c467ed2d30a/rooms/bill-viola-single-room-v1/module_profile_t6_v2.json",
+      "sha256": "2d67161d20b56140c4efcdabcea051889d7abdff3973309f167ffd022b8adee6",
+      "fields": [
+        "/mood/anomaly",
+        "/mood/curiosity",
+        "/mood/dread",
+        "/mood/safety",
+        "/mood/tags",
+        "/mood/tension",
+        "/roles/circulation_role",
+        "/roles/form_role",
+        "/roles/map_role",
+        "/roles/semantic_tags",
+        "/roles/sightline_tags"
+      ]
+    },
+    {
+      "path": "godot_walk/source_library/sources/video-ccf9722164a0bdc8/rooms/debris-window-rock-room-v1/module_profile_t6_v2.json",
+      "sha256": "0ab35188333d0c11a2fafa7627276ba8306cf2690f161eb3e82ea1b2cbd4dcbb",
+      "fields": [
+        "/mood/anomaly",
+        "/mood/curiosity",
+        "/mood/dread",
+        "/mood/safety",
+        "/mood/tags",
+        "/mood/tension",
+        "/roles/circulation_role",
+        "/roles/form_role",
+        "/roles/map_role",
+        "/roles/semantic_tags",
+        "/roles/sightline_tags"
+      ]
+    },
+    {
+      "path": "godot_walk/source_library/sources/video-ccf9722164a0bdc8/rooms/debris-window-rock-room-v2-north-socket/module_profile_t6_v2.json",
+      "sha256": "d413043affe361498c8b67dd7c3e14a314cae3c95b784c2db926042720af8ce2",
+      "fields": [
+        "/mood/anomaly",
+        "/mood/curiosity",
+        "/mood/dread",
+        "/mood/safety",
+        "/mood/tags",
+        "/mood/tension",
+        "/roles/circulation_role",
+        "/roles/form_role",
+        "/roles/map_role",
+        "/roles/semantic_tags",
+        "/roles/sightline_tags"
+      ]
+    },
+    {
+      "path": "godot_walk/source_library/sources/video-ccf9722164a0bdc8/rooms/industrial-hall-panorama-v3/module_profile_t6_v2.json",
+      "sha256": "8cd4b8a761d57d990922d528e813b16740d65e82471784107e6afd4409d578f2",
+      "fields": [
+        "/mood/anomaly",
+        "/mood/curiosity",
+        "/mood/dread",
+        "/mood/safety",
+        "/mood/tags",
+        "/mood/tension",
+        "/roles/circulation_role",
+        "/roles/form_role",
+        "/roles/map_role",
+        "/roles/semantic_tags",
+        "/roles/sightline_tags"
+      ]
+    },
+    {
+      "path": "godot_walk/source_library/sources/video-ccf9722164a0bdc8/rooms/industrial-hall-panorama-v4-south-socket/module_profile_t6_v2.json",
+      "sha256": "c976055e56f4ab2857e105513b28ffa1c3dcc5e894a70bc2e819bc569b4e7ee9",
+      "fields": [
+        "/mood/anomaly",
+        "/mood/curiosity",
+        "/mood/dread",
+        "/mood/safety",
+        "/mood/tags",
+        "/mood/tension",
+        "/roles/circulation_role",
+        "/roles/form_role",
+        "/roles/map_role",
+        "/roles/semantic_tags",
+        "/roles/sightline_tags"
+      ]
+    }
+  ],
+  "source": {
+    "kind": "chainlink_issue_comment",
+    "issue_id": 311,
+    "comment_id": 723,
+    "comment_date": "2026-11-25",
+    "comment_text": "Operator approval (2026-11-25): 'update the versions, for all 12, yes the new version names are fine'. Reissued, value-preserving approvals for the chain-2 module profile, T6, surface/palette mapping and acoustic records; the previous receipts stay frozen."
+  }
+}

@@ -50,11 +50,11 @@ GENERATIVE_MAP_SCHEMAS = {
 }
 MODULE_PROFILE_DIR = Path("godot_walk/room_catalog/module_profiles")
 SOURCE_PROFILE_GLOB = (
-    "godot_walk/source_library/sources/*/rooms/*/module_profile_v1.json"
+    "godot_walk/source_library/sources/*/rooms/*/module_profile_v2.json"
 )
 T6_PROFILE_DIR = Path("godot_walk/room_catalog/module_profiles")
 T6_SOURCE_PROFILE_GLOB = (
-    "godot_walk/source_library/sources/*/rooms/*/module_profile_t6_v1.json"
+    "godot_walk/source_library/sources/*/rooms/*/module_profile_t6_v2.json"
 )
 CATALOG_SNAPSHOT_DIR = Path("godot_walk/room_catalog/catalog_snapshots")
 
@@ -648,16 +648,16 @@ def source_manifest_paths(root: Path = ROOT) -> list[Path]:
 def module_profile_paths(root: Path = ROOT) -> list[Path]:
     paths = {
         path
-        for path in (root / MODULE_PROFILE_DIR).glob("*.json")
-        if not path.name.endswith("-t6-v1.json")
-        and not path.name.endswith("-lighting-scale-v1.json")
+        for path in (root / MODULE_PROFILE_DIR).glob("*-v2.json")
+        if not path.name.endswith("-t6-v2.json")
+        and not path.name.endswith("-lighting-scale-v2.json")
     }
     paths.update(root.glob(SOURCE_PROFILE_GLOB))
     return sorted(paths)
 
 
 def module_profile_t6_paths(root: Path = ROOT) -> list[Path]:
-    paths = set((root / T6_PROFILE_DIR).glob("*-t6-v1.json"))
+    paths = set((root / T6_PROFILE_DIR).glob("*-t6-v2.json"))
     paths.update(root.glob(T6_SOURCE_PROFILE_GLOB))
     return sorted(paths)
 

@@ -13,8 +13,15 @@ from jsonschema import Draft202012Validator
 
 RECEIPT_SCHEMA = Path("godot_walk/room_catalog/operator_approval_receipt.schema.json")
 RECEIPT_DIR = Path("godot_walk/room_catalog/operator_approval_receipts")
-APPROVED_ISSUE_IDS = frozenset({216, 217, 218, 219})
-MAPPING_TABLE_PATH = "godot_walk/room_catalog/module_surface_palette_mapping_v0.1.0.md"
+APPROVED_ISSUE_IDS = frozenset({216, 217, 218, 219, 311})
+MAPPING_TABLE_PATH = "godot_walk/room_catalog/module_surface_palette_mapping_v0.3.0.md"
+# Frozen receipts keep pinning their own mapping table. Validation accepts a
+# derived approval against the table version its receipt was written for; new
+# approvals use MAPPING_TABLE_PATH only.
+FROZEN_MAPPING_TABLE_PATHS = frozenset(
+    {"godot_walk/room_catalog/module_surface_palette_mapping_v0.1.0.md"}
+)
+MAPPING_TABLE_PATHS = FROZEN_MAPPING_TABLE_PATHS | {MAPPING_TABLE_PATH}
 
 
 def _field_matches(pattern: str, actual: str) -> bool:
@@ -100,11 +107,9 @@ def _validate_receipt(receipt_path: Path, root: Path) -> list[str]:
     if receipt["source"]["issue_id"] != receipt["issue_id"]:
         return [f"{relative_receipt}: source issue does not match receipt issue"]
     for item in receipt["scope"]:
-        if "derived_from" in item and (
-            receipt["issue_id"] != 217 or item["path"] != MAPPING_TABLE_PATH
-        ):
+        if "derived_from" in item and item["path"] not in MAPPING_TABLE_PATHS:
             errors.append(
-                f"{relative_receipt}: derived approval is only valid for issue 217's mapping table"
+                f"{relative_receipt}: derived approval targets an unregistered mapping table"
             )
         errors.extend(_validate_scope_item(relative_receipt, item, root))
     return errors
@@ -145,9 +150,9 @@ def _validate_scope_item(
 def _validate_derived_mapping(
     receipt_path: str, item: dict[str, Any], root: Path
 ) -> list[str]:
-    if item["path"] != MAPPING_TABLE_PATH:
+    if item["path"] not in MAPPING_TABLE_PATHS:
         return [
-            f"{receipt_path}: derived approval target is not the approved mapping table"
+            f"{receipt_path}: derived approval target is not a registered mapping table"
         ]
     derived = item["derived_from"]
     descriptor_records = derived["files"]
@@ -180,6 +185,11 @@ def _validate_derived_mapping(
             continue
         descriptors.append(expected)
     if errors:
+        return errors
+    # Only the current mapping table is re-rendered with the live generator.
+    # A frozen table keeps its committed bytes and hash; its descriptor hashes
+    # are checked above, which is the seal that matters for history.
+    if item["path"] != MAPPING_TABLE_PATH:
         return errors
     try:
         from module_surface_palette import mapping_table
@@ -359,7 +369,7 @@ def operator_approval_for_field(
 def _approved_derived_descriptor(
     item: dict[str, Any], file_path: str, field_path: str, root: Path
 ) -> bool:
-    if item["path"] != MAPPING_TABLE_PATH:
+    if item["path"] not in MAPPING_TABLE_PATHS:
         return False
     if field_path not in ("/surfaces/*/material_id", "/surfaces/*/palette_id"):
         if not (

@@ -160,7 +160,7 @@ def test_origins_and_translation_chains_match_the_poetics(module_id: str) -> Non
 @pytest.mark.parametrize("module_id", sorted(PROFILES), ids=sorted(PROFILES))
 def test_semantic_fields_are_unreviewed_placeholders(module_id: str) -> None:
     record = profile(module_id)
-    assert record["profile_version"] == PROFILE_VERSION == "module-profile-0.1.0"
+    assert record["profile_version"] == PROFILE_VERSION == "module-profile-0.2.0"
     assert record["roles"]["map_role"] == record["roles"]["form_role"]
     assert record["roles"]["semantic_tags"] == []
     assert record["roles"]["sightline_tags"] == []

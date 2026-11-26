@@ -7,7 +7,7 @@
   "required": ["schema_version", "issue_id", "approved_by", "date", "scope", "source"],
   "properties": {
     "schema_version": {"const": "operator-approval-receipt-1.0.0"},
-    "issue_id": {"enum": [216, 217, 218, 219]},
+    "issue_id": {"enum": [216, 217, 218, 219, 311]},
     "approved_by": {"const": "operator"},
     "date": {"type": "string", "format": "date"},
     "scope": {
@@ -51,7 +51,7 @@
       "required": ["kind", "issue_id", "comment_id", "comment_date", "comment_text"],
       "properties": {
         "kind": {"const": "chainlink_issue_comment"},
-        "issue_id": {"enum": [216, 217, 218, 219]},
+        "issue_id": {"enum": [216, 217, 218, 219, 311]},
         "comment_id": {"type": "integer", "minimum": 1},
         "comment_date": {"type": "string", "format": "date"},
         "comment_text": {"type": "string", "minLength": 1}

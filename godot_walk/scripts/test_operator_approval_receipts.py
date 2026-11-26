@@ -17,6 +17,7 @@ from deterministic_json import ROOT
 
 RECEIPT_PATH = ROOT / "godot_walk/room_catalog/operator_approval_receipts/issue-216.json"
 MAPPING_RECEIPT_PATH = ROOT / "godot_walk/room_catalog/operator_approval_receipts/issue-217.json"
+CURRENT_RECEIPT_PATH = ROOT / "godot_walk/room_catalog/operator_approval_receipts/issue-311.json"
 LAYER_PATH = ROOT / "godot_walk/room_catalog/module_acoustics_v0.2.0.json"
 MAPPING_PATH = ROOT / "godot_walk/room_catalog/module_surface_palette_mapping_v0.1.0.md"
 
@@ -63,12 +64,34 @@ def _markdown_test_repository(tmp_path: Path) -> tuple[Path, Path]:
     return receipt_path, mapping_path
 
 
+def _current_markdown_test_repository(tmp_path: Path) -> tuple[Path, Path]:
+    schema_path = tmp_path / receipts.RECEIPT_SCHEMA
+    schema_path.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(ROOT / receipts.RECEIPT_SCHEMA, schema_path)
+    mapping_rel = Path(receipts.MAPPING_TABLE_PATH)
+    mapping_path = tmp_path / mapping_rel
+    mapping_path.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(ROOT / mapping_rel, mapping_path)
+    receipt = json.loads(CURRENT_RECEIPT_PATH.read_text(encoding="utf-8"))
+    receipt["scope"] = [
+        next(item for item in receipt["scope"] if item["path"].endswith(".md"))
+    ]
+    for record in receipt["scope"][0]["derived_from"]["files"]:
+        source = ROOT / record["path"]
+        target = tmp_path / record["path"]
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source, target)
+    receipt_path = tmp_path / receipts.RECEIPT_DIR / "issue-311.json"
+    receipt_path.parent.mkdir(parents=True, exist_ok=True)
+    receipt_path.write_text(json.dumps(receipt), encoding="utf-8")
+    return receipt_path, mapping_path
+
+
 def _copy_descriptor_rebuild_inputs(root: Path, descriptor_path: Path) -> dict[str, Any]:
     descriptor = json.loads(descriptor_path.read_text(encoding="utf-8"))
     inputs = [
         Path(descriptor["profile_ref"]["path"]),
-        Path("godot_walk/room_catalog/module_acoustics_v0.2.0.json"),
-        Path("godot_walk/room_catalog/module_acoustics_v0.4.0.json"),
+        Path("godot_walk/room_catalog/module_acoustics_v0.5.0.json"),
         Path("godot_walk/room_catalog/material_palettes/palettes-0.3.0.json"),
     ]
     for relative in inputs:
@@ -124,7 +147,7 @@ def test_derived_mapping_rejects_descriptor_hash_drift(tmp_path: Path) -> None:
 
 
 def test_palette_only_descriptor_drift_keeps_material_approval(tmp_path: Path) -> None:
-    receipt_path, _ = _markdown_test_repository(tmp_path)
+    receipt_path, _ = _current_markdown_test_repository(tmp_path)
     receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
     relative = receipt["scope"][0]["derived_from"]["files"][0]["path"]
     descriptor_path = tmp_path / relative
@@ -139,7 +162,7 @@ def test_palette_only_descriptor_drift_keeps_material_approval(tmp_path: Path) -
 
 
 def test_material_drift_still_invalidates_derived_approval(tmp_path: Path) -> None:
-    receipt_path, _ = _markdown_test_repository(tmp_path)
+    receipt_path, _ = _current_markdown_test_repository(tmp_path)
     receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
     relative = receipt["scope"][0]["derived_from"]["files"][0]["path"]
     descriptor_path = tmp_path / relative

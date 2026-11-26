@@ -123,7 +123,9 @@ def test_v13_redraws_every_layer_from_its_per_cell_stream() -> None:
                 cell.pop(field, None)
         for edge in template_redraw["edges"]:
             edge.pop("door_id", None)
-        add_template_fields(template_redraw)
+        add_template_fields(
+            template_redraw, references=stored["module_metadata"]
+        )
         assert template_redraw["template"] == stored["template"], (seed, "template")
         assert template_redraw["module_metadata"] == stored["module_metadata"], (seed, "module_metadata")
         redrawn_cells = _cells_by_id(template_redraw)
@@ -202,12 +204,17 @@ def test_v13_consumes_metadata_and_commits_redrawable_maps() -> None:
             / "index.json"
         )
         assert room_index.is_file()
-        assert (
-            gmap_build.build_map(
-                seed, library, version=gmap_build.GENERATOR_VERSION_V13
-            )
-            == current
+        regenerated = gmap_build.build_map(
+            seed, library, version=gmap_build.GENERATOR_VERSION_V13
         )
+        assert validate_document(regenerated) == []
+        assert regenerated["map_id"] == current["map_id"]
+        assert {
+            pin["path"] for pin in regenerated["module_metadata"]
+        } == {
+            pin["path"] for pin in regenerated["module_metadata"]
+            if pin["path"].endswith(("-v2.json", "module_metadata_v2.json"))
+        }
         stale_stream = deepcopy(current)
         old_cells = previous_cells
         for cell in stale_stream["cells"]:

@@ -14,10 +14,23 @@ TEMPLATE_PATH = Path("docs/GENERATIVE_MAP_TEMPLATE_PROPOSAL.md")
 TEMPLATE_VERSION = "generation-template-0.1.0"
 
 
-def consolidated_records(root: Path = ROOT) -> dict[str, dict[str, Any]]:
-    """Load the one authoritative strict record for each module."""
+def consolidated_records(
+    root: Path = ROOT,
+    references: list[dict[str, str]] | None = None,
+) -> dict[str, dict[str, Any]]:
+    """Load one strict record per module.
+
+    Generation passes no references and reads the newest chain records only.
+    Validating a committed map passes the map's own ``module_metadata`` pins, so
+    history is checked against the record it pinned, never against a newer one.
+    """
     records: dict[str, dict[str, Any]] = {}
-    for path in record_paths(root):
+    paths = (
+        record_paths(root)
+        if references is None
+        else [root / reference["path"] for reference in references]
+    )
+    for path in paths:
         record = json.loads(path.read_text(encoding="utf-8"))
         module_id = record.get("module_id")
         if not isinstance(module_id, str) or module_id in records:
@@ -93,8 +106,12 @@ def _absorption_placeholder() -> dict[str, Any]:
     }
 
 
-def add_template_fields(document: dict[str, Any], root: Path = ROOT) -> None:
-    available = consolidated_records(root)
+def add_template_fields(
+    document: dict[str, Any],
+    root: Path = ROOT,
+    references: list[dict[str, str]] | None = None,
+) -> None:
+    available = consolidated_records(root, references)
     used_ids = _module_ids(document)
     missing = sorted(used_ids - available.keys())
     if missing:

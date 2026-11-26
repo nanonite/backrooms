@@ -92,8 +92,6 @@ def check_hashes(document: dict[str, Any], root: Path) -> Errors:
         GENERATOR_VERSION_V13,
         GENERATOR_VERSION_V14,
     ):
-        from gmap_template import consolidated_records
-
         references = [("template", document["template"])]
         references.extend(
             (f"module_metadata:{entry['module_id']}", entry)
@@ -108,17 +106,6 @@ def check_hashes(document: dict[str, Any], root: Path) -> Errors:
             path = root / reference["path"]
             if not path.is_file() or sha256_file(path) != reference.get("sha256"):
                 errors.append(err("template", "stale_metadata_reference", label))
-        try:
-            authoritative = consolidated_records(root)
-        except (OSError, ValueError, TypeError) as error:
-            errors.append(
-                err(
-                    "module_metadata_pins",
-                    "module_metadata_catalog_invalid",
-                    str(error),
-                )
-            )
-            authoritative = {}
         placed = {
             cell["module"]["module_id"]: cell
             for cell in document["cells"]
@@ -142,14 +129,21 @@ def check_hashes(document: dict[str, Any], root: Path) -> Errors:
                 )
             )
         for module_id, cell in placed.items():
-            expected = authoritative.get(module_id)
-            if expected is None:
+            pin = pinned.get(module_id)
+            if pin is None:
                 errors.append(
                     err("module_metadata_pins", "module_metadata_missing", module_id)
                 )
                 continue
-            wanted = {"module_id": module_id, **expected["reference"]}
-            if pinned.get(module_id) != wanted:
+            path = root / pin["path"]
+            try:
+                record = load_json(path)
+            except (OSError, ValueError) as error:
+                errors.append(
+                    err("module_metadata_pins", "module_metadata_missing", f"{module_id}: {error}")
+                )
+                continue
+            if record.get("module_id") != module_id:
                 errors.append(
                     err(
                         "module_metadata_pins",
@@ -157,7 +151,10 @@ def check_hashes(document: dict[str, Any], root: Path) -> Errors:
                         module_id,
                     )
                 )
-            if cell.get("module_profile") != expected["reference"]:
+            if cell.get("module_profile") != {
+                "path": pin["path"],
+                "sha256": pin["sha256"],
+            }:
                 errors.append(
                     err(
                         "module_metadata_pins",
@@ -199,7 +196,7 @@ def check_template_values(document: dict[str, Any], root: Path = ROOT) -> Errors
     for edge in expected["edges"]:
         edge.pop("door_id", None)
     try:
-        add_template_fields(expected, root)
+        add_template_fields(expected, root, references=document.get("module_metadata"))
     except (OSError, ValueError, KeyError, TypeError, IndexError, AttributeError) as error:
         return [err("template", "template_values_unavailable", str(error))]
 
