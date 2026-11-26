@@ -1,0 +1,368 @@
+{
+  "area_m2": 236.875,
+  "arm_width_m": null,
+  "arms_xz": [
+    [
+      21.0,
+      -13.0,
+      33.0,
+      7.0
+    ]
+  ],
+  "ceiling_height_m": 4.4,
+  "cell_id": "c03",
+  "chamfers": [
+    {
+      "corner": [
+        21.0,
+        -13.0
+      ],
+      "length_m": 2.5
+    }
+  ],
+  "construction": "box",
+  "degenerate_features": [],
+  "degenerate_port_ids": [],
+  "doorways": [
+    {
+      "compatibility_type": "level_doorway_2m_v1",
+      "height_m": 2.1,
+      "kind": "open",
+      "normal": [
+        -0.7071067811865476,
+        -0.7071067811865476
+      ],
+      "port_id": "c03:d0",
+      "pos_xz": [
+        22.25,
+        -11.75
+      ],
+      "sill_height_m": 0.0,
+      "to_cell_id": "dp00",
+      "to_port_id": "dp00:a",
+      "width_m": 2.0
+    },
+    {
+      "compatibility_type": "level_doorway_2m_v1",
+      "height_m": 2.1,
+      "kind": "open",
+      "normal": [
+        0,
+        1
+      ],
+      "port_id": "c03:p0",
+      "pos_xz": [
+        27.0,
+        7.0
+      ],
+      "sill_height_m": 0.0,
+      "to_cell_id": "c01",
+      "to_port_id": "c01:p1",
+      "width_m": 2.0
+    }
+  ],
+  "envelope_xz": [
+    [
+      21.0,
+      -13.0
+    ],
+    [
+      33.0,
+      -13.0
+    ],
+    [
+      33.0,
+      7.0
+    ],
+    [
+      21.0,
+      7.0
+    ]
+  ],
+  "features": [
+    {
+      "feature_id": "floor",
+      "kind": "floor",
+      "sign": "symbol"
+    },
+    {
+      "feature_id": "walls",
+      "kind": "walls",
+      "sign": "symbol"
+    },
+    {
+      "feature_id": "ceiling",
+      "kind": "ceiling",
+      "sign": "symbol"
+    },
+    {
+      "feature_id": "ceiling_lamp_grid",
+      "kind": "ceiling_lamp_grid",
+      "sign": "symbol"
+    },
+    {
+      "feature_id": "doorway:c03:d0",
+      "kind": "doorway",
+      "sign": "symbol"
+    },
+    {
+      "feature_id": "doorway:c03:p0",
+      "kind": "doorway",
+      "sign": "symbol"
+    }
+  ],
+  "floor_y": 0.0,
+  "generator_version": "shape-room-0.10.0",
+  "lamps_xz": [
+    [
+      22.5,
+      -7.5
+    ],
+    [
+      22.5,
+      -3.5
+    ],
+    [
+      22.5,
+      0.5
+    ],
+    [
+      22.5,
+      4.5
+    ],
+    [
+      26.5,
+      -11.5
+    ],
+    [
+      26.5,
+      -7.5
+    ],
+    [
+      26.5,
+      -3.5
+    ],
+    [
+      26.5,
+      0.5
+    ],
+    [
+      26.5,
+      4.5
+    ],
+    [
+      30.5,
+      -11.5
+    ],
+    [
+      30.5,
+      -7.5
+    ],
+    [
+      30.5,
+      -3.5
+    ],
+    [
+      30.5,
+      0.5
+    ],
+    [
+      30.5,
+      4.5
+    ]
+  ],
+  "light": {
+    "color_temp_k": 5079,
+    "lamps": [
+      {
+        "flicker_seed": 2043375766,
+        "lamp_index": 0,
+        "state": "on"
+      },
+      {
+        "flicker_seed": 1238517195,
+        "lamp_index": 1,
+        "state": "on"
+      },
+      {
+        "flicker_seed": 779957068,
+        "lamp_index": 2,
+        "state": "dead"
+      },
+      {
+        "flicker_seed": 1069437462,
+        "lamp_index": 3,
+        "state": "on"
+      },
+      {
+        "flicker_seed": 1173613898,
+        "lamp_index": 4,
+        "state": "on"
+      },
+      {
+        "flicker_seed": 1353660516,
+        "lamp_index": 5,
+        "state": "on"
+      },
+      {
+        "flicker_seed": 1843767039,
+        "lamp_index": 6,
+        "state": "dead"
+      },
+      {
+        "flicker_seed": 366332686,
+        "lamp_index": 7,
+        "state": "on"
+      },
+      {
+        "flicker_seed": 178825300,
+        "lamp_index": 8,
+        "state": "on"
+      },
+      {
+        "flicker_seed": 303912990,
+        "lamp_index": 9,
+        "state": "on"
+      },
+      {
+        "flicker_seed": 2074862833,
+        "lamp_index": 10,
+        "state": "on"
+      },
+      {
+        "flicker_seed": 20810250,
+        "lamp_index": 11,
+        "state": "flicker"
+      },
+      {
+        "flicker_seed": 1162377970,
+        "lamp_index": 12,
+        "state": "flicker"
+      },
+      {
+        "flicker_seed": 94939332,
+        "lamp_index": 13,
+        "state": "dead"
+      }
+    ],
+    "tier": "normal"
+  },
+  "map_id": "gmap-3158-gmap-0.14.0",
+  "map_sha256": "4b32236c7dcaf255efc131424dcd9dcf1e7ded170e7c5842c945466cb575aab2",
+  "material_source": "palette_registry",
+  "materials": {
+    "acoustic": {
+      "ceiling": "tile",
+      "floor": "carpet",
+      "trim": "metal",
+      "wall": "plaster"
+    },
+    "ceiling": {
+      "acoustic": "tile",
+      "texture": "res://assets/psx_extension/textures/ceiling_source_video.png",
+      "tile_m": 4.0,
+      "variant": "clean"
+    },
+    "floor": {
+      "acoustic": "carpet",
+      "texture": "res://assets/psx_extension/textures/floor_source_video.png",
+      "tile_m": 4.0,
+      "variant": "clean"
+    },
+    "lamp_color": [
+      1.0,
+      0.97,
+      0.76
+    ],
+    "palette_id": "backrooms_yellow",
+    "registry_version": "0.3.0",
+    "trim_color": [
+      0.37,
+      0.34,
+      0.23
+    ],
+    "variants": {
+      "ceiling": "clean",
+      "floor": "clean",
+      "trim": "clean",
+      "wall": "clean"
+    },
+    "wall": {
+      "acoustic": "plaster",
+      "texture": "res://assets/psx_extension/textures/wallpaper_source_video.png",
+      "tile_m": 1.5,
+      "variant": "clean"
+    },
+    "wear": 0
+  },
+  "mode": "standard",
+  "original_cell_status": "module_candidates",
+  "outline_xz": [
+    [
+      21.0,
+      -10.5
+    ],
+    [
+      23.5,
+      -13.0
+    ],
+    [
+      33.0,
+      -13.0
+    ],
+    [
+      33.0,
+      7.0
+    ],
+    [
+      21.0,
+      7.0
+    ]
+  ],
+  "primitive": "dead_end",
+  "primitive_class": "chamfered_box",
+  "rarity_tier": 0,
+  "rects": [
+    [
+      23.5,
+      -13.0,
+      33.0,
+      -12.5
+    ],
+    [
+      23.0,
+      -12.5,
+      33.0,
+      -12.0
+    ],
+    [
+      22.5,
+      -12.0,
+      33.0,
+      -11.5
+    ],
+    [
+      22.0,
+      -11.5,
+      33.0,
+      -11.0
+    ],
+    [
+      21.5,
+      -11.0,
+      33.0,
+      -10.5
+    ],
+    [
+      21.0,
+      -10.5,
+      33.0,
+      7.0
+    ]
+  ],
+  "registration_accepted": false,
+  "role": "ground",
+  "scale_calibrated": false,
+  "schema_version": 1,
+  "shape_stage": 2
+}

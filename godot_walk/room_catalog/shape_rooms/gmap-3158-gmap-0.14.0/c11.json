@@ -1,0 +1,355 @@
+{
+  "area_m2": 239.5,
+  "arm_width_m": null,
+  "arms_xz": [
+    [
+      15.0,
+      -32.0,
+      35.0,
+      -20.0
+    ]
+  ],
+  "ceiling_height_m": 4.3,
+  "cell_id": "c11",
+  "chamfers": [
+    {
+      "corner": [
+        35.0,
+        -32.0
+      ],
+      "length_m": 1.0
+    }
+  ],
+  "construction": "box",
+  "degenerate_features": [],
+  "degenerate_port_ids": [],
+  "doorways": [
+    {
+      "compatibility_type": "level_doorway_2m_v1",
+      "height_m": 2.1,
+      "kind": "open",
+      "normal": [
+        0,
+        1
+      ],
+      "port_id": "c11:p0",
+      "pos_xz": [
+        17.5,
+        -20.0
+      ],
+      "sill_height_m": 1.5,
+      "to_cell_id": "c08",
+      "to_port_id": "c08:p1",
+      "vertical": "ramp",
+      "width_m": 2.0
+    }
+  ],
+  "envelope_xz": [
+    [
+      15.0,
+      -32.0
+    ],
+    [
+      35.0,
+      -32.0
+    ],
+    [
+      35.0,
+      -20.0
+    ],
+    [
+      15.0,
+      -20.0
+    ]
+  ],
+  "features": [
+    {
+      "feature_id": "floor",
+      "kind": "floor",
+      "sign": "symbol"
+    },
+    {
+      "feature_id": "walls",
+      "kind": "walls",
+      "sign": "symbol"
+    },
+    {
+      "feature_id": "ceiling",
+      "kind": "ceiling",
+      "sign": "symbol"
+    },
+    {
+      "feature_id": "ceiling_lamp_grid",
+      "kind": "ceiling_lamp_grid",
+      "sign": "symbol"
+    },
+    {
+      "feature_id": "doorway:c11:p0",
+      "kind": "doorway",
+      "sign": "symbol"
+    }
+  ],
+  "floor_y": -1.5,
+  "generator_version": "shape-room-0.10.0",
+  "lamps_xz": [
+    [
+      16.5,
+      -30.5
+    ],
+    [
+      16.5,
+      -26.5
+    ],
+    [
+      16.5,
+      -22.5
+    ],
+    [
+      20.5,
+      -30.5
+    ],
+    [
+      20.5,
+      -26.5
+    ],
+    [
+      20.5,
+      -22.5
+    ],
+    [
+      24.5,
+      -30.5
+    ],
+    [
+      24.5,
+      -26.5
+    ],
+    [
+      24.5,
+      -22.5
+    ],
+    [
+      28.5,
+      -30.5
+    ],
+    [
+      28.5,
+      -26.5
+    ],
+    [
+      28.5,
+      -22.5
+    ],
+    [
+      32.5,
+      -30.5
+    ],
+    [
+      32.5,
+      -26.5
+    ],
+    [
+      32.5,
+      -22.5
+    ]
+  ],
+  "light": {
+    "color_temp_k": 4780,
+    "lamps": [
+      {
+        "flicker_seed": 581801531,
+        "lamp_index": 0,
+        "state": "on"
+      },
+      {
+        "flicker_seed": 188149596,
+        "lamp_index": 1,
+        "state": "on"
+      },
+      {
+        "flicker_seed": 320682382,
+        "lamp_index": 2,
+        "state": "on"
+      },
+      {
+        "flicker_seed": 702499970,
+        "lamp_index": 3,
+        "state": "on"
+      },
+      {
+        "flicker_seed": 216665031,
+        "lamp_index": 4,
+        "state": "on"
+      },
+      {
+        "flicker_seed": 1118637647,
+        "lamp_index": 5,
+        "state": "flicker"
+      },
+      {
+        "flicker_seed": 1413679859,
+        "lamp_index": 6,
+        "state": "flicker"
+      },
+      {
+        "flicker_seed": 283540296,
+        "lamp_index": 7,
+        "state": "on"
+      },
+      {
+        "flicker_seed": 1715718404,
+        "lamp_index": 8,
+        "state": "on"
+      },
+      {
+        "flicker_seed": 176109684,
+        "lamp_index": 9,
+        "state": "on"
+      },
+      {
+        "flicker_seed": 207477510,
+        "lamp_index": 10,
+        "state": "on"
+      },
+      {
+        "flicker_seed": 1724775200,
+        "lamp_index": 11,
+        "state": "on"
+      },
+      {
+        "flicker_seed": 153085551,
+        "lamp_index": 12,
+        "state": "on"
+      },
+      {
+        "flicker_seed": 563221170,
+        "lamp_index": 13,
+        "state": "on"
+      },
+      {
+        "flicker_seed": 365554985,
+        "lamp_index": 14,
+        "state": "on"
+      }
+    ],
+    "tier": "normal"
+  },
+  "map_id": "gmap-3158-gmap-0.14.0",
+  "map_sha256": "4b32236c7dcaf255efc131424dcd9dcf1e7ded170e7c5842c945466cb575aab2",
+  "material_source": "palette_registry",
+  "materials": {
+    "acoustic": {
+      "ceiling": "tile",
+      "floor": "tile",
+      "trim": "metal",
+      "wall": "tile"
+    },
+    "ceiling": {
+      "acoustic": "tile",
+      "texture": "res://assets/psx_extension/textures/surfaces/tiled_institutional_ceiling_clean.png",
+      "tile_m": 2.0,
+      "variant": "clean"
+    },
+    "floor": {
+      "acoustic": "tile",
+      "texture": "res://assets/psx_extension/textures/surfaces/tiled_institutional_floor_clean.png",
+      "tile_m": 3.0,
+      "variant": "clean"
+    },
+    "lamp_color": [
+      0.92,
+      0.94,
+      0.9
+    ],
+    "palette_id": "tiled_institutional",
+    "registry_version": "0.3.0",
+    "trim_color": [
+      0.3,
+      0.32,
+      0.31
+    ],
+    "variants": {
+      "ceiling": "clean",
+      "floor": "clean",
+      "trim": "clean",
+      "wall": "clean"
+    },
+    "wall": {
+      "acoustic": "tile",
+      "texture": "res://assets/psx_extension/textures/surfaces/tiled_institutional_wall_clean.png",
+      "tile_m": 2.0,
+      "variant": "clean"
+    },
+    "wear": 0
+  },
+  "mode": "standard",
+  "original_cell_status": "module_candidates",
+  "outline_xz": [
+    [
+      15.0,
+      -32.0
+    ],
+    [
+      34.0,
+      -32.0
+    ],
+    [
+      35.0,
+      -31.0
+    ],
+    [
+      35.0,
+      -20.0
+    ],
+    [
+      15.0,
+      -20.0
+    ]
+  ],
+  "primitive": "dead_end",
+  "primitive_class": "chamfered_box",
+  "ramps": [
+    {
+      "angle_deg": 24.775141,
+      "direction_xz": [
+        0.0,
+        -1.0
+      ],
+      "port_id": "c11:p0",
+      "rise_m": 1.5,
+      "run_m": 3.25,
+      "start_xz": [
+        17.5,
+        -20.0
+      ],
+      "upper_cell_id": "c08",
+      "width_m": 2.2
+    }
+  ],
+  "rarity_tier": 0,
+  "rects": [
+    [
+      15.0,
+      -32.0,
+      34.0,
+      -31.5
+    ],
+    [
+      15.0,
+      -31.5,
+      34.5,
+      -31.0
+    ],
+    [
+      15.0,
+      -31.0,
+      35.0,
+      -20.0
+    ]
+  ],
+  "registration_accepted": false,
+  "role": "ground",
+  "scale_calibrated": false,
+  "schema_version": 1,
+  "shape_stage": 2
+}

@@ -1,0 +1,311 @@
+{
+  "area_m2": 240.0,
+  "arm_width_m": null,
+  "arms_xz": [
+    [
+      -14.0,
+      27.0,
+      -2.0,
+      47.0
+    ]
+  ],
+  "ceiling_height_m": 2.6,
+  "cell_id": "c09",
+  "construction": "box",
+  "degenerate_features": [],
+  "degenerate_port_ids": [],
+  "doorways": [
+    {
+      "compatibility_type": "level_doorway_2m_v1",
+      "height_m": 2.1,
+      "kind": "open",
+      "normal": [
+        0,
+        -1
+      ],
+      "port_id": "c09:p0",
+      "pos_xz": [
+        -8.0,
+        27.0
+      ],
+      "sill_height_m": 0.0,
+      "to_cell_id": "c06",
+      "to_port_id": "c06:p1",
+      "width_m": 2.0
+    }
+  ],
+  "envelope_xz": [
+    [
+      -14.0,
+      27.0
+    ],
+    [
+      -2.0,
+      27.0
+    ],
+    [
+      -2.0,
+      47.0
+    ],
+    [
+      -14.0,
+      47.0
+    ]
+  ],
+  "features": [
+    {
+      "feature_id": "floor",
+      "kind": "floor",
+      "sign": "symbol"
+    },
+    {
+      "feature_id": "walls",
+      "kind": "walls",
+      "sign": "symbol"
+    },
+    {
+      "feature_id": "ceiling",
+      "kind": "ceiling",
+      "sign": "symbol"
+    },
+    {
+      "feature_id": "ceiling_lamp_grid",
+      "kind": "ceiling_lamp_grid",
+      "sign": "symbol"
+    },
+    {
+      "feature_id": "doorway:c09:p0",
+      "kind": "doorway",
+      "sign": "symbol"
+    }
+  ],
+  "floor_y": 0.0,
+  "generator_version": "shape-room-0.10.0",
+  "lamps_xz": [
+    [
+      -12.5,
+      28.5
+    ],
+    [
+      -12.5,
+      32.5
+    ],
+    [
+      -12.5,
+      36.5
+    ],
+    [
+      -12.5,
+      40.5
+    ],
+    [
+      -12.5,
+      44.5
+    ],
+    [
+      -8.5,
+      28.5
+    ],
+    [
+      -8.5,
+      32.5
+    ],
+    [
+      -8.5,
+      36.5
+    ],
+    [
+      -8.5,
+      40.5
+    ],
+    [
+      -8.5,
+      44.5
+    ],
+    [
+      -4.5,
+      28.5
+    ],
+    [
+      -4.5,
+      32.5
+    ],
+    [
+      -4.5,
+      36.5
+    ],
+    [
+      -4.5,
+      40.5
+    ],
+    [
+      -4.5,
+      44.5
+    ]
+  ],
+  "light": {
+    "color_temp_k": 4121,
+    "lamps": [
+      {
+        "flicker_seed": 401259110,
+        "lamp_index": 0,
+        "state": "dead"
+      },
+      {
+        "flicker_seed": 1151403258,
+        "lamp_index": 1,
+        "state": "on"
+      },
+      {
+        "flicker_seed": 238585823,
+        "lamp_index": 2,
+        "state": "dead"
+      },
+      {
+        "flicker_seed": 140033714,
+        "lamp_index": 3,
+        "state": "on"
+      },
+      {
+        "flicker_seed": 1688147579,
+        "lamp_index": 4,
+        "state": "on"
+      },
+      {
+        "flicker_seed": 1422659797,
+        "lamp_index": 5,
+        "state": "on"
+      },
+      {
+        "flicker_seed": 2129257519,
+        "lamp_index": 6,
+        "state": "on"
+      },
+      {
+        "flicker_seed": 1103974966,
+        "lamp_index": 7,
+        "state": "on"
+      },
+      {
+        "flicker_seed": 202131953,
+        "lamp_index": 8,
+        "state": "flicker"
+      },
+      {
+        "flicker_seed": 2144838227,
+        "lamp_index": 9,
+        "state": "on"
+      },
+      {
+        "flicker_seed": 1985872184,
+        "lamp_index": 10,
+        "state": "on"
+      },
+      {
+        "flicker_seed": 397909511,
+        "lamp_index": 11,
+        "state": "on"
+      },
+      {
+        "flicker_seed": 1065687650,
+        "lamp_index": 12,
+        "state": "on"
+      },
+      {
+        "flicker_seed": 1430678681,
+        "lamp_index": 13,
+        "state": "on"
+      },
+      {
+        "flicker_seed": 740476419,
+        "lamp_index": 14,
+        "state": "on"
+      }
+    ],
+    "tier": "normal"
+  },
+  "map_id": "gmap-3158-gmap-0.14.0",
+  "map_sha256": "4b32236c7dcaf255efc131424dcd9dcf1e7ded170e7c5842c945466cb575aab2",
+  "material_source": "palette_registry",
+  "materials": {
+    "acoustic": {
+      "ceiling": "tile",
+      "floor": "carpet",
+      "trim": "metal",
+      "wall": "plaster"
+    },
+    "ceiling": {
+      "acoustic": "tile",
+      "texture": "res://assets/psx_extension/textures/ceiling_source_video.png",
+      "tile_m": 4.0,
+      "variant": "clean"
+    },
+    "floor": {
+      "acoustic": "carpet",
+      "texture": "res://assets/psx_extension/textures/floor_source_video.png",
+      "tile_m": 4.0,
+      "variant": "clean"
+    },
+    "lamp_color": [
+      1.0,
+      0.97,
+      0.76
+    ],
+    "palette_id": "backrooms_yellow",
+    "registry_version": "0.3.0",
+    "trim_color": [
+      0.37,
+      0.34,
+      0.23
+    ],
+    "variants": {
+      "ceiling": "clean",
+      "floor": "clean",
+      "trim": "clean",
+      "wall": "clean"
+    },
+    "wall": {
+      "acoustic": "plaster",
+      "texture": "res://assets/psx_extension/textures/wallpaper_source_video.png",
+      "tile_m": 1.5,
+      "variant": "clean"
+    },
+    "wear": 0
+  },
+  "mode": "standard",
+  "original_cell_status": "module_candidates",
+  "outline_xz": [
+    [
+      -14.0,
+      27.0
+    ],
+    [
+      -2.0,
+      27.0
+    ],
+    [
+      -2.0,
+      47.0
+    ],
+    [
+      -14.0,
+      47.0
+    ]
+  ],
+  "primitive": "dead_end",
+  "primitive_class": "box",
+  "rarity_tier": 0,
+  "rects": [
+    [
+      -14.0,
+      27.0,
+      -2.0,
+      47.0
+    ]
+  ],
+  "registration_accepted": false,
+  "role": "ground",
+  "scale_calibrated": false,
+  "schema_version": 1,
+  "shape_stage": 0
+}
