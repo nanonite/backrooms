@@ -16,7 +16,7 @@ import library_index as li
 import module_poetics as mp
 import poetics_geometry as geometry
 import poetics_signs as signs
-from deterministic_json import ROOT, DeterministicWriteError
+from deterministic_json import ROOT, DeterministicWriteError, sha256_file
 
 CATALOG_DIR = ROOT / "godot_walk/room_catalog"
 FRAME = "godot_walk/source_library/sources/video-aaaaaaaaaaaaaaaa/frames/seed/frame_0001.png"
@@ -355,3 +355,164 @@ def test_scratch_record_marks_tested_socket_but_stays_ineligible(tmp_path: Path)
     assert kit["eligibility"] == {"layout_eligible_derived": False, "catalog_layout_eligible": None}
     assert records["src_room_v1"]["translation_chain"][0]["stage"] == "direct_frame"
     assert kit["shape"]["ceiling_height_m"] == 3.0
+
+
+# --- version-aware validate resolution (issue 317) ---------------------------
+
+
+def versioned_workspace_module() -> dict:
+    east = {"id": "east", "local_floor_center": [6.0, 0.0, 2.0]}
+    return scratch_module("kit_room_v1", "res://scenes/k.tscn", [east])
+
+
+def source_workspace_module() -> dict:
+    east = {"id": "east", "local_floor_center": [6.0, 0.0, 2.0]}
+    return scratch_module("src_room_v1", SCENE, [dict(east, id="west")])
+
+
+def scratch_catalog(version: str, modules: list[dict]) -> dict:
+    return {
+        "catalog_id": "test_kit",
+        "catalog_version": version,
+        "modules": modules,
+        "tested_connector_pairs": [],
+        "source_video_adaptations": [],
+    }
+
+
+def write_scratch_index(root: Path, catalog: dict) -> Path:
+    snapshot = root / (
+        "godot_walk/room_catalog/catalog_snapshots/"
+        f"test_kit-{catalog['catalog_version']}.json"
+    )
+    snapshot.parent.mkdir(parents=True, exist_ok=True)
+    snapshot.write_text(json.dumps(catalog), encoding="utf-8")
+    shutil.copy(CATALOG_DIR / "module_poetics.schema.json", root / mp.SCHEMA_PATH)
+    return root / li.build_index(snapshot, root=root)["index"]
+
+
+def write_versioned_drafts(index_path: Path, root: Path) -> dict[str, Path]:
+    """Write the versioned draft each indexed module would get after a refresh."""
+    index, snapshot, ref = mp.load_index_context(index_path, root)
+    written = {}
+    for entry in index["modules"]:
+        module = li.resolve_pointer(snapshot, entry["location"])
+        record = mp.derive_record(
+            entry, module, index["connector_pairs"], ref, index["snapshot_sha256"]
+        )
+        path = mp.versioned_draft_path(entry, index["catalog_version"], root)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(record), encoding="utf-8")
+        written[entry["module_id"]] = path
+    return written
+
+
+def two_version_workspace(tmp_path: Path) -> tuple[Path, Path]:
+    """An older index with fixed drafts and a current index with versioned drafts."""
+    modules = [versioned_workspace_module(), source_workspace_module()]
+    older = write_scratch_index(tmp_path, scratch_catalog("9.9.9", modules))
+    current = write_scratch_index(tmp_path, scratch_catalog("9.9.10", modules))
+    mp.derive_all(older, tmp_path)
+    return older, current
+
+
+def fixed_draft_paths(root: Path) -> dict[str, Path]:
+    return {
+        "kit": root / "godot_walk/room_catalog/module_poetics/kit_room_v1-v1.json",
+        "source": root / (
+            "godot_walk/source_library/sources/video-aaaaaaaaaaaaaaaa/rooms/r1/"
+            "module_poetics_v1.json"
+        ),
+    }
+
+
+def test_validate_resolves_old_and_current_version_bindings(tmp_path: Path) -> None:
+    older, current = two_version_workspace(tmp_path)
+    versioned = write_versioned_drafts(current, tmp_path)
+    assert mp.validate_drafts(older, tmp_path) == {
+        "valid": True, "draft_count": 2, "errors": []
+    }
+    assert mp.validate_drafts(current, tmp_path) == {
+        "valid": True, "draft_count": 2, "errors": []
+    }
+    assert versioned["kit_room_v1"].name == "kit_room_v1-v1.9.9.10.json"
+    assert versioned["src_room_v1"].name == "module_poetics_v1.9.9.10.json"
+
+
+def test_validate_prefers_the_versioned_draft_for_the_current_index(
+    tmp_path: Path,
+) -> None:
+    older, current = two_version_workspace(tmp_path)
+    write_versioned_drafts(current, tmp_path)
+    fixed = fixed_draft_paths(tmp_path)["kit"]
+    record = json.loads(fixed.read_text(encoding="utf-8"))
+    record["catalog_snapshot_sha256"] = "0" * 64
+    fixed.write_text(json.dumps(record), encoding="utf-8")
+    assert mp.validate_drafts(current, tmp_path)["valid"] is True
+    stale = mp.validate_drafts(older, tmp_path)
+    assert not stale["valid"] and "catalog_snapshot_sha256" in stale["errors"][0]
+
+
+def test_validate_reports_a_current_index_with_only_a_stale_fixed_draft(
+    tmp_path: Path,
+) -> None:
+    _, current = two_version_workspace(tmp_path)
+    result = mp.validate_drafts(current, tmp_path)
+    assert not result["valid"] and result["draft_count"] == 2
+    assert sum("library_index path/hash does not match" in e for e in result["errors"]) == 2
+
+
+def test_validate_reports_two_modules_that_resolve_to_one_draft(tmp_path: Path) -> None:
+    modules = [
+        scratch_module("src_room_a_v1", SCENE, [{"id": "west", "local_floor_center": [0.0, 0.0, 2.0]}]),
+        scratch_module("src_room_b_v1", SCENE, [{"id": "west", "local_floor_center": [0.0, 0.0, 2.0]}]),
+    ]
+    index = write_scratch_index(tmp_path, scratch_catalog("9.9.11", modules))
+    result = mp.validate_drafts(index, tmp_path)
+    assert not result["valid"]
+    assert any("ambiguous draft" in error for error in result["errors"])
+
+
+def test_validate_refuses_a_symlinked_draft(tmp_path: Path) -> None:
+    index = scratch_workspace(tmp_path)
+    mp.derive_all(index, tmp_path)
+    kit = fixed_draft_paths(tmp_path)["kit"]
+    target = tmp_path / "elsewhere-kit.json"
+    target.write_bytes(kit.read_bytes())
+    kit.unlink()
+    kit.symlink_to(target)
+    result = mp.validate_drafts(index, tmp_path)
+    assert not result["valid"]
+    assert any("refusing symlinked draft" in e for e in result["errors"])
+
+
+def test_validate_keeps_old_draft_bytes_frozen(tmp_path: Path) -> None:
+    older, current = two_version_workspace(tmp_path)
+    before = {name: sha256_file(path) for name, path in fixed_draft_paths(tmp_path).items()}
+    versioned = write_versioned_drafts(current, tmp_path)
+    versioned_before = {path: sha256_file(path) for path in versioned.values()}
+    mp.validate_drafts(older, tmp_path)
+    mp.validate_drafts(current, tmp_path)
+    assert {name: sha256_file(path) for name, path in fixed_draft_paths(tmp_path).items()} == before
+    assert {path: sha256_file(path) for path in versioned.values()} == versioned_before
+
+
+def test_validate_current_index_still_fails_a_stale_versioned_draft(
+    tmp_path: Path,
+) -> None:
+    _, current = two_version_workspace(tmp_path)
+    versioned = write_versioned_drafts(current, tmp_path)
+    versioned["kit_room_v1"].write_bytes(fixed_draft_paths(tmp_path)["kit"].read_bytes())
+    result = mp.validate_drafts(current, tmp_path)
+    assert not result["valid"]
+    assert any("library_index path/hash does not match" in e for e in result["errors"])
+
+
+@pytest.mark.parametrize("version", ["0.11.0", "0.12.0", "0.14.0"])
+def test_committed_drafts_validate_for_their_index(version: str) -> None:
+    index = ROOT / (
+        "godot_walk/room_catalog/library_index/"
+        f"godot_psx_room_kit-{version}.json"
+    )
+    result = mp.validate_drafts(index)
+    assert result["valid"] is True, result["errors"]
