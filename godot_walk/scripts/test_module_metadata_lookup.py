@@ -8,8 +8,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from deterministic_json import ROOT
+from deterministic_json import ROOT, sha256_file
 from gmap_library import load_library
+from library_index import load_verified_index
 from module_metadata_lookup import resolve_accepted_metadata
 from module_poetics_paths import SOURCE_ROOM_PREFIX
 
@@ -130,3 +131,29 @@ def test_catalog_011_reads_the_versioned_record_and_rejects_older_bindings():
     assert "no accepted metadata record for catalog version 0.11.0" in (
         missing.usability_reason
     )
+
+
+INDEX_014 = (
+    ROOT / "godot_walk/room_catalog/library_index/godot_psx_room_kit-0.14.0.json"
+)
+
+
+def test_chevron_socket_variants_are_accepted_but_stay_untested_and_ineligible():
+    """#317 classifies both variants without promoting their untested sockets."""
+    index = load_verified_index(INDEX_014, ROOT)
+    index_sha = sha256_file(INDEX_014)
+    variants = (
+        "video_2671b32f256a4ee7_chevron_corridor_v2_north_south_socket_v1",
+        "video_61b91dbeb9026dc7_chevron_cross_corridor_v2_north_south_socket_v1",
+    )
+    for module_id in variants:
+        entry = next(m for m in index["modules"] if m["module_id"] == module_id)
+        resolved = resolve_accepted_metadata(entry, "0.14.0", index_sha, ROOT)
+        assert resolved.found, resolved.reason
+        record = resolved.record
+        assert record["ports"]["tested_sockets"] == []
+        assert record["ports"]["untested_sockets"] == ["north", "south"]
+        assert record["eligibility"] == {
+            "catalog_layout_eligible": False,
+            "layout_eligible_derived": False,
+        }

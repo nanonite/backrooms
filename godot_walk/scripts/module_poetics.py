@@ -34,7 +34,7 @@ from library_index import (  # noqa: E402
     resolve_pointer,
 )
 from module_metadata_accept import AcceptError, accept_kit, add_accept_flags, flags_from_args  # noqa: E402
-from module_poetics_paths import draft_path
+from module_poetics_paths import draft_path, versioned_draft_path
 from poetics_geometry import analyze_shape, num, port_slots  # noqa: E402
 
 from poetics_signs import build_features, build_voids, translation_chain  # noqa: E402
@@ -207,14 +207,44 @@ def check_draft(
     return errors
 
 
+def resolve_draft_path(
+    entry: dict[str, Any], index: dict[str, Any], root: Path = ROOT
+) -> tuple[Path, str | None]:
+    """The draft that applies to one index's catalog version.
+
+    The versioned name for the catalog version decides when it exists, matching
+    the newest-only rule in the accept path. The fixed first-draft name is used
+    only when no versioned draft exists; the binding check still rejects a fixed
+    draft recorded for another index. A symlink at either name is refused.
+    """
+    versioned = versioned_draft_path(entry, index["catalog_version"], root)
+    fixed = draft_path(entry, root)
+    for candidate in (versioned, fixed):
+        if candidate.is_symlink():
+            return candidate, f"refusing symlinked draft: {candidate}"
+    return (versioned if versioned.is_file() else fixed), None
+
+
 def validate_drafts(index_path: Path, root: Path = ROOT) -> dict[str, Any]:
     index, _, ref = load_index_context(index_path, root)
     schema = load_json(root / SCHEMA_PATH)
     errors: list[str] = []
+    owners: dict[Path, str] = {}
+    resolved: list[tuple[Path, dict[str, Any]]] = []
     for entry in index["modules"]:
-        errors += check_draft(
-            draft_path(entry, root), entry, ref, index["snapshot_sha256"], schema
-        )
+        path, problem = resolve_draft_path(entry, index, root)
+        if problem is not None:
+            errors.append(problem)
+            continue
+        if path in owners:
+            errors.append(
+                f"ambiguous draft for {owners[path]} and {entry['module_id']}: {path}"
+            )
+            continue
+        owners[path] = entry["module_id"]
+        resolved.append((path, entry))
+    for path, entry in resolved:
+        errors += check_draft(path, entry, ref, index["snapshot_sha256"], schema)
     return {"valid": not errors, "draft_count": len(index["modules"]), "errors": errors}
 
 

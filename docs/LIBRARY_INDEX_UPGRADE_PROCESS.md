@@ -233,6 +233,16 @@ draft with `accept-module-metadata` (source room) or `accept-kit` (kit module).
 exists. It never falls back to the fixed `-v1.json` draft after a refresh, so a
 stale record can never be accepted by downgrade.
 
+`module_poetics.py validate --index <index>` follows the same newest-only rule.
+For each indexed module it reads the versioned draft whose name contains the
+index's `catalog_version`; only when that file is absent does it read the fixed
+first-draft name. The resolved record must still cite the requested index path,
+index SHA-256 and catalog snapshot SHA-256, so a fixed draft bound to another
+index fails instead of silently passing. A symlinked draft and two indexed
+modules that resolve to one draft path are reported as errors. This keeps every
+old index bound to its own drafts while the current index reads the refreshed
+records (#317).
+
 ### 5.3 Event payloads
 
 Draft refresh. Event type: `module_metadata_derived`. The type stays the same.
