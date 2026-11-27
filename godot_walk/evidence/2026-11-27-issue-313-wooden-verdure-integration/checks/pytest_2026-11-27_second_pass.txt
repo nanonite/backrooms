@@ -1,0 +1,13 @@
+Issue #313 second pass (2026-11-27), chainlink task 195 attempt 1
+Command: python3 -m pytest -q godot_walk/scripts
+Result: 1707 passed, 5 skipped, 94 subtests passed in 301.48s, exit 0
+
+Other checks in this pass (detail in verify_2026-11-27_signoff.json):
+- register_video_sources.py validate: valid, 13 registered
+- template_batch_ingest.py check: valid, batch issue-195, 0 errors
+- template_validate.py: valid, 47 source manifests, 24 module profiles, 72 maps
+- module_poetics.py validate --index ...0.14.0.json: 22 drafts, 42 errors (21 pre-existing drafts bound to older indices; the wooden draft is current)
+- library_upgrade.py postcheck: exit 1, 118 stale artefacts, 2132 seals checked, 0 seal problems
+- gmap_library.load_library on 0.14.0: 0 of 22 modules layout-usable (no accepted metadata bound to 0.14.0)
+- standalone socket variant test (evidence copy and admitted room): PASSED
+- pair test re-run: PASSED, field-for-field identical to committed traversal.json

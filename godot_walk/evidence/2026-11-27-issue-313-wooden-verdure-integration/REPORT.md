@@ -395,7 +395,47 @@ now accepts any `source_manifest-v<N>.json` with N >= 3, because the admitted
 room advanced this source from v3 to v4. The test's assertions about the
 runner, seed-review reader and extraction identity are unchanged.
 
-## 16. Audio and jumping (unchanged)
+## 17. Second pass 2026-11-27: metadata sign-off prepared (no values chosen)
+
+The operator approved the two scenes (comment 733) and the admission and pair
+records were committed in `849d859`. That commit left the D5 request as a bare
+JSON. This pass adds the operator-facing sign-off page that #195 step 7 asks
+for, in the #185 style, and verifies the admitted records again.
+
+| Artifact | Purpose |
+|---|---|
+| `METADATA_SIGN_OFF.md` | operator review page: field guide, mechanical facts, socket and pair tables, evidence paths, 36 candidate unique-detail frames, sign-off table, exact command, and what still blocks a map |
+| `proposed/sign_off_sheet.json` | the same request as machine-readable data with every operator field empty |
+| `proposed/build_sign_off.py` | read-only generator; refuses to run when the draft is stale for the current index |
+| `proposed/accept_module_metadata.sh` | guarded accept script: every value from the environment, refuses unless all are set and `APPLY=1` |
+
+**No poetics value is asserted.** Every operator field is null or empty in both
+artefacts. The generator only copies mechanical fields that the deriver already
+wrote.
+
+New finding recorded while preparing the page: on the current `0.14.0` index,
+**0 of 22 modules are layout-usable** because no accepted metadata record is
+bound to catalog `0.14.0` (`gmap_library.load_library` reports the binding
+reason for every module, including the chevron v2 partner). Accepting poetics
+for this room flips its own `layout_eligible_derived`, but a map still cannot be
+generated until the operator approves the 118 candidate pins or runs the
+accept-metadata cycle for the new index (#291). The page states this as a second
+independent decision; it does not merge it with D5.
+
+Re-verified in this pass: the promoted room's standalone test and the pair test
+both pass; a fresh pair report is field-for-field identical to the committed
+`pair/mechanics/traversal.json` (the temporary rerun file was deleted); the
+accepted v1 `operator_review.json` is unchanged
+(`f58e58b4e760407f832853ed143cb81d5310a439f4e021821cfa5845e4d745c2`); both
+calibration flags remain false. Hashes are in
+`checks/verify_2026-11-27_signoff.json`.
+
+Guard test of the accept script: unset variables exit 1 with the variable name;
+the print-only dry run exits 0 and writes nothing; `APPLY=1` with invalid
+choices exits 2 in argparse before any record is written (the room folder still
+holds only its six committed files).
+
+## 18. Audio and jumping (unchanged)
 
 No audio (footsteps, acoustics, #266) and no jump behaviour was implemented or
 reviewed in the accepted v1 run, the promoted variant or the pair. Comment 733
