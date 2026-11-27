@@ -50,13 +50,16 @@ overwrite an existing receipt.
 
 ## 3. Operator walk commands
 
-```bash
-# Proposed socket variant alone
-DISPLAY=:1 godot4 --path godot_walk --rendering-driver vulkan \
-  res://evidence/2026-11-27-issue-313-wooden-verdure-integration/socket_variant/room.tscn
+The admitted room now lives at its permanent path. Walk it there (geometry is
+the reviewed scene; only the location and metadata strings changed):
 
-# Proposed pair: spawn in the chevron, walk forward through the doorway into
-# the wooden hall; R resets
+```bash
+# Admitted socket variant alone
+DISPLAY=:1 godot4 --path godot_walk --rendering-driver vulkan \
+  res://source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v2-north-south-socket/room.tscn
+
+# Reviewed pair scene: spawn in the chevron, walk forward through the doorway
+# into the wooden hall; R resets
 DISPLAY=:1 godot4 --path godot_walk --rendering-driver vulkan \
   res://evidence/2026-11-27-issue-313-wooden-verdure-integration/pair/pair_scene.tscn
 ```
@@ -67,7 +70,9 @@ behaviour are **not** part of any approval here.
 ## 4. Sanctioned versioned workflow after the operator decisions
 
 Each numbered step runs only after the operator comment that authorises it.
-No step below was run in this issue.
+Steps 1-8 and 12's precondition check ran on 2026-11-27 under comment 733;
+steps 9-11 (operator metadata acceptance, optional proposals) did not run.
+Step 12 (seeded map) is blocked until step 9.
 
 **Admission (needs D1 + D2).**
 

@@ -2,10 +2,13 @@
 
 Date: 2026-11-27
 Issue: #313 (parent #265; related #171, #287)
-Status: **worker preparation complete; operator decisions pending. No catalog
-admission, metadata acceptance, tested-pair record, eligibility flip or seeded
-map was made.** Render captures were refused by the shared GPU guard; the exact
-blocker and re-run command are below.
+Status: **operator approved on 2026-11-27 (issue 313 comment 733); the socket
+variant is admitted as catalog 0.13.0 and the wooden north / chevron v2 north
+pair is recorded tested in catalog 0.14.0. Module-metadata acceptance (D5) is
+still operator-only, so `layout_eligible_derived` stays false and no seeded map
+was generated.** Render captures were refused by the shared GPU guard; the
+operator walked both scenes in person instead. See sections 13 and 14 for the
+post-approval record.
 
 ## 0. What was read first
 
@@ -19,7 +22,7 @@ blocker and re-run command are below.
   (`reconcile-historical`, `derive-module-metadata`, `accept-module-metadata`,
   `refresh-module-metadata`, `propose-integrations`, `decide-integration`).
 
-## 1. Frozen state verified before and after (unchanged)
+## 1. Frozen state verified before the approval (unchanged since)
 
 | Item | Value |
 |---|---|
@@ -168,20 +171,18 @@ stopped or signalled. Re-run `COMMANDS.md` §2 once the GPU is free (delete the
 blocked receipt first). Until then the visual review is the operator walk in
 `COMMANDS.md` §3.
 
-## 8. What was deliberately not done
+## 8. Decisions and their state after 2026-11-27
 
-Every remaining item is an operator decision; none was inferred from the
-2026-11-19 appearance/traversal acceptance.
-
-| Decision | Why the worker stopped |
+| Decision | State |
 |---|---|
-| D1 catalog admission | #265 and #287 make admission operator-only. The proposed module entry exists only as a proposal. |
-| D2 socket design | The sockets are authored, not observed; the operator has not approved this design. |
-| D3 tested pair | #282's precedent requires an explicit operator instruction before a pair becomes `tested`. Headless evidence alone does not do it. |
-| D4 layout eligibility | The generator reads the accepted record's derived flag, so D3 + D5 already imply automatic placement. The catalog flag cannot express "tested but not placeable". |
-| D5 metadata acceptance | `accept-module-metadata` is operator-only and needs operator poetics. |
-| D6 integration proposals | `propose-integrations`/`decide-integration` are out of scope until admission/metadata exist; `decide-integration` is operator-only. |
-| seeded map | Cannot run before admission, a tested socket and accepted metadata. The plan and budget constraint (max two modules per map) are in the proposal. |
+| D1 catalog admission | **done**: admitted as a separate module in catalog 0.13.0 (comment 733). The accepted v1 room is unchanged. |
+| D2 socket design | **done**: the operator walked and approved the exact proposed variant (comment 733). |
+| D3 tested pair | **done**: catalog 0.14.0 records `wooden_verdure_north__chevron_v2_north_v1` as tested; wooden `north` is tested, `south` stays untested. |
+| D4 layout eligibility | **pending by construction**: the generator reads the accepted metadata record's `layout_eligible_derived`, which is false until D5. The catalog `layout_eligible` flag stays false. |
+| D5 metadata acceptance | **pending: operator-only.** A concrete request is in `proposed/metadata_acceptance_request.json`; no poetics value was invented. |
+| D6 integration proposal | not requested by comment 733; not run. |
+| D7 walk review | **done**: the operator walked both scenes and approved them (comment 733). |
+| D8 audio and jumping | **unchanged**: neither was implemented or reviewed; nothing here approves either. |
 
 `registration_accepted=false` and `scale_calibrated=false` everywhere. No push,
 no issue close.
@@ -218,7 +219,10 @@ audio.
 exit 0, no failure. This matches the #285 baseline (1707 passed, 5 skipped,
 94 subtests passed); the new files are evidence only and no test was changed.
 
-## 12. Files added (SHA-256)
+## 12. Files added in the preparation commit 53aa978 (SHA-256 at that commit)
+
+The three documents below were edited on 2026-11-27 to record the approval, so
+their current hashes differ; §13 lists the post-approval artifacts.
 
 | File | SHA-256 |
 |---|---|
@@ -239,3 +243,161 @@ exit 0, no failure. This matches the #285 baseline (1707 passed, 5 skipped,
 | `capture_issue313.gd` | `55e681a3e3642fc9b6aa07a57241bc0a906ec8cca18abf21a4d2bbe69c0f0a54` |
 | `run_capture_guarded.py` | `2416a931bdf3edf30076a2acad71344704cfefd4dddc866de9b6ff426afc94a8` |
 | `capture_resource_run.json` | `cff2d430e1a5429fbf037d201f3ffd637c8daa6ea3968b5d0adbc249d9c4ce6a` |
+
+## 13. Post-approval implementation (2026-11-27)
+
+Operator authorisation: issue 313 comment 733, "both scenes look great, I
+approve both", read as approval of the exact variant scene and the exact pair
+scene, and of nothing else.
+
+### 13.1 Promoted room (new files only)
+
+`godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v2-north-south-socket/`:
+
+| File | Role |
+|---|---|
+| `room.gd` | the reviewed variant script; geometry and collision identical to `socket_variant/room.gd`. Comment and metadata strings name the approval; `operator_approved` stays `false` because the base script resets it and the decision record owns approval. |
+| `room.tscn` | the reviewed scene, moved to this folder (script path updated only). |
+| `test_room.gd` | the reviewed standalone harness with local paths; receipt name is `standalone_test_receipt.json`. |
+| `standalone_test_receipt.json` | this run's receipt: `ISSUE313_WOODEN_VERDURE_SOCKET_VARIANT_TESTS_PASSED`. |
+| `adaptation_catalog_v1.json` | v3 reference record derived from the accepted v1 record: new id, scene, sockets, boundary node names, authored doorway policies; bound to the 0.12.0 predecessor snapshot. `candidate_identity = d799ab5177ea188b4927229dfe2f4709f174da9fad8e1dc20e98c0e7aea8185e`. |
+| `catalog_admission_decision.json` | accepted admission decision citing comment 733; module id/version, 0.13.0 snapshot path and hash, both flags false. |
+| `module_poetics_v1.json` | mechanical draft from `derive-module-metadata` on the 0.14.0 index: north tested, south untested, `layout_eligible_derived: false`, empty operator poetics. |
+
+The accepted `wooden-verdure-hall-v1` room, its `operator_review.json`, its
+accepted adaptation, its tests and receipts were not edited. The evidence copy
+of the reviewed proposal stays byte-identical.
+
+### 13.2 Catalog versions (append-only)
+
+- `0.13.0`: appends
+  `video_c9115d943f6c3fe4_wooden_verdure_hall_v2_north_south_socket_v1`
+  (two operator-approved authored sockets, both untested, `layout_eligible:
+  false`, both flags false). New immutable snapshot
+  `catalog_snapshots/godot_psx_room_kit-0.13.0.json` (byte copy) and new library
+  index. 19 top-level modules, 22 indexed modules.
+- `0.14.0`: appends the pair
+  `wooden_verdure_north__chevron_v2_north_v1` (`from` wooden `north` origin
+  `[0,0,0]` yaw 0, `to` chevron v2 `north` origin `[-3.5,0,-19]` yaw 180),
+  flips only wooden `north` to `tested` and lists the pair in both north
+  sockets' `tested_connectors`. New snapshot and index. 4 connector pairs in the
+  index.
+- Source library: `register_source_room.py` wrote
+  `source_manifest-v4.json` (`manifest_sha256
+  33bbffb00a2d7e5b8008de0c421dad0553c9aefd0049b015bf53d775bc512da3`);
+  `reconcile-historical` appended ledger sequence 22 citing the admission
+  decision; `derive-module-metadata` appended sequence 23. No event was written
+  by hand.
+- Pair decision record:
+  `evidence/2026-11-27-issue-313-wooden-verdure-integration/catalog_pair_admission_decision.json`,
+  bound to the 0.14.0 snapshot and index and to the pair evidence artifacts.
+- Operator decision narrative: `ADMISSION_AND_PAIR_RECORD.md` in this folder.
+
+### 13.3 Frozen records and flags
+
+- Accepted v1 hashes unchanged: `operator_review.json`
+  `f58e58b4e760407f832853ed143cb81d5310a439f4e021821cfa5845e4d745c2`,
+  `adaptation_standalone_accepted_v1.json`
+  `a15eb8f1e1cab906e6ed2ebb2ec2c9c40dab91e6fbd5be6ff2bcb8ddbdcb192d`.
+- No existing snapshot, index, catalog entry, map or hash-pinned file was
+  edited; only new versions and new files were added.
+- `registration_accepted=false` and `scale_calibrated=false` at the catalog top
+  level, in both decision records, in the adaptation and in the draft.
+
+### 13.4 Post-approval artifact hashes
+
+| File | SHA-256 |
+|---|---|
+| `godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v2-north-south-socket/room.gd` | `7b050d62f00d9dd622bd54d93899f3a19fe96c77dc705c488186648796f49d84` |
+| `godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v2-north-south-socket/room.tscn` | `a56da88988511264fbaae3e30174ee3a04fefcf883f4dfd3b176143d199272be` |
+| `godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v2-north-south-socket/test_room.gd` | `7e78fbfdaed9b09e6e2d8179ab114824ff0acd7a1e4adfe5538f6fea369c1355` |
+| `godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v2-north-south-socket/standalone_test_receipt.json` | `37eea929ae731eb8ff2fa065757e9d1731bf6db718a81e76d4533a7358a1cb77` |
+| `godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v2-north-south-socket/adaptation_catalog_v1.json` | `efc63cadf2534df0b0df350e7830cf95d3cbdf14331ff0915630438bbbaabd3d` |
+| `godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v2-north-south-socket/catalog_admission_decision.json` | `7e7eae7a76454f3125b402c429fe0616ee65bafe40a320fa082dcf867b621533` |
+| `godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v2-north-south-socket/module_poetics_v1.json` | `400655eca97660e5a98e633310b606668fffb602c24f71c1dad9b405a9c52623` |
+| `godot_walk/source_library/sources/video-c9115d943f6c3fe4/source_manifest-v4.json` | `33bbffb00a2d7e5b8008de0c421dad0553c9aefd0049b015bf53d775bc512da3` |
+| `godot_walk/room_catalog/catalog_snapshots/godot_psx_room_kit-0.13.0.json` | `d7e08e63af5b546decae5d8058c61b4ad54721f1c1480e7f852a969a70414244` |
+| `godot_walk/room_catalog/catalog_snapshots/godot_psx_room_kit-0.14.0.json` | `9e0724d144cd66e43023475f028a43b1f363437802d2a62f0cc9249dd45f9d04` |
+| `godot_walk/room_catalog/library_index/godot_psx_room_kit-0.13.0.json` | `ed4dc9b309aa32cf525e42a0c5441631c180c56a87e8590b31f58c34e989ffb0` |
+| `godot_walk/room_catalog/library_index/godot_psx_room_kit-0.14.0.json` | `1a7b73b0cd28b4b68db49fe5c5eff2492f28411c621694f4fb20e04ea51e4257` |
+| `godot_walk/evidence/2026-11-27-issue-313-wooden-verdure-integration/ADMISSION_AND_PAIR_RECORD.md` | `6d8a738fa3b63b997fd3d2d335ab7966e1898bd1331fc3e99cca2f3a5ffc11e5` |
+| `godot_walk/evidence/2026-11-27-issue-313-wooden-verdure-integration/catalog_pair_admission_decision.json` | `fe3cee909dff0f58f4e4a4442acaba325ce3e27e167cbedcdba9ce224885cfe3` |
+| `godot_walk/evidence/2026-11-27-issue-313-wooden-verdure-integration/proposed/metadata_acceptance_request.json` | `5b442728130a62baea0da002279746da3fd7e68da3116f1fab22f32d0365879b` |
+| `godot_walk/evidence/2026-11-27-issue-313-wooden-verdure-integration/proposed/library_index_pin_candidates.json` | `45bb0b8f5360e9089dccadf15f17b2cbf6460ea14effd2ec5fae7dc89415479e` |
+
+## 14. Module metadata, map status and the postcheck decision
+
+### 14.1 Why no seeded map was generated
+
+`gmap_library.load_library()` resolves the newest **operator-accepted** metadata
+record. For this module the lookup returns:
+
+```
+layout_usable False
+reason: no accepted metadata record for catalog version 0.14.0
+        (no fallback to an older version or the v1 draft)
+```
+
+`gmap_modules.layout_for()` still accepts the geometry and the tested `north`
+socket in all four quarter turns (cell 14x18 / 18x14; socket 3.5 m from the
+envelope end). `usable_modules()` excludes the room only because D5 has not run.
+Therefore `generate`/`shape_room` could not produce a valid map containing the
+room, and none was generated or committed. `proposed/metadata_acceptance_request.json`
+lists the exact operator fields, the mechanical facts and the ready command;
+it asserts no poetics value.
+
+### 14.2 Library-index bump consequence (operator decision needed)
+
+The two catalog versions make the current library index 0.14.0. Every derived
+metadata artifact bound to the 0.12.0 index is now stale, exactly as the
+#291 process predicts. `library_upgrade.py postcheck`:
+
+```
+118 stale artifacts, 0 seal problems (2132 seals checked), exit 1
+  source_derived_draft        45
+  source_accepted_metadata    37
+  kit_accepted_metadata       18
+  kit_derived_draft           18
+```
+
+`module_poetics.py validate --index ...-0.14.0.json` reports `draft_count 22`
+and 42 errors, all on the older unversioned drafts (none on the new draft).
+The process (`docs/LIBRARY_INDEX_UPGRADE_PROCESS.md` §4.2, §5) leaves two
+operator choices: approve pins that keep old artifacts bound to their index, or
+run the operator `accept-module-metadata` cycle for the new index. Pins are
+operator-only (`approved_by: operator`), so no pin was added and no ledger of an
+unrelated source was rewritten by this issue. All 118 candidates, with the
+artifact hash and the older index hash each pin must cite, are prepared in
+`proposed/library_index_pin_candidates.json`; it is explicitly a candidate list
+and not the live register. `pytest` is green apart from this documented class;
+see §15.
+
+## 15. Checks after the implementation
+
+| Command | Result |
+|---|---|
+| promoted standalone test | exit 0, `ISSUE313_WOODEN_VERDURE_SOCKET_VARIANT_TESTS_PASSED` |
+| pair test re-run (`--report` to a temp file) | exit 0, `ISSUE313_CONNECTOR_PAIR_TESTS_PASSED`, same result lines |
+| `register_video_sources.py validate` | `{"valid": true, "registered_count": 13}` |
+| `template_validate.py` | `{"valid": true, "source_manifests": 47, "module_profiles": 24, "generative_maps": 72, "errors": []}` |
+| `library_upgrade.py postcheck` | exit 1: 118 stale derived/accepted metadata artifacts after the bump; 0 seal problems (§14.2) |
+| `module_poetics.py validate --index …0.14.0.json` | 22 drafts, 42 errors, all pre-existing drafts bound to older indices; the new draft is clean |
+| `pytest -q godot_walk/scripts` | 1706 passed, 5 skipped, 94 subtests passed, 1 failed; the failure was a hard-coded `source_manifest-v3` assertion, updated to accept any v3+ successor, after which that file passed 12/12 and the full suite was re-run (§15.1). |
+
+### 15.1 Full suite after the test fix
+
+```
+1707 passed, 5 skipped, 94 subtests passed in 310.41s (0:05:10), exit 0
+```
+
+`godot_walk/scripts/test_template_batch_ingest.py::test_v3_manifest_is_readable_by_the_runner_and_seed_review`
+now accepts any `source_manifest-v<N>.json` with N >= 3, because the admitted
+room advanced this source from v3 to v4. The test's assertions about the
+runner, seed-review reader and extraction identity are unchanged.
+
+## 16. Audio and jumping (unchanged)
+
+No audio (footsteps, acoustics, #266) and no jump behaviour was implemented or
+reviewed in the accepted v1 run, the promoted variant or the pair. Comment 733
+approved the two scenes' presentation only. The #266 audition still needs a
+scene that plays audio, and jumping remains a separate, unreviewed behaviour.

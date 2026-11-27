@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "catalog_id": "godot_psx_room_kit",
-  "catalog_version": "0.12.0",
+  "catalog_version": "0.14.0",
   "engine": "Godot 4.6.3",
   "registration_accepted": false,
   "scale_calibrated": false,
@@ -102,6 +102,58 @@
         "godot_walk/evidence/2026-11-19-issue-281-connector-pair/captures/capture_manifest.json",
         "godot_walk/evidence/2026-11-22-issue-282-connector-pair-admission/REPORT.md",
         "godot_walk/evidence/2026-11-22-issue-282-connector-pair-admission/catalog_pair_admission_decision.json"
+      ],
+      "scope": "This exact socket pair and placement only. It does not approve arbitrary placements, general socket interchangeability, layout eligibility, registration or scale calibration."
+    },
+    {
+      "id": "wooden_verdure_north__chevron_v2_north_v1",
+      "status": "operator_approved_tested_pair",
+      "from": [
+        "video_c9115d943f6c3fe4_wooden_verdure_hall_v2_north_south_socket_v1",
+        "north"
+      ],
+      "to": [
+        "video_102caf53423018b7_chevron_corridor_v2_north_south_socket_v1",
+        "north"
+      ],
+      "compatibility_type": "level_doorway_2m_v1",
+      "mechanical_status": "tested_pair",
+      "operator_status": "approved",
+      "operator_approval": {
+        "issue": 313,
+        "comment_id": 733,
+        "date": "2026-11-27",
+        "note": "The operator walked the wooden-to-chevron pair scene and said 'both scenes look great, I approve both'. Layout eligibility, metadata acceptance and any generated map remain separate operator steps."
+      },
+      "placement": {
+        "from_socket_id": "north",
+        "from_origin_xyz": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "from_yaw_degrees": 0,
+        "to_socket_id": "north",
+        "to_origin_xyz": [
+          -3.5,
+          0.0,
+          -19.0
+        ],
+        "to_yaw_degrees": 180
+      },
+      "limitations": [
+        "Mechanical evidence shows doorway fit, clearance, floor continuity and one straight traversal pair; lighting continuity and the authored 4.42-to-3.8 ceiling step (the chevron catalog ceiling is 3.6) are not measured.",
+        "The operator walked and approved the rendered pair scene on 2026-11-27; no metric scale, audio, acoustics or jumping was reviewed.",
+        "Source-video connectivity is not established: the connection is an authored game connection between two room adaptations.",
+        "Traversal is proven for one straight path along x=-3.5 only; jumping, sprinting, every approach angle and long dwell are not tested.",
+        "scale_calibrated and registration_accepted remain false; layout_eligible remains false for both modules and automatic placement needs operator-accepted metadata."
+      ],
+      "evidence": [
+        "godot_walk/evidence/2026-11-27-issue-313-wooden-verdure-integration/REPORT.md",
+        "godot_walk/evidence/2026-11-27-issue-313-wooden-verdure-integration/SOCKET_AND_PAIR_PROPOSAL.md",
+        "godot_walk/evidence/2026-11-27-issue-313-wooden-verdure-integration/pair/test_pair.gd",
+        "godot_walk/evidence/2026-11-27-issue-313-wooden-verdure-integration/pair/mechanics/traversal.json",
+        "godot_walk/evidence/2026-11-27-issue-313-wooden-verdure-integration/catalog_pair_admission_decision.json"
       ],
       "scope": "This exact socket pair and placement only. It does not approve arbitrary placements, general socket interchangeability, layout eligibility, registration or scale calibration."
     }
@@ -2764,7 +2816,8 @@
         }
       ],
       "tested_connectors": [
-        "chevron_v2_north__large_room_hall_end_v1"
+        "chevron_v2_north__large_room_hall_end_v1",
+        "wooden_verdure_north__chevron_v2_north_v1"
       ],
       "integration_scope": "Two sockets declared and UNTESTED. Excluded from automatic layout; no connector pair may be inferred or generated. Connector-pair testing against godot_source_textured_large_room_v1 hall_end is a separate operator step."
     },
@@ -3346,6 +3399,203 @@
       ],
       "tested_connectors": [],
       "integration_scope": "Two sockets declared and UNTESTED. Excluded from automatic layout; no connector pair may be inferred or generated. Connector-pair testing and any integration remain operator-only."
+    },
+    {
+      "id": "video_c9115d943f6c3fe4_wooden_verdure_hall_v2_north_south_socket_v1",
+      "version": 1,
+      "kind": "authored_room_variant",
+      "psx_profile_id": "library-psx-ursc-1.5-native-compositor",
+      "scene": "res://source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v2-north-south-socket/room.tscn",
+      "variant_status": "operator_approved_sockets_north_tested_south_untested_not_layout_eligible",
+      "layout_eligible": false,
+      "coordinate_units": "uncalibrated_godot_world_units",
+      "registration_accepted": false,
+      "scale_calibrated": false,
+      "candidate_identity": "d799ab5177ea188b4927229dfe2f4709f174da9fad8e1dc20e98c0e7aea8185e",
+      "source_provenance": [
+        "data/videos/Backrooms - Found Footage #55 (Hills of Synthetic Verdure).mp4",
+        "godot_walk/source_library/sources/video-c9115d943f6c3fe4/frames/issue171-16s-a/frame_3357.png",
+        "godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v1/adaptation_standalone_accepted_v1.json",
+        "godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v1/operator_review.json",
+        "godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v2-north-south-socket/adaptation_catalog_v1.json",
+        "godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v2-north-south-socket/catalog_admission_decision.json",
+        "godot_walk/evidence/2026-11-27-issue-313-wooden-verdure-integration/SOCKET_AND_PAIR_PROPOSAL.md"
+      ],
+      "visual_assets": [
+        "godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v2-north-south-socket/room.tscn",
+        "godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v2-north-south-socket/room.gd",
+        "godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v1/textures/carpet_floor.png",
+        "godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v1/textures/wood_wall.png",
+        "godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v1/textures/sash_window.png",
+        "godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v1/textures/ceiling_slats.png",
+        "godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v1/textures/chair_reference.png"
+      ],
+      "collision_provenance": "Explicit StaticBody3D and BoxShape3D nodes in the variant room.gd; north/south doorway returns and headers are separate colliders. Source collision is not used.",
+      "placement_footprint_xz": [
+        [
+          -7.0,
+          -9.0
+        ],
+        [
+          7.0,
+          -9.0
+        ],
+        [
+          7.0,
+          9.0
+        ],
+        [
+          -7.0,
+          9.0
+        ]
+      ],
+      "visual_placement_envelope_xz": [
+        [
+          -7.3,
+          -9.3
+        ],
+        [
+          7.3,
+          -9.3
+        ],
+        [
+          7.3,
+          9.3
+        ],
+        [
+          -7.3,
+          9.3
+        ]
+      ],
+      "collision_footprint_xz": [
+        [
+          -7.0,
+          -9.0
+        ],
+        [
+          7.0,
+          -9.0
+        ],
+        [
+          7.0,
+          9.0
+        ],
+        [
+          -7.0,
+          9.0
+        ]
+      ],
+      "observed_openings": [],
+      "observed_opening_note": "Both doorways are authored from the issue 313 operator-approved proposal (2026-11-27); no opening is visible in the source frames. The bright far rectangle stays a closed wall with the accepted light panel.",
+      "floor_elevation_m": 0.0,
+      "ceiling_elevation_m": 4.42,
+      "vertical_bound_basis": "authored clear height under the slat ceiling ribs (the accepted record states 4.42)",
+      "closed_unused_sockets": "The north wall behind the observed far light panel and both long window walls remain closed by matching visual wall and collider.",
+      "dependencies": [
+        "data/videos/Backrooms - Found Footage #55 (Hills of Synthetic Verdure).mp4",
+        "godot_walk/project.godot",
+        "godot_walk/room_catalog/catalog_snapshots/godot_psx_room_kit-0.2.0.json",
+        "godot_walk/room_catalog/contract_freeze_v3.json",
+        "godot_walk/scenes/player.tscn",
+        "godot_walk/scripts/gpu_job_lock.py",
+        "godot_walk/scripts/library_psx_preset.gd",
+        "godot_walk/scripts/player.gd",
+        "godot_walk/scripts/psx/psx_post_effect.gd",
+        "godot_walk/scripts/psx/shaders/psx_post.glsl",
+        "godot_walk/scripts/psx_design_round_resources.py",
+        "godot_walk/scripts/video_adaptation_resource_graph.py",
+        "godot_walk/scripts/video_adaptation_runner.py",
+        "godot_walk/scripts/video_adaptation_validation.py",
+        "godot_walk/shaders/library_psx_textured.gdshader",
+        "godot_walk/shaders/library_psx_vertex.gdshader",
+        "godot_walk/source_library/sources/video-c9115d943f6c3fe4/frames/issue171-16s-a/extraction_manifest.json",
+        "godot_walk/source_library/sources/video-c9115d943f6c3fe4/frames/issue171-16s-a/frame_3357.png",
+        "godot_walk/source_library/sources/video-c9115d943f6c3fe4/hunyuan/attempt-002/attempt_config.json",
+        "godot_walk/source_library/sources/video-c9115d943f6c3fe4/hunyuan/attempt-002/attempt_result.json",
+        "godot_walk/source_library/sources/video-c9115d943f6c3fe4/hunyuan/attempt-002/execution_guard.json",
+        "godot_walk/source_library/sources/video-c9115d943f6c3fe4/hunyuan/attempt-002/gpu_guard.json",
+        "godot_walk/source_library/sources/video-c9115d943f6c3fe4/hunyuan/attempt-002/panorama/panorama.png",
+        "godot_walk/source_library/sources/video-c9115d943f6c3fe4/hunyuan/attempt-002/resource_samples.manual.jsonl",
+        "godot_walk/source_library/sources/video-c9115d943f6c3fe4/hunyuan/attempt-002/stderr.log",
+        "godot_walk/source_library/sources/video-c9115d943f6c3fe4/hunyuan/attempt-002/stdout.log",
+        "godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v1/capture_resource_run.json",
+        "godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v1/capture_room.gd",
+        "godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v1/captures/capture_manifest.json",
+        "godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v1/captures/chairs_corner.png",
+        "godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v1/captures/slat_ceiling.png",
+        "godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v1/captures/spawn_toward_far_wall.png",
+        "godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v1/captures/window_wall.png",
+        "godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v1/crop_plan.json",
+        "godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v1/room.gd",
+        "godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v1/room.tscn",
+        "godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v1/run_capture_guarded.py",
+        "godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v1/standalone_test_receipt.json",
+        "godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v1/test_room.gd",
+        "godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v1/textures/carpet_floor.png",
+        "godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v1/textures/ceiling_slats.png",
+        "godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v1/textures/chair_reference.png",
+        "godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v1/textures/crop_manifest.json",
+        "godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v1/textures/sash_window.png",
+        "godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v1/textures/wood_wall.png",
+        "godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v2-north-south-socket/room.gd",
+        "godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v2-north-south-socket/room.tscn",
+        "godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v2-north-south-socket/test_room.gd",
+        "godot_walk/source_library/sources/video-c9115d943f6c3fe4/source_manifest-v3.json",
+        "godot_walk/vendor/ursc/common.gdshaderinc",
+        "godot_walk/vendor/ursc/utilities.gdshaderinc"
+      ],
+      "sockets": [
+        {
+          "id": "north",
+          "local_floor_center": [
+            -3.5,
+            0.0,
+            -9.0
+          ],
+          "outward_normal": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "clear_size_m": [
+            2.0,
+            2.1
+          ],
+          "floor_elevation_m": 0.0,
+          "approach_clearance_m": 1.2,
+          "compatibility_type": "level_doorway_2m_v1",
+          "circulation_role": "through",
+          "test_status": "tested",
+          "closure_behavior": "Authored open doorway with matching collider returns and header; no source-video connectivity is claimed."
+        },
+        {
+          "id": "south",
+          "local_floor_center": [
+            -3.5,
+            0.0,
+            9.0
+          ],
+          "outward_normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "clear_size_m": [
+            2.0,
+            2.1
+          ],
+          "floor_elevation_m": 0.0,
+          "approach_clearance_m": 1.2,
+          "compatibility_type": "level_doorway_2m_v1",
+          "circulation_role": "through",
+          "test_status": "untested",
+          "closure_behavior": "Authored open doorway with matching collider returns and header; no source-video connectivity is claimed."
+        }
+      ],
+      "tested_connectors": [
+        "wooden_verdure_north__chevron_v2_north_v1"
+      ],
+      "integration_scope": "Two operator-approved authored sockets. north is recorded tested by the wooden_verdure_north__chevron_v2_north_v1 pair; south stays untested. Excluded from automatic layout: layout eligibility is derived from operator-accepted module metadata, which does not exist yet. No connector pair may be inferred from the source video."
     }
   ],
   "source_video_adaptations": [

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -219,7 +220,12 @@ def test_v3_manifest_is_readable_by_the_runner_and_seed_review() -> None:
     entry = next(
         item for item in validate_index(ROOT) if item["source_id"] == source_id
     )
-    assert entry["manifest_path"].endswith("source_manifest-v3.json")
+    # The batch source may advance past v3 (for example when a room is
+    # admitted and registered as a v4 successor); the runner and seed review
+    # must still read whichever versioned successor the index selects.
+    assert re.fullmatch(
+        r".*/source_manifest-v[3-9]\d*\.json", entry["manifest_path"]
+    )
     status = source_status(source_id, ROOT)
     assert status["source_id"] == source_id
     assert status["source_kind"] == "video"

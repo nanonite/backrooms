@@ -1,0 +1,96 @@
+{
+  "capture": {
+    "camera_model": null,
+    "capture_height_m": null,
+    "distortion": null,
+    "intrinsics": {
+      "cx": null,
+      "cy": null,
+      "fx": null,
+      "fy": null
+    },
+    "lens": null,
+    "orientation": null
+  },
+  "content": {
+    "audio": {
+      "path": null,
+      "present": false,
+      "sha256": null
+    },
+    "picture_set": null,
+    "video": {
+      "metadata": {
+        "duration_seconds": 581.381224,
+        "fps": 23.976024,
+        "frame_count": 13937,
+        "height": 720,
+        "width": 1280
+      },
+      "path": "data/videos/Backrooms - Found Footage #55 (Hills of Synthetic Verdure).mp4",
+      "sha256": "c9115d943f6c3fe46fbe79b826c8c76e6378c8339736ae885e7a5a3d21ee9fae"
+    }
+  },
+  "created_at_utc": "2026-10-26T21:23:22.340427+00:00",
+  "frame_references": [],
+  "historical_artifacts": [],
+  "hunyuan": {
+    "attempts": [],
+    "historical_invocations": 0,
+    "status": "not_attempted"
+  },
+  "lighting": {
+    "color_temp_k": null,
+    "confidence": 0.0,
+    "evidence": [],
+    "fixtures": [],
+    "illuminance_lux": null,
+    "status": "unknown"
+  },
+  "manifest_version": 4,
+  "modeling_note": "Video-to-room multiplicity is zero-or-more; index records do not infer room boundaries or connectivity.",
+  "recorded_at_utc": "2026-11-27T10:38:27.812519+00:00",
+  "registration_accepted": false,
+  "room_adaptations": [
+    {
+      "issue": 313,
+      "adaptation_id": "wooden-verdure-hall-v2-north-south-socket",
+      "adaptation_version": "wooden-verdure-hall-v2-north-south-socket",
+      "candidate_identity": "d799ab5177ea188b4927229dfe2f4709f174da9fad8e1dc20e98c0e7aea8185e",
+      "adaptation_path": "godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v2-north-south-socket/adaptation_catalog_v1.json",
+      "adaptation_sha256": "efc63cadf2534df0b0df350e7830cf95d3cbdf14331ff0915630438bbbaabd3d",
+      "decision_path": "godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v2-north-south-socket/catalog_admission_decision.json",
+      "decision_sha256": "7e7eae7a76454f3125b402c429fe0616ee65bafe40a320fa082dcf867b621533",
+      "decision_status": "accepted_catalog_admission",
+      "scene_path": "godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v2-north-south-socket/room.tscn",
+      "scene_sha256": "a56da88988511264fbaae3e30174ee3a04fefcf883f4dfd3b176143d199272be",
+      "catalog_snapshot_path": "godot_walk/room_catalog/catalog_snapshots/godot_psx_room_kit-0.13.0.json",
+      "catalog_snapshot_sha256": "d7e08e63af5b546decae5d8058c61b4ad54721f1c1480e7f852a969a70414244",
+      "catalog_admission": {
+        "status": "admitted",
+        "module_id": "video_c9115d943f6c3fe4_wooden_verdure_hall_v2_north_south_socket_v1",
+        "module_version": 1,
+        "catalog_version": "0.13.0"
+      }
+    }
+  ],
+  "scale": {
+    "anchor": null,
+    "confidence": 0.0,
+    "evidence": [],
+    "method": null,
+    "status": "uncalibrated"
+  },
+  "scale_calibrated": false,
+  "schema_version": 3,
+  "source_id": "video-c9115d943f6c3fe4",
+  "source_kind": "video",
+  "source_review": {
+    "decision": null,
+    "status": "pending_operator_review"
+  },
+  "supersedes": {
+    "path": "godot_walk/source_library/sources/video-c9115d943f6c3fe4/source_manifest-v3.json",
+    "sha256": "ae6eee3881e287d56b2a2ba65881daff635a0e906b5c1d7eb1a701a87f4a433e"
+  }
+}
