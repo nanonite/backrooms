@@ -1,0 +1,2649 @@
+F841 Local variable `target_def` is assigned to but never used
+   --> godot_walk/scripts/archives/issue149_layout_core_before_source_scoped_catalog.py:198:5
+    |
+196 |     target = next(item for item in placements if item["instance_id"] == target_id)
+197 |     source_def = modules[source["module_id"]]
+198 |     target_def = modules[target["module_id"]]
+    |     ^^^^^^^^^^
+199 |     source["connected_sockets"][source_socket] = f"{target_id}/{target_socket}"
+200 |     target["connected_sockets"][target_socket] = f"{source_id}/{source_socket}"
+    |
+help: Remove assignment to unused variable `target_def`
+
+RUF059 Unpacked variable `terminal` is never used
+   --> godot_walk/scripts/archives/issue149_layout_core_before_source_scoped_catalog.py:246:5
+    |
+244 |         connections.append(edge)
+245 |         next_source_socket = "east"
+246 |     terminal, edge = _append_terminal(placements, modules, previous, previous_def, next_source_socket)
+    |     ^^^^^^^^
+247 |     connections.append(edge)
+248 |     if len(placements) != placement_count:
+    |
+help: Prefix it with an underscore or any other dummy variable pattern
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> godot_walk/scripts/build_issue149_review.py:3:1
+   |
+ 1 |   """Build contact sheet, layout diagram and local review page for #149."""
+ 2 |
+ 3 | / from __future__ import annotations
+ 4 | |
+ 5 | | import html
+ 6 | | import json
+ 7 | | from pathlib import Path
+ 8 | | from typing import Any
+ 9 | |
+10 | | from PIL import Image, ImageDraw, ImageFont, ImageOps
+11 | | from issue149_protected_hashes import write_protected_hashes
+   | |____________________________________________________________^
+12 |
+13 |   ROOT = Path(__file__).resolve().parents[2]
+   |
+help: Organize imports
+   |
+9  |
+10 + from issue149_protected_hashes import write_protected_hashes
+11 | from PIL import Image, ImageDraw, ImageFont, ImageOps
+   - from issue149_protected_hashes import write_protected_hashes
+12 |
+   |
+
+UP031 Use format specifiers instead of percent format
+   --> godot_walk/scripts/build_issue157_transition_review.py:249:9
+    |
+247 |   def _write_index(records: list[dict], metrics: dict, ceiling_metrics: dict) -> None:
+248 |       rows = "".join(
+249 | /         "<tr><td>%s</td><td>%s</td><td>%s</td></tr>"
+250 | |         % (html.escape(row["view_id"]), html.escape(row["room_instance"]),
+251 | |            html.escape(row["surfaces"]))
+    | |________________________________________^
+252 |           for row in records
+253 |       )
+    |
+help: Replace with format specifiers
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> godot_walk/scripts/build_issue160_bounded_visual.py:3:1
+   |
+ 1 |   """Build the separate room-bounded Hunyuan visual for Chainlink #160."""
+ 2 |
+ 3 | / from __future__ import annotations
+ 4 | |
+ 5 | | import argparse
+ 6 | | import json
+ 7 | | from pathlib import Path
+ 8 | |
+ 9 | | import numpy as np
+10 | |
+11 | | from issue160_glb import (
+12 | |     CEILING_Y,
+13 | |     C02_SOURCE_MASK_XZ,
+14 | |     FLOOR_Y,
+15 | |     ROOM_POLYGON_XZ,
+16 | |     accessor_array,
+17 | |     clip_layer,
+18 | |     points_inside_room,
+19 | |     read_glb,
+20 | |     sha256,
+21 | |     write_bounded_glb,
+22 | | )
+   | |_^
+23 |
+24 |   ROOT = Path(__file__).resolve().parents[2]
+   |
+help: Organize imports
+   |
+9  | import numpy as np
+   -
+10 | from issue160_glb import (
+   -     CEILING_Y,
+11 |     C02_SOURCE_MASK_XZ,
+12 +     CEILING_Y,
+13 |     FLOOR_Y,
+   |
+
+RUF046 [*] Value being cast to `int` is already an integer
+  --> godot_walk/scripts/build_issue160_bounded_visual.py:50:36
+   |
+48 |             {
+49 |                 "source_mesh": source.document["meshes"][index]["name"],
+50 |                 "source_vertices": int(len(positions)),
+   |                                    ^^^^^^^^^^^^^^^^^^^
+51 |                 "source_triangles": source_triangles,
+52 |                 "retained_vertices": int(len(clipped_positions)),
+   |
+help: Remove unnecessary `int` call
+   |
+49 |                 "source_mesh": source.document["meshes"][index]["name"],
+   -                 "source_vertices": int(len(positions)),
+50 +                 "source_vertices": len(positions),
+51 |                 "source_triangles": source_triangles,
+   |
+
+RUF046 [*] Value being cast to `int` is already an integer
+  --> godot_walk/scripts/build_issue160_bounded_visual.py:52:38
+   |
+50 |                 "source_vertices": int(len(positions)),
+51 |                 "source_triangles": source_triangles,
+52 |                 "retained_vertices": int(len(clipped_positions)),
+   |                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+53 |                 "retained_triangles": int(len(clipped_indices)),
+54 |                 "retained_triangle_fraction": round(len(clipped_indices) / source_triangles, 6),
+   |
+help: Remove unnecessary `int` call
+   |
+51 |                 "source_triangles": source_triangles,
+   -                 "retained_vertices": int(len(clipped_positions)),
+52 +                 "retained_vertices": len(clipped_positions),
+53 |                 "retained_triangles": int(len(clipped_indices)),
+   |
+
+RUF046 [*] Value being cast to `int` is already an integer
+  --> godot_walk/scripts/build_issue160_bounded_visual.py:53:39
+   |
+51 |                 "source_triangles": source_triangles,
+52 |                 "retained_vertices": int(len(clipped_positions)),
+53 |                 "retained_triangles": int(len(clipped_indices)),
+   |                                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+54 |                 "retained_triangle_fraction": round(len(clipped_indices) / source_triangles, 6),
+55 |                 "C02_source_mask_enabled": c02_masked,
+   |
+help: Remove unnecessary `int` call
+   |
+52 |                 "retained_vertices": int(len(clipped_positions)),
+   -                 "retained_triangles": int(len(clipped_indices)),
+53 +                 "retained_triangles": len(clipped_indices),
+54 |                 "retained_triangle_fraction": round(len(clipped_indices) / source_triangles, 6),
+   |
+
+UP031 Use format specifiers instead of percent format
+   --> godot_walk/scripts/build_issue161_review.py:212:13
+    |
+210 |       for row in metrics["matched_views"]:
+211 |           rows.append(
+212 | /             "<tr><td>%s</td><td>%s</td><td>%.4f%%</td><td>%s</td></tr>" % (
+213 | |                 html.escape(row["view_id"]), html.escape(row["surfaces"]),
+214 | |                 row["diff_pct"], "above noise" if row["above_repeat_noise"] else "inconclusive")
+    | |________________________________________________________________________________________________^
+215 |           )
+216 |       noise_rows = []
+    |
+help: Replace with format specifiers
+
+RUF100 [*] Unused `noqa` directive (non-enabled: `E402`)
+  --> godot_walk/scripts/build_issue183_report.py:13:76
+   |
+11 | sys.path.insert(0, str(Path(__file__).resolve().parent))
+12 |
+13 | from deterministic_json import ROOT, canonical_bytes, write_deterministic  # noqa: E402
+   |                                                                            ^^^^^^^^^^^^
+14 |
+15 | EVIDENCE = ROOT / "godot_walk/evidence/2026-11-03-issue-183"
+   |
+help: Remove unused `noqa` directive
+   |
+12 |
+   - from deterministic_json import ROOT, canonical_bytes, write_deterministic  # noqa: E402
+13 + from deterministic_json import ROOT, canonical_bytes, write_deterministic
+14 |
+   |
+
+EXE001 Shebang is present but file is not executable
+ --> godot_walk/scripts/build_psx_design_review.py:1:1
+  |
+1 | #!/usr/bin/env python3
+  | ^^^^^^^^^^^^^^^^^^^^^^
+2 | """Run the reproducible capture, traversal, and comparison bundle for #120."""
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> godot_walk/scripts/build_psx_design_review.py:4:1
+   |
+ 2 |   """Run the reproducible capture, traversal, and comparison bundle for #120."""
+ 3 |
+ 4 | / from __future__ import annotations
+ 5 | |
+ 6 | | import argparse
+ 7 | | import hashlib
+ 8 | | import json
+ 9 | | import os
+10 | | import shutil
+11 | | import subprocess
+12 | | import sys
+13 | | from datetime import datetime, timezone
+14 | | from pathlib import Path
+15 | |
+16 | | from psx_design_review_execution import odiff_command, run_capture, run_fps, run_verifier
+17 | | from psx_design_review_report import build_report
+   | |_________________________________________________^
+18 |
+19 |   ROOT = Path(__file__).resolve().parents[2]
+   |
+help: Organize imports
+   |
+15 |
+   - from psx_design_review_execution import odiff_command, run_capture, run_fps, run_verifier
+16 + from psx_design_review_execution import (
+17 +     odiff_command,
+18 +     run_capture,
+19 +     run_fps,
+20 +     run_verifier,
+21 + )
+22 | from psx_design_review_report import build_report
+   |
+
+EXE001 Shebang is present but file is not executable
+ --> godot_walk/scripts/build_psx_design_round.py:1:1
+  |
+1 | #!/usr/bin/env python3
+  | ^^^^^^^^^^^^^^^^^^^^^^
+2 | """Run and report the first human-directed PSX design round (#121)."""
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> godot_walk/scripts/build_psx_design_round.py:4:1
+   |
+ 2 |   """Run and report the first human-directed PSX design round (#121)."""
+ 3 |
+ 4 | / from __future__ import annotations
+ 5 | |
+ 6 | | import argparse
+ 7 | | import hashlib
+ 8 | | import json
+ 9 | | import os
+10 | | import shutil
+11 | | import subprocess
+12 | | import sys
+13 | | from datetime import datetime, timezone
+14 | | from pathlib import Path
+15 | |
+16 | | from psx_design_review_execution import odiff_command, run_capture, run_fps, run_verifier
+17 | | from psx_design_review_report import build_report
+   | |_________________________________________________^
+18 |
+19 |   ROOT = Path(__file__).resolve().parents[2]
+   |
+help: Organize imports
+   |
+15 |
+   - from psx_design_review_execution import odiff_command, run_capture, run_fps, run_verifier
+16 + from psx_design_review_execution import (
+17 +     odiff_command,
+18 +     run_capture,
+19 +     run_fps,
+20 +     run_verifier,
+21 + )
+22 | from psx_design_review_report import build_report
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> godot_walk/scripts/generate_issue149_layout.py:3:1
+   |
+ 1 |   """Build a hash-bound deterministic #149 layout JSON for Godot playback."""
+ 2 |
+ 3 | / from __future__ import annotations
+ 4 | |
+ 5 | | import argparse
+ 6 | | import hashlib
+ 7 | | import json
+ 8 | | from pathlib import Path
+ 9 | |
+10 | | from issue149_layout_core import ROOT, canonical_json, generate_layout, load_catalog_snapshot
+   | |_____________________________________________________________________________________________^
+11 |
+12 |   EVIDENCE = ROOT / "godot_walk/evidence/2026-10-22-issue-149"
+   |
+help: Organize imports
+   |
+9  |
+   - from issue149_layout_core import ROOT, canonical_json, generate_layout, load_catalog_snapshot
+10 + from issue149_layout_core import (
+11 +     ROOT,
+12 +     canonical_json,
+13 +     generate_layout,
+14 +     load_catalog_snapshot,
+15 + )
+16 |
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> godot_walk/scripts/gmap_elevation.py:15:1
+   |
+13 |   """
+14 |
+15 | / from __future__ import annotations
+16 | |
+17 | | import hashlib
+18 | | import math
+19 | | import random
+20 | | from collections import deque
+21 | | from collections.abc import Iterable
+22 | | from copy import deepcopy
+23 | | from typing import Any
+24 | | from gmap_keyed import keyed_rank, rng_for_cell
+   | |_______________________________________________^
+25 |
+26 |   RULE = "elevation_layer"
+   |
+help: Organize imports
+   |
+23 | from typing import Any
+24 +
+25 | from gmap_keyed import keyed_rank, rng_for_cell
+   |
+
+UP012 [*] Unnecessary UTF-8 `encoding` argument to `encode`
+  --> godot_walk/scripts/gmap_keyed.py:13:11
+   |
+11 | ) -> random.Random:
+12 |     """Return a draw stream addressed by layer, cell and draw purpose."""
+13 |     key = f"{seed}:{attempt}:{stream}:{cell_id}:{draw}".encode("utf-8")
+   |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+14 |     return random.Random(int.from_bytes(hashlib.sha256(key).digest(), "big"))
+   |
+help: Remove unnecessary `encoding` argument
+   |
+12 |     """Return a draw stream addressed by layer, cell and draw purpose."""
+   -     key = f"{seed}:{attempt}:{stream}:{cell_id}:{draw}".encode("utf-8")
+13 +     key = f"{seed}:{attempt}:{stream}:{cell_id}:{draw}".encode()
+14 |     return random.Random(int.from_bytes(hashlib.sha256(key).digest(), "big"))
+   |
+
+UP012 [*] Unnecessary UTF-8 `encoding` argument to `encode`
+  --> godot_walk/scripts/gmap_keyed.py:19:27
+   |
+17 | def keyed_rank(seed: int, attempt: int, stream: str, key: str) -> bytes:
+18 |     """Stable sortable rank for graph-wide candidates."""
+19 |     return hashlib.sha256(f"{seed}:{attempt}:{stream}:{key}".encode("utf-8")).digest()
+   |                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: Remove unnecessary `encoding` argument
+   |
+18 |     """Stable sortable rank for graph-wide candidates."""
+   -     return hashlib.sha256(f"{seed}:{attempt}:{stream}:{key}".encode("utf-8")).digest()
+19 +     return hashlib.sha256(f"{seed}:{attempt}:{stream}:{key}".encode()).digest()
+   |
+
+RUF100 [*] Unused `noqa` directive (non-enabled: `E402`)
+  --> godot_walk/scripts/gmap_library.py:12:66
+   |
+10 | sys.path.insert(0, str(Path(__file__).resolve().parent))
+11 |
+12 | from deterministic_json import ROOT, repo_relative, sha256_file  # noqa: E402
+   |                                                                  ^^^^^^^^^^^^
+13 | from library_index import load_json, load_verified_index  # noqa: E402
+14 | from module_metadata_lookup import (  # noqa: E402
+   |
+help: Remove unused `noqa` directive
+   |
+11 |
+   - from deterministic_json import ROOT, repo_relative, sha256_file  # noqa: E402
+12 + from deterministic_json import ROOT, repo_relative, sha256_file
+13 | from library_index import load_json, load_verified_index  # noqa: E402
+   |
+
+RUF100 [*] Unused `noqa` directive (non-enabled: `E402`)
+  --> godot_walk/scripts/gmap_library.py:13:59
+   |
+12 | from deterministic_json import ROOT, repo_relative, sha256_file  # noqa: E402
+13 | from library_index import load_json, load_verified_index  # noqa: E402
+   |                                                           ^^^^^^^^^^^^
+14 | from module_metadata_lookup import (  # noqa: E402
+15 |     AcceptedMetadata,
+   |
+help: Remove unused `noqa` directive
+   |
+12 | from deterministic_json import ROOT, repo_relative, sha256_file  # noqa: E402
+   - from library_index import load_json, load_verified_index  # noqa: E402
+13 + from library_index import load_json, load_verified_index
+14 | from module_metadata_lookup import (  # noqa: E402
+   |
+
+RUF100 [*] Unused `noqa` directive (non-enabled: `E402`)
+  --> godot_walk/scripts/gmap_library.py:14:39
+   |
+12 | from deterministic_json import ROOT, repo_relative, sha256_file  # noqa: E402
+13 | from library_index import load_json, load_verified_index  # noqa: E402
+14 | from module_metadata_lookup import (  # noqa: E402
+   |                                       ^^^^^^^^^^^^
+15 |     AcceptedMetadata,
+16 |     resolve_accepted_metadata,
+   |
+help: Remove unused `noqa` directive
+   |
+13 | from library_index import load_json, load_verified_index  # noqa: E402
+   - from module_metadata_lookup import (  # noqa: E402
+14 + from module_metadata_lookup import (
+15 |     AcceptedMetadata,
+   |
+
+RUF100 [*] Unused `noqa` directive (non-enabled: `E402`)
+  --> godot_walk/scripts/gmap_library.py:18:61
+   |
+16 |     resolve_accepted_metadata,
+17 | )
+18 | from module_poetics_paths import accepted_path, draft_path  # noqa: E402
+   |                                                             ^^^^^^^^^^^^
+19 |
+20 | Point = tuple[float, float]
+   |
+help: Remove unused `noqa` directive
+   |
+17 | )
+   - from module_poetics_paths import accepted_path, draft_path  # noqa: E402
+18 + from module_poetics_paths import accepted_path, draft_path
+19 |
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> godot_walk/scripts/gmap_light.py:3:1
+   |
+ 1 |   """Deterministic map-driven light assignment for gmap-0.8.0 (#198)."""
+ 2 |
+ 3 | / from __future__ import annotations
+ 4 | |
+ 5 | | import hashlib
+ 6 | | import random
+ 7 | | from collections import deque
+ 8 | | from copy import deepcopy
+ 9 | | from typing import Any
+10 | |
+11 | | from gmap_library import Library
+12 | | from gmap_keyed import keyed_rank, rng_for_cell
+   | |_______________________________________________^
+13 |
+14 |   RULE = "light_layer"
+   |
+help: Organize imports
+   |
+10 |
+11 + from gmap_keyed import keyed_rank, rng_for_cell
+12 | from gmap_library import Library
+   - from gmap_keyed import keyed_rank, rng_for_cell
+13 |
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> godot_walk/scripts/gmap_palette.py:15:1
+   |
+13 |   """
+14 |
+15 | / from __future__ import annotations
+16 | |
+17 | | import hashlib
+18 | | import random
+19 | | from collections import deque
+20 | | from pathlib import Path
+21 | | from typing import Any
+22 | |
+23 | | from deterministic_json import ROOT, sha256_file
+24 | | from gmap_library import Library, LibraryModule, load_library
+25 | | from gmap_palette_registry import (
+26 | |     default_palette,
+27 | |     load_registry_file,
+28 | |     palette_by_id,
+29 | |     registry_errors,
+30 | |     registry_ref_v2,
+31 | |     registry_ref_v3,
+32 | |     select_palette,
+33 | | )
+34 | | from gmap_rules import Errors, edge_cells, err
+35 | | from gmap_keyed import rng_for_cell
+   | |___________________________________^
+36 |
+37 |   RULE = "palette_assignment"
+   |
+help: Organize imports
+   |
+23 | from deterministic_json import ROOT, sha256_file
+24 + from gmap_keyed import rng_for_cell
+25 | from gmap_library import Library, LibraryModule, load_library
+--------------------------------------------------------------------------------
+35 | from gmap_rules import Errors, edge_cells, err
+   - from gmap_keyed import rng_for_cell
+36 |
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> godot_walk/scripts/gmap_surface.py:8:1
+   |
+ 6 |   """
+ 7 |
+ 8 | / from __future__ import annotations
+ 9 | |
+10 | | import hashlib
+11 | | import random
+12 | | from copy import deepcopy
+13 | | from typing import Any
+14 | | from gmap_keyed import rng_for_cell
+   | |___________________________________^
+15 |
+16 |   RULE = "surface_layer"
+   |
+help: Organize imports
+   |
+13 | from typing import Any
+14 +
+15 | from gmap_keyed import rng_for_cell
+   |
+
+F401 [*] `pathlib.Path` imported but unused
+ --> godot_walk/scripts/hunyuan_round2_contract.py:3:21
+  |
+1 | """Constants for the operator-directed column iteration."""
+2 |
+3 | from pathlib import Path
+  |                     ^^^^
+4 |
+5 | from hunyuan_round1_contract import PROJECT, VIEW_IDS
+  |
+help: Remove unused import: `pathlib.Path`
+  |
+2 |
+  - from pathlib import Path
+3 |
+  |
+
+F401 [*] `hunyuan_round1_contract.VIEW_IDS` imported but unused
+ --> godot_walk/scripts/hunyuan_round2_contract.py:5:46
+  |
+3 | from pathlib import Path
+4 |
+5 | from hunyuan_round1_contract import PROJECT, VIEW_IDS
+  |                                              ^^^^^^^^
+6 |
+7 | ROUND_ID = "hunyuan-psx-r2"
+  |
+help: Remove unused import: `hunyuan_round1_contract.VIEW_IDS`
+  |
+4 |
+  - from hunyuan_round1_contract import PROJECT, VIEW_IDS
+5 + from hunyuan_round1_contract import PROJECT
+6 |
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> godot_walk/scripts/integration_fit.py:12:1
+   |
+10 |   """
+11 |
+12 | / from __future__ import annotations
+13 | |
+14 | | import math
+15 | | from dataclasses import dataclass
+16 | | from typing import Any, Iterator
+17 | |
+18 | | from integration_polygons import polygon_within, rotate
+19 | | from poetics_geometry import TOLERANCE_M, bbox_of, open_ring, segment_distance, signed_area
+   | |___________________________________________________________________________________________^
+20 |
+21 |   Point = tuple[float, float]
+   |
+help: Organize imports
+   |
+18 | from integration_polygons import polygon_within, rotate
+   - from poetics_geometry import TOLERANCE_M, bbox_of, open_ring, segment_distance, signed_area
+19 + from poetics_geometry import (
+20 +     TOLERANCE_M,
+21 +     bbox_of,
+22 +     open_ring,
+23 +     segment_distance,
+24 +     signed_area,
+25 + )
+26 |
+   |
+
+UP035 [*] Import from `collections.abc` instead: `Iterator`
+  --> godot_walk/scripts/integration_fit.py:16:1
+   |
+14 | import math
+15 | from dataclasses import dataclass
+16 | from typing import Any, Iterator
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+17 |
+18 | from integration_polygons import polygon_within, rotate
+   |
+help: Import from `collections.abc`
+   |
+15 | from dataclasses import dataclass
+   - from typing import Any, Iterator
+16 + from typing import Any
+17 + from collections.abc import Iterator
+18 |
+   |
+
+SIM102 Use a single `if` statement instead of nested `if` statements
+  --> godot_walk/scripts/integration_polygons.py:30:9
+   |
+28 |       for i, (x1, z1) in enumerate(ring):
+29 |           x2, z2 = ring[(i + 1) % len(ring)]
+30 | /         if (z1 > point[1]) != (z2 > point[1]):
+31 | |             if point[0] < x1 + (point[1] - z1) * (x2 - x1) / (z2 - z1):
+   | |_______________________________________________________________________^
+32 |                   inside = not inside
+33 |       return inside
+   |
+help: Combine `if` statements using `and`
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> godot_walk/scripts/integration_records.py:3:1
+   |
+ 1 |   """Build deterministic integration_proposal records from mechanical fits."""
+ 2 |
+ 3 | / from __future__ import annotations
+ 4 | |
+ 5 | | from dataclasses import dataclass
+ 6 | | from typing import Any
+ 7 | |
+ 8 | | from jsonschema import Draft202012Validator
+ 9 | |
+10 | | from deterministic_json import canonical_bytes, sha256_bytes
+11 | | from integration_fit import Fit, ModuleGeometry, SlotGeom, SocketGeom
+12 | | from poetics_geometry import open_ring
+   | |______________________________________^
+13 |
+14 |   SCHEMA_PATH = "godot_walk/room_catalog/integration_proposal.schema.json"
+   |
+help: Organize imports
+   |
+7  |
+   - from jsonschema import Draft202012Validator
+   -
+8  | from deterministic_json import canonical_bytes, sha256_bytes
+9  | from integration_fit import Fit, ModuleGeometry, SlotGeom, SocketGeom
+10 + from jsonschema import Draft202012Validator
+11 | from poetics_geometry import open_ring
+   |
+
+FURB192 Prefer `min` over `sorted()` to compute the minimum value in a sequence
+   --> godot_walk/scripts/issue266_room_audio.py:139:23
+    |
+137 |         named = [name for name in candidates if "floor" in name.lower()]
+138 |         if named or candidates:
+139 |             texture = sorted(named or candidates)[0]
+    |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+140 |     if texture is None and solid_material is None:
+141 |         raise ValueError(f"{path.as_posix()}: no authored walkable floor material found")
+    |
+help: Replace with `min`
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> godot_walk/scripts/issue266_room_audio.py:286:17
+    |
+284 |               "reason": "Snow-garden floor has a snow class but no synthesised layer.",
+285 |               "required_before_audio": [
+286 | /                 "Add a 'snow' tag with transient_soft, transient_hard, body and texture "
+287 | |                 "profiles to generate_footstep_audio.PROFILES (footsteps-0.4.0, new version).",
+    | |______________________________________________________________________________________________^
+288 |                   "Bake four deterministic variants and extend audio/footsteps/provenance.json "
+289 |                   "through the generator, never by hand.",
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> godot_walk/scripts/issue266_room_audio.py:288:17
+    |
+286 |                   "Add a 'snow' tag with transient_soft, transient_hard, body and texture "
+287 |                   "profiles to generate_footstep_audio.PROFILES (footsteps-0.4.0, new version).",
+288 | /                 "Bake four deterministic variants and extend audio/footsteps/provenance.json "
+289 | |                 "through the generator, never by hand.",
+    | |_______________________________________________________^
+290 |                   "Add 'snow' to footstep_audit.AUDITION_TAGS/DISTANCE_TAGS and re-run the "
+291 |                   "loudness and separability audit so all pairs pass.",
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> godot_walk/scripts/issue266_room_audio.py:290:17
+    |
+288 |                   "Bake four deterministic variants and extend audio/footsteps/provenance.json "
+289 |                   "through the generator, never by hand.",
+290 | /                 "Add 'snow' to footstep_audit.AUDITION_TAGS/DISTANCE_TAGS and re-run the "
+291 | |                 "loudness and separability audit so all pairs pass.",
+    | |____________________________________________________________________^
+292 |                   "Operator listens to an audition sheet and approves before use.",
+293 |               ],
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> godot_walk/scripts/issue266_room_audio.py:301:17
+    |
+299 |               "reason": "The existing 'debris' layer is a granular proxy for a sandy/rocky floor.",
+300 |               "required_before_audio": [
+301 | /                 "Decide whether a dedicated 'rock' or 'sand' tag is needed after operator "
+302 | |                 "listening; if so, add a new versioned generator profile and stems as for snow.",
+    | |________________________________________________________________________________________________^
+303 |                   "Re-run the #202 audit before adopting any new tag.",
+304 |               ],
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> godot_walk/scripts/issue266_room_audio.py:402:13
+    |
+400 |               "Values are computed from accepted shape metadata, not measured by a ray-cast probe.",
+401 |               "No accepted module_profile_v1 exists for these rooms, so the #216 probe cannot run.",
+402 | /             "The #205 openness metric is horizontal and does not model open sky; "
+403 | |             "the courtyard proxy is a deliberate extension pending operator review.",
+    | |____________________________________________________________________________________^
+404 |               "Agents cannot listen; reverb character and footstep match are pending operator review.",
+405 |           ],
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+
+UP012 [*] Unnecessary UTF-8 `encoding` argument to `encode`
+   --> godot_walk/scripts/issue266_room_audio.py:448:20
+    |
+446 |     if pin:
+447 |         checksum = root / f"{path.as_posix()}.sha256"
+448 |         pin_data = f"{sha256_file(root / path)}  {path.name}\n".encode("utf-8")
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+449 |         pin_status = plan_write(checksum, pin_data)
+450 |         if pin_status == "create":
+    |
+help: Remove unnecessary `encoding` argument
+    |
+447 |         checksum = root / f"{path.as_posix()}.sha256"
+    -         pin_data = f"{sha256_file(root / path)}  {path.name}\n".encode("utf-8")
+448 +         pin_data = f"{sha256_file(root / path)}  {path.name}\n".encode()
+449 |         pin_status = plan_write(checksum, pin_data)
+    |
+
+UP012 [*] Unnecessary UTF-8 `encoding` argument to `encode`
+   --> godot_walk/scripts/issue266_room_audio.py:493:28
+    |
+491 |         if path in (FOOTSTEP_PATH, ACOUSTICS_PATH):
+492 |             pin = root / f"{path.as_posix()}.sha256"
+493 |             expected_pin = f"{sha256_file(target)}  {path.name}\n".encode("utf-8")
+    |                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+494 |             if not pin.is_file() or pin.read_bytes() != expected_pin:
+495 |                 errors.append(f"{path.as_posix()}.sha256: missing or stale")
+    |
+help: Remove unnecessary `encoding` argument
+    |
+492 |             pin = root / f"{path.as_posix()}.sha256"
+    -             expected_pin = f"{sha256_file(target)}  {path.name}\n".encode("utf-8")
+493 +             expected_pin = f"{sha256_file(target)}  {path.name}\n".encode()
+494 |             if not pin.is_file() or pin.read_bytes() != expected_pin:
+    |
+
+UP035 [*] Import from `collections.abc` instead: `Iterator`
+  --> godot_walk/scripts/library_index.py:16:1
+   |
+14 | import sys
+15 | from pathlib import Path
+16 | from typing import Any, Iterator
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+17 |
+18 | sys.path.insert(0, str(Path(__file__).resolve().parent))
+   |
+help: Import from `collections.abc`
+   |
+15 | from pathlib import Path
+   - from typing import Any, Iterator
+16 + from typing import Any
+17 + from collections.abc import Iterator
+18 |
+   |
+
+RUF100 [*] Unused `noqa` directive (non-enabled: `E402`)
+  --> godot_walk/scripts/library_index.py:20:35
+   |
+18 | sys.path.insert(0, str(Path(__file__).resolve().parent))
+19 |
+20 | from deterministic_json import (  # noqa: E402
+   |                                   ^^^^^^^^^^^^
+21 |     ROOT,
+22 |     canonical_bytes,
+   |
+help: Remove unused `noqa` directive
+   |
+19 |
+   - from deterministic_json import (  # noqa: E402
+20 + from deterministic_json import (
+21 |     ROOT,
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> godot_walk/scripts/lighting_scale_overlay.py:3:1
+   |
+ 1 |   """T5 lighting and scale overlays for immutable source and module records."""
+ 2 |
+ 3 | / from __future__ import annotations
+ 4 | |
+ 5 | | import json
+ 6 | | import hashlib
+ 7 | | import math
+ 8 | | import subprocess
+ 9 | | from datetime import datetime
+10 | | from pathlib import Path
+11 | | from typing import Any
+12 | |
+13 | | from deterministic_json import ROOT
+   | |___________________________________^
+14 |
+15 |   SCHEMA_PATH = Path("godot_walk/room_catalog/lighting_scale_overlay.schema.json")
+   |
+help: Organize imports
+  |
+4 |
+5 + import hashlib
+6 | import json
+  - import hashlib
+7 | import math
+  |
+
+F401 [*] `template_validate` imported but unused
+   --> godot_walk/scripts/lighting_scale_overlay.py:134:33
+    |
+132 | def _all_reference_errors(record: Any, root: Path) -> list[str]:
+133 |     """Validate every well-formed reference, even when another field is invalid."""
+134 |     import template_validate as tv
+    |                                 ^^
+135 |
+136 |     errors: list[str] = []
+    |
+help: Remove unused import: `template_validate`
+    |
+133 |     """Validate every well-formed reference, even when another field is invalid."""
+    -     import template_validate as tv
+134 |
+    |
+
+TRY004 Prefer `TypeError` exception for invalid type
+   --> godot_walk/scripts/lighting_scale_overlay.py:299:21
+    |
+297 |                 reviewed_text = evidence.get("reviewed_at")
+298 |                 if not isinstance(reviewed_text, str):
+299 |                     raise ValueError("date-time must be a string")
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+300 |                 reviewed_at = datetime.fromisoformat(reviewed_text.replace("Z", "+00:00"))
+301 |                 if reviewed_at.utcoffset() is None:
+    |
+
+F401 [*] `template_validate` imported but unused
+   --> godot_walk/scripts/lighting_scale_overlay.py:400:33
+    |
+399 | def _measurement_errors(anchor: dict[str, Any], measurement: dict[str, Any], root: Path) -> list[str]:
+400 |     import template_validate as tv
+    |                                 ^^
+401 |
+402 |     if "path" not in measurement or "sha256" not in measurement:
+    |
+help: Remove unused import: `template_validate`
+    |
+399 | def _measurement_errors(anchor: dict[str, Any], measurement: dict[str, Any], root: Path) -> list[str]:
+    -     import template_validate as tv
+400 |
+    |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> godot_walk/scripts/module_acoustics_v2.py:3:1
+   |
+ 1 |   """Build and validate the measured module_acoustics v0.2.0 sidecar (#216)."""
+ 2 |
+ 3 | / from __future__ import annotations
+ 4 | |
+ 5 | | import json
+ 6 | | import math
+ 7 | | from pathlib import Path
+ 8 | | from typing import Any
+ 9 | |
+10 | | from deterministic_json import ROOT, repo_relative, sha256_file, write_deterministic
+11 | | from gmap_library import load_library
+12 | | from module_acoustics import INDEX, mapping_document as legacy_mapping_document
+   | |_______________________________________________________________________________^
+13 |
+14 |   OUTPUT = Path("godot_walk/room_catalog/module_acoustics_v0.2.0.json")
+   |
+help: Organize imports
+   |
+11 | from gmap_library import load_library
+   - from module_acoustics import INDEX, mapping_document as legacy_mapping_document
+12 + from module_acoustics import INDEX
+13 + from module_acoustics import mapping_document as legacy_mapping_document
+14 |
+   |
+
+TRY004 Prefer `TypeError` exception for invalid type
+   --> godot_walk/scripts/module_acoustics_v2.py:143:9
+    |
+141 |         raise ValueError(f"cannot read headless probe results {path}: {error}") from error
+142 |     if not isinstance(raw, dict):
+143 |         raise ValueError("headless probe output is not a JSON object")
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+144 |     if raw.get("schema_version") != 1 or raw.get("probe_version") != PROBE_VERSION:
+145 |         raise ValueError("headless probe output has an unsupported schema or probe version")
+    |
+
+TRY004 Prefer `TypeError` exception for invalid type
+   --> godot_walk/scripts/module_acoustics_v2.py:148:9
+    |
+146 |     modules = raw.get("modules")
+147 |     if not isinstance(modules, dict):
+148 |         raise ValueError("headless probe output has no modules object")
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+149 |     for key, record in modules.items():
+150 |         _validate_measurement(key, record)
+    |
+
+TRY004 Prefer `TypeError` exception for invalid type
+   --> godot_walk/scripts/module_acoustics_v2.py:156:9
+    |
+154 | def _validate_measurement(key: str, record: Any) -> None:
+155 |     if not isinstance(record, dict) or not isinstance(record.get("metrics"), dict):
+156 |         raise ValueError(f"{key}: probe result is malformed")
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+157 |     metrics = record["metrics"]
+158 |     for field in METRIC_FIELDS:
+    |
+
+UP012 [*] Unnecessary UTF-8 `encoding` argument to `encode`
+   --> godot_walk/scripts/module_acoustics_v2.py:178:16
+    |
+176 |     output = root / OUTPUT
+177 |     status = write_deterministic(output, data)
+178 |     pin_data = f"{sha256_file(output)}  {output.name}\n".encode("utf-8")
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+179 |     pin_status = write_deterministic(_checksum(OUTPUT, root), pin_data)
+180 |     result_pin = _checksum(PROBE_RESULTS, root)
+    |
+help: Remove unnecessary `encoding` argument
+    |
+177 |     status = write_deterministic(output, data)
+    -     pin_data = f"{sha256_file(output)}  {output.name}\n".encode("utf-8")
+178 +     pin_data = f"{sha256_file(output)}  {output.name}\n".encode()
+179 |     pin_status = write_deterministic(_checksum(OUTPUT, root), pin_data)
+    |
+
+UP012 [*] Unnecessary UTF-8 `encoding` argument to `encode`
+   --> godot_walk/scripts/module_acoustics_v2.py:182:23
+    |
+180 |     result_pin = _checksum(PROBE_RESULTS, root)
+181 |     result_data = (root / PROBE_RESULTS).read_bytes()
+182 |     result_pin_data = f"{sha256_file(root / PROBE_RESULTS)}  {PROBE_RESULTS.name}\n".encode("utf-8")
+    |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+183 |     result_pin_status = write_deterministic(result_pin, result_pin_data)
+184 |     return {
+    |
+help: Remove unnecessary `encoding` argument
+    |
+181 |     result_data = (root / PROBE_RESULTS).read_bytes()
+    -     result_pin_data = f"{sha256_file(root / PROBE_RESULTS)}  {PROBE_RESULTS.name}\n".encode("utf-8")
+182 +     result_pin_data = f"{sha256_file(root / PROBE_RESULTS)}  {PROBE_RESULTS.name}\n".encode()
+183 |     result_pin_status = write_deterministic(result_pin, result_pin_data)
+    |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> godot_walk/scripts/module_integration_stages.py:9:1
+   |
+ 7 |   """
+ 8 |
+ 9 | / from __future__ import annotations
+10 | |
+11 | | import re
+12 | | from pathlib import Path
+13 | | from typing import Any
+14 | |
+15 | | from deterministic_json import (
+16 | |     ROOT, canonical_bytes, plan_write, repo_relative,
+17 | |     resolve_cli_path, sha256_bytes, sha256_file, write_new,
+18 | | )
+19 | | from integration_fit import top_fits
+20 | | from integration_preconditions import (
+21 | |     EVENT_DECIDED, EVENT_RECORDED, accepted_event, admission_sequence, current_index,
+22 | |     derived_event, events_of, require_admission, room_entry, verified_draft,
+23 | | )
+24 | | from integration_records import (
+25 | |     ProposalContext, keep_standalone_record, module_geometry, propose_record,
+26 | |     validate_record, SCHEMA_PATH as PROPOSAL_SCHEMA,
+27 | | )
+28 | | from jsonschema import Draft202012Validator
+29 | | from library_index import load_json, resolve_pointer
+30 | | from module_metadata_accept import (
+31 | |     AcceptFlags, accepted_record, check_schema, parse_unique_details, source_frame_prefix,
+32 | |     validate_flags,
+33 | | )
+34 | | from module_metadata_refresh import (
+35 | |     ACCEPTED_IGNORED_ROOTS, accepted_target, content_changes, supersedes_accepted,
+36 | | )
+37 | | from module_poetics import derive_record, draft_path, load_index_context
+38 | | from poetics_geometry import open_ring, signed_area
+39 | | from source_ingestion_policy import WorkflowGateError
+   | |_____________________________________________________^
+40 |
+41 |   # Propose-integrations always reads maps with the newest map schema. There is no
+   |
+help: Organize imports
+   |
+15 | from deterministic_json import (
+   -     ROOT, canonical_bytes, plan_write, repo_relative,
+   -     resolve_cli_path, sha256_bytes, sha256_file, write_new,
+16 +     ROOT,
+17 +     canonical_bytes,
+18 +     plan_write,
+19 +     repo_relative,
+20 +     resolve_cli_path,
+21 +     sha256_bytes,
+22 +     sha256_file,
+23 +     write_new,
+24 | )
+25 | from integration_fit import top_fits
+26 | from integration_preconditions import (
+   -     EVENT_DECIDED, EVENT_RECORDED, accepted_event, admission_sequence, current_index,
+   -     derived_event, events_of, require_admission, room_entry, verified_draft,
+27 +     EVENT_DECIDED,
+28 +     EVENT_RECORDED,
+29 +     accepted_event,
+30 +     admission_sequence,
+31 +     current_index,
+32 +     derived_event,
+33 +     events_of,
+34 +     require_admission,
+35 +     room_entry,
+36 +     verified_draft,
+37 | )
+38 | from integration_records import (
+   -     ProposalContext, keep_standalone_record, module_geometry, propose_record,
+   -     validate_record, SCHEMA_PATH as PROPOSAL_SCHEMA,
+39 +     SCHEMA_PATH as PROPOSAL_SCHEMA,
+40 | )
+41 + from integration_records import (
+42 +     ProposalContext,
+43 +     keep_standalone_record,
+44 +     module_geometry,
+45 +     propose_record,
+46 +     validate_record,
+47 + )
+48 | from jsonschema import Draft202012Validator
+49 | from library_index import load_json, resolve_pointer
+50 | from module_metadata_accept import (
+   -     AcceptFlags, accepted_record, check_schema, parse_unique_details, source_frame_prefix,
+51 +     AcceptFlags,
+52 +     accepted_record,
+53 +     check_schema,
+54 +     parse_unique_details,
+55 +     source_frame_prefix,
+56 |     validate_flags,
+57 | )
+58 | from module_metadata_refresh import (
+   -     ACCEPTED_IGNORED_ROOTS, accepted_target, content_changes, supersedes_accepted,
+59 +     ACCEPTED_IGNORED_ROOTS,
+60 +     accepted_target,
+61 +     content_changes,
+62 +     supersedes_accepted,
+63 | )
+   |
+
+BLE001 Do not catch blind exception: `Exception`
+   --> godot_walk/scripts/module_metadata.py:594:12
+    |
+592 |     try:
+593 |         module_inputs = _module_inputs(root)
+594 |     except Exception as error:
+    |            ^^^^^^^^^
+595 |         return [f"cannot determine admitted module set: {error}"]
+596 |     if len(module_inputs) != ADMITTED_MODULE_COUNT:
+    |
+
+BLE001 Do not catch blind exception: `Exception`
+   --> godot_walk/scripts/module_metadata.py:644:12
+    |
+642 |     try:
+643 |         return _validate_record(record, root, path)
+644 |     except Exception as error:
+    |            ^^^^^^^^^
+645 |         return [f"cannot validate module metadata record: {error}"]
+    |
+
+SIM102 Use a single `if` statement instead of nested `if` statements
+   --> godot_walk/scripts/module_metadata.py:754:9
+    |
+752 |           errors.extend(_locked_source_errors(record, root))
+753 |           errors.extend(_expected_lock_errors(record, root))
+754 | /         if any(
+755 | |             lock.get("receipt", {}).get("path", "").endswith("issue-311.json")
+756 | |             for lock in record.get("locks", {}).values()
+757 | |         ):
+758 | |             if record.get("inputs", {}).get("mapping_table") != _mapping_table_ref(
+759 | |                 root
+760 | |             ):
+    | |______________^
+761 |                   errors.append(
+762 |                       "inputs omits or has a stale issue-311 material mapping table reference"
+    |
+help: Combine `if` statements using `and`
+
+BLE001 Do not catch blind exception: `Exception`
+   --> godot_walk/scripts/module_metadata.py:947:12
+    |
+945 |     try:
+946 |         expected_locks = _build(module, root)["locks"]
+947 |     except Exception as error:
+    |            ^^^^^^^^^
+948 |         return [f"cannot derive approved locks for {record.get('module_id')}: {error}"]
+949 |     actual_locks = record.get("locks")
+    |
+
+BLE001 Do not catch blind exception: `Exception`
+   --> godot_walk/scripts/module_metadata.py:978:12
+    |
+977 |         Draft202012Validator.check_schema(schema)
+978 |     except Exception as error:
+    |            ^^^^^^^^^
+979 |         return [f"module_metadata schema cannot be loaded: {error}"]
+980 |     errors: list[str] = []
+    |
+
+BLE001 Do not catch blind exception: `Exception`
+   --> godot_walk/scripts/module_metadata.py:987:12
+    |
+985 |     try:
+986 |         module_inputs = _module_inputs(root)
+987 |     except Exception as error:
+    |            ^^^^^^^^^
+988 |         return [f"cannot determine admitted module set: {error}"]
+989 |     expected: dict[str, Path] = {}
+    |
+
+BLE001 Do not catch blind exception: `Exception`
+    --> godot_walk/scripts/module_metadata.py:1023:16
+     |
+1021 |                 for error in _palette_errors(record, root)
+1022 |             )
+1023 |         except Exception as error:
+     |                ^^^^^^^^^
+1024 |             errors.append(f"{path}: cannot read module metadata: {error}")
+1025 |     return errors
+     |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> godot_walk/scripts/module_metadata_accept.py:10:1
+   |
+ 8 |   """
+ 9 |
+10 | / from __future__ import annotations
+11 | |
+12 | | import argparse
+13 | | import copy
+14 | | import posixpath
+15 | | from dataclasses import dataclass
+16 | | from pathlib import Path
+17 | | from typing import Any, Callable
+18 | |
+19 | | from jsonschema import Draft202012Validator
+20 | |
+21 | | from deterministic_json import (
+22 | |     ROOT,
+23 | |     canonical_bytes,
+24 | |     repo_relative,
+25 | |     sha256_bytes,
+26 | |     sha256_file,
+27 | |     write_new,
+28 | | )
+29 | | from kit_metadata_ledger import (
+30 | |     EVENT_ACCEPTED,
+31 | |     EVENT_DERIVED,
+32 | |     append_kit_event,
+33 | |     load_kit_events,
+34 | |     newest_event,
+35 | | )
+36 | | from library_index import LibraryIndexError, load_json, load_verified_index
+37 | | from module_metadata_diff import ACCEPTED_IGNORED_ROOTS, content_changes, supersedes_accepted
+38 | | from module_poetics_paths import versioned_draft_path
+   | |_____________________________________________________^
+39 |
+40 |   SCHEMA_PATH = "godot_walk/room_catalog/module_poetics.schema.json"
+   |
+help: Organize imports
+   |
+18 |
+   - from jsonschema import Draft202012Validator
+   -
+19 | from deterministic_json import (
+--------------------------------------------------------------------------------
+26 | )
+27 + from jsonschema import Draft202012Validator
+28 | from kit_metadata_ledger import (
+--------------------------------------------------------------------------------
+35 | from library_index import LibraryIndexError, load_json, load_verified_index
+   - from module_metadata_diff import ACCEPTED_IGNORED_ROOTS, content_changes, supersedes_accepted
+36 + from module_metadata_diff import (
+37 +     ACCEPTED_IGNORED_ROOTS,
+38 +     content_changes,
+39 +     supersedes_accepted,
+40 + )
+41 | from module_poetics_paths import versioned_draft_path
+   |
+
+UP035 [*] Import from `collections.abc` instead: `Callable`
+  --> godot_walk/scripts/module_metadata_accept.py:17:1
+   |
+15 | from dataclasses import dataclass
+16 | from pathlib import Path
+17 | from typing import Any, Callable
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+18 |
+19 | from jsonschema import Draft202012Validator
+   |
+help: Import from `collections.abc`
+   |
+16 | from pathlib import Path
+   - from typing import Any, Callable
+17 + from typing import Any
+18 + from collections.abc import Callable
+19 |
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> godot_walk/scripts/module_poetics.py:21:1
+   |
+19 |   sys.path.insert(0, str(Path(__file__).resolve().parent))
+20 |
+21 | / from deterministic_json import (  # noqa: E402
+22 | |     ROOT,
+23 | |     canonical_bytes,
+24 | |     plan_write,
+25 | |     repo_relative,
+26 | |     resolve_cli_path,
+27 | |     sha256_file,
+28 | |     write_new,
+29 | | )
+30 | | from library_index import (  # noqa: E402
+31 | |     LibraryIndexError,
+32 | |     load_json,
+33 | |     load_verified_index,
+34 | |     resolve_pointer,
+35 | | )
+36 | | from module_metadata_accept import AcceptError, accept_kit, add_accept_flags, flags_from_args  # noqa: E402
+37 | | from module_poetics_paths import draft_path
+38 | | from poetics_geometry import analyze_shape, num, port_slots  # noqa: E402
+39 | |
+40 | | from poetics_signs import build_features, build_voids, translation_chain  # noqa: E402
+   | |________________________________________________________________________^
+41 |
+42 |   DERIVER_VERSION = "module-poetics-0.1.0"
+   |
+help: Organize imports
+   |
+35 | )
+   - from module_metadata_accept import AcceptError, accept_kit, add_accept_flags, flags_from_args  # noqa: E402
+36 + from module_metadata_accept import (  # noqa: E402
+37 +     AcceptError,
+38 +     accept_kit,
+39 +     add_accept_flags,
+40 +     flags_from_args,
+41 + )
+42 | from module_poetics_paths import draft_path
+43 | from poetics_geometry import analyze_shape, num, port_slots  # noqa: E402
+   -
+44 | from poetics_signs import build_features, build_voids, translation_chain  # noqa: E402
+   |
+
+RUF100 [*] Unused `noqa` directive (non-enabled: `E402`)
+  --> godot_walk/scripts/module_poetics.py:21:35
+   |
+19 | sys.path.insert(0, str(Path(__file__).resolve().parent))
+20 |
+21 | from deterministic_json import (  # noqa: E402
+   |                                   ^^^^^^^^^^^^
+22 |     ROOT,
+23 |     canonical_bytes,
+   |
+help: Remove unused `noqa` directive
+   |
+20 |
+   - from deterministic_json import (  # noqa: E402
+21 + from deterministic_json import (
+22 |     ROOT,
+   |
+
+RUF100 [*] Unused `noqa` directive (non-enabled: `E402`)
+  --> godot_walk/scripts/module_poetics.py:30:30
+   |
+28 |     write_new,
+29 | )
+30 | from library_index import (  # noqa: E402
+   |                              ^^^^^^^^^^^^
+31 |     LibraryIndexError,
+32 |     load_json,
+   |
+help: Remove unused `noqa` directive
+   |
+29 | )
+   - from library_index import (  # noqa: E402
+30 + from library_index import (
+31 |     LibraryIndexError,
+   |
+
+RUF100 [*] Unused `noqa` directive (non-enabled: `E402`)
+  --> godot_walk/scripts/module_poetics.py:36:96
+   |
+34 |     resolve_pointer,
+35 | )
+36 | from module_metadata_accept import AcceptError, accept_kit, add_accept_flags, flags_from_args  # noqa: E402
+   |                                                                                                ^^^^^^^^^^^^
+37 | from module_poetics_paths import draft_path
+38 | from poetics_geometry import analyze_shape, num, port_slots  # noqa: E402
+   |
+help: Remove unused `noqa` directive
+   |
+35 | )
+   - from module_metadata_accept import AcceptError, accept_kit, add_accept_flags, flags_from_args  # noqa: E402
+36 + from module_metadata_accept import AcceptError, accept_kit, add_accept_flags, flags_from_args
+37 | from module_poetics_paths import draft_path
+   |
+
+RUF100 [*] Unused `noqa` directive (non-enabled: `E402`)
+  --> godot_walk/scripts/module_poetics.py:38:62
+   |
+36 | from module_metadata_accept import AcceptError, accept_kit, add_accept_flags, flags_from_args  # noqa: E402
+37 | from module_poetics_paths import draft_path
+38 | from poetics_geometry import analyze_shape, num, port_slots  # noqa: E402
+   |                                                              ^^^^^^^^^^^^
+39 |
+40 | from poetics_signs import build_features, build_voids, translation_chain  # noqa: E402
+   |
+help: Remove unused `noqa` directive
+   |
+37 | from module_poetics_paths import draft_path
+   - from poetics_geometry import analyze_shape, num, port_slots  # noqa: E402
+38 + from poetics_geometry import analyze_shape, num, port_slots
+39 |
+   |
+
+RUF100 [*] Unused `noqa` directive (non-enabled: `E402`)
+  --> godot_walk/scripts/module_poetics.py:40:75
+   |
+38 | from poetics_geometry import analyze_shape, num, port_slots  # noqa: E402
+39 |
+40 | from poetics_signs import build_features, build_voids, translation_chain  # noqa: E402
+   |                                                                           ^^^^^^^^^^^^
+41 |
+42 | DERIVER_VERSION = "module-poetics-0.1.0"
+   |
+help: Remove unused `noqa` directive
+   |
+39 |
+   - from poetics_signs import build_features, build_voids, translation_chain  # noqa: E402
+40 + from poetics_signs import build_features, build_voids, translation_chain
+41 |
+   |
+
+B023 Function definition does not bind loop variable `poetics`
+  --> godot_walk/scripts/module_profile_t6.py:92:22
+   |
+90 |         )
+91 |         authored = lambda key: {
+92 |             "value": poetics[key],
+   |                      ^^^^^^^
+93 |             "status": "authored",
+94 |             "basis_status": "authored",
+   |
+
+B023 Function definition does not bind loop variable `base_source`
+  --> godot_walk/scripts/module_profile_t6.py:95:26
+   |
+93 |             "status": "authored",
+94 |             "basis_status": "authored",
+95 |             "source": f"{base_source}#/shape/{key}",
+   |                          ^^^^^^^^^^^
+96 |         }
+97 |         measured_height = probe["metrics"]["ceiling_height_m"]
+   |
+
+BLE001 Do not catch blind exception: `Exception`
+   --> godot_walk/scripts/module_surface_palette.py:281:9
+    |
+279 |         errors.append("jsonschema is required to validate surface/palette descriptors")
+280 |     except (
+281 |         Exception
+    |         ^^^^^^^^^
+282 |     ) as exc:  # jsonschema reports several concrete validation exception types
+283 |         errors.append(f"schema: {exc.message if hasattr(exc, 'message') else exc}")
+    |
+
+BLE001 Do not catch blind exception: `Exception`
+  --> godot_walk/scripts/operator_approval_receipts.py:85:12
+   |
+83 |     try:
+84 |         return _validate_receipt(receipt_path, root)
+85 |     except Exception as error:
+   |            ^^^^^^^^^
+86 |         return [f"{receipt_path}: cannot validate receipt: {error}"]
+   |
+
+SIM102 Use a single `if` statement instead of nested `if` statements
+   --> godot_walk/scripts/operator_approval_receipts.py:374:5
+    |
+372 |       if item["path"] not in MAPPING_TABLE_PATHS:
+373 |           return False
+374 | /     if field_path not in ("/surfaces/*/material_id", "/surfaces/*/palette_id"):
+375 | |         if not (
+376 | |             field_path.endswith("/material_id") or field_path.endswith("/palette_id")
+377 | |         ):
+    | |__________^
+378 |               return False
+379 |       if not _concrete_field_exists(root / file_path, field_path):
+    |
+help: Combine `if` statements using `and`
+
+PIE810 Call `endswith` once with a `tuple`
+   --> godot_walk/scripts/operator_approval_receipts.py:376:13
+    |
+374 |     if field_path not in ("/surfaces/*/material_id", "/surfaces/*/palette_id"):
+375 |         if not (
+376 |             field_path.endswith("/material_id") or field_path.endswith("/palette_id")
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+377 |         ):
+378 |             return False
+    |
+help: Merge into a single `endswith` call
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> godot_walk/scripts/picture_seed_review_runner_v1.py:3:1
+   |
+ 1 |   """Run advisory model review for a versioned picture-set seed request."""
+ 2 |
+ 3 | / from __future__ import annotations
+ 4 | |
+ 5 | | from collections.abc import Callable
+ 6 | | from dataclasses import dataclass
+ 7 | | from datetime import datetime, timezone
+ 8 | | from pathlib import Path
+ 9 | | from typing import Any
+10 | |
+11 | | from picture_seed_review_invocation_v1 import build_picture_model_invocation
+12 | | from picture_seed_review_receipts_v1 import (
+13 | |     build_receipt,
+14 | |     input_fingerprint,
+15 | |     receipt_command,
+16 | | )
+17 | | from picture_seed_review_results_v1 import status_and_result
+18 | | from picture_seed_review_v1 import build_picture_seed_review
+19 | | from picture_seed_review_execution_v1 import (
+20 | |     confidence_threshold,
+21 | |     execute_invocation,
+22 | |     invocation_mode,
+23 | |     paid_call_allowed,
+24 | |     timeout_value,
+25 | | )
+26 | | from seed_review_errors import SeedReviewError
+27 | | from seed_review_paths import DEFAULT_RECEIPTS_DIR, ROOT
+28 | | from seed_review_provider import (
+29 | |     ModelIdentity,
+30 | |     ModelInvocation,
+31 | |     ProviderResponse,
+32 | |     SeedReviewModel,
+33 | | )
+34 | | from seed_review_receipts import finalize_receipt, find_existing_receipt, write_receipt
+35 | | from seed_review_response import RecordedResponse
+36 | | from seed_review_usage import UsageMetadata
+37 | | from seed_review_workflow import WorkflowSpec, load_workflow_spec
+   | |_________________________________________________________________^
+38 |
+39 |   EXIT_OK = 0
+   |
+help: Organize imports
+   |
+10 |
+11 + from picture_seed_review_execution_v1 import (
+12 +     confidence_threshold,
+13 +     execute_invocation,
+14 +     invocation_mode,
+15 +     paid_call_allowed,
+16 +     timeout_value,
+17 + )
+18 | from picture_seed_review_invocation_v1 import build_picture_model_invocation
+--------------------------------------------------------------------------------
+25 | from picture_seed_review_v1 import build_picture_seed_review
+   - from picture_seed_review_execution_v1 import (
+   -     confidence_threshold,
+   -     execute_invocation,
+   -     invocation_mode,
+   -     paid_call_allowed,
+   -     timeout_value,
+   - )
+26 | from seed_review_errors import SeedReviewError
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> godot_walk/scripts/picture_set_sources.py:3:1
+   |
+ 1 |   """Direct, overwrite-safe image import for picture-set source evidence."""
+ 2 |
+ 3 | / from __future__ import annotations
+ 4 | |
+ 5 | | import json
+ 6 | | import shutil
+ 7 | | from datetime import datetime, timezone
+ 8 | | from pathlib import Path
+ 9 | | from typing import Any
+10 | |
+11 | | from PIL import Image
+12 | |
+13 | | from video_source_library import (
+14 | |     PICTURE_SET_SOURCE_KIND,
+15 | |     SourceLibraryError,
+16 | |     picture_set_sha256,
+17 | |     sha256_file,
+18 | | )
+   | |_^
+19 |
+20 |   IMPORT_OPERATION = "direct_source_picture_import_no_resize_or_edit"
+   |
+help: Organize imports
+   |
+11 | from PIL import Image
+   -
+12 | from video_source_library import (
+   |
+
+EXE001 Shebang is present but file is not executable
+ --> godot_walk/scripts/psx_design_review_report.py:1:1
+  |
+1 | #!/usr/bin/env python3
+  | ^^^^^^^^^^^^^^^^^^^^^^
+2 | """Build local ODiff comparisons and reviewer contact sheets for #120."""
+  |
+
+UP031 Use format specifiers instead of percent format
+   --> godot_walk/scripts/psx_design_review_report.py:115:21
+    |
+113 |           for view in comparison["views"]:
+114 |               diff_path = view["diff_image"]
+115 |               diff = ("<a href=\"%s\">open</a>" % html.escape(
+    |  _____________________^
+116 | |                 Path(diff_path).relative_to(out_dir).as_posix())
+    | |________________________________________________________________^
+117 |                   if diff_path else "identical at configured ODiff threshold")
+118 |               rows.append("<tr><td>%s</td><td>%s</td><td>%s</td><td>%.3f%%</td><td>%s</td></tr>"
+    |
+help: Replace with format specifiers
+
+UP031 Use format specifiers instead of percent format
+   --> godot_walk/scripts/psx_design_review_report.py:118:25
+    |
+116 |                   Path(diff_path).relative_to(out_dir).as_posix())
+117 |                   if diff_path else "identical at configured ODiff threshold")
+118 |               rows.append("<tr><td>%s</td><td>%s</td><td>%s</td><td>%.3f%%</td><td>%s</td></tr>"
+    |  _________________________^
+119 | |                          % (html.escape(comparison["variant"]), html.escape(view["view"]),
+120 | |                             view["diff_pixels"], view["diff_pct"], diff))
+    | |________________________________________________________________________^
+121 |       return rows
+    |
+help: Replace with format specifiers
+
+UP031 Use format specifiers instead of percent format
+   --> godot_walk/scripts/psx_design_review_report.py:125:13
+    |
+124 |   def _gallery_sections(out_dir: Path, sheets: list[Path]) -> list[str]:
+125 |       return ["<section><h2>%s</h2><img src=\"%s\" alt=\"%s matched views\"></section>"
+    |  _____________^
+126 | |             % (html.escape(sheet.stem), html.escape(str(sheet.relative_to(out_dir))),
+127 | |                html.escape(sheet.stem)) for sheet in sheets]
+    | |_______________________________________^
+help: Replace with format specifiers
+
+F401 [*] `sys` imported but unused
+  --> godot_walk/scripts/run_issue160_gpu.py:8:8
+   |
+ 6 | import json
+ 7 | import subprocess
+ 8 | import sys
+   |        ^^^
+ 9 | import time
+10 | from datetime import datetime, timezone
+   |
+help: Remove unused import: `sys`
+  |
+7 | import subprocess
+  - import sys
+8 | import time
+  |
+
+EXE001 Shebang is present but file is not executable
+ --> godot_walk/scripts/run_picture_seed_review.py:1:1
+  |
+1 | #!/usr/bin/env python3
+  | ^^^^^^^^^^^^^^^^^^^^^^
+2 | """Review up to three registered picture originals; model calls are opt-in."""
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> godot_walk/scripts/run_picture_seed_review.py:4:1
+   |
+ 2 |   """Review up to three registered picture originals; model calls are opt-in."""
+ 3 |
+ 4 | / from __future__ import annotations
+ 5 | |
+ 6 | | import argparse
+ 7 | | import json
+ 8 | | import sys
+ 9 | | from collections.abc import Sequence
+10 | | from pathlib import Path
+11 | |
+12 | | from run_seed_review import _identity
+13 | | from seed_review_errors import SeedReviewError
+14 | | from seed_review_paths import ROOT, resolve_repo_path
+15 | | from seed_review_provider import OpenCodeCliModel
+16 | | from seed_review_response import load_recorded_response
+17 | | from seed_review_workflow import load_workflow_spec
+18 | | from picture_seed_review_runner_v1 import run_picture_seed_review
+   | |_________________________________________________________________^
+help: Organize imports
+   |
+11 |
+12 + from picture_seed_review_runner_v1 import run_picture_seed_review
+13 | from run_seed_review import _identity
+--------------------------------------------------------------------------------
+18 | from seed_review_workflow import load_workflow_spec
+   - from picture_seed_review_runner_v1 import run_picture_seed_review
+19 |
+   |
+
+EXE001 Shebang is present but file is not executable
+ --> godot_walk/scripts/run_psx_design_round.py:1:1
+  |
+1 | #!/usr/bin/env python3
+  | ^^^^^^^^^^^^^^^^^^^^^^
+2 | """Execute a checked-in, operator-reviewed PSX design round."""
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> godot_walk/scripts/run_psx_design_round.py:4:1
+   |
+ 2 |   """Execute a checked-in, operator-reviewed PSX design round."""
+ 3 |
+ 4 | / from __future__ import annotations
+ 5 | |
+ 6 | | import argparse
+ 7 | | import json
+ 8 | | import os
+ 9 | | import shutil
+10 | | import subprocess
+11 | | import sys
+12 | | import time
+13 | | from datetime import datetime, timezone
+14 | | from pathlib import Path
+15 | | from typing import Any, Callable
+16 | |
+17 | | from psx_design_round_protection import snapshot_protected_inputs, verify_protected_inputs
+18 | | from psx_design_round_reproduction import compare_reproduction
+19 | | from psx_design_round_resources import PeakResourceSampler, check_capture_headroom
+20 | | from psx_design_round_spec import ROOT, load_spec
+21 | | from psx_design_review_execution import odiff_command, run_capture, run_fps, run_verifier
+22 | | from psx_design_review_report import build_report
+   | |_________________________________________________^
+23 |
+24 |   PROJECT = ROOT / "godot_walk"
+   |
+help: Organize imports
+   |
+16 |
+   - from psx_design_round_protection import snapshot_protected_inputs, verify_protected_inputs
+17 + from psx_design_review_execution import (
+18 +     odiff_command,
+19 +     run_capture,
+20 +     run_fps,
+21 +     run_verifier,
+22 + )
+23 + from psx_design_review_report import build_report
+24 + from psx_design_round_protection import (
+25 +     snapshot_protected_inputs,
+26 +     verify_protected_inputs,
+27 + )
+28 | from psx_design_round_reproduction import compare_reproduction
+29 | from psx_design_round_resources import PeakResourceSampler, check_capture_headroom
+30 | from psx_design_round_spec import ROOT, load_spec
+   - from psx_design_review_execution import odiff_command, run_capture, run_fps, run_verifier
+   - from psx_design_review_report import build_report
+31 |
+   |
+
+UP035 [*] Import from `collections.abc` instead: `Callable`
+  --> godot_walk/scripts/run_psx_design_round.py:15:1
+   |
+13 | from datetime import datetime, timezone
+14 | from pathlib import Path
+15 | from typing import Any, Callable
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+16 |
+17 | from psx_design_round_protection import snapshot_protected_inputs, verify_protected_inputs
+   |
+help: Import from `collections.abc`
+   |
+14 | from pathlib import Path
+   - from typing import Any, Callable
+15 + from typing import Any
+16 + from collections.abc import Callable
+17 |
+   |
+
+B023 Function definition does not bind loop variable `variant`
+   --> godot_walk/scripts/run_psx_design_round.py:173:66
+    |
+171 |     for variant in spec["variants"]:
+172 |         evidence = out_dir / "mechanics" / variant / "repeat_1"
+173 |         _run_gpu_step(lambda: run_fps(binary, out_dir, manifest, variant, evidence, False),
+    |                                                                  ^^^^^^^
+174 |                       manifest, out_dir)
+175 |         _run_gpu_step(lambda: run_fps(binary, out_dir, manifest, variant, evidence, True),
+    |
+
+B023 Function definition does not bind loop variable `evidence`
+   --> godot_walk/scripts/run_psx_design_round.py:173:75
+    |
+171 |     for variant in spec["variants"]:
+172 |         evidence = out_dir / "mechanics" / variant / "repeat_1"
+173 |         _run_gpu_step(lambda: run_fps(binary, out_dir, manifest, variant, evidence, False),
+    |                                                                           ^^^^^^^^
+174 |                       manifest, out_dir)
+175 |         _run_gpu_step(lambda: run_fps(binary, out_dir, manifest, variant, evidence, True),
+    |
+
+B023 Function definition does not bind loop variable `variant`
+   --> godot_walk/scripts/run_psx_design_round.py:175:66
+    |
+173 |         _run_gpu_step(lambda: run_fps(binary, out_dir, manifest, variant, evidence, False),
+174 |                       manifest, out_dir)
+175 |         _run_gpu_step(lambda: run_fps(binary, out_dir, manifest, variant, evidence, True),
+    |                                                                  ^^^^^^^
+176 |                       manifest, out_dir)
+177 |         repeats = spec["repeat_count"] if variant == spec["baseline"] else 1
+    |
+
+B023 Function definition does not bind loop variable `evidence`
+   --> godot_walk/scripts/run_psx_design_round.py:175:75
+    |
+173 |         _run_gpu_step(lambda: run_fps(binary, out_dir, manifest, variant, evidence, False),
+174 |                       manifest, out_dir)
+175 |         _run_gpu_step(lambda: run_fps(binary, out_dir, manifest, variant, evidence, True),
+    |                                                                           ^^^^^^^^
+176 |                       manifest, out_dir)
+177 |         repeats = spec["repeat_count"] if variant == spec["baseline"] else 1
+    |
+
+B023 Function definition does not bind loop variable `variant`
+   --> godot_walk/scripts/run_psx_design_round.py:182:64
+    |
+180 |                 / "route_positions.json"
+181 |             _run_gpu_step(
+182 |                 lambda: run_capture(binary, out_dir, manifest, variant, repeat, positions),
+    |                                                                ^^^^^^^
+183 |                 manifest, out_dir)
+    |
+
+B023 Function definition does not bind loop variable `repeat`
+   --> godot_walk/scripts/run_psx_design_round.py:182:73
+    |
+180 |                 / "route_positions.json"
+181 |             _run_gpu_step(
+182 |                 lambda: run_capture(binary, out_dir, manifest, variant, repeat, positions),
+    |                                                                         ^^^^^^
+183 |                 manifest, out_dir)
+    |
+
+B023 Function definition does not bind loop variable `positions`
+   --> godot_walk/scripts/run_psx_design_round.py:182:81
+    |
+180 |                 / "route_positions.json"
+181 |             _run_gpu_step(
+182 |                 lambda: run_capture(binary, out_dir, manifest, variant, repeat, positions),
+    |                                                                                 ^^^^^^^^^
+183 |                 manifest, out_dir)
+    |
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> godot_walk/scripts/run_psx_design_round.py:251:14
+    |
+249 |                "```sh", f"firefox {relative}/index.html", "```", "",
+250 |                "Run the live walkthrough:", "", "```sh",
+251 | /              "DISPLAY=:1 godot4 --path godot_walk "
+252 | |              "--scene res://scenes/corridor_psx_design_candidate.tscn "
+253 | |              f"-- --variant={spec['baseline']}", "```", "",
+    | |_______________________________________________^
+254 |                "Reproduce this round into a fresh evidence directory:", "", "```sh",
+255 |                "DISPLAY=:1 python3 godot_walk/scripts/run_psx_design_round.py "
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> godot_walk/scripts/run_psx_design_round.py:255:14
+    |
+253 |                f"-- --variant={spec['baseline']}", "```", "",
+254 |                "Reproduce this round into a fresh evidence directory:", "", "```sh",
+255 | /              "DISPLAY=:1 python3 godot_walk/scripts/run_psx_design_round.py "
+256 | |              f"--spec godot_walk/design_rounds/{spec['round_id']}.json "
+257 | |              f"--out-dir {relative}-reproduction", "```", ""]
+    | |_________________________________________________^
+258 |       (out_dir / "COMMANDS.md").write_text("\n".join(lines))
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+
+EXE001 Shebang is present but file is not executable
+ --> godot_walk/scripts/run_psx_design_round_2.py:1:1
+  |
+1 | #!/usr/bin/env python3
+  | ^^^^^^^^^^^^^^^^^^^^^^
+2 | """Build and report the feedback-driven PSX design round 2 for issue #121."""
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> godot_walk/scripts/run_psx_design_round_2.py:4:1
+   |
+ 2 |   """Build and report the feedback-driven PSX design round 2 for issue #121."""
+ 3 |
+ 4 | / from __future__ import annotations
+ 5 | |
+ 6 | | import argparse
+ 7 | | import hashlib
+ 8 | | import json
+ 9 | | import os
+10 | | import shutil
+11 | | import subprocess
+12 | | import sys
+13 | | from datetime import datetime, timezone
+14 | | from pathlib import Path
+15 | |
+16 | | from psx_design_review_execution import odiff_command, run_capture, run_fps, run_verifier
+17 | | from psx_design_review_report import build_report
+   | |_________________________________________________^
+18 |
+19 |   ROOT = Path(__file__).resolve().parents[2]
+   |
+help: Organize imports
+   |
+15 |
+   - from psx_design_review_execution import odiff_command, run_capture, run_fps, run_verifier
+16 + from psx_design_review_execution import (
+17 +     odiff_command,
+18 +     run_capture,
+19 +     run_fps,
+20 +     run_verifier,
+21 + )
+22 | from psx_design_review_report import build_report
+   |
+
+EXE001 Shebang is present but file is not executable
+ --> godot_walk/scripts/run_psx_design_round_3.py:1:1
+  |
+1 | #!/usr/bin/env python3
+  | ^^^^^^^^^^^^^^^^^^^^^^
+2 | """Build and report the source-wallpaper PSX design round for issue #121."""
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> godot_walk/scripts/run_psx_design_round_3.py:4:1
+   |
+ 2 |   """Build and report the source-wallpaper PSX design round for issue #121."""
+ 3 |
+ 4 | / from __future__ import annotations
+ 5 | |
+ 6 | | import argparse
+ 7 | | import hashlib
+ 8 | | import json
+ 9 | | import os
+10 | | import shutil
+11 | | import subprocess
+12 | | from datetime import datetime, timezone
+13 | | from pathlib import Path
+14 | |
+15 | | from psx_design_review_execution import odiff_command, run_capture, run_fps, run_verifier
+16 | | from psx_design_review_report import build_report
+   | |_________________________________________________^
+17 |
+18 |   ROOT = Path(__file__).resolve().parents[2]
+   |
+help: Organize imports
+   |
+14 |
+   - from psx_design_review_execution import odiff_command, run_capture, run_fps, run_verifier
+15 + from psx_design_review_execution import (
+16 +     odiff_command,
+17 +     run_capture,
+18 +     run_fps,
+19 +     run_verifier,
+20 + )
+21 | from psx_design_review_report import build_report
+   |
+
+EXE001 Shebang is present but file is not executable
+ --> godot_walk/scripts/run_psx_design_round_4.py:1:1
+  |
+1 | #!/usr/bin/env python3
+  | ^^^^^^^^^^^^^^^^^^^^^^
+2 | """Build a source-textured artifact-cleanup review for issue #121."""
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> godot_walk/scripts/run_psx_design_round_4.py:4:1
+   |
+ 2 |   """Build a source-textured artifact-cleanup review for issue #121."""
+ 3 |
+ 4 | / from __future__ import annotations
+ 5 | |
+ 6 | | import argparse
+ 7 | | import hashlib
+ 8 | | import json
+ 9 | | import os
+10 | | import shutil
+11 | | import subprocess
+12 | | from datetime import datetime, timezone
+13 | | from pathlib import Path
+14 | |
+15 | | from psx_design_review_execution import odiff_command, run_capture, run_fps, run_verifier
+16 | | from psx_design_review_report import build_report
+   | |_________________________________________________^
+17 |
+18 |   ROOT = Path(__file__).resolve().parents[2]
+   |
+help: Organize imports
+   |
+14 |
+   - from psx_design_review_execution import odiff_command, run_capture, run_fps, run_verifier
+15 + from psx_design_review_execution import (
+16 +     odiff_command,
+17 +     run_capture,
+18 +     run_fps,
+19 +     run_verifier,
+20 + )
+21 | from psx_design_review_report import build_report
+   |
+
+EXE001 Shebang is present but file is not executable
+ --> godot_walk/scripts/run_psx_design_round_5.py:1:1
+  |
+1 | #!/usr/bin/env python3
+  | ^^^^^^^^^^^^^^^^^^^^^^
+2 | """Build the next operator-reviewed #121 floor, column, and ceiling loop."""
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> godot_walk/scripts/run_psx_design_round_5.py:4:1
+   |
+ 2 |   """Build the next operator-reviewed #121 floor, column, and ceiling loop."""
+ 3 |
+ 4 | / from __future__ import annotations
+ 5 | |
+ 6 | | import argparse
+ 7 | | import hashlib
+ 8 | | import json
+ 9 | | import os
+10 | | import shutil
+11 | | import subprocess
+12 | | from datetime import datetime, timezone
+13 | | from pathlib import Path
+14 | |
+15 | | from psx_design_review_execution import odiff_command, run_capture, run_fps, run_verifier
+16 | | from psx_design_review_report import build_report
+   | |_________________________________________________^
+17 |
+18 |   ROOT = Path(__file__).resolve().parents[2]
+   |
+help: Organize imports
+   |
+14 |
+   - from psx_design_review_execution import odiff_command, run_capture, run_fps, run_verifier
+15 + from psx_design_review_execution import (
+16 +     odiff_command,
+17 +     run_capture,
+18 +     run_fps,
+19 +     run_verifier,
+20 + )
+21 | from psx_design_review_report import build_report
+   |
+
+RUF100 [*] Unused `noqa` directive (non-enabled: `E402`)
+  --> godot_walk/scripts/shape_room.py:21:35
+   |
+19 | sys.path.insert(0, str(Path(__file__).resolve().parent))
+20 |
+21 | from deterministic_json import (  # noqa: E402
+   |                                   ^^^^^^^^^^^^
+22 |     ROOT,
+23 |     DeterministicWriteError,
+   |
+help: Remove unused `noqa` directive
+   |
+20 |
+   - from deterministic_json import (  # noqa: E402
+21 + from deterministic_json import (
+22 |     ROOT,
+   |
+
+F401 [*] `deterministic_json.repo_relative` imported but unused
+  --> godot_walk/scripts/shape_room.py:26:5
+   |
+24 |     canonical_bytes,
+25 |     plan_write,
+26 |     repo_relative,
+   |     ^^^^^^^^^^^^^
+27 |     resolve_cli_path,
+28 |     sha256_bytes,
+   |
+help: Remove unused import: `deterministic_json.repo_relative`
+   |
+25 |     plan_write,
+   -     repo_relative,
+26 |     resolve_cli_path,
+   |
+
+RUF100 [*] Unused `noqa` directive (non-enabled: `E402`)
+  --> godot_walk/scripts/shape_room.py:31:52
+   |
+29 |     write_new,
+30 | )
+31 | from generative_map import display, validate_path  # noqa: E402
+   |                                                    ^^^^^^^^^^^^
+32 | from library_index import load_json  # noqa: E402
+33 | from shape_room_checks import ShapeRoomError  # noqa: E402
+   |
+help: Remove unused `noqa` directive
+   |
+30 | )
+   - from generative_map import display, validate_path  # noqa: E402
+31 + from generative_map import display, validate_path
+32 | from library_index import load_json  # noqa: E402
+   |
+
+RUF100 [*] Unused `noqa` directive (non-enabled: `E402`)
+  --> godot_walk/scripts/shape_room.py:32:38
+   |
+30 | )
+31 | from generative_map import display, validate_path  # noqa: E402
+32 | from library_index import load_json  # noqa: E402
+   |                                      ^^^^^^^^^^^^
+33 | from shape_room_checks import ShapeRoomError  # noqa: E402
+34 | from shape_room_raster import RasterError  # noqa: E402
+   |
+help: Remove unused `noqa` directive
+   |
+31 | from generative_map import display, validate_path  # noqa: E402
+   - from library_index import load_json  # noqa: E402
+32 + from library_index import load_json
+33 | from shape_room_checks import ShapeRoomError  # noqa: E402
+   |
+
+RUF100 [*] Unused `noqa` directive (non-enabled: `E402`)
+  --> godot_walk/scripts/shape_room.py:33:47
+   |
+31 | from generative_map import display, validate_path  # noqa: E402
+32 | from library_index import load_json  # noqa: E402
+33 | from shape_room_checks import ShapeRoomError  # noqa: E402
+   |                                               ^^^^^^^^^^^^
+34 | from shape_room_raster import RasterError  # noqa: E402
+35 | from shape_room_rng import version_for_map  # noqa: E402
+   |
+help: Remove unused `noqa` directive
+   |
+32 | from library_index import load_json  # noqa: E402
+   - from shape_room_checks import ShapeRoomError  # noqa: E402
+33 + from shape_room_checks import ShapeRoomError
+34 | from shape_room_raster import RasterError  # noqa: E402
+   |
+
+RUF100 [*] Unused `noqa` directive (non-enabled: `E402`)
+  --> godot_walk/scripts/shape_room.py:34:44
+   |
+32 | from library_index import load_json  # noqa: E402
+33 | from shape_room_checks import ShapeRoomError  # noqa: E402
+34 | from shape_room_raster import RasterError  # noqa: E402
+   |                                            ^^^^^^^^^^^^
+35 | from shape_room_rng import version_for_map  # noqa: E402
+36 | from shape_room_spec import build_spec  # noqa: E402
+   |
+help: Remove unused `noqa` directive
+   |
+33 | from shape_room_checks import ShapeRoomError  # noqa: E402
+   - from shape_room_raster import RasterError  # noqa: E402
+34 + from shape_room_raster import RasterError
+35 | from shape_room_rng import version_for_map  # noqa: E402
+   |
+
+RUF100 [*] Unused `noqa` directive (non-enabled: `E402`)
+  --> godot_walk/scripts/shape_room.py:35:45
+   |
+33 | from shape_room_checks import ShapeRoomError  # noqa: E402
+34 | from shape_room_raster import RasterError  # noqa: E402
+35 | from shape_room_rng import version_for_map  # noqa: E402
+   |                                             ^^^^^^^^^^^^
+36 | from shape_room_spec import build_spec  # noqa: E402
+   |
+help: Remove unused `noqa` directive
+   |
+34 | from shape_room_raster import RasterError  # noqa: E402
+   - from shape_room_rng import version_for_map  # noqa: E402
+35 + from shape_room_rng import version_for_map
+36 | from shape_room_spec import build_spec  # noqa: E402
+   |
+
+RUF100 [*] Unused `noqa` directive (non-enabled: `E402`)
+  --> godot_walk/scripts/shape_room.py:36:41
+   |
+34 | from shape_room_raster import RasterError  # noqa: E402
+35 | from shape_room_rng import version_for_map  # noqa: E402
+36 | from shape_room_spec import build_spec  # noqa: E402
+   |                                         ^^^^^^^^^^^^
+37 |
+38 | OUT_DIR = Path("godot_walk/room_catalog/shape_rooms")
+   |
+help: Remove unused `noqa` directive
+   |
+35 | from shape_room_rng import version_for_map  # noqa: E402
+   - from shape_room_spec import build_spec  # noqa: E402
+36 + from shape_room_spec import build_spec
+37 |
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> godot_walk/scripts/shape_room_chamfer.py:8:1
+   |
+ 6 |   """
+ 7 |
+ 8 | / from __future__ import annotations
+ 9 | |
+10 | | import math
+11 | | from typing import Any
+12 | |
+13 | | from doorway_sizes import DEFAULT_TYPE, doorway_size
+14 | | from poetics_geometry import Point, TOLERANCE_M, edge_vectors, segment_distance, signed_area
+15 | | from shape_room_raster import Cell, Rect, decompose
+   | |___________________________________________________^
+16 |
+17 |   CHAMFER_LENGTHS = (1.0, 1.5, 2.0, 2.5, 3.0)
+   |
+help: Organize imports
+   |
+13 | from doorway_sizes import DEFAULT_TYPE, doorway_size
+   - from poetics_geometry import Point, TOLERANCE_M, edge_vectors, segment_distance, signed_area
+14 + from poetics_geometry import (
+15 +     TOLERANCE_M,
+16 +     Point,
+17 +     edge_vectors,
+18 +     segment_distance,
+19 +     signed_area,
+20 + )
+21 | from shape_room_raster import Cell, Rect, decompose
+   |
+
+F841 Local variable `label` is assigned to but never used
+   --> godot_walk/scripts/template_validate.py:311:9
+    |
+309 |     errors: list[str] = []
+310 |     for name, metric in metrics.items():
+311 |         label = f"ceiling_volume.{name}"
+    |         ^^^^^
+312 |         source = metric.get("source", "")
+313 |         citations = _metric_citations(source)
+    |
+help: Remove assignment to unused variable `label`
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> godot_walk/scripts/test_gmap_modules.py:20:1
+   |
+18 |   sys.path.insert(0, str(Path(__file__).resolve().parent))
+19 |
+20 | / import generative_map as gm
+21 | | import gmap_build as build
+22 | | import gmap_fill as fill
+23 | | import gmap_library as library
+24 | | import gmap_modules as modules
+25 | | import shape_room as sr
+26 | | from deterministic_json import ROOT, sha256_file
+27 | | from doorway_sizes import DEFAULT_TYPE, DOORWAY_SIZES, WIDE_TYPE, doorway_size, port_margin_m
+28 | | from gmap_geometry import contact, polygon_rect
+29 | | from gmap_grow import Cell, Draft, RetryAttempt
+30 | | from gmap_transform import rotate_vector, world_point
+31 | | from gmap_validate import validate_document
+32 | | from library_index import load_json
+33 | | from shape_room_spec import build_spec
+   | |______________________________________^
+34 |
+35 |   INDEX = ROOT / "godot_walk/room_catalog/library_index/godot_psx_room_kit-0.5.0.json"
+   |
+help: Organize imports
+   |
+26 | from deterministic_json import ROOT, sha256_file
+   - from doorway_sizes import DEFAULT_TYPE, DOORWAY_SIZES, WIDE_TYPE, doorway_size, port_margin_m
+27 + from doorway_sizes import (
+28 +     DEFAULT_TYPE,
+29 +     DOORWAY_SIZES,
+30 +     WIDE_TYPE,
+31 +     doorway_size,
+32 +     port_margin_m,
+33 + )
+34 | from gmap_geometry import contact, polygon_rect
+   |
+
+RUF015 Prefer `next(e["code"] for e in gm.validate_path(path))` over single element slice
+   --> godot_walk/scripts/test_gmap_modules.py:444:12
+    |
+442 |     data["cells"][0]["cell_status"] = "void"
+443 |     fill_path.write_text(json.dumps(data), encoding="utf-8")
+444 |     assert [e["code"] for e in gm.validate_path(path)][0] in ("fill_cells_mismatch", "fill_stale_map_hash")
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: Replace with `next(e["code"] for e in gm.validate_path(path))`
+
+RUF100 [*] Unused `noqa` directive (non-enabled: `E731`)
+   --> godot_walk/scripts/test_gmap_palette.py:108:40
+    |
+107 | def test_registry_validation_catches_each_kind_of_damage(registry):
+108 |     hall = lambda r: r["palettes"][1]  # noqa: E731
+    |                                        ^^^^^^^^^^^^
+109 |     assert any("missing" in e for e in broken(registry, lambda r: hall(r)["floor"].update(texture="res://nope/none.png")))
+110 |     assert any("does not contain" in e for e in broken(registry, lambda r: hall(r)["wall"]["provenance"].update({"from": hall(r)["wal…
+    |
+help: Remove unused `noqa` directive
+    |
+107 | def test_registry_validation_catches_each_kind_of_damage(registry):
+    -     hall = lambda r: r["palettes"][1]  # noqa: E731
+108 +     hall = lambda r: r["palettes"][1]
+109 |     assert any("missing" in e for e in broken(registry, lambda r: hall(r)["floor"].update(texture="res://nope/none.png")))
+    |
+
+RUF100 [*] Unused `noqa` directive (non-enabled: `E731`)
+   --> godot_walk/scripts/test_gmap_palette.py:120:87
+    |
+119 | def test_style_tags_select_the_first_overlapping_non_default_palette(registry):
+120 |     pick = lambda tags: (reg.select_palette(registry, tags) or {}).get("palette_id")  # noqa: E731
+    |                                                                                       ^^^^^^^^^^^^
+121 |     assert pick(HALL[1]) == "industrial_concrete" and pick(("window_strip",)) == "plaster_debris"
+122 |     assert pick(KIT[1]) is None and pick(VIOLA[1]) is None and pick(()) is None
+    |
+help: Remove unused `noqa` directive
+    |
+119 | def test_style_tags_select_the_first_overlapping_non_default_palette(registry):
+    -     pick = lambda tags: (reg.select_palette(registry, tags) or {}).get("palette_id")  # noqa: E731
+120 +     pick = lambda tags: (reg.select_palette(registry, tags) or {}).get("palette_id")
+121 |     assert pick(HALL[1]) == "industrial_concrete" and pick(("window_strip",)) == "plaster_debris"
+    |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> godot_walk/scripts/test_gmap_stage2.py:17:1
+   |
+15 |   sys.path.insert(0, str(Path(__file__).resolve().parent))
+16 |
+17 | / import generative_map as gm
+18 | | import gmap_build as build
+19 | | import gmap_library as library
+20 | | import shape_room as sr
+21 | | from deterministic_json import ROOT
+22 | | from gmap_geometry import polygon_rect
+23 | | from gmap_stage2 import stage2_errors
+24 | | from gmap_validate import validate_document
+25 | | from library_index import load_json
+26 | | from poetics_geometry import analyze_shape, classify_primitive, segment_distance
+27 | | from shape_room_module_clear import module_sides, module_top_planes, outline_conflicts
+28 | | from shape_room_chamfer import apply_cuts, clearance_ok, convex_vertices, cut_issues, lamp_points_polygon
+29 | | from shape_room_stage2 import STAGE2_CLASSES, box_ring, eligible_classes, plan_cuts, wedge_lengths
+   | |__________________________________________________________________________________________________^
+30 |
+31 |   INDEX = ROOT / "godot_walk/room_catalog/library_index/godot_psx_room_kit-0.5.0.json"
+   |
+help: Organize imports
+   |
+26 | from poetics_geometry import analyze_shape, classify_primitive, segment_distance
+27 + from shape_room_chamfer import (
+28 +     apply_cuts,
+29 +     clearance_ok,
+30 +     convex_vertices,
+31 +     cut_issues,
+32 +     lamp_points_polygon,
+33 + )
+34 | from shape_room_module_clear import module_sides, module_top_planes, outline_conflicts
+   - from shape_room_chamfer import apply_cuts, clearance_ok, convex_vertices, cut_issues, lamp_points_polygon
+   - from shape_room_stage2 import STAGE2_CLASSES, box_ring, eligible_classes, plan_cuts, wedge_lengths
+35 + from shape_room_stage2 import (
+36 +     STAGE2_CLASSES,
+37 +     box_ring,
+38 +     eligible_classes,
+39 +     plan_cuts,
+40 +     wedge_lengths,
+41 + )
+42 |
+   |
+
+PERF102 When using only the values of a dict use the `values()` method
+   --> godot_walk/scripts/test_gmap_stage2.py:313:36
+    |
+311 | def test_seeds_1_to_300_make_valid_maps_and_rooms_with_every_class(rooms300):
+312 |     seen = Counter()
+313 |     for seed, (document, specs) in rooms300.items():
+    |                                    ^^^^^^^^^^^^^^
+314 |         for cell_id, spec in specs.items():
+315 |             cell = next(c for c in document["cells"] if c["cell_id"] == cell_id)
+    |
+help: Replace `.items()` with `.values()`
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> godot_walk/scripts/test_gmap_template_v13.py:12:1
+   |
+10 |   sys.path.insert(0, str(Path(__file__).resolve().parent))
+11 |
+12 | / import gmap_build
+13 | | from deterministic_json import ROOT
+14 | | from gmap_library import load_library
+15 | | from gmap_elevation import (
+16 | |     assign_elevation,
+17 | |     directed_edges,
+18 | |     strip_elevation,
+19 | |     strongly_connected,
+20 | |     walkable_ids,
+21 | | )
+22 | | from gmap_light import assign_light
+23 | | from gmap_palette import palette_assignment
+24 | | from gmap_palette_registry import load_registry_v3
+25 | | from gmap_reverb import (
+26 | |     STREAM as REVERB_STREAM,
+27 | |     assign_reverb,
+28 | |     reverb_for,
+29 | |     strip_reverb,
+30 | |     wet_probability,
+31 | | )
+32 | | from gmap_surface import assign_surface
+33 | | from gmap_template import add_template_fields
+34 | | from gmap_validate import validate_document
+   | |___________________________________________^
+35 |
+36 |   INDEX = ROOT / "godot_walk/room_catalog/library_index/godot_psx_room_kit-0.5.0.json"
+   |
+help: Organize imports
+   |
+13 | from deterministic_json import ROOT
+   - from gmap_library import load_library
+14 | from gmap_elevation import (
+--------------------------------------------------------------------------------
+20 | )
+21 + from gmap_library import load_library
+22 | from gmap_light import assign_light
+--------------------------------------------------------------------------------
+26 |     STREAM as REVERB_STREAM,
+27 + )
+28 + from gmap_reverb import (
+29 |     assign_reverb,
+   |
+
+PLC0206 Extracting value from dictionary without calling `.items()`
+   --> godot_walk/scripts/test_gmap_template_v13.py:152:13
+    |
+150 |         old_spawn = previous["cells"][0]["cell_id"]
+151 |         new_spawn = current["cells"][0]["cell_id"]
+152 |         for cell_id in previous_cells:
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^
+153 |             old, new = previous_cells[cell_id], current_cells[cell_id]
+    |                        -----------------------
+154 |             for field in ("envelope_xz", "role", "module"):
+155 |                 assert old.get(field) == new.get(field), (seed, cell_id, field)
+    |
+help: Use `for cell_id, value in previous_cells.items()` instead
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> godot_walk/scripts/test_issue160_glb.py:11:1
+   |
+10 |   sys.path.insert(0, str(Path(__file__).resolve().parent))
+11 | / from issue160_glb import (  # noqa: E402
+12 | |     FLOOR_Y,
+13 | |     clip_layer,
+14 | |     points_inside_room,
+15 | |     points_in_c02_mask,
+16 | |     read_glb,
+17 | |     write_bounded_glb,
+18 | |     accessor_array,
+19 | | )
+   | |_^
+help: Organize imports
+   |
+12 |     FLOOR_Y,
+13 +     accessor_array,
+14 |     clip_layer,
+15 +     points_in_c02_mask,
+16 |     points_inside_room,
+   -     points_in_c02_mask,
+17 |     read_glb,
+18 |     write_bounded_glb,
+   -     accessor_array,
+19 | )
+   |
+
+RUF100 [*] Unused `noqa` directive (non-enabled: `E402`)
+  --> godot_walk/scripts/test_issue160_glb.py:11:29
+   |
+10 | sys.path.insert(0, str(Path(__file__).resolve().parent))
+11 | from issue160_glb import (  # noqa: E402
+   |                             ^^^^^^^^^^^^
+12 |     FLOOR_Y,
+13 |     clip_layer,
+   |
+help: Remove unused `noqa` directive
+   |
+10 | sys.path.insert(0, str(Path(__file__).resolve().parent))
+   - from issue160_glb import (  # noqa: E402
+11 + from issue160_glb import (
+12 |     FLOOR_Y,
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> godot_walk/scripts/test_library_index.py:14:1
+   |
+12 |   sys.path.insert(0, str(Path(__file__).resolve().parent))
+13 |
+14 | / import library_index as li
+15 | | from deterministic_json import ROOT, DeterministicWriteError, canonical_bytes, sha256_file
+   | |__________________________________________________________________________________________^
+16 |
+17 |   SNAPSHOT = ROOT / "godot_walk/room_catalog/catalog_snapshots/godot_psx_room_kit-0.5.0.json"
+   |
+help: Organize imports
+   |
+14 | import library_index as li
+   - from deterministic_json import ROOT, DeterministicWriteError, canonical_bytes, sha256_file
+15 + from deterministic_json import (
+16 +     ROOT,
+17 +     DeterministicWriteError,
+18 +     canonical_bytes,
+19 +     sha256_file,
+20 + )
+21 |
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> godot_walk/scripts/test_lighting_scale_overlay.py:3:1
+   |
+ 1 |   """T5 source and module lighting/scale overlay checks."""
+ 2 |
+ 3 | / from __future__ import annotations
+ 4 | |
+ 5 | | import copy
+ 6 | | import hashlib
+ 7 | | import json
+ 8 | | import subprocess
+ 9 | | import tempfile
+10 | | from pathlib import Path
+11 | |
+12 | | import pytest
+13 | | import lighting_scale_overlay as ls
+14 | | import template_validate as tv
+15 | | from deterministic_json import ROOT, sha256_file
+   | |________________________________________________^
+help: Organize imports
+   |
+11 |
+12 + import lighting_scale_overlay as ls
+13 | import pytest
+   - import lighting_scale_overlay as ls
+14 | import template_validate as tv
+   |
+
+C408 Unnecessary `dict()` call (rewrite as a literal)
+   --> godot_walk/scripts/test_module_integration_stages.py:105:18
+    |
+104 |       def accept(self, **overrides) -> int:
+105 |           values = dict(
+    |  __________________^
+106 | |             form_role="ground", rarity_tier=1, apollonian=0.4, dionysian=0.6,
+107 | |             style_tags=("flat",), unique_details=(f"{self.frame}::scuffed floor",),
+108 | |             surface_salience="the scuffed floor", reason="Looks right.",
+109 | |         )
+    | |_________^
+110 |           values.update(overrides)
+111 |           return runner.accept_module_metadata(self.source_id, ROOM, accept.AcceptFlags(**values), self.root)
+    |
+help: Rewrite as a literal
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> godot_walk/scripts/test_module_profile_t6.py:3:1
+   |
+ 1 |   """Issue #219 checks for additive ceiling, exit, role and mood descriptors."""
+ 2 |
+ 3 | / from __future__ import annotations
+ 4 | |
+ 5 | | import json
+ 6 | | import copy
+ 7 | | import hashlib
+ 8 | | import sys
+ 9 | | from pathlib import Path
+10 | | from typing import Any
+11 | |
+12 | | import pytest
+   | |_____________^
+13 |
+14 |   sys.path.insert(0, str(Path(__file__).resolve().parent))
+   |
+help: Organize imports
+  |
+4 |
+  - import json
+5 | import copy
+6 | import hashlib
+7 + import json
+8 | import sys
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> godot_walk/scripts/test_picture_seed_review_v1.py:18:1
+   |
+16 |   sys.path.insert(0, str(Path(__file__).resolve().parent))
+17 |
+18 | / import run_source_panogen
+19 | | from generate_picture_set_fixture import create_picture_set
+20 | | from picture_seed_review_v1 import (
+21 | |     MAX_REVIEW_IMAGES,
+22 | |     build_picture_model_invocation,
+23 | |     build_picture_seed_review,
+24 | |     load_picture_set_record,
+25 | |     make_operator_decision,
+26 | |     validate_picture_seed_decision,
+27 | | )
+28 | | from register_picture_sources import register_picture_set
+29 | | from seed_review_errors import SeedReviewError
+30 | | from seed_review_paths import canonical_sha256, sha256_file
+31 | | from picture_seed_review_runner_v1 import run_picture_seed_review
+32 | | from seed_review_provider import ModelIdentity, ModelInvocation, ProviderResponse
+33 | | from seed_review_response import RecordedResponse
+34 | | from video_source_library import PICTURE_SET_SOURCE_KIND
+   | |________________________________________________________^
+help: Organize imports
+   |
+19 | from generate_picture_set_fixture import create_picture_set
+20 + from picture_seed_review_runner_v1 import run_picture_seed_review
+21 | from picture_seed_review_v1 import (
+--------------------------------------------------------------------------------
+31 | from seed_review_paths import canonical_sha256, sha256_file
+   - from picture_seed_review_runner_v1 import run_picture_seed_review
+32 | from seed_review_provider import ModelIdentity, ModelInvocation, ProviderResponse
+   |
+
+EXE001 Shebang is present but file is not executable
+ --> godot_walk/scripts/test_run_psx_design_round.py:1:1
+  |
+1 | #!/usr/bin/env python3
+  | ^^^^^^^^^^^^^^^^^^^^^^
+2 | """Unit tests for design round specs and immutable-input discovery."""
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> godot_walk/scripts/test_shape_room.py:16:1
+   |
+14 |   sys.path.insert(0, str(Path(__file__).resolve().parent))
+15 |
+16 | / import shape_room as sr
+17 | | from deterministic_json import ROOT, DeterministicWriteError
+18 | | from library_index import load_json
+19 | | from poetics_geometry import is_rectilinear
+20 | | from shape_room_arms import arm_rects, arm_width_range, primitive_for
+21 | | from shape_room_checks import ShapeRoomError, check_room, port_issues, require_valid
+22 | | from shape_room_raster import RasterError, decompose, is_connected, occupied_cells, outline_of
+23 | | from shape_room_rng import cell_rng
+24 | | from shape_room_spec import build_spec, lamp_inset_ok
+   | |_____________________________________________________^
+25 |
+26 |   CATALOG = ROOT / "godot_walk/room_catalog"
+   |
+help: Organize imports
+   |
+21 | from shape_room_checks import ShapeRoomError, check_room, port_issues, require_valid
+   - from shape_room_raster import RasterError, decompose, is_connected, occupied_cells, outline_of
+22 + from shape_room_raster import (
+23 +     RasterError,
+24 +     decompose,
+25 +     is_connected,
+26 +     occupied_cells,
+27 +     outline_of,
+28 + )
+29 | from shape_room_rng import cell_rng
+   |
+
+SIM117 [*] Use a single `with` statement with multiple contexts instead of nested `with` statements
+   --> godot_walk/scripts/test_source_ingestion_preflight.py:231:9
+    |
+230 |       def test_memory_headroom_thresholds_still_block(self) -> None:
+231 | /         with (
+232 | |             patch(
+233 | |                 "source_ingestion_preflight._active_named_jobs", return_value=[]
+234 | |             ),
+235 | |             patch(
+236 | |                 "source_ingestion_preflight._gpu_process_scan",
+237 | |                 return_value={"blocked": [], "ignored_graphics": []},
+238 | |             ),
+239 | |             patch(
+240 | |                 "source_ingestion_preflight._gpu_snapshot",
+241 | |                 return_value={
+242 | |                     "free_vram_bytes": 2 * GIB,
+243 | |                     "total_vram_bytes": 12 * GIB,
+244 | |                     "utilization_pct": 0,
+245 | |                 },
+246 | |             ),
+247 | |             patch("source_ingestion_preflight._compute_apps", return_value=[]),
+248 | |             patch(
+249 | |                 "source_ingestion_preflight._available_ram_bytes",
+250 | |                 return_value=8 * GIB,
+251 | |             ),
+252 | |         ):
+253 | |             with self.assertRaisesRegex(RuntimeError, "free VRAM"):
+    | |___________________________________________________________________^
+254 |                   check_ingestion_headroom()
+    |
+help: Combine `with` statements
+    |
+250 |                 return_value=8 * GIB,
+    -             ),
+251 +             ),self.assertRaisesRegex(RuntimeError, "free VRAM")
+252 |         ):
+    -             with self.assertRaisesRegex(RuntimeError, "free VRAM"):
+    -                 check_ingestion_headroom()
+253 +             check_ingestion_headroom()
+254 |
+    |
+
+Found 130 errors.
+[*] 75 fixable with the `--fix` option (21 hidden fixes can be enabled with the `--unsafe-fixes` option).
