@@ -1,4 +1,4 @@
-godot_walk/scripts/module_acoustics_v6.py:103:13: TRY004 Prefer `TypeError` exception for invalid type
+$ ruff check (changed/new scripts)
 godot_walk/scripts/module_metadata.py:594:12: BLE001 Do not catch blind exception: `Exception`
 godot_walk/scripts/module_metadata.py:644:12: BLE001 Do not catch blind exception: `Exception`
 godot_walk/scripts/module_metadata.py:754:9: SIM102 Use a single `if` statement instead of nested `if` statements
@@ -12,5 +12,6 @@ godot_walk/scripts/operator_approval_receipts.py:384:5: SIM102 Use a single `if`
 godot_walk/scripts/operator_approval_receipts.py:386:13: PIE810 Call `endswith` once with a `tuple`
 godot_walk/scripts/template_validate.py:319:9: F841 Local variable `label` is assigned to but never used
 godot_walk/scripts/test_gmap_template_v13.py:154:13: PLC0206 Extracting value from dictionary without calling `.items()`
-Found 14 errors.
+Found 13 errors.
 No fixes available (3 hidden fixes can be enabled with the `--unsafe-fixes` option).
+exit=1
