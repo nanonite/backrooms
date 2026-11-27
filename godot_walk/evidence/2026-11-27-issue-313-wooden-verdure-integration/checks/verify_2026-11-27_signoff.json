@@ -1,0 +1,107 @@
+{
+  "accept_script_guard": {
+    "apply_with_invalid_choices": {
+      "exit_code": 2,
+      "message": "argument --form-role: invalid choice",
+      "wrote_nothing": true
+    },
+    "dry_run_print_only": {
+      "exit_code": 0,
+      "wrote_nothing": true
+    },
+    "script": "godot_walk/evidence/2026-11-27-issue-313-wooden-verdure-integration/proposed/accept_module_metadata.sh",
+    "unset_variable": {
+      "exit_code": 1,
+      "message": "FORM_ROLE: set FORM_ROLE to ground or figure"
+    }
+  },
+  "flags": {
+    "catalog_registration_accepted": false,
+    "catalog_scale_calibrated": false
+  },
+  "frozen_records": {
+    "accepted_v1_receipt": "f80a04da50a0a117f0f9de2f1d9d3e672c37f25c0d69932f3f4dbae2a5cfec50",
+    "accepted_v1_room_gd": "3d6c2b45739aff9b77893a51d76354f0a671c685a2ed85d1cefadf9379fdd566",
+    "accepted_v1_room_tscn": "ccff1b369d587d677d2bbdb6762beae4ed2503d1df2d1194cdda35c70f6d48a6",
+    "adaptation_standalone_accepted_v1": "a15eb8f1e1cab906e6ed2ebb2ec2c9c40dab91e6fbd5be6ff2bcb8ddbdcb192d",
+    "note": "read-only verification; no frozen file was edited in this pass"
+  },
+  "gmap_usability_0_14_0": {
+    "layout_usable": 0,
+    "module_count": 22,
+    "reason": "no accepted metadata record is bound to catalog 0.14.0; map generation is impossible until #291 pins or re-acceptance"
+  },
+  "hashes": {
+    "accepted_v1_operator_review": "f58e58b4e760407f832853ed143cb81d5310a439f4e021821cfa5845e4d745c2",
+    "admitted_receipt": "37eea929ae731eb8ff2fa065757e9d1731bf6db718a81e76d4533a7358a1cb77",
+    "admitted_room_gd": "7b050d62f00d9dd622bd54d93899f3a19fe96c77dc705c488186648796f49d84",
+    "admitted_room_tscn": "a56da88988511264fbaae3e30174ee3a04fefcf883f4dfd3b176143d199272be",
+    "catalog": "9e0724d144cd66e43023475f028a43b1f363437802d2a62f0cc9249dd45f9d04",
+    "catalog_snapshot_0_14_0": "9e0724d144cd66e43023475f028a43b1f363437802d2a62f0cc9249dd45f9d04",
+    "derived_draft": "400655eca97660e5a98e633310b606668fffb602c24f71c1dad9b405a9c52623",
+    "hunyuan_attempt_002_panorama": "52a7d84330caac26a89fd1cba81ae4c7687a33a579a07e4e56b1e8cfc578bcad",
+    "library_index_0_14_0": "1a7b73b0cd28b4b68db49fe5c5eff2492f28411c621694f4fb20e04ea51e4257",
+    "pair_traversal": "0af50d7dc54a39c403984c8452b916bce542f5ce21faa07fd617de02db6be6ae"
+  },
+  "issue": 313,
+  "ledger": {
+    "events": 23,
+    "last_event": "module_metadata_derived seq 23 cites module_poetics_v1.json 400655ec... bound to index 1a7b73b0...",
+    "path": "godot_walk/source_library/sources/video-c9115d943f6c3fe4/events.jsonl",
+    "sha256": "db9842b4ccdf180620a2675ddee07a6a294eec22a0e1237a178b7cdf7fe2e71c"
+  },
+  "pair_test": {
+    "command": "godot4 --headless --path godot_walk --script res://evidence/2026-11-27-issue-313-wooden-verdure-integration/pair/test_pair.gd -- --report=res://evidence/2026-11-27-issue-313-wooden-verdure-integration/pair/mechanics/rerun-2026-11-27.json",
+    "differences_vs_committed_traversal_json": 0,
+    "note": "the rerun report was compared field by field (ignoring generated_at_utc/run_id/report_path) and deleted; the committed report is unchanged",
+    "result": "ISSUE313_CONNECTOR_PAIR_TESTS_PASSED"
+  },
+  "purpose": "verify the admitted socket variant and tested pair; prepare the operator metadata sign-off page; no operator decision taken",
+  "run": "2026-11-27 second worker pass, chainlink task 195 attempt 1",
+  "sign_off_artifacts": {
+    "candidate_frames": 36,
+    "generator": "godot_walk/evidence/2026-11-27-issue-313-wooden-verdure-integration/proposed/build_sign_off.py",
+    "page": "godot_walk/evidence/2026-11-27-issue-313-wooden-verdure-integration/METADATA_SIGN_OFF.md",
+    "sheet": "godot_walk/evidence/2026-11-27-issue-313-wooden-verdure-integration/proposed/sign_off_sheet.json",
+    "values_asserted": false
+  },
+  "standalone_tests": {
+    "admitted_room_in_place": {
+      "command": "godot4 --headless --path godot_walk --script res://source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v2-north-south-socket/test_room.gd",
+      "result": "ISSUE313_WOODEN_VERDURE_SOCKET_VARIANT_TESTS_PASSED"
+    },
+    "evidence_copy": {
+      "command": "godot4 --headless --path godot_walk --script res://evidence/2026-11-27-issue-313-wooden-verdure-integration/socket_variant/test_room.gd",
+      "result": "ISSUE313_WOODEN_VERDURE_SOCKET_VARIANT_TESTS_PASSED"
+    }
+  },
+  "validators": {
+    "library_upgrade_postcheck": {
+      "exit_code": 1,
+      "failures": 118,
+      "seal_problems": [],
+      "seals_checked": 2132
+    },
+    "module_poetics_validate_0_14_0": {
+      "draft_count": 22,
+      "errors": 42,
+      "reason": "21 pre-existing drafts are bound to older library indices; the wooden draft is current",
+      "valid": false
+    },
+    "register_video_sources": {
+      "registered_count": 13,
+      "valid": true
+    },
+    "template_batch_ingest_check": {
+      "batch_id": "issue-195",
+      "errors": [],
+      "valid": true
+    },
+    "template_validate": {
+      "generative_maps": 72,
+      "module_profiles": 24,
+      "source_manifests": 47,
+      "valid": true
+    }
+  }
+}

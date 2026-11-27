@@ -133,3 +133,26 @@ Step 12 (seeded map) is blocked until step 9.
 12. Generate, shape-room and validate exactly as in section 6 of
     `SOCKET_AND_PAIR_PROPOSAL.md`. The map may hold at most two library modules
     (`MODULE_BUDGET`), so it can contain this room plus one partner.
+
+## 5. Metadata sign-off (2026-11-27 second pass)
+
+`METADATA_SIGN_OFF.md` is the operator-facing D5 page. It asserts no value.
+Regenerate it (read-only) after any change to the draft, catalog or index:
+
+```bash
+python3 godot_walk/evidence/2026-11-27-issue-313-wooden-verdure-integration/proposed/build_sign_off.py
+```
+
+Accept only after every field is decided. The script prints the command unless
+`APPLY=1` is set:
+
+```bash
+FORM_ROLE=... RARITY_TIER=... APOLLONIAN=... DIONYSIAN=... \
+STYLE_TAGS='tag_one,tag_two' SURFACE_SALIENCE='...' \
+UNIQUE_DETAILS='<frame path>::<detail>' REASON='...' \
+  bash godot_walk/evidence/2026-11-27-issue-313-wooden-verdure-integration/proposed/accept_module_metadata.sh
+```
+
+A seeded map still needs the #291 decision on the 118 candidate pins (or the
+accept-metadata cycle for `0.14.0`): on the current index 0 of 22 modules are
+layout-usable, so `gmap_modules.usable_modules` returns nothing.
