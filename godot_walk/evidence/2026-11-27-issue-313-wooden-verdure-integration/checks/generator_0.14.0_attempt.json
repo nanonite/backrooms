@@ -1,0 +1,10 @@
+{
+  "cause": "gmap-0.14.0 writes generation-template fields and requires a consolidated module-metadata record for every placed module. The wooden-verdure v2 module has an accepted poetics record but no module_profile_v2, surface palette, T6 overlay, acoustic record or module_metadata_v2, so the strict chain cannot resolve it.",
+  "command": "python3 godot_walk/scripts/generative_map.py generate --seed 3210 --index godot_walk/room_catalog/library_index/godot_psx_room_kit-0.14.0.json --generator-version gmap-0.14.0 --large-cells --svg",
+  "files_created": [],
+  "resolution": "Extending the strict chain is separate #311/#229 work and would need a measured probe; no audio or acoustic value was inferred here.",
+  "return_code": 1,
+  "schema_version": 1,
+  "stderr": "generative_map: missing consolidated module metadata: video_c9115d943f6c3fe4_wooden_verdure_hall_v2_north_south_socket_v1",
+  "stdout": ""
+}
