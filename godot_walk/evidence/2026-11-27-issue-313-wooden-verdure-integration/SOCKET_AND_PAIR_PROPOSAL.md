@@ -2,10 +2,13 @@
 
 Date: 2026-11-27
 Issue: #313 (parent #265)
-Status: **PROPOSAL ONLY. Nothing here is an approval, an admission, a tested
-connector pair or a layout-eligibility decision.** The accepted #171 room, its
-`operator_review.json`, its accepted adaptation and `catalog.json` are
-untouched.
+Status: **the operator approved both scenes on 2026-11-27 (issue 313 comment
+733). The variant is admitted in catalog 0.13.0 and the pair is recorded tested
+in catalog 0.14.0; see `ADMISSION_AND_PAIR_RECORD.md` and `REPORT.md` §13-§15.
+This document stays as the proposal that was reviewed, with its original
+geometry; D5 metadata acceptance and any seeded map remain open.** The
+accepted #171 room, its `operator_review.json`, its accepted adaptation and the
+catalog as it stood on 2026-11-26 are untouched.
 
 Source: `video-c9115d943f6c3fe4`, manifest
 `ae6eee3881e287d56b2a2ba65881daff635a0e906b5c1d7eb1a701a87f4a433e`,
