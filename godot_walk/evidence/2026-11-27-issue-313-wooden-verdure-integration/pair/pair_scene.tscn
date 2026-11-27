@@ -1,0 +1,17 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://evidence/2026-11-27-issue-313-wooden-verdure-integration/pair/pair_scene.gd" id="1_pair"]
+
+[node name="Issue313WoodenVerdureChevronPair" type="Node3D"]
+script = ExtResource("1_pair")
+pair_id = "wooden_verdure_north__chevron_v2_north_v1"
+from_room_key = "wooden_socket"
+to_room_key = "chevron_v2"
+from_socket_id = "north"
+to_socket_id = "north"
+from_origin = Vector3(0, 0, 0)
+to_origin = Vector3(-3.5, 0, -19)
+from_yaw_degrees = 0
+to_yaw_degrees = 180
+player_spawn = Vector3(-3.5, 0.6, -14)
+player_yaw_degrees = 180

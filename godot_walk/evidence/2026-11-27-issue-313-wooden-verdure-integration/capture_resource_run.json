@@ -1,0 +1,25 @@
+{
+  "label": "issue313-wooden-verdure-capture",
+  "command": [
+    "godot4",
+    "--path",
+    "godot_walk",
+    "--rendering-driver",
+    "vulkan",
+    "--resolution",
+    "1152x648",
+    "--script",
+    "res://evidence/2026-11-27-issue-313-wooden-verdure-integration/capture_issue313.gd",
+    "--",
+    "--out=res://evidence/2026-11-27-issue-313-wooden-verdure-integration/captures"
+  ],
+  "output_dir": "godot_walk/evidence/2026-11-27-issue-313-wooden-verdure-integration/captures",
+  "timeout_seconds": 240,
+  "return_code": 125,
+  "timed_out": false,
+  "error": "GPU preflight blocked by active GPU process(es): pid=567267 type=C command=llama-server",
+  "elapsed_seconds": 0.105,
+  "finished_at_utc": "2026-11-27T05:14:48.084784+00:00",
+  "preflight": null,
+  "peak_resources": null
+}

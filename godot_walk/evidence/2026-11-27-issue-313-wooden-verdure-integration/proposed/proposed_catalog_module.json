@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "status": "proposal_pending_operator_decision",
+  "issue": 313,
+  "note": "This is a PROPOSED catalog module entry, not a catalog edit and not an admission. It becomes real only after the operator approves catalog admission, offers proposed sockets, connector pair and layout eligibility through the sanctioned versioned workflow. candidate_identity is intentionally pending: it is computed from the promoted variant adaptation record after the catalog version that carries it exists.",
+  "proposed_catalog_version": "0.13.0",
+  "pending_fields": {
+    "module.candidate_identity": "Computed from the promoted variant adaptation record with video_adaptation_contracts.candidate_identity_v2 after the catalog version that carries the module exists. Intentionally absent from the proposed entry."
+  },
+  "module": {
+    "id": "video_c9115d943f6c3fe4_wooden_verdure_hall_v2_north_south_socket_v1",
+    "version": 1,
+    "kind": "authored_room_variant",
+    "psx_profile_id": "library-psx-ursc-1.5-native-compositor",
+    "scene": "res://source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v2-north-south-socket/room.tscn",
+    "variant_status": "proposed_sockets_untested_not_layout_eligible",
+    "layout_eligible": false,
+    "coordinate_units": "uncalibrated_godot_world_units",
+    "registration_accepted": false,
+    "scale_calibrated": false,
+    "source_provenance": [
+      "data/videos/Backrooms - Found Footage #55 (Hills of Synthetic Verdure).mp4",
+      "godot_walk/source_library/sources/video-c9115d943f6c3fe4/frames/issue171-16s-a/frame_3357.png",
+      "godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v1/adaptation_standalone_accepted_v1.json",
+      "godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v1/operator_review.json",
+      "godot_walk/evidence/2026-11-27-issue-313-wooden-verdure-integration/SOCKET_AND_PAIR_PROPOSAL.md",
+      "godot_walk/evidence/2026-11-27-issue-313-wooden-verdure-integration/socket_variant/room.gd"
+    ],
+    "visual_assets": [
+      "godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v2-north-south-socket/room.tscn",
+      "godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v2-north-south-socket/room.gd",
+      "godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v1/textures/carpet_floor.png",
+      "godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v1/textures/wood_wall.png",
+      "godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v1/textures/sash_window.png",
+      "godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v1/textures/ceiling_slats.png",
+      "godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v1/textures/chair_reference.png"
+    ],
+    "collision_provenance": "Explicit StaticBody3D and BoxShape3D nodes in the variant room.gd; north/south doorway returns and headers are separate colliders. The accepted four closed boundaries, floor and two chair colliders are preserved. Source collision is not used.",
+    "placement_footprint_xz": [
+      [-7.0, -9.0],
+      [7.0, -9.0],
+      [7.0, 9.0],
+      [-7.0, 9.0]
+    ],
+    "visual_placement_envelope_xz": [
+      [-7.3, -9.3],
+      [7.3, -9.3],
+      [7.3, 9.3],
+      [-7.3, 9.3]
+    ],
+    "collision_footprint_xz": [
+      [-7.0, -9.0],
+      [7.0, -9.0],
+      [7.0, 9.0],
+      [-7.0, 9.0]
+    ],
+    "observed_openings": [],
+    "observed_opening_note": "Both doorways are authored from the issue 313 proposal. No opening is visible in the source frames. The bright far rectangle on the north wall is a source observation only and stays a closed wall with the accepted panel in place.",
+    "floor_elevation_m": 0.0,
+    "ceiling_elevation_m": 4.42,
+    "vertical_bound_basis": "authored clear height under the slat ceiling ribs (the accepted record states 4.42)",
+    "closed_unused_sockets": "The north wall behind the observed far light panel and both long window walls remain closed by matching visual wall and collider.",
+    "sockets": [
+      {
+        "id": "north",
+        "local_floor_center": [-3.5, 0.0, -9.0],
+        "outward_normal": [0.0, 0.0, -1.0],
+        "clear_size_m": [2.0, 2.1],
+        "floor_elevation_m": 0.0,
+        "approach_clearance_m": 1.2,
+        "compatibility_type": "level_doorway_2m_v1",
+        "circulation_role": "through",
+        "test_status": "untested",
+        "closure_behavior": "Authored open doorway with matching collider returns and header; no source-video connectivity is claimed."
+      },
+      {
+        "id": "south",
+        "local_floor_center": [-3.5, 0.0, 9.0],
+        "outward_normal": [0.0, 0.0, 1.0],
+        "clear_size_m": [2.0, 2.1],
+        "floor_elevation_m": 0.0,
+        "approach_clearance_m": 1.2,
+        "compatibility_type": "level_doorway_2m_v1",
+        "circulation_role": "through",
+        "test_status": "untested",
+        "closure_behavior": "Authored open doorway with matching collider returns and header; no source-video connectivity is claimed."
+      }
+    ],
+    "tested_connectors": [],
+    "integration_scope": "Two proposed sockets, both UNTESTED at proposal time. Excluded from automatic layout until the operator records a tested connector pair and layout eligibility. No connector pair may be inferred from the source video."
+  }
+}
