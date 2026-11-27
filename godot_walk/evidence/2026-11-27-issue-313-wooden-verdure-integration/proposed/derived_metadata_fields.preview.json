@@ -1,0 +1,203 @@
+{
+  "schema_version": 1,
+  "issue": 313,
+  "status": "preview_not_admitted",
+  "note": "Geometry-derived fields produced by the same pure functions as module_poetics.derive_record. This is NOT a sanctioned draft: after admission run `python3 godot_walk/scripts/source_ingestion_runner.py derive-module-metadata video-c9115d943f6c3fe4 --room-id wooden-verdure-hall-v2-north-south-socket`, which adds the catalog snapshot, index and room_dir references.",
+  "proposed_catalog_version": "0.13.0",
+  "module_id": "video_c9115d943f6c3fe4_wooden_verdure_hall_v2_north_south_socket_v1",
+  "derived_fields": {
+    "shape": {
+      "footprint_xz": [
+        [
+          -7.0,
+          -9.0
+        ],
+        [
+          7.0,
+          -9.0
+        ],
+        [
+          7.0,
+          9.0
+        ],
+        [
+          -7.0,
+          9.0
+        ]
+      ],
+      "vertex_count": 4,
+      "area_m2": 252.0,
+      "bbox_xz": {
+        "min": [
+          -7.0,
+          -9.0
+        ],
+        "max": [
+          7.0,
+          9.0
+        ]
+      },
+      "aspect": 1.285714,
+      "convexity": 1.0,
+      "rectilinear": true,
+      "primitive": "box",
+      "shape_stage": 0,
+      "symmetry": "D2",
+      "ceiling_height_m": 4.42
+    },
+    "ports": {
+      "tested_sockets": [],
+      "untested_sockets": [
+        "north",
+        "south"
+      ],
+      "port_slots": [
+        {
+          "slot_id": "edge-1",
+          "edge_index": 1,
+          "from_xz": [
+            7.0,
+            -9.0
+          ],
+          "to_xz": [
+            7.0,
+            9.0
+          ],
+          "midpoint_xz": [
+            7.0,
+            0.0
+          ],
+          "length_m": 18.0,
+          "outward_normal_xz": [
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "slot_id": "edge-3",
+          "edge_index": 3,
+          "from_xz": [
+            -7.0,
+            9.0
+          ],
+          "to_xz": [
+            -7.0,
+            -9.0
+          ],
+          "midpoint_xz": [
+            -7.0,
+            0.0
+          ],
+          "length_m": 18.0,
+          "outward_normal_xz": [
+            -1.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "features": [
+      {
+        "feature_id": "collision",
+        "kind": "collision",
+        "sign": "symbol",
+        "citations": []
+      },
+      {
+        "feature_id": "socket:north",
+        "kind": "socket",
+        "sign": "symbol",
+        "citations": []
+      },
+      {
+        "feature_id": "socket:south",
+        "kind": "socket",
+        "sign": "symbol",
+        "citations": []
+      },
+      {
+        "feature_id": "surface:godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v1/textures/carpet_floor.png",
+        "kind": "surface",
+        "sign": "icon",
+        "citations": [
+          "godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v1/textures/carpet_floor.png"
+        ]
+      },
+      {
+        "feature_id": "surface:godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v1/textures/ceiling_slats.png",
+        "kind": "surface",
+        "sign": "icon",
+        "citations": [
+          "godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v1/textures/ceiling_slats.png"
+        ]
+      },
+      {
+        "feature_id": "surface:godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v1/textures/chair_reference.png",
+        "kind": "surface",
+        "sign": "icon",
+        "citations": [
+          "godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v1/textures/chair_reference.png"
+        ]
+      },
+      {
+        "feature_id": "surface:godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v1/textures/sash_window.png",
+        "kind": "surface",
+        "sign": "icon",
+        "citations": [
+          "godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v1/textures/sash_window.png"
+        ]
+      },
+      {
+        "feature_id": "surface:godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v1/textures/wood_wall.png",
+        "kind": "surface",
+        "sign": "icon",
+        "citations": [
+          "godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v1/textures/wood_wall.png"
+        ]
+      }
+    ],
+    "voids": [],
+    "layers": {
+      "shape": {
+        "scene": "res://source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v2-north-south-socket/room.tscn"
+      },
+      "surface": {
+        "visual_assets": [
+          "godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v1/textures/carpet_floor.png",
+          "godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v1/textures/ceiling_slats.png",
+          "godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v1/textures/chair_reference.png",
+          "godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v1/textures/sash_window.png",
+          "godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v1/textures/wood_wall.png",
+          "godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v2-north-south-socket/room.gd",
+          "godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v2-north-south-socket/room.tscn"
+        ]
+      },
+      "collision": {
+        "provenance": "Explicit StaticBody3D and BoxShape3D nodes in the variant room.gd; north/south doorway returns and headers are separate colliders. The accepted four closed boundaries, floor and two chair colliders are preserved. Source collision is not used.",
+        "collision_footprint_xz": [
+          [
+            -7.0,
+            -9.0
+          ],
+          [
+            7.0,
+            -9.0
+          ],
+          [
+            7.0,
+            9.0
+          ],
+          [
+            -7.0,
+            9.0
+          ]
+        ]
+      },
+      "light": {
+        "value": null,
+        "note": "not derived"
+      }
+    }
+  },
+  "schema_errors": []
+}
