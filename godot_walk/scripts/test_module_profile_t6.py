@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-import json
 import copy
 import hashlib
+import json
 import sys
 from pathlib import Path
 from typing import Any
@@ -29,9 +29,9 @@ def overlay(module_id: str) -> dict[str, Any]:
     return json.loads(OVERLAYS[module_id].read_text(encoding="utf-8"))
 
 
-def test_all_twelve_admitted_modules_have_valid_editable_overlays() -> None:
+def test_all_thirteen_admitted_modules_have_valid_editable_overlays() -> None:
     assert set(OVERLAYS) == set(EXPECTED)
-    assert len(OVERLAYS) == 12
+    assert len(OVERLAYS) == 13
     for module_id in EXPECTED:
         assert tv.module_profile_t6_errors(overlay(module_id)) == []
 
@@ -57,7 +57,7 @@ def test_ceiling_and_volume_provenance_is_explicit_per_field() -> None:
         assert descriptors["ceiling_height_m"]["status"] == "measured"
         assert any(
             path.as_posix() in descriptors["ceiling_height_m"]["source"]
-            for path in (t6.PROBE_RESULTS, t6.EXTENSION_PROBE_RESULTS)
+            for path in t6.PROBE_RESULTS_PATHS
         )
         assert "capped by the profile ceiling hint" in descriptors["ceiling_height_m"]["source"]
         assert descriptors["volume_nominal_m3"]["status"] == "derived"
@@ -232,7 +232,7 @@ def test_gmap_consumer_output_matches_the_pre_t6_committed_map() -> None:
 
 
 def test_overlays_are_additive_and_do_not_change_maps_or_v1_profiles() -> None:
-    assert len(tv.module_profile_paths()) == 12
+    assert len(tv.module_profile_paths()) == 13
     assert len(tv.generative_map_paths()) >= 1
     for module_id, item in EXPECTED.items():
         record = overlay(module_id)

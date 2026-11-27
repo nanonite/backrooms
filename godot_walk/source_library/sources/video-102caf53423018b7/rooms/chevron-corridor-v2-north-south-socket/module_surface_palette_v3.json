@@ -1,0 +1,78 @@
+{
+  "descriptor_version": "module-surface-palette-0.3.0",
+  "module_id": "video_102caf53423018b7_chevron_corridor_v2_north_south_socket_v1",
+  "profile_ref": {
+    "path": "godot_walk/source_library/sources/video-102caf53423018b7/rooms/chevron-corridor-v2-north-south-socket/module_profile_v3.json",
+    "sha256": "d2e09e1302f67c2e0fb68b42c39bba92b147068dbdc198dd64e8b65d5bd19f6e"
+  },
+  "review": {
+    "operator_review": "pending",
+    "surfaces": {
+      "ceiling": {
+        "basis": "godot_walk/source_library/sources/video-102caf53423018b7/rooms/chevron-corridor-v2-north-south-socket/module_profile_v3.json; godot_walk/room_catalog/module_acoustics_v0.6.0.json evidence ['carpet_floor']; godot_walk/room_catalog/material_palettes/palettes-0.3.0.json backrooms_yellow.ceiling via palette registry entry; per-surface assignment is a proposal",
+        "bespoke_reason": null,
+        "evidence_status": "proposed",
+        "status": "resolved"
+      },
+      "floor": {
+        "basis": "godot_walk/source_library/sources/video-102caf53423018b7/rooms/chevron-corridor-v2-north-south-socket/module_profile_v3.json; godot_walk/room_catalog/module_acoustics_v0.6.0.json evidence ['carpet_floor']; godot_walk/room_catalog/material_palettes/palettes-0.3.0.json backrooms_yellow.floor via palette registry entry; per-surface assignment is a proposal",
+        "bespoke_reason": null,
+        "evidence_status": "proposed",
+        "status": "resolved"
+      },
+      "trim": {
+        "basis": "godot_walk/source_library/sources/video-102caf53423018b7/rooms/chevron-corridor-v2-north-south-socket/module_profile_v3.json; godot_walk/room_catalog/module_acoustics_v0.6.0.json evidence ['carpet_floor']; godot_walk/room_catalog/material_palettes/palettes-0.3.0.json backrooms_yellow.trim via palette registry entry; per-surface assignment is a proposal",
+        "bespoke_reason": null,
+        "evidence_status": "proposed",
+        "status": "resolved"
+      },
+      "wall": {
+        "basis": "godot_walk/source_library/sources/video-102caf53423018b7/rooms/chevron-corridor-v2-north-south-socket/module_profile_v3.json; godot_walk/room_catalog/module_acoustics_v0.6.0.json evidence ['carpet_floor']; godot_walk/room_catalog/material_palettes/palettes-0.3.0.json backrooms_yellow.wall via palette registry entry; per-surface assignment is a proposal",
+        "bespoke_reason": null,
+        "evidence_status": "proposed",
+        "status": "resolved"
+      }
+    }
+  },
+  "schema_version": 1,
+  "surfaces": {
+    "ceiling": {
+      "acoustic": "tile",
+      "material_id": "backrooms_yellow.ceiling",
+      "palette_id": "backrooms_yellow",
+      "provenance": "godot_walk/source_library/sources/video-102caf53423018b7/rooms/chevron-corridor-v2-north-south-socket/module_profile_v3.json; godot_walk/room_catalog/module_acoustics_v0.6.0.json evidence ['carpet_floor']; godot_walk/room_catalog/material_palettes/palettes-0.3.0.json backrooms_yellow.ceiling via palette registry entry; per-surface assignment is a proposal",
+      "sign": "icon",
+      "texture_refs": [
+        "res://assets/psx_extension/textures/ceiling_source_video.png"
+      ]
+    },
+    "floor": {
+      "acoustic": "carpet",
+      "material_id": "backrooms_yellow.floor",
+      "palette_id": "backrooms_yellow",
+      "provenance": "godot_walk/source_library/sources/video-102caf53423018b7/rooms/chevron-corridor-v2-north-south-socket/module_profile_v3.json; godot_walk/room_catalog/module_acoustics_v0.6.0.json evidence ['carpet_floor']; godot_walk/room_catalog/material_palettes/palettes-0.3.0.json backrooms_yellow.floor via palette registry entry; per-surface assignment is a proposal",
+      "sign": "icon",
+      "texture_refs": [
+        "res://assets/psx_extension/textures/floor_source_video.png"
+      ]
+    },
+    "trim": {
+      "acoustic": "metal",
+      "material_id": "backrooms_yellow.trim",
+      "palette_id": "backrooms_yellow",
+      "provenance": "godot_walk/source_library/sources/video-102caf53423018b7/rooms/chevron-corridor-v2-north-south-socket/module_profile_v3.json; godot_walk/room_catalog/module_acoustics_v0.6.0.json evidence ['carpet_floor']; godot_walk/room_catalog/material_palettes/palettes-0.3.0.json backrooms_yellow.trim via palette registry entry; per-surface assignment is a proposal",
+      "sign": "symbol",
+      "texture_refs": []
+    },
+    "wall": {
+      "acoustic": "plaster",
+      "material_id": "backrooms_yellow.wall",
+      "palette_id": "backrooms_yellow",
+      "provenance": "godot_walk/source_library/sources/video-102caf53423018b7/rooms/chevron-corridor-v2-north-south-socket/module_profile_v3.json; godot_walk/room_catalog/module_acoustics_v0.6.0.json evidence ['carpet_floor']; godot_walk/room_catalog/material_palettes/palettes-0.3.0.json backrooms_yellow.wall via palette registry entry; per-surface assignment is a proposal",
+      "sign": "icon",
+      "texture_refs": [
+        "res://assets/psx_extension/textures/wallpaper_source_video.png"
+      ]
+    }
+  }
+}

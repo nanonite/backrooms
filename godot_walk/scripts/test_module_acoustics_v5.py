@@ -5,7 +5,6 @@ from __future__ import annotations
 import json
 
 import module_acoustics_v5 as acoustics
-from backfill_module_profiles import expected_profiles
 from deterministic_json import ROOT, sha256_file
 
 
@@ -18,7 +17,8 @@ def test_document_is_clean_and_covers_all_twelve_modules() -> None:
     document = _document()
     assert document["schema_version"] == 5
     expected = {
-        f"{module.module_id}@{module.version}" for module in expected_profiles(ROOT)
+        f"{module.module_id}@{module.version}"
+        for module in acoustics.chain2_profiles(ROOT)
     }
     assert set(document["modules"]) == expected
     assert len(document["modules"]) == 12
@@ -41,7 +41,7 @@ def test_every_measured_value_is_copied_forward_unchanged() -> None:
 
 
 def test_poetics_and_profile_references_point_at_chain_two() -> None:
-    for module in expected_profiles(ROOT):
+    for module in acoustics.chain2_profiles(ROOT):
         key = f"{module.module_id}@{module.version}"
         record = _document()["modules"][key]
         assert record["poetics"] == module.record["poetics_ref"]

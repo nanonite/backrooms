@@ -65,41 +65,69 @@ def _markdown_test_repository(tmp_path: Path) -> tuple[Path, Path]:
 
 
 def _current_markdown_test_repository(tmp_path: Path) -> tuple[Path, Path]:
+    import module_surface_palette as surfaces
+
     schema_path = tmp_path / receipts.RECEIPT_SCHEMA
     schema_path.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(ROOT / receipts.RECEIPT_SCHEMA, schema_path)
+    files = []
+    for profile_path in surfaces.profile_paths(ROOT):
+        profile_rel = profile_path.relative_to(ROOT)
+        descriptor_path = surfaces.descriptor_path(profile_path, ROOT)
+        descriptor_rel = descriptor_path.relative_to(ROOT)
+        for relative in (profile_rel, descriptor_rel):
+            target = tmp_path / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(ROOT / relative, target)
+        files.append(
+            {
+                "path": descriptor_rel.as_posix(),
+                "sha256": hashlib.sha256(descriptor_path.read_bytes()).hexdigest(),
+            }
+        )
+    for relative in (surfaces.ACOUSTICS_PATH, surfaces.REGISTRY_PATH):
+        target = tmp_path / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(ROOT / relative, target)
     mapping_rel = Path(receipts.MAPPING_TABLE_PATH)
     mapping_path = tmp_path / mapping_rel
     mapping_path.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(ROOT / mapping_rel, mapping_path)
-    receipt = json.loads(CURRENT_RECEIPT_PATH.read_text(encoding="utf-8"))
-    receipt["scope"] = [
-        next(item for item in receipt["scope"] if item["path"].endswith(".md"))
-    ]
-    for record in receipt["scope"][0]["derived_from"]["files"]:
-        source = ROOT / record["path"]
-        target = tmp_path / record["path"]
-        target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(source, target)
+    receipt = {
+        "schema_version": "operator-approval-receipt-1.0.0",
+        "issue_id": 311,
+        "approved_by": "operator",
+        "date": "2026-11-25",
+        "scope": [
+            {
+                "path": mapping_rel.as_posix(),
+                "sha256": hashlib.sha256(mapping_path.read_bytes()).hexdigest(),
+                "fields": [
+                    "/table/Module",
+                    "/table/Surface",
+                    "/table/Material ID",
+                    "/table/Palette ID",
+                    "/table/State",
+                    "/table/Basis",
+                ],
+                "derived_from": {
+                    "method": "module_surface_palette.mapping_table",
+                    "files": files,
+                },
+            }
+        ],
+        "source": {
+            "kind": "chainlink_issue_comment",
+            "issue_id": 311,
+            "comment_id": 723,
+            "comment_date": "2026-11-25",
+            "comment_text": "Regression fixture for value-preserving approval validation.",
+        },
+    }
     receipt_path = tmp_path / receipts.RECEIPT_DIR / "issue-311.json"
     receipt_path.parent.mkdir(parents=True, exist_ok=True)
     receipt_path.write_text(json.dumps(receipt), encoding="utf-8")
     return receipt_path, mapping_path
-
-
-def _copy_descriptor_rebuild_inputs(root: Path, descriptor_path: Path) -> dict[str, Any]:
-    descriptor = json.loads(descriptor_path.read_text(encoding="utf-8"))
-    inputs = [
-        Path(descriptor["profile_ref"]["path"]),
-        Path("godot_walk/room_catalog/module_acoustics_v0.5.0.json"),
-        Path("godot_walk/room_catalog/material_palettes/palettes-0.3.0.json"),
-    ]
-    for relative in inputs:
-        source = ROOT / relative
-        target = root / relative
-        target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(source, target)
-    return descriptor
 
 
 def test_committed_receipts_validate_and_are_wired_into_template_validation() -> None:
@@ -147,11 +175,11 @@ def test_derived_mapping_rejects_descriptor_hash_drift(tmp_path: Path) -> None:
 
 
 def test_palette_only_descriptor_drift_keeps_material_approval(tmp_path: Path) -> None:
-    receipt_path, _ = _current_markdown_test_repository(tmp_path)
+    receipt_path, _mapping_path = _current_markdown_test_repository(tmp_path)
     receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
     relative = receipt["scope"][0]["derived_from"]["files"][0]["path"]
     descriptor_path = tmp_path / relative
-    descriptor = _copy_descriptor_rebuild_inputs(tmp_path, descriptor_path)
+    descriptor = json.loads(descriptor_path.read_text(encoding="utf-8"))
     descriptor["surfaces"]["wall"]["palette_id"] = None
     descriptor_path.write_text(json.dumps(descriptor), encoding="utf-8")
 
@@ -166,7 +194,7 @@ def test_material_drift_still_invalidates_derived_approval(tmp_path: Path) -> No
     receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
     relative = receipt["scope"][0]["derived_from"]["files"][0]["path"]
     descriptor_path = tmp_path / relative
-    descriptor = _copy_descriptor_rebuild_inputs(tmp_path, descriptor_path)
+    descriptor = json.loads(descriptor_path.read_text(encoding="utf-8"))
     descriptor["surfaces"]["wall"]["material_id"] = "unapproved.material"
     descriptor_path.write_text(json.dumps(descriptor), encoding="utf-8")
 

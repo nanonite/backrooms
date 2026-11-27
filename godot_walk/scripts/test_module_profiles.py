@@ -1,4 +1,4 @@
-"""Backfilled module profiles for the 12 admitted modules (issue 215, issue 308)."""
+"""Backfilled module profiles for the 13 admitted modules (issue 215, issue 318)."""
 
 from __future__ import annotations
 
@@ -50,15 +50,15 @@ def accepted_flags(value: Any, path: tuple[str, ...] = ()) -> list[tuple[str, An
 # --- inventory ------------------------------------------------------------
 
 
-def test_exactly_twelve_admitted_modules_have_profiles() -> None:
-    assert len(EXPECTED) == backfill.ADMITTED_MODULE_COUNT == 12
+def test_exactly_thirteen_admitted_modules_have_profiles() -> None:
+    assert len(EXPECTED) == backfill.ADMITTED_MODULE_COUNT == 13
     assert len(backfill.legacy_profiles()) == backfill.LEGACY_MODULE_COUNT == 11
-    assert len({item.module_id for item in EXPECTED}) == 12
+    assert len({item.module_id for item in EXPECTED}) == 13
 
 
 def test_committed_profile_paths_are_exactly_the_expected_sidecars() -> None:
     assert set(tv.module_profile_paths()) == set(PROFILE_PATHS)
-    assert len(tv.module_profile_paths()) == 12
+    assert len(tv.module_profile_paths()) == 13
 
 
 def test_profile_locations_never_overwrite_frozen_records() -> None:
@@ -160,7 +160,7 @@ def test_origins_and_translation_chains_match_the_poetics(module_id: str) -> Non
 @pytest.mark.parametrize("module_id", sorted(PROFILES), ids=sorted(PROFILES))
 def test_semantic_fields_are_unreviewed_placeholders(module_id: str) -> None:
     record = profile(module_id)
-    assert record["profile_version"] == PROFILE_VERSION == "module-profile-0.2.0"
+    assert record["profile_version"] == PROFILE_VERSION == "module-profile-0.3.0"
     assert record["roles"]["map_role"] == record["roles"]["form_role"]
     assert record["roles"]["semantic_tags"] == []
     assert record["roles"]["sightline_tags"] == []
@@ -211,7 +211,7 @@ def test_backfill_check_is_clean() -> None:
 
 def test_backfill_build_is_idempotent() -> None:
     results = backfill.build()
-    assert len(results) == 12
+    assert len(results) == 13
     assert {result["status"] for result in results} == {"unchanged"}
 
 

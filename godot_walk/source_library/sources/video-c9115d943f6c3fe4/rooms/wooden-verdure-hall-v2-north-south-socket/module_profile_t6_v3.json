@@ -1,0 +1,113 @@
+{
+  "base_profile": {
+    "path": "godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v2-north-south-socket/module_profile_v3.json",
+    "sha256": "bd56e0cdbff8c29d5628341f1ec1e3deb7d3c88f9175f43926ffb648b5734018"
+  },
+  "ceiling_volume": {
+    "ceiling_height_m": {
+      "basis_status": "measured",
+      "source": "godot_walk/evidence/2026-11-27-issue-318/module_acoustics_probe_results_wooden.json#/modules/video_c9115d943f6c3fe4_wooden_verdure_hall_v2_north_south_socket_v1@1/metrics/ceiling_height_m; Issue 318 headless probe; same room-acoustic-probe 205 sample method as issue 216; up-ray result is capped by the profile ceiling hint",
+      "status": "measured",
+      "tolerance": 1e-06,
+      "value": 4.42
+    },
+    "ceiling_kind": {
+      "basis_status": "authored",
+      "source": "godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v2-north-south-socket/module_poetics_v2.json#/poetics/style_tags; ceiling-kind interpretation is a draft",
+      "status": "authored",
+      "value": "unknown"
+    },
+    "ceiling_max_m": {
+      "basis_status": "authored",
+      "source": "godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v2-north-south-socket/module_profile_v3.json#/shape/ceiling_max_m",
+      "status": "authored",
+      "value": 4.42
+    },
+    "ceiling_min_m": {
+      "basis_status": "authored",
+      "source": "godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v2-north-south-socket/module_profile_v3.json#/shape/ceiling_min_m",
+      "status": "authored",
+      "value": 4.42
+    },
+    "volume_measured_m3": {
+      "basis_status": "unmeasured",
+      "source": "No committed per-module volume measurement exists",
+      "status": "unmeasured",
+      "value": null
+    },
+    "volume_nominal_m3": {
+      "basis_status": "authored",
+      "derivation": "footprint area x authored maximum ceiling; nominal envelope heuristic",
+      "source": "godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v2-north-south-socket/module_profile_v3.json#/shape/area_m2; godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v2-north-south-socket/module_profile_v3.json#/shape/ceiling_max_m; authored inputs",
+      "status": "derived",
+      "value": 1113.84
+    }
+  },
+  "exits": [
+    {
+      "circulation_role": "connector",
+      "compatibility_type": "level_doorway_2m_v1",
+      "elevation_m": 0.0,
+      "kind": "tested",
+      "provenance": "godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v2-north-south-socket/module_poetics_v2.json; accepted ports and library index socket data",
+      "socket_id": "north",
+      "tested_pair_ids": [
+        "wooden_verdure_north__chevron_v2_north_v1"
+      ],
+      "width_m": 2.0
+    },
+    {
+      "circulation_role": "connector",
+      "compatibility_type": "level_doorway_2m_v1",
+      "elevation_m": 0.0,
+      "kind": "untested",
+      "provenance": "godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v2-north-south-socket/module_poetics_v2.json; accepted ports and library index socket data",
+      "socket_id": "south",
+      "tested_pair_ids": [],
+      "width_m": 2.0
+    }
+  ],
+  "module_id": "video_c9115d943f6c3fe4_wooden_verdure_hall_v2_north_south_socket_v1",
+  "mood": {
+    "anomaly": 0.25,
+    "curiosity": 0.4,
+    "dread": 0.21,
+    "evidence": [
+      {
+        "path": "godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v2-north-south-socket/module_poetics_v2.json",
+        "sha256": "a03086f79aa767919686d3aa89a0ce7d8631736d22eb99ff56cb54b8e19a5375"
+      }
+    ],
+    "review_status": "agent_proposed_draft_pending_operator_review",
+    "safety": 0.7,
+    "tags": [
+      "ordered",
+      "synthetic"
+    ],
+    "tension": 0.3
+  },
+  "profile_version": "module-profile-t6-0.3.0",
+  "roles": {
+    "circulation_role": "through",
+    "form_role": "figure",
+    "map_role": "figure",
+    "review_status": "agent_proposed_draft_pending_operator_review",
+    "semantic_tags": [
+      "ceiling_slats",
+      "carpeted",
+      "sash_windows",
+      "synthetic_verdure",
+      "wood_panelled",
+      "wooden_chairs"
+    ],
+    "sightline_tags": [
+      "long_view"
+    ]
+  },
+  "schema_version": 1,
+  "template_ref": {
+    "path": "docs/GENERATIVE_MAP_TEMPLATE_PROPOSAL.md",
+    "sha256": "931d76540c8a989c0df474bc5fac6880ae730e2f504a88b0c7366d0fff8694e8",
+    "version": "generation-template-0.1.0"
+  }
+}

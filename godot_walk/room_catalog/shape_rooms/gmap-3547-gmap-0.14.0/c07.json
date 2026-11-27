@@ -1,0 +1,381 @@
+{
+  "area_m2": 243.0,
+  "arm_width_m": null,
+  "arms_xz": [
+    [
+      -11.0,
+      21.0,
+      7.0,
+      35.0
+    ]
+  ],
+  "ceiling_height_m": 4.3,
+  "cell_id": "c07",
+  "chamfers": [
+    {
+      "corner": [
+        7.0,
+        21.0
+      ],
+      "length_m": 3.0
+    },
+    {
+      "corner": [
+        7.0,
+        35.0
+      ],
+      "length_m": 3.0
+    }
+  ],
+  "construction": "box",
+  "degenerate_features": [],
+  "degenerate_port_ids": [],
+  "doorways": [
+    {
+      "compatibility_type": "level_doorway_2m_v1",
+      "height_m": 2.1,
+      "kind": "open",
+      "normal": [
+        0,
+        -1
+      ],
+      "port_id": "c07:p0",
+      "pos_xz": [
+        -7.0,
+        21.0
+      ],
+      "sill_height_m": 0.0,
+      "to_cell_id": "c01",
+      "to_port_id": "c01:p3",
+      "vertical": "ramp",
+      "width_m": 2.0
+    }
+  ],
+  "envelope_xz": [
+    [
+      -11.0,
+      21.0
+    ],
+    [
+      7.0,
+      21.0
+    ],
+    [
+      7.0,
+      35.0
+    ],
+    [
+      -11.0,
+      35.0
+    ]
+  ],
+  "features": [
+    {
+      "feature_id": "floor",
+      "kind": "floor",
+      "sign": "symbol"
+    },
+    {
+      "feature_id": "walls",
+      "kind": "walls",
+      "sign": "symbol"
+    },
+    {
+      "feature_id": "ceiling",
+      "kind": "ceiling",
+      "sign": "symbol"
+    },
+    {
+      "feature_id": "ceiling_lamp_grid",
+      "kind": "ceiling_lamp_grid",
+      "sign": "symbol"
+    },
+    {
+      "feature_id": "doorway:c07:p0",
+      "kind": "doorway",
+      "sign": "symbol"
+    }
+  ],
+  "floor_y": 1.5,
+  "generator_version": "shape-room-0.10.0",
+  "lamps_xz": [
+    [
+      -9.5,
+      22.5
+    ],
+    [
+      -9.5,
+      26.5
+    ],
+    [
+      -9.5,
+      30.5
+    ],
+    [
+      -5.5,
+      22.5
+    ],
+    [
+      -5.5,
+      26.5
+    ],
+    [
+      -5.5,
+      30.5
+    ],
+    [
+      -1.5,
+      22.5
+    ],
+    [
+      -1.5,
+      26.5
+    ],
+    [
+      -1.5,
+      30.5
+    ],
+    [
+      2.5,
+      22.5
+    ],
+    [
+      2.5,
+      26.5
+    ],
+    [
+      2.5,
+      30.5
+    ]
+  ],
+  "light": {
+    "color_temp_k": 4960,
+    "lamps": [
+      {
+        "flicker_seed": 1930187671,
+        "lamp_index": 0,
+        "state": "dead"
+      },
+      {
+        "flicker_seed": 419042911,
+        "lamp_index": 1,
+        "state": "on"
+      },
+      {
+        "flicker_seed": 102002659,
+        "lamp_index": 2,
+        "state": "on"
+      },
+      {
+        "flicker_seed": 2025048384,
+        "lamp_index": 3,
+        "state": "on"
+      },
+      {
+        "flicker_seed": 916553975,
+        "lamp_index": 4,
+        "state": "on"
+      },
+      {
+        "flicker_seed": 1483005113,
+        "lamp_index": 5,
+        "state": "on"
+      },
+      {
+        "flicker_seed": 1913219832,
+        "lamp_index": 6,
+        "state": "on"
+      },
+      {
+        "flicker_seed": 1125486155,
+        "lamp_index": 7,
+        "state": "on"
+      },
+      {
+        "flicker_seed": 627661955,
+        "lamp_index": 8,
+        "state": "on"
+      },
+      {
+        "flicker_seed": 1602772991,
+        "lamp_index": 9,
+        "state": "on"
+      },
+      {
+        "flicker_seed": 1340515027,
+        "lamp_index": 10,
+        "state": "on"
+      },
+      {
+        "flicker_seed": 1525785521,
+        "lamp_index": 11,
+        "state": "on"
+      }
+    ],
+    "tier": "normal"
+  },
+  "map_id": "gmap-3547-gmap-0.14.0",
+  "map_sha256": "d0ba9ca642932572c97d8dc30b156ccc02d5eac4e92d2c4712657afec93d79c3",
+  "material_source": "palette_registry",
+  "materials": {
+    "acoustic": {
+      "ceiling": "tile",
+      "floor": "wood",
+      "trim": "wood",
+      "wall": "plaster"
+    },
+    "ceiling": {
+      "acoustic": "tile",
+      "texture": "res://assets/psx_extension/textures/ceiling_source_video.png",
+      "tile_m": 4.0,
+      "variant": "clean"
+    },
+    "floor": {
+      "acoustic": "wood",
+      "texture": "res://assets/psx_extension/textures/surfaces/wood_parquet_floor_clean.png",
+      "tile_m": 3.0,
+      "variant": "clean"
+    },
+    "lamp_color": [
+      0.95,
+      0.92,
+      0.84
+    ],
+    "palette_id": "wood_parquet",
+    "registry_version": "0.3.0",
+    "trim_color": [
+      0.36,
+      0.25,
+      0.15
+    ],
+    "variants": {
+      "ceiling": "clean",
+      "floor": "clean",
+      "trim": "clean",
+      "wall": "clean"
+    },
+    "wall": {
+      "acoustic": "plaster",
+      "texture": "res://source_library/sources/video-ccf9722164a0bdc8/rooms/debris-window-rock-room-v1/textures/direct-source-crops-v1/painted_wall.png",
+      "tile_m": 4.0,
+      "variant": "clean"
+    },
+    "wear": 0
+  },
+  "mode": "standard",
+  "original_cell_status": "module_candidates",
+  "outline_xz": [
+    [
+      -11.0,
+      21.0
+    ],
+    [
+      4.0,
+      21.0
+    ],
+    [
+      7.0,
+      24.0
+    ],
+    [
+      7.0,
+      32.0
+    ],
+    [
+      4.0,
+      35.0
+    ],
+    [
+      -11.0,
+      35.0
+    ]
+  ],
+  "primitive": "dead_end",
+  "primitive_class": "chamfered_box",
+  "rarity_tier": 2,
+  "rects": [
+    [
+      -11.0,
+      21.0,
+      4.0,
+      21.5
+    ],
+    [
+      -11.0,
+      21.5,
+      4.5,
+      22.0
+    ],
+    [
+      -11.0,
+      22.0,
+      5.0,
+      22.5
+    ],
+    [
+      -11.0,
+      22.5,
+      5.5,
+      23.0
+    ],
+    [
+      -11.0,
+      23.0,
+      6.0,
+      23.5
+    ],
+    [
+      -11.0,
+      23.5,
+      6.5,
+      24.0
+    ],
+    [
+      -11.0,
+      24.0,
+      7.0,
+      32.0
+    ],
+    [
+      -11.0,
+      32.0,
+      6.5,
+      32.5
+    ],
+    [
+      -11.0,
+      32.5,
+      6.0,
+      33.0
+    ],
+    [
+      -11.0,
+      33.0,
+      5.5,
+      33.5
+    ],
+    [
+      -11.0,
+      33.5,
+      5.0,
+      34.0
+    ],
+    [
+      -11.0,
+      34.0,
+      4.5,
+      34.5
+    ],
+    [
+      -11.0,
+      34.5,
+      4.0,
+      35.0
+    ]
+  ],
+  "registration_accepted": false,
+  "role": "figure",
+  "scale_calibrated": false,
+  "schema_version": 1,
+  "shape_stage": 2
+}

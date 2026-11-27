@@ -11,7 +11,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import gmap_build
 from deterministic_json import ROOT
-from gmap_library import load_library
 from gmap_elevation import (
     assign_elevation,
     directed_edges,
@@ -19,6 +18,7 @@ from gmap_elevation import (
     strongly_connected,
     walkable_ids,
 )
+from gmap_library import load_library
 from gmap_light import assign_light
 from gmap_palette import palette_assignment
 from gmap_palette_registry import load_registry_v3
@@ -213,7 +213,7 @@ def test_v13_consumes_metadata_and_commits_redrawable_maps() -> None:
             pin["path"] for pin in regenerated["module_metadata"]
         } == {
             pin["path"] for pin in regenerated["module_metadata"]
-            if pin["path"].endswith(("-v2.json", "module_metadata_v2.json"))
+            if pin["path"].endswith(("-v3.json", "module_metadata_v3.json"))
         }
         stale_stream = deepcopy(current)
         old_cells = previous_cells

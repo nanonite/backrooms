@@ -955,6 +955,59 @@ The per-file hashes, changed values and before/after checks are in
 `godot_walk/evidence/2026-11-26-issue-311/REPORT.md`.
 
 
+## 18. Chain 3 on catalog 0.14.0 and the wooden hall (#318)
+
+Issue #318 applied the same section 5 rule again after catalog `0.13.0`/`0.14.0`
+admitted the wooden-verdure-hall socket module. Chain 2 was bound to `0.12.0`,
+so all twelve chain-2 modules and the newly admitted wooden module were rebuilt
+on one index, `godot_psx_room_kit-0.14.0.json`. No chain-1 or chain-2 file was
+edited; they stay as history.
+
+| Artifact | Chain 2 (history) | Chain 3 (current) | Version field |
+|---|---|---|---|
+| Source-room profile | `module_profile_v2.json` | `module_profile_v3.json` | `module-profile-0.3.0` |
+| Kit profile | `<module_id>-v2.json` | `<module_id>-v3.json` | `module-profile-0.3.0` |
+| Source-room T6 overlay | `module_profile_t6_v2.json` | `module_profile_t6_v3.json` | `module-profile-t6-0.3.0` |
+| Kit T6 overlay | `<module_id>-t6-v2.json` | `<module_id>-t6-v3.json` | `module-profile-t6-0.3.0` |
+| Source-room descriptor | `module_surface_palette_v2.json` | `module_surface_palette_v3.json` | `module-surface-palette-0.3.0` |
+| Kit descriptor | `<module_id>-v2_surface_palette_v2.json` | `<module_id>-v3_surface_palette_v3.json` | `module-surface-palette-0.3.0` |
+| Acoustic record | `v0.5.0` (12) | `module_acoustics_v0.6.0.json` (13) | schema 6 |
+| Strict metadata | `module_metadata_v2.json` / `<module_id>-v2.json` | `module_metadata_v3.json` / `<module_id>-v3.json` | `module-metadata-1.2.0` |
+| Surface coverage report | `coverage_v0.3.0.json` | `coverage_v0.4.0.json` | `...-0.4.0` |
+| Surface mapping table | `mapping_v0.3.0.md` | `mapping_v0.4.0.md` | heading `(0.4.0)` |
+
+Rules that keep this rebuild honest:
+
+1. The twelve chain-2 modules copy their measured values unchanged from
+   `module_acoustics_v0.5.0.json`. The wooden hall had no earlier measurement;
+   it was probed once headless with the same `room_acoustic_probe.gd` (#205)
+   method through `probe_module_acoustics_v3.gd`. The probe result is committed
+   under `godot_walk/evidence/2026-11-27-issue-318/` and copied unchanged.
+2. No new operator approval receipt was created. The operator direction for
+   #318 requests the version update but supplies no approval comment, and a
+   receipt requires one. The #311 receipt remains byte-identical and keeps
+   pinning chain-2 files. Chain-3 records therefore carry only field approvals
+   that still match their own source paths (for example the #218 lighting and
+   scale locks); chain-2 material, T6 and acoustic approvals stay attached to
+   the frozen chain-2 records. This is a deliberate loss of forward approval
+   scope, not an invented one.
+3. `module_chain_versions.py check` now checks chain 3 on `0.14.0` and requires
+   thirteen modules. `module_acoustics_v5.py` keeps a local `chain2_profiles()`
+   derivation so the frozen `v0.5.0` document remains reproducible.
+4. The wooden hall's accepted style tags include `red_carpet`, which is not in
+   the acoustic precedence table. Its acoustic tag is therefore `default` with
+   empty evidence, and its surface palette stays `null` rather than borrowing a
+   palette that was never mapped to a wooden room. The headless probe values are
+   measured; the palette and absorption values remain unknown.
+5. The new map `gmap-3547-gmap-0.14.0` was generated with the current generator,
+   the `0.14.0` index and `--large-cells`. It pins chain-3 metadata and places
+   the debris module first so the shared `module_socket_closed` negative control
+   is exercised.
+
+The commands, receipts and limits are in
+`godot_walk/evidence/2026-11-27-issue-318/REPORT.md`.
+
+
 ## Appendix A: Measured facts
 
 Source: a read-only scan of this repository on 2026-11-23, at catalog `0.11.0`.

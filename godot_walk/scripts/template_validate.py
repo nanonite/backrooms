@@ -42,7 +42,15 @@ T6_PROBE_RESULTS_EXTENSION = Path(
     "godot_walk/evidence/2026-11-25-issue-308/"
     "module_acoustics_probe_results_chevron_v2.json"
 )
-T6_PROBE_RESULT_PATHS = (T6_PROBE_RESULTS, T6_PROBE_RESULTS_EXTENSION)
+T6_PROBE_RESULTS_WOODEN = Path(
+    "godot_walk/evidence/2026-11-27-issue-318/"
+    "module_acoustics_probe_results_wooden.json"
+)
+T6_PROBE_RESULT_PATHS = (
+    T6_PROBE_RESULTS,
+    T6_PROBE_RESULTS_EXTENSION,
+    T6_PROBE_RESULTS_WOODEN,
+)
 MAX_MEASURED_METRIC_TOLERANCE = 0.000001
 GENERATIVE_MAP_SCHEMAS = {
     1: Path("godot_walk/room_catalog/generative_map.schema.json"),
@@ -50,11 +58,11 @@ GENERATIVE_MAP_SCHEMAS = {
 }
 MODULE_PROFILE_DIR = Path("godot_walk/room_catalog/module_profiles")
 SOURCE_PROFILE_GLOB = (
-    "godot_walk/source_library/sources/*/rooms/*/module_profile_v2.json"
+    "godot_walk/source_library/sources/*/rooms/*/module_profile_v3.json"
 )
 T6_PROFILE_DIR = Path("godot_walk/room_catalog/module_profiles")
 T6_SOURCE_PROFILE_GLOB = (
-    "godot_walk/source_library/sources/*/rooms/*/module_profile_t6_v2.json"
+    "godot_walk/source_library/sources/*/rooms/*/module_profile_t6_v3.json"
 )
 CATALOG_SNAPSHOT_DIR = Path("godot_walk/room_catalog/catalog_snapshots")
 
@@ -648,16 +656,16 @@ def source_manifest_paths(root: Path = ROOT) -> list[Path]:
 def module_profile_paths(root: Path = ROOT) -> list[Path]:
     paths = {
         path
-        for path in (root / MODULE_PROFILE_DIR).glob("*-v2.json")
-        if not path.name.endswith("-t6-v2.json")
-        and not path.name.endswith("-lighting-scale-v2.json")
+        for path in (root / MODULE_PROFILE_DIR).glob("*-v3.json")
+        if not path.name.endswith("-t6-v3.json")
+        and not path.name.endswith("-lighting-scale-v3.json")
     }
     paths.update(root.glob(SOURCE_PROFILE_GLOB))
     return sorted(paths)
 
 
 def module_profile_t6_paths(root: Path = ROOT) -> list[Path]:
-    paths = set((root / T6_PROFILE_DIR).glob("*-t6-v2.json"))
+    paths = set((root / T6_PROFILE_DIR).glob("*-t6-v3.json"))
     paths.update(root.glob(T6_SOURCE_PROFILE_GLOB))
     return sorted(paths)
 

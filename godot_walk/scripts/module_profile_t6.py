@@ -1,4 +1,4 @@
-"""Build and check additive chain-2 T6 descriptors for the 12 admitted modules."""
+"""Build and check additive chain-3 T6 descriptors for the 13 admitted modules."""
 
 from __future__ import annotations
 
@@ -20,17 +20,29 @@ from deterministic_json import (
     write_deterministic,
 )
 
-PROFILE_VERSION = "module-profile-t6-0.2.0"
+PROFILE_VERSION = "module-profile-t6-0.3.0"
 PROBE_RESULTS = Path("godot_walk/evidence/2026-11-11-issue-216/module_acoustics_probe_results.json")
 EXTENSION_PROBE_RESULTS = Path(
     "godot_walk/evidence/2026-11-25-issue-308/"
     "module_acoustics_probe_results_chevron_v2.json"
 )
-PROBE_RESULTS_PATHS = (PROBE_RESULTS, EXTENSION_PROBE_RESULTS)
+WOODEN_PROBE_RESULTS = Path(
+    "godot_walk/evidence/2026-11-27-issue-318/"
+    "module_acoustics_probe_results_wooden.json"
+)
+PROBE_RESULTS_PATHS = (
+    PROBE_RESULTS,
+    EXTENSION_PROBE_RESULTS,
+    WOODEN_PROBE_RESULTS,
+)
 REVIEW_STATUS = "agent_proposed_draft_pending_operator_review"
 PROBE_CEILING_NOTE = "Issue 216 headless probe; up-ray result is capped by the profile ceiling hint"
 EXTENSION_PROBE_CEILING_NOTE = (
     "Issue 308 headless probe; same room-acoustic-probe 205 sample method as issue 216; "
+    "up-ray result is capped by the profile ceiling hint"
+)
+WOODEN_PROBE_CEILING_NOTE = (
+    "Issue 318 headless probe; same room-acoustic-probe 205 sample method as issue 216; "
     "up-ray result is capped by the profile ceiling hint"
 )
 
@@ -51,6 +63,70 @@ DRAFTS: dict[str, dict[str, Any]] = {
     "video_102caf53423018b7_chevron_corridor_v2_north_south_socket_v1": {"role": "through", "semantic": ["chevron_wall", "carpeted", "twin_socket"], "sightline": ["long_view"], "mood": [0.35, 0.30, 0.45, 0.55, 0.20], "tags": ["repetitive", "liminal"]},
 }
 
+STYLE_SEMANTIC = {
+    "ceiling_slats": "ceiling_slats",
+    "dark_carpet": "carpeted",
+    "red_carpet": "carpeted",
+    "sash_windows": "sash_windows",
+    "synthetic_verdure": "synthetic_verdure",
+    "wood_panelled_walls": "wood_panelled",
+    "wooden_chairs": "wooden_chairs",
+}
+
+
+def derive_draft(poetics: dict[str, Any]) -> dict[str, Any]:
+    """Derive a deterministic T6 taste draft from accepted, evidence-based poetics.
+
+    #169 asks for automated, evidence-based classification. The two aesthetic
+    axes and the accepted style tags are the evidence; the mapping below is a
+    documented heuristic, not an operator or vision-model review. Mood scores
+    stay labelled ``agent_proposed_draft_pending_operator_review`` by the schema.
+    """
+    block = poetics.get("poetics") or {}
+    tags = [str(tag) for tag in block.get("style_tags", [])]
+    apollonian = float(block.get("apollonian") or 0.5)
+    dionysian = float(block.get("dionysian") or 0.5)
+    socket_count = len(poetics.get("ports", {}).get("tested_sockets", [])) + len(
+        poetics.get("ports", {}).get("untested_sockets", [])
+    )
+    aspect = float((poetics.get("shape") or {}).get("aspect") or 1.0)
+    semantic = [STYLE_SEMANTIC.get(tag, tag) for tag in tags]
+    if socket_count >= 2:
+        role = "through"
+    elif socket_count == 1:
+        role = "terminal"
+    else:
+        role = "branch" if "multi_socket" in semantic else "terminal"
+    if aspect >= 1.2:
+        sightline = ["long_view"]
+    elif "sash_windows" in semantic:
+        sightline = ["threshold_glimpse"]
+    else:
+        sightline = ["focused_view"]
+    mood = [
+        round(0.20 + 0.40 * dionysian, 2),
+        round(0.15 + 0.25 * dionysian, 2),
+        round(0.30 + 0.40 * (1.0 - apollonian), 2),
+        round(0.40 + 0.40 * apollonian, 2),
+        round(0.10 + 0.60 * dionysian, 2),
+    ]
+    draft_tags = []
+    if apollonian >= 0.6:
+        draft_tags.append("ordered")
+    if dionysian >= 0.4:
+        draft_tags.append("unstable")
+    if "synthetic_verdure" in semantic:
+        draft_tags.append("synthetic")
+    if not draft_tags:
+        draft_tags.append("quiet")
+    return {
+        "role": role,
+        "semantic": semantic,
+        "sightline": sightline,
+        "mood": mood,
+        "tags": draft_tags,
+    }
+
 
 def _measurements(root: Path) -> dict[str, tuple[Path, dict[str, Any]]]:
     """Resolve each measured probe record and the file that carries it."""
@@ -65,20 +141,21 @@ def _measurements(root: Path) -> dict[str, tuple[Path, dict[str, Any]]]:
 
 
 def t6_path(base_path: Path) -> Path:
-    if base_path.name == "module_profile_v2.json":
-        return base_path.with_name("module_profile_t6_v2.json")
+    if base_path.name == "module_profile_v3.json":
+        return base_path.with_name("module_profile_t6_v3.json")
     module_id = base_path.stem.rsplit("-v", 1)[0]
-    return base_path.with_name(f"{module_id}-t6-v2.json")
+    return base_path.with_name(f"{module_id}-t6-v3.json")
 
 
 def build_records(root: Path = ROOT) -> list[tuple[Path, dict[str, Any]]]:
-    """Derive chain-2 T6 files from chain-2 profiles, headless measurements and drafts."""
+    """Derive chain-3 T6 files from chain-3 profiles, headless measurements and drafts."""
     measurements = _measurements(root)
     output = []
     for item in expected_profiles(root):
         base = json.loads(item.path.read_text(encoding="utf-8"))
-        draft = DRAFTS[item.module_id]
         source = base["poetics_ref"]["path"]
+        source_document = json.loads((root / source).read_text(encoding="utf-8"))
+        draft = DRAFTS.get(item.module_id) or derive_draft(source_document)
         base_source = repo_relative(item.path, root)
         poetics = base["shape"]
         key = f"{item.module_id}@{item.version}"
@@ -86,9 +163,11 @@ def build_records(root: Path = ROOT) -> list[tuple[Path, dict[str, Any]]]:
         probe_note = (
             EXTENSION_PROBE_CEILING_NOTE
             if probe_path == EXTENSION_PROBE_RESULTS
+            else WOODEN_PROBE_CEILING_NOTE
+            if probe_path == WOODEN_PROBE_RESULTS
             else PROBE_CEILING_NOTE
         )
-        authored = lambda key: {
+        authored = lambda key, poetics=poetics, base_source=base_source: {
             "value": poetics[key],
             "status": "authored",
             "basis_status": "authored",
@@ -117,7 +196,7 @@ def build_records(root: Path = ROOT) -> list[tuple[Path, dict[str, Any]]]:
                     "source": f"{probe_path.as_posix()}#/modules/{key}/metrics/ceiling_height_m; {probe_note}",
                 },
                 "ceiling_kind": {
-                    "value": "beam_grid" if "beam" in " ".join(json.loads((root / source).read_text())["poetics"]["style_tags"]) or "grid_and_lamps" in json.loads((root / source).read_text())["poetics"]["style_tags"] else "unknown",
+                    "value": "beam_grid" if "beam" in " ".join(source_document["poetics"]["style_tags"]) or "grid_and_lamps" in source_document["poetics"]["style_tags"] else "unknown",
                     "status": "authored",
                     "basis_status": "authored",
                     "source": f"{source}#/poetics/style_tags; ceiling-kind interpretation is a draft",
@@ -152,8 +231,8 @@ def check(root: Path = ROOT) -> list[str]:
     errors = []
     expected = build_records(root)
     expected_paths = {path for path, _ in expected}
-    existing = set((root / "godot_walk/room_catalog/module_profiles").glob("*-t6-v2.json"))
-    existing.update(root.glob("godot_walk/source_library/sources/*/rooms/*/module_profile_t6_v2.json"))
+    existing = set((root / "godot_walk/room_catalog/module_profiles").glob("*-t6-v3.json"))
+    existing.update(root.glob("godot_walk/source_library/sources/*/rooms/*/module_profile_t6_v3.json"))
     for path in sorted(expected_paths - existing):
         errors.append(f"{repo_relative(path, root)}: missing T6 sidecar")
     for path in sorted(existing - expected_paths):

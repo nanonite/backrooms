@@ -28,7 +28,13 @@ import math
 from pathlib import Path
 from typing import Any
 
-from backfill_module_profiles import ExpectedProfile, expected_profiles
+from backfill_module_profiles import (
+    CHEVRON_V2_MODULE_ID,
+    LEGACY_MODULE_IDS,
+    PROFILE_DIR,
+    ExpectedProfile,
+    _profiles_from_index,
+)
 from deterministic_json import (
     ROOT,
     repo_relative,
@@ -36,6 +42,7 @@ from deterministic_json import (
     write_deterministic,
 )
 from module_acoustics import derive_acoustic
+from module_poetics_paths import SOURCE_ROOM_PREFIX
 
 OUTPUT = Path("godot_walk/room_catalog/module_acoustics_v0.5.0.json")
 LEGACY = Path("godot_walk/room_catalog/module_acoustics_v0.2.0.json")
@@ -47,6 +54,20 @@ GENERATOR_VERSION = "module-acoustics-0.5.0"
 DISTANCE_TOLERANCE_M = 0.001
 REVERB_TOLERANCE = 0.000001
 MODULE_COUNT = 12
+CHAIN2_MODULE_IDS = (*LEGACY_MODULE_IDS, CHEVRON_V2_MODULE_ID)
+
+
+def _chain2_profile_path(entry: dict[str, Any], root: Path = ROOT) -> Path:
+    """The chain-2 profile location, frozen for the 0.5.0 reproduction."""
+    room_dir = entry.get("room_dir")
+    if room_dir and room_dir.startswith(SOURCE_ROOM_PREFIX):
+        return root / room_dir / "module_profile_v2.json"
+    return root / PROFILE_DIR / f"{entry['module_id']}-v2.json"
+
+
+def chain2_profiles(root: Path = ROOT) -> list[ExpectedProfile]:
+    """Reproduce the twelve chain-2 profiles from their own 0.12.0 index."""
+    return _profiles_from_index(INDEX, CHAIN2_MODULE_IDS, _chain2_profile_path, root)
 METRIC_FIELDS = (
     "mean_distance_m",
     "max_distance_m",
@@ -174,7 +195,7 @@ def mapping_document(root: Path = ROOT) -> dict[str, Any]:
     """Re-project the frozen measurements onto the chain-2 records."""
     measurements = _measurements(root)
     modules = {}
-    for module in expected_profiles(root):
+    for module in chain2_profiles(root):
         key = f"{module.module_id}@{module.version}"
         resolved = measurements.get(key)
         if resolved is None:
@@ -248,7 +269,7 @@ def check(root: Path = ROOT) -> list[str]:
     if document != expected:
         errors.append(f"{OUTPUT.as_posix()}: differs from the derived chain-2 projection")
     errors.extend(_check_pin(root, OUTPUT))
-    expected_keys = {f"{module.module_id}@{module.version}" for module in expected_profiles(root)}
+    expected_keys = {f"{module.module_id}@{module.version}" for module in chain2_profiles(root)}
     if set(document.get("modules", {})) != expected_keys:
         errors.append(f"{OUTPUT.as_posix()}: module set is not the twelve admitted modules")
     return errors
