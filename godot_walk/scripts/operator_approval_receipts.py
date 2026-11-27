@@ -14,12 +14,17 @@ from jsonschema import Draft202012Validator
 RECEIPT_SCHEMA = Path("godot_walk/room_catalog/operator_approval_receipt.schema.json")
 RECEIPT_DIR = Path("godot_walk/room_catalog/operator_approval_receipts")
 APPROVED_ISSUE_IDS = frozenset({216, 217, 218, 219, 311})
-MAPPING_TABLE_PATH = "godot_walk/room_catalog/module_surface_palette_mapping_v0.3.0.md"
+MAPPING_TABLE_PATH = (
+    "godot_walk/room_catalog/module_surface_palette_mapping_v0.4.0.md"
+)
 # Frozen receipts keep pinning their own mapping table. Validation accepts a
 # derived approval against the table version its receipt was written for; new
 # approvals use MAPPING_TABLE_PATH only.
 FROZEN_MAPPING_TABLE_PATHS = frozenset(
-    {"godot_walk/room_catalog/module_surface_palette_mapping_v0.1.0.md"}
+    {
+        "godot_walk/room_catalog/module_surface_palette_mapping_v0.1.0.md",
+        "godot_walk/room_catalog/module_surface_palette_mapping_v0.3.0.md",
+    }
 )
 MAPPING_TABLE_PATHS = FROZEN_MAPPING_TABLE_PATHS | {MAPPING_TABLE_PATH}
 
@@ -194,7 +199,12 @@ def _validate_derived_mapping(
     try:
         from module_surface_palette import mapping_table
 
-        generated = mapping_table(descriptors).encode("utf-8")
+        version = (
+            Path(item["path"])
+            .name.removeprefix("module_surface_palette_mapping_v")
+            .removesuffix(".md")
+        )
+        generated = mapping_table(descriptors, version=version).encode("utf-8")
         table_path = root / item["path"]
         if generated != table_path.read_bytes():
             errors.append(

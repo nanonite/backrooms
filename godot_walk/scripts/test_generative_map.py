@@ -317,7 +317,7 @@ def test_default_0130_generation_still_matches_the_committed_bytes(tmp_path):
 
     assert _layout(generated) == _layout(committed)
     assert all(
-        pin["path"].endswith(("-v2.json", "module_metadata_v2.json"))
+        pin["path"].endswith(("-v3.json", "module_metadata_v3.json"))
         for pin in generated["module_metadata"]
     )
 

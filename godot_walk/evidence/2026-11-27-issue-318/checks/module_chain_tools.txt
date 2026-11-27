@@ -1,0 +1,24 @@
+$ python3 godot_walk/scripts/module_metadata.py --check
+exit=0
+
+$ python3 godot_walk/scripts/module_acoustics.py check-v6
+{"errors": [], "valid": true}
+exit=0
+
+$ python3 godot_walk/scripts/backfill_module_profiles.py check
+{
+  "valid": true,
+  "errors": []
+}
+exit=0
+
+$ python3 godot_walk/scripts/module_profile_t6.py check
+{
+  "valid": true,
+  "errors": []
+}
+exit=0
+
+$ python3 godot_walk/scripts/module_surface_palette.py check
+validated surface/palette descriptors for 13 modules
+exit=0

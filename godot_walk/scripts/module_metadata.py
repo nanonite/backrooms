@@ -23,14 +23,14 @@ import operator_approval_receipts as receipts
 CATALOG = Path("godot_walk/room_catalog")
 OUTPUT = CATALOG / "module_metadata"
 SCHEMA = CATALOG / "module_metadata.schema.json"
-ACOUSTICS = CATALOG / "module_acoustics_v0.5.0.json"
+ACOUSTICS = CATALOG / "module_acoustics_v0.6.0.json"
 ACOUSTICS_PATHS = (ACOUSTICS,)
-# #311 rebuilt the strict chain for all twelve modules on catalog 0.12.0. The
-# newest strict record name carries chain version 2; the chain-1 records stay
-# untouched as history.
-ADMITTED_MODULE_COUNT = 12
-RECORD_VERSION = 2
-METADATA_VERSION = "module-metadata-1.1.0"
+# #318 rebuilt the strict chain for thirteen modules on catalog 0.14.0 and added
+# the wooden-verdure-hall socket module. The newest strict record name carries
+# chain version 3; the chain-1 and chain-2 records stay untouched as history.
+ADMITTED_MODULE_COUNT = 13
+RECORD_VERSION = 3
+METADATA_VERSION = "module-metadata-1.2.0"
 ACOUSTIC_FIELDS = (
     "mean_distance_m",
     "max_distance_m",
@@ -62,7 +62,7 @@ def acoustics_index(
 ) -> dict[str, tuple[Path, dict[str, Any]]]:
     """Resolve every acoustic record across the pinned sidecars.
 
-    0.5.0 is the only current acoustic document and covers all twelve
+    0.6.0 is the only current acoustic document and covers all thirteen
     admitted modules. A duplicate module key is a hard error, never a
     precedence decision.
     """
@@ -156,26 +156,26 @@ def _record_coverage_errors(
 def _module_inputs(root: Path) -> list[dict[str, Any]]:
     profiles = [
         path
-        for path in (root / CATALOG / "module_profiles").glob("*-v2.json")
+        for path in (root / CATALOG / "module_profiles").glob("*-v3.json")
         if "-t6-" not in path.name
     ]
     profiles.extend(
-        root.glob("godot_walk/source_library/sources/*/rooms/*/module_profile_v2.json")
+        root.glob("godot_walk/source_library/sources/*/rooms/*/module_profile_v3.json")
     )
     descriptors = list(
         (root / CATALOG / "module_surface_palettes").glob(
-            "*_surface_palette_v2.json"
+            "*_surface_palette_v3.json"
         )
     )
     descriptors.extend(
         root.glob(
-            "godot_walk/source_library/sources/*/rooms/*/module_surface_palette_v2.json"
+            "godot_walk/source_library/sources/*/rooms/*/module_surface_palette_v3.json"
         )
     )
-    t6_files = list((root / CATALOG / "module_profiles").glob("*-t6-v2.json"))
+    t6_files = list((root / CATALOG / "module_profiles").glob("*-t6-v3.json"))
     t6_files.extend(
         root.glob(
-            "godot_walk/source_library/sources/*/rooms/*/module_profile_t6_v2.json"
+            "godot_walk/source_library/sources/*/rooms/*/module_profile_t6_v3.json"
         )
     )
     by_id = lambda paths: {_load(path)["module_id"]: path for path in paths}

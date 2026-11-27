@@ -3,11 +3,12 @@
 Issue #311 rebuilt the strict chain for all twelve admitted modules on catalog
 ``0.12.0``: module profile (chain 2), T6 overlay (chain 2), surface descriptor
 (chain 2), acoustic record (``v0.5.0``) and the strict ``module-metadata``
-record (``1.1.0``). This command is the guard the operator asked for: it does
-not compare numbers, it compares bindings. Any newest-name chain file that
-still names a superseded index, snapshot, poetics record, profile or acoustic
-document is reported, and every module missing its newest chain file is
-reported.
+record (``1.1.0``). Issue #318 rebuilt chain 3 on catalog ``0.14.0`` and added
+the wooden-verdure-hall socket module (thirteen modules). This command is the
+guard the operator asked for: it does not compare numbers, it compares bindings.
+Any newest-name chain file that still names a superseded index, snapshot,
+poetics record, profile or acoustic document is reported, and every module
+missing its newest chain file is reported.
 
 Usage:
     python3 godot_walk/scripts/module_chain_versions.py check
@@ -22,8 +23,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-import module_acoustics_v5 as acoustics
+import module_acoustics_v6 as acoustics
 import module_metadata as metadata
+import module_profile_t6 as t6_profiles
 import module_surface_palette as palette
 from backfill_module_profiles import INDEX, expected_profiles
 from deterministic_json import ROOT, repo_relative, sha256_file
@@ -71,7 +73,7 @@ def _binding_errors(root: Path = ROOT) -> list[str]:
             t6 = load_json(t6_path_value)
             if t6.get("base_profile") != profile_reference:
                 errors.append(f"{label}: T6 overlay is bound to a superseded profile")
-            if t6.get("profile_version") != "module-profile-t6-0.2.0":
+            if t6.get("profile_version") != t6_profiles.PROFILE_VERSION:
                 errors.append(
                     f"{label}: T6 overlay carries superseded version "
                     f"{t6.get('profile_version')}"
@@ -151,9 +153,9 @@ def _binding_errors(root: Path = ROOT) -> list[str]:
         errors.append(
             f"{acoustics.OUTPUT.as_posix()}: acoustic source index is superseded"
         )
-    if len(acoustic_document.get("modules", {})) != 12:
+    if len(acoustic_document.get("modules", {})) != 13:
         errors.append(
-            f"{acoustics.OUTPUT.as_posix()}: expected 12 measured modules, "
+            f"{acoustics.OUTPUT.as_posix()}: expected 13 measured modules, "
             f"found {len(acoustic_document.get('modules', {}))}"
         )
     return errors

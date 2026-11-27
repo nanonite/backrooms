@@ -1,0 +1,111 @@
+{
+  "base_profile": {
+    "path": "godot_walk/source_library/sources/video-102caf53423018b7/rooms/chevron-corridor-v2-north-south-socket/module_profile_v3.json",
+    "sha256": "d2e09e1302f67c2e0fb68b42c39bba92b147068dbdc198dd64e8b65d5bd19f6e"
+  },
+  "ceiling_volume": {
+    "ceiling_height_m": {
+      "basis_status": "measured",
+      "source": "godot_walk/evidence/2026-11-25-issue-308/module_acoustics_probe_results_chevron_v2.json#/modules/video_102caf53423018b7_chevron_corridor_v2_north_south_socket_v1@1/metrics/ceiling_height_m; Issue 308 headless probe; same room-acoustic-probe 205 sample method as issue 216; up-ray result is capped by the profile ceiling hint",
+      "status": "measured",
+      "tolerance": 1e-06,
+      "value": 3.6
+    },
+    "ceiling_kind": {
+      "basis_status": "authored",
+      "source": "godot_walk/source_library/sources/video-102caf53423018b7/rooms/chevron-corridor-v2-north-south-socket/module_poetics_v2.0.14.0.json#/poetics/style_tags; ceiling-kind interpretation is a draft",
+      "status": "authored",
+      "value": "unknown"
+    },
+    "ceiling_max_m": {
+      "basis_status": "authored",
+      "source": "godot_walk/source_library/sources/video-102caf53423018b7/rooms/chevron-corridor-v2-north-south-socket/module_profile_v3.json#/shape/ceiling_max_m",
+      "status": "authored",
+      "value": 3.6
+    },
+    "ceiling_min_m": {
+      "basis_status": "authored",
+      "source": "godot_walk/source_library/sources/video-102caf53423018b7/rooms/chevron-corridor-v2-north-south-socket/module_profile_v3.json#/shape/ceiling_min_m",
+      "status": "authored",
+      "value": 3.6
+    },
+    "volume_measured_m3": {
+      "basis_status": "unmeasured",
+      "source": "No committed per-module volume measurement exists",
+      "status": "unmeasured",
+      "value": null
+    },
+    "volume_nominal_m3": {
+      "basis_status": "authored",
+      "derivation": "footprint area x authored maximum ceiling; nominal envelope heuristic",
+      "source": "godot_walk/source_library/sources/video-102caf53423018b7/rooms/chevron-corridor-v2-north-south-socket/module_profile_v3.json#/shape/area_m2; godot_walk/source_library/sources/video-102caf53423018b7/rooms/chevron-corridor-v2-north-south-socket/module_profile_v3.json#/shape/ceiling_max_m; authored inputs",
+      "status": "derived",
+      "value": 864.0
+    }
+  },
+  "exits": [
+    {
+      "circulation_role": "connector",
+      "compatibility_type": "level_doorway_2m_v1",
+      "elevation_m": 0.0,
+      "kind": "tested",
+      "provenance": "godot_walk/source_library/sources/video-102caf53423018b7/rooms/chevron-corridor-v2-north-south-socket/module_poetics_v2.0.14.0.json; accepted ports and library index socket data",
+      "socket_id": "north",
+      "tested_pair_ids": [
+        "chevron_v2_north__large_room_hall_end_v1",
+        "wooden_verdure_north__chevron_v2_north_v1"
+      ],
+      "width_m": 2.0
+    },
+    {
+      "circulation_role": "connector",
+      "compatibility_type": "level_doorway_2m_v1",
+      "elevation_m": 0.0,
+      "kind": "untested",
+      "provenance": "godot_walk/source_library/sources/video-102caf53423018b7/rooms/chevron-corridor-v2-north-south-socket/module_poetics_v2.0.14.0.json; accepted ports and library index socket data",
+      "socket_id": "south",
+      "tested_pair_ids": [],
+      "width_m": 2.0
+    }
+  ],
+  "module_id": "video_102caf53423018b7_chevron_corridor_v2_north_south_socket_v1",
+  "mood": {
+    "anomaly": 0.2,
+    "curiosity": 0.45,
+    "dread": 0.3,
+    "evidence": [
+      {
+        "path": "godot_walk/source_library/sources/video-102caf53423018b7/rooms/chevron-corridor-v2-north-south-socket/module_poetics_v2.0.14.0.json",
+        "sha256": "22c07e8f6c6568eae16292d415152d546b492652ef8ddb8ffc28a5a2edd1acd7"
+      }
+    ],
+    "review_status": "agent_proposed_draft_pending_operator_review",
+    "safety": 0.55,
+    "tags": [
+      "repetitive",
+      "liminal"
+    ],
+    "tension": 0.35
+  },
+  "profile_version": "module-profile-t6-0.3.0",
+  "roles": {
+    "circulation_role": "through",
+    "form_role": "ground",
+    "map_role": "ground",
+    "review_status": "agent_proposed_draft_pending_operator_review",
+    "semantic_tags": [
+      "chevron_wall",
+      "carpeted",
+      "twin_socket"
+    ],
+    "sightline_tags": [
+      "long_view"
+    ]
+  },
+  "schema_version": 1,
+  "template_ref": {
+    "path": "docs/GENERATIVE_MAP_TEMPLATE_PROPOSAL.md",
+    "sha256": "931d76540c8a989c0df474bc5fac6880ae730e2f504a88b0c7366d0fff8694e8",
+    "version": "generation-template-0.1.0"
+  }
+}

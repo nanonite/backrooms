@@ -15,14 +15,49 @@ from deterministic_json import ROOT, canonical_bytes, sha256_file
 
 def _admitted_test_inputs(item: dict) -> list[dict]:
     return [item] + [
-        {**item, "module_id": f"test_module_{index}"} for index in range(11)
+        {**item, "module_id": f"test_module_{index}"} for index in range(12)
     ]
+
+
+FROZEN_RECORD_PATH = (
+    ROOT
+    / "godot_walk/room_catalog/module_metadata"
+    / "godot_early_pocket_pass_through_v1-v2.json"
+)
+
+
+def _frozen_record() -> dict:
+    return json.loads(FROZEN_RECORD_PATH.read_text(encoding="utf-8"))
+
+
+def _frozen_item() -> dict:
+    """A chain-2 module whose receipt-approved locks are still committed."""
+    record = _frozen_record()
+    layers = record["source_layers"]
+    acoustics_path = Path(layers["acoustics"]["path"])
+    acoustics_document = json.loads(
+        (ROOT / acoustics_path).read_text(encoding="utf-8")
+    )
+    key = f"{record['module_id']}@1"
+    return {
+        "module_id": record["module_id"],
+        "profile": ROOT / layers["profile"]["path"],
+        "descriptor": ROOT / layers["descriptor"]["path"],
+        "t6": ROOT / layers["t6"]["path"],
+        "poetics": ROOT / layers["poetics"]["path"],
+        "acoustics_path": acoustics_path,
+        "acoustics": acoustics_document["modules"][key],
+        "acoustic_key": key,
+        "overlay": ROOT / layers["lighting_scale"]["path"]
+        if "lighting_scale" in layers
+        else None,
+    }
 
 
 def test_committed_records_are_deterministic_and_validate() -> None:
     paths = metadata.record_paths(ROOT)
     before = {path: path.read_bytes() for path in paths}
-    assert len(paths) == 12
+    assert len(paths) == 13
     assert metadata.generate(ROOT) == []
     assert {path: path.read_bytes() for path in paths} == before
     assert metadata.validate_repository(ROOT) == []
@@ -31,7 +66,7 @@ def test_committed_records_are_deterministic_and_validate() -> None:
 def test_generation_refuses_to_change_a_locked_value(
     tmp_path: Path, monkeypatch
 ) -> None:
-    item = metadata._module_inputs(ROOT)[0]
+    item = _frozen_item()
     record = metadata._build(item, ROOT)
     lock_name = "descriptor:/surfaces/floor/material_id"
     assert lock_name in record["locks"]
@@ -53,7 +88,7 @@ def test_generation_refuses_to_change_a_locked_value(
 def test_generation_refuses_removed_lock_with_changed_value(
     tmp_path: Path, monkeypatch
 ) -> None:
-    item = metadata._module_inputs(ROOT)[0]
+    item = _frozen_item()
     record = metadata._build(item, ROOT)
     target = metadata._output_path(item, tmp_path)
     target.parent.mkdir(parents=True)
@@ -76,7 +111,7 @@ def test_generation_refuses_removed_lock_with_changed_value(
 def test_generation_protects_both_acoustic_value_copies(
     tmp_path: Path, monkeypatch
 ) -> None:
-    item = metadata._module_inputs(ROOT)[0]
+    item = _frozen_item()
     record = metadata._build(item, ROOT)
     name = f"acoustics:/modules/{item['acoustic_key']}/probe/mean_distance_m"
     assert record["locks"][name]["record_value_paths"] == [
@@ -98,7 +133,7 @@ def test_generation_protects_both_acoustic_value_copies(
 
 
 def test_palette_only_layer_change_does_not_lose_material_locks(monkeypatch) -> None:
-    item = metadata._module_inputs(ROOT)[0]
+    item = _frozen_item()
     descriptor_path = item["descriptor"]
     original_load = metadata._load
 
@@ -120,7 +155,7 @@ def test_palette_only_layer_change_does_not_lose_material_locks(monkeypatch) -> 
 
 
 def test_record_and_candidate_input_edits_are_rejected_in_each_locked_section() -> None:
-    record = metadata._build(metadata._module_inputs(ROOT)[0], ROOT)
+    record = metadata._build(_frozen_item(), ROOT)
     for section in ("descriptor", "t6", "acoustics", "lighting_scale"):
         name = next(key for key in record["locks"] if key.startswith(f"{section}:"))
         saved_lock = record["locks"][name]
@@ -151,7 +186,7 @@ def test_record_and_candidate_input_edits_are_rejected_in_each_locked_section() 
 def test_generation_rejects_edited_layer_files_for_each_locked_section(
     tmp_path: Path, monkeypatch
 ) -> None:
-    item = metadata._module_inputs(ROOT)[0]
+    item = _frozen_item()
     saved = metadata._build(item, ROOT)
     target = metadata._output_path(item, tmp_path)
     target.parent.mkdir(parents=True)
@@ -212,7 +247,7 @@ def _set_path(document: dict, path: str, value: object) -> None:
 def test_invalidated_acoustics_approval_fails_as_a_locked_input(
     tmp_path: Path, monkeypatch
 ) -> None:
-    item = metadata._module_inputs(ROOT)[0]
+    item = _frozen_item()
     record = metadata._build(item, ROOT)
     target = metadata._output_path(item, tmp_path)
     target.parent.mkdir(parents=True)
@@ -228,7 +263,7 @@ def test_invalidated_acoustics_approval_fails_as_a_locked_input(
 
 
 def test_material_approval_comes_from_shared_receipt_lookup() -> None:
-    item = metadata._module_inputs(ROOT)[0]
+    item = _frozen_item()
     path = item["descriptor"].relative_to(ROOT).as_posix()
     approval = metadata.receipts.operator_approval_for_field(
         path, "/surfaces/floor/material_id", ROOT
@@ -304,8 +339,7 @@ def test_repository_coverage_detects_duplicate_and_missing_module_ids(
 
 
 def test_section_and_locked_values_are_checked_against_sources() -> None:
-    path = metadata.record_paths(ROOT)[0]
-    record = json.loads(path.read_text(encoding="utf-8"))
+    record = _frozen_record()
     record["profile"]["shape"]["area_m2"] = -1
     record["surfaces"]["surfaces"]["floor"]["material_id"] = "edited-material"
     errors = metadata.validate_record(record, ROOT)
@@ -316,9 +350,11 @@ def test_section_and_locked_values_are_checked_against_sources() -> None:
 
 
 def test_mapping_table_hash_is_an_input_for_material_locks() -> None:
-    record = json.loads(metadata.record_paths(ROOT)[0].read_text(encoding="utf-8"))
-    assert record["inputs"]["mapping_table"] == metadata._mapping_table_ref(ROOT)
-    assert metadata._validate_record(record, ROOT, None) == []
+    record = _frozen_record()
+    reference = record["inputs"]["mapping_table"]
+    assert reference["path"].endswith("module_surface_palette_mapping_v0.3.0.md")
+    assert reference["sha256"] == sha256_file(ROOT / reference["path"])
+    assert "descriptor:/surfaces/floor/material_id" in record["locks"]
 
 
 def test_source_level_overlay_is_referenced_without_embedding() -> None:

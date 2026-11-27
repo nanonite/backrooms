@@ -3,15 +3,17 @@
 The profile is a derived projection of an operator-accepted module_poetics record.
 This script never edits a poetics record, a module scene, the catalog or a
 catalog snapshot. Kit modules get a flat sidecar in ``room_catalog/module_profiles``;
-source-room modules get ``module_profile_v2.json`` beside their newest accepted
+source-room modules get ``module_profile_v3.json`` beside their newest accepted
 poetics record.
 
 Issue #311 rebuilt the strict chain for all twelve admitted modules against the
-``0.12.0`` index and its accepted poetics. Every profile now lives under the
-chain-2 name (``module_profile_v2.json`` or ``<module_id>-v2.json``); the old
-chain-1 profiles stay byte-identical as history. ``frozen_legacy_profiles()``
-still exposes the original eleven chain-1 profiles because the pinned
-``module_acoustics_v0.2.0.json`` measurement is reproduced from them.
+``0.12.0`` index and its accepted poetics. Issue #318 rebuilt chain 3 against
+``0.14.0`` and added the wooden-verdure-hall socket module (thirteen modules).
+Every profile now lives under the chain-3 name (``module_profile_v3.json`` or
+``<module_id>-v3.json``); the chain-2 and chain-1 profiles stay byte-identical
+as history. ``frozen_legacy_profiles()`` still exposes the original eleven
+chain-1 profiles because the pinned ``module_acoustics_v0.2.0.json`` measurement
+is reproduced from them.
 
 Only mechanical fields are derived here. Semantic fields (roles, mood, lighting,
 scale, absorption) are written as explicit unreviewed placeholders and are the
@@ -50,13 +52,16 @@ from module_metadata_lookup import resolve_accepted_metadata
 from module_poetics_paths import SOURCE_ROOM_PREFIX
 from module_profile import SURFACES, build_profile
 
-INDEX = Path("godot_walk/room_catalog/library_index/godot_psx_room_kit-0.12.0.json")
-CATALOG_VERSION = "0.12.0"
+INDEX = Path("godot_walk/room_catalog/library_index/godot_psx_room_kit-0.14.0.json")
+CATALOG_VERSION = "0.14.0"
 FROZEN_INDEX = Path(
     "godot_walk/room_catalog/library_index/godot_psx_room_kit-0.5.0.json"
 )
 CHEVRON_V2_MODULE_ID = (
     "video_102caf53423018b7_chevron_corridor_v2_north_south_socket_v1"
+)
+WOODEN_HALL_MODULE_ID = (
+    "video_c9115d943f6c3fe4_wooden_verdure_hall_v2_north_south_socket_v1"
 )
 LEGACY_MODULE_IDS = (
     "godot_early_pocket_pass_through_v1",
@@ -71,16 +76,16 @@ LEGACY_MODULE_IDS = (
     "video_ccf9722164a0bdc8_debris_window_rock_room_v1",
     "video_ccf9722164a0bdc8_debris_window_rock_north_socket_v1",
 )
-ADMITTED_MODULE_IDS = (*LEGACY_MODULE_IDS, CHEVRON_V2_MODULE_ID)
+ADMITTED_MODULE_IDS = (*LEGACY_MODULE_IDS, CHEVRON_V2_MODULE_ID, WOODEN_HALL_MODULE_ID)
 PROFILE_DIR = Path("godot_walk/room_catalog/module_profiles")
 LEGACY_PROFILE_DIR = PROFILE_DIR
-CHAIN_VERSION = 2
-SOURCE_PROFILE_NAME = "module_profile_v2.json"
+CHAIN_VERSION = 3
+SOURCE_PROFILE_NAME = "module_profile_v3.json"
 FROZEN_SOURCE_PROFILE_NAME = "module_profile_v1.json"
 # The eleven legacy modules keep chain-1 frozen profiles for the pinned 0.2.0
-# acoustic projection; the newest chain is chain 2 for all twelve modules.
+# acoustic projection; the newest chain is chain 3 for all thirteen modules.
 LEGACY_MODULE_COUNT = 11
-ADMITTED_MODULE_COUNT = 12
+ADMITTED_MODULE_COUNT = 13
 SHAPE_MECHANICAL_FIELDS = (
     "footprint_xz",
     "bbox_xz",
@@ -183,7 +188,7 @@ def _profiles_from_index(
 
 
 def expected_profiles(root: Path = ROOT) -> list[ExpectedProfile]:
-    """Derive the newest profile for every admitted module from catalog 0.12.0."""
+    """Derive the newest profile for every admitted module from catalog 0.14.0."""
     expected = _profiles_from_index(INDEX, ADMITTED_MODULE_IDS, profile_path, root)
     if len(expected) != ADMITTED_MODULE_COUNT:
         raise BackfillError(
@@ -231,7 +236,7 @@ def legacy_profiles(root: Path = ROOT) -> list[ExpectedProfile]:
 
 
 def build(root: Path = ROOT) -> list[dict[str, str]]:
-    """Write missing chain-2 profiles; refuse to overwrite different content."""
+    """Write missing chain-3 profiles; refuse to overwrite different content."""
     results = []
     for expected in expected_profiles(root):
         data = canonical_bytes(expected.record)
@@ -289,7 +294,7 @@ def _projection_errors(actual: dict[str, Any], expected: dict[str, Any]) -> list
 
 
 def check(root: Path = ROOT) -> list[str]:
-    """Validate the committed chain-2 profiles against the frozen inputs and the schema."""
+    """Validate the committed chain-3 profiles against the frozen inputs and the schema."""
     errors: list[str] = []
     try:
         expected = expected_profiles(root)

@@ -16,7 +16,7 @@ def first_profile():
 
 def test_builds_complete_surface_mappings_for_all_admitted_profiles():
     profiles = surfaces.profile_paths()
-    assert len(profiles) == 12
+    assert len(profiles) == 13
     descriptors = [surfaces.build_descriptor(path) for path in profiles]
     assert all(set(record["surfaces"]) == set(surfaces.SURFACES) for record in descriptors)
     assert all(not surfaces.validate_descriptor(record, path) for record, path in zip(descriptors, profiles))
@@ -34,9 +34,9 @@ def test_builds_complete_surface_mappings_for_all_admitted_profiles():
     for descriptor in descriptors:
         jsonschema.validate({"surfaces": descriptor["surfaces"]}, profile_surface_schema)
     report = surfaces.coverage_report(descriptors)
-    assert report["module_count"] == 12
-    assert report["surface_count"] == 48
-    assert report["counts"] == {"resolved": 44, "null": 3, "bespoke": 1, "unresolved": 0}
+    assert report["module_count"] == 13
+    assert report["surface_count"] == 52
+    assert report["counts"] == {"resolved": 44, "null": 7, "bespoke": 1, "unresolved": 0}
     assert report["counts"]["unresolved"] == 0
     assert report["operator_review"] == "pending"
 
