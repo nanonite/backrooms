@@ -24,6 +24,8 @@ from gmap_palette import palette_assignment
 from gmap_palette_registry import load_registry_v3
 from gmap_reverb import (
     STREAM as REVERB_STREAM,
+)
+from gmap_reverb import (
     assign_reverb,
     reverb_for,
     strip_reverb,
