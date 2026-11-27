@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "issue": 313,
+  "artifact_role": "module_metadata_acceptance_decision",
+  "module_id": "video_c9115d943f6c3fe4_wooden_verdure_hall_v2_north_south_socket_v1",
+  "room_id": "wooden-verdure-hall-v2-north-south-socket",
+  "source_id": "video-c9115d943f6c3fe4",
+  "decided_at_utc": "2026-11-27T16:24:28.393078+00:00",
+  "decided_by": "operator-authorized automation",
+  "authorization": {
+    "issue_comment": 742,
+    "operator_decision": "2026-11-27: automate classification and proceed with wooden-hall metadata acceptance and maze integration; approve figure role, rarity tier 2, high order and low-to-moderate disorder; derive concrete values, style tags and source-grounded details from the evidence with documented rationale.",
+    "supporting_direction": {
+      "issue": 169,
+      "issue_comment": "human 2026-11-27",
+      "text": "room classification and metadata poetics should always be automated; select and document evidence-based values rather than requiring a separate operator classification questionnaire."
+    },
+    "scene_approval": {
+      "issue_comment": 733,
+      "text": "operator walked and approved the exact socket variant and the wooden-to-chevron connector-pair scenes"
+    }
+  },
+  "draft": {
+    "path": "godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v2-north-south-socket/module_poetics_v1.json",
+    "sha256": "400655eca97660e5a98e633310b606668fffb602c24f71c1dad9b405a9c52623",
+    "metadata_status": "draft_mechanical"
+  },
+  "catalog": {
+    "catalog_version": "0.14.0",
+    "snapshot_sha256": "9e0724d144cd66e43023475f028a43b1f363437802d2a62f0cc9249dd45f9d04",
+    "library_index_path": "godot_walk/room_catalog/library_index/godot_psx_room_kit-0.14.0.json",
+    "library_index_sha256": "1a7b73b0cd28b4b68db49fe5c5eff2492f28411c621694f4fb20e04ea51e4257"
+  },
+  "approved_values": {
+    "form_role": "figure",
+    "rarity_tier": 2,
+    "apollonian": 0.75,
+    "dionysian": 0.25,
+    "style_tags": [
+      "ceiling_slats",
+      "red_carpet",
+      "sash_windows",
+      "synthetic_verdure",
+      "wood_panelled_walls",
+      "wooden_chairs"
+    ],
+    "surface_salience": "A red-carpeted wooden hall under a dark slatted ceiling; two six-pane sash windows glow with a flat synthetic green hillside.",
+    "unique_details": [
+      {
+        "source_frame": "godot_walk/source_library/sources/video-c9115d943f6c3fe4/frames/issue171-16s-a/frame_3357.png",
+        "description": "Two white six-pane double-hung sash windows sit in the far horizontal-plank wall, their lower lights filled by a flat, vivid green hillside beneath blue sky."
+      },
+      {
+        "source_frame": "godot_walk/source_library/sources/video-c9115d943f6c3fe4/frames/issue171-16s-a/frame_2974.png",
+        "description": "The same six-pane sash-window pattern repeats around the corner on an adjacent plank wall, so two walls carry windows."
+      },
+      {
+        "source_frame": "godot_walk/source_library/sources/video-c9115d943f6c3fe4/frames/issue171-16s-a/frame_3357.png",
+        "description": "Two empty wooden chairs stand close together against the far plank wall to the right of the window pair."
+      },
+      {
+        "source_frame": "godot_walk/source_library/sources/video-c9115d943f6c3fe4/frames/issue171-16s-a/frame_3357.png",
+        "description": "Dark ceiling planks cross the room diagonally above a deep red carpet, contrasting with the horizontal wall boards."
+      }
+    ],
+    "reason": "Operator-approved figure role and rarity tier 2; apollonian 0.75 and dionysian 0.25 derived from the accepted room's rectilinear D2 box, regular plank courses and window cadence against its off-grid ceiling boards and asymmetric chair pair. Tags and details cite direct-source frames only."
+  },
+  "value_rationale": {
+    "form_role": "Operator-approved figure (comment 742); the room is a bounded, individually authored landmark rather than repeated ground.",
+    "rarity_tier": "Operator-approved tier 2 (comment 742), matching the other source-video figure rooms and the generator's TIER_WEIGHTS.",
+    "apollonian_0.75": "High order: 14x18 m box footprint, convexity 1.0, D2 symmetry, 252 m2 without obstacles other than two chairs, repeated horizontal plank courses, a regular window cadence, and a ribbed slat ceiling.",
+    "dionysian_0.25": "Low-to-moderate disorder: no debris, occlusion or unresolved openings, but the ceiling planks run diagonally off the wall grid, the visible window pair is offset from the room centre, the chairs are not mirror-symmetric, and the plank surfaces carry irregular stains.",
+    "style_tags": {
+      "ceiling_slats": "Dark board-and-rib ceiling visible in frame_3357 (ceiling_slats crop covers 330,60-850,210).",
+      "red_carpet": "Deep red carpet floor visible in frame_3357 (carpet_floor crop covers 420,600-940,685).",
+      "sash_windows": "White six-pane double-hung sash windows with mullions and crossbars in frame_3357 and frame_2974 (sash_window crop covers 390,330-545,525).",
+      "synthetic_verdure": "Flat, unnaturally vivid green grassland fills the lower window lights in frame_3357 and frame_2974; this is the source's synthetic verdure, not terrain geometry.",
+      "wood_panelled_walls": "Horizontal tan plank courses on the walls in frame_3357 and frame_2974 (wood_wall crop covers 930,330-1090,520).",
+      "wooden_chairs": "Two pale wooden chairs against the far wall in frame_3357 (chair_reference crop covers 765,500-855,610)."
+    },
+    "surface_salience": "First read is the red carpet and the two bright windows over flat green hills; the plank walls and dark slat ceiling frame them.",
+    "unique_details": "Each entry is a direct observation from a source frame; none describes a panorama, generated geometry or audio."
+  },
+  "source_frames": [
+    {
+      "path": "godot_walk/source_library/sources/video-c9115d943f6c3fe4/frames/issue171-16s-a/frame_3357.png",
+      "sha256": "b1846b7aff1252e93130d388f75e7fd3b017b8d141d70fb5936763137e96b2b8",
+      "role": "seed frame; interior with both far windows, chairs and slat ceiling"
+    },
+    {
+      "path": "godot_walk/source_library/sources/video-c9115d943f6c3fe4/frames/issue171-16s-a/frame_2974.png",
+      "sha256": "219c9171d7a16384260950d3468a565f44b70ae6b0cb2681b2bc3fb2faf5a83f",
+      "role": "interior corner view; repeats the six-pane sash window on an adjacent wall"
+    }
+  ],
+  "limits": {
+    "registration_accepted": false,
+    "scale_calibrated": false,
+    "audio": "not observed, not reviewed, not approved",
+    "jumping": "not implemented in the reviewed scenes, not reviewed, not approved",
+    "lighting": "the accepted room's authored lighting is not claimed as metrically matched to the source",
+    "connectivity": "only the tested north socket pair is claimed; the south socket stays untested and the source video establishes no connectivity"
+  },
+  "effect": {
+    "ledger_event": "module_metadata_accepted",
+    "ledger_sequence": 24,
+    "writes": "godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v2-north-south-socket/module_poetics_v2.json",
+    "accepted_sha256": "a03086f79aa767919686d3aa89a0ce7d8631736d22eb99ff56cb54b8e19a5375",
+    "layout_eligible_derived": true,
+    "why": "the north socket has a tested pair and this record becomes operator_accepted"
+  }
+}
