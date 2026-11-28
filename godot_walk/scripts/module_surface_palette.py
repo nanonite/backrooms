@@ -15,18 +15,18 @@ DESCRIPTOR_VERSION = "module-surface-palette-0.3.0"
 PROFILE_DIRECTORY = Path("godot_walk/room_catalog/module_profiles")
 SURFACE_DESCRIPTOR_DIRECTORY = Path("godot_walk/room_catalog/module_surface_palettes")
 SOURCE_PROFILE_GLOB = (
-    "godot_walk/source_library/sources/*/rooms/*/module_profile_v3.json"
+    "godot_walk/source_library/sources/*/rooms/*/module_profile_v4.json"
 )
 REGISTRY_PATH = Path("godot_walk/room_catalog/material_palettes/palettes-0.3.0.json")
-ACOUSTICS_PATH = Path("godot_walk/room_catalog/module_acoustics_v0.6.0.json")
+ACOUSTICS_PATH = Path("godot_walk/room_catalog/module_acoustics_v0.7.0.json")
 ACOUSTICS_PATHS = (ACOUSTICS_PATH,)
 SCHEMA_PATH = Path("godot_walk/room_catalog/module_surface_palette.schema.json")
 PROFILE_SCHEMA_PATH = Path("godot_walk/room_catalog/module_profile.schema.json")
 REPORT_PATH = Path(
-    "godot_walk/room_catalog/module_surface_palette_coverage_v0.4.0.json"
+    "godot_walk/room_catalog/module_surface_palette_coverage_v0.5.0.json"
 )
 TABLE_PATH = Path(
-    "godot_walk/room_catalog/module_surface_palette_mapping_v0.4.0.md"
+    "godot_walk/room_catalog/module_surface_palette_mapping_v0.6.0.md"
 )
 SURFACES = ("wall", "floor", "ceiling", "trim")
 
@@ -35,9 +35,9 @@ def profile_paths(root: Path = ROOT) -> list[Path]:
     paths = {
         path
         for path in (root / PROFILE_DIRECTORY).glob("*.json")
-        if path.name.endswith("-v3.json")
-        and not path.name.endswith("-t6-v3.json")
-        and not path.name.endswith("-lighting-scale-v3.json")
+        if path.name.endswith("-v4.json")
+        and not path.name.endswith("-t6-v4.json")
+        and not path.name.endswith("-lighting-scale-v4.json")
     }
     paths.update(root.glob(SOURCE_PROFILE_GLOB))
     return sorted(paths)
@@ -49,9 +49,9 @@ def descriptor_path(profile_path: Path, root: Path = ROOT) -> Path:
         return (
             root
             / SURFACE_DESCRIPTOR_DIRECTORY
-            / (profile_path.stem + "_surface_palette_v3.json")
+            / (profile_path.stem + "_surface_palette_v4.json")
         )
-    return profile_path.with_name("module_surface_palette_v3.json")
+    return profile_path.with_name("module_surface_palette_v4.json")
 
 
 def registry_surfaces(root: Path = ROOT) -> dict[str, dict[str, Any]]:
@@ -357,7 +357,7 @@ def coverage_report(descriptors: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
-def mapping_table(descriptors: list[dict[str, Any]], version: str = "0.4.0") -> str:
+def mapping_table(descriptors: list[dict[str, Any]], version: str = "0.6.0") -> str:
     lines = [
         f"# Module surface and palette mapping ({version})",
         "",

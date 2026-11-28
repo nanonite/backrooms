@@ -46,10 +46,20 @@ T6_PROBE_RESULTS_WOODEN = Path(
     "godot_walk/evidence/2026-11-27-issue-318/"
     "module_acoustics_probe_results_wooden.json"
 )
+T6_PROBE_RESULTS_CHEVRON_CORRIDOR = Path(
+    "godot_walk/evidence/2026-11-27-issue-317-chevron-pair/"
+    "module_acoustics_probe_corridor.json"
+)
+T6_PROBE_RESULTS_CHEVRON_CROSS = Path(
+    "godot_walk/evidence/2026-11-27-issue-317-chevron-pair/"
+    "module_acoustics_probe_cross.json"
+)
 T6_PROBE_RESULT_PATHS = (
     T6_PROBE_RESULTS,
     T6_PROBE_RESULTS_EXTENSION,
     T6_PROBE_RESULTS_WOODEN,
+    T6_PROBE_RESULTS_CHEVRON_CORRIDOR,
+    T6_PROBE_RESULTS_CHEVRON_CROSS,
 )
 MAX_MEASURED_METRIC_TOLERANCE = 0.000001
 GENERATIVE_MAP_SCHEMAS = {
@@ -58,11 +68,11 @@ GENERATIVE_MAP_SCHEMAS = {
 }
 MODULE_PROFILE_DIR = Path("godot_walk/room_catalog/module_profiles")
 SOURCE_PROFILE_GLOB = (
-    "godot_walk/source_library/sources/*/rooms/*/module_profile_v3.json"
+    "godot_walk/source_library/sources/*/rooms/*/module_profile_v4.json"
 )
 T6_PROFILE_DIR = Path("godot_walk/room_catalog/module_profiles")
 T6_SOURCE_PROFILE_GLOB = (
-    "godot_walk/source_library/sources/*/rooms/*/module_profile_t6_v3.json"
+    "godot_walk/source_library/sources/*/rooms/*/module_profile_t6_v4.json"
 )
 CATALOG_SNAPSHOT_DIR = Path("godot_walk/room_catalog/catalog_snapshots")
 
@@ -656,16 +666,16 @@ def source_manifest_paths(root: Path = ROOT) -> list[Path]:
 def module_profile_paths(root: Path = ROOT) -> list[Path]:
     paths = {
         path
-        for path in (root / MODULE_PROFILE_DIR).glob("*-v3.json")
-        if not path.name.endswith("-t6-v3.json")
-        and not path.name.endswith("-lighting-scale-v3.json")
+        for path in (root / MODULE_PROFILE_DIR).glob("*-v4.json")
+        if not path.name.endswith("-t6-v4.json")
+        and not path.name.endswith("-lighting-scale-v4.json")
     }
     paths.update(root.glob(SOURCE_PROFILE_GLOB))
     return sorted(paths)
 
 
 def module_profile_t6_paths(root: Path = ROOT) -> list[Path]:
-    paths = set((root / T6_PROFILE_DIR).glob("*-t6-v3.json"))
+    paths = set((root / T6_PROFILE_DIR).glob("*-t6-v4.json"))
     paths.update(root.glob(T6_SOURCE_PROFILE_GLOB))
     return sorted(paths)
 

@@ -1,0 +1,50 @@
+{
+	"aperture_clear_capsule_samples": 15,
+	"failures": [],
+	"floor_seam_worst_abs_error": 0.00000000745058059692383,
+	"from": [
+		"video_2671b32f256a4ee7_chevron_corridor_v2_north_south_socket_v1",
+		"north"
+	],
+	"negative_control_floor_offset_0_3m": {
+		"floor_delta": 0.300000011920929,
+		"rejected": true
+	},
+	"pair_geometry": {
+		"center_xz_error": 0.0,
+		"clear_size_each": [
+			2.0,
+			2.1
+		],
+		"compatibility_type_each": "level_doorway_2m_v1",
+		"corridor_north_center": "(0.0, 0.0, -10.0)",
+		"cross_south_center": "(0.0, 0.0, -10.0)",
+		"errors": [],
+		"floor_delta": 0.0,
+		"normal_dot": -1.0
+	},
+	"pair_id": "chevron_corridor_v2_north__chevron_cross_v2_south",
+	"registration_accepted": false,
+	"result": "passed",
+	"scale_calibrated": false,
+	"schema_version": 1,
+	"to": [
+		"video_61b91dbeb9026dc7_chevron_cross_corridor_v2_north_south_socket_v1",
+		"south"
+	],
+	"traversal": {
+		"after_corridor_to_cross": "(0.0, 0.6, -14.99999)",
+		"after_cross_to_corridor": "(0.0, 0.6, -5.0)",
+		"entered_cross": true,
+		"returned_to_corridor": true,
+		"spawn": "(0.0, 0.6, -5.0)"
+	},
+	"untested_sockets": {
+		"corridor": [
+			"south"
+		],
+		"cross": [
+			"north"
+		]
+	}
+}

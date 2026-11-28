@@ -1,4 +1,4 @@
-"""The newest-name guard for the chain-3 module set (#318)."""
+"""The newest-name guard for the chain-4 module set (#317)."""
 
 from __future__ import annotations
 
@@ -6,7 +6,7 @@ import json
 import shutil
 from pathlib import Path
 
-import module_acoustics_v6 as acoustics
+import module_acoustics_v7 as acoustics
 import module_chain_versions as chain
 import module_metadata as metadata
 from backfill_module_profiles import INDEX, expected_profiles
@@ -60,8 +60,8 @@ def test_a_profile_bound_to_superseded_poetics_fails_loudly(tmp_path: Path) -> N
     modules = _copy_chain(tmp_path)
     profile_path = tmp_path / modules[0].path.resolve().relative_to(ROOT.resolve())
     profile = json.loads(profile_path.read_text(encoding="utf-8"))
-    profile["poetics_ref"]["path"] = (
-        profile["poetics_ref"]["path"].replace("0.14.0", "0.11.0")
+    profile["poetics_ref"]["path"] = profile["poetics_ref"]["path"].replace(
+        "0.15.0", "0.14.0"
     )
     profile_path.write_text(json.dumps(profile), encoding="utf-8")
     errors = chain.check(tmp_path)

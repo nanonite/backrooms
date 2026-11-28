@@ -29,9 +29,9 @@ def overlay(module_id: str) -> dict[str, Any]:
     return json.loads(OVERLAYS[module_id].read_text(encoding="utf-8"))
 
 
-def test_all_thirteen_admitted_modules_have_valid_editable_overlays() -> None:
+def test_all_fifteen_admitted_modules_have_valid_editable_overlays() -> None:
     assert set(OVERLAYS) == set(EXPECTED)
-    assert len(OVERLAYS) == 13
+    assert len(OVERLAYS) == 15
     for module_id in EXPECTED:
         assert tv.module_profile_t6_errors(overlay(module_id)) == []
 
@@ -232,7 +232,7 @@ def test_gmap_consumer_output_matches_the_pre_t6_committed_map() -> None:
 
 
 def test_overlays_are_additive_and_do_not_change_maps_or_v1_profiles() -> None:
-    assert len(tv.module_profile_paths()) == 13
+    assert len(tv.module_profile_paths()) == 15
     assert len(tv.generative_map_paths()) >= 1
     for module_id, item in EXPECTED.items():
         record = overlay(module_id)

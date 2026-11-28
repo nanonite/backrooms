@@ -12,6 +12,7 @@ from gmap_modules import MODULE_BUDGET
 from gmap_palette import assign_palettes
 from gmap_palette_registry import load_registry, registry_ref
 from gmap_stage2 import PRIMITIVES_BY_STAGE, assign_stage2
+from module_metadata import RECORD_VERSION
 
 GENERATOR_VERSION = "gmap-0.1.0"
 GENERATOR_VERSION_V2 = "gmap-0.2.0"
@@ -275,7 +276,7 @@ def build_map(
         document["rules"] = list(rule_ids(GENERATOR_VERSION_V14))
         from gmap_template import add_template_fields
 
-        add_template_fields(document)
+        add_template_fields(document, metadata_version=RECORD_VERSION)
         document["schema_version"] = 2
         return document
     if version == GENERATOR_VERSION_V13:
@@ -293,7 +294,7 @@ def build_map(
         _build_v13_layers(document, library)
         from gmap_template import add_template_fields
 
-        add_template_fields(document)
+        add_template_fields(document, metadata_version=3)
         document["schema_version"] = 2
         return document
     if version == GENERATOR_VERSION_V12:

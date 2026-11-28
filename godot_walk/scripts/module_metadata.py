@@ -23,13 +23,12 @@ import operator_approval_receipts as receipts
 CATALOG = Path("godot_walk/room_catalog")
 OUTPUT = CATALOG / "module_metadata"
 SCHEMA = CATALOG / "module_metadata.schema.json"
-ACOUSTICS = CATALOG / "module_acoustics_v0.6.0.json"
+ACOUSTICS = CATALOG / "module_acoustics_v0.7.0.json"
 ACOUSTICS_PATHS = (ACOUSTICS,)
-# #318 rebuilt the strict chain for thirteen modules on catalog 0.14.0 and added
-# the wooden-verdure-hall socket module. The newest strict record name carries
-# chain version 3; the chain-1 and chain-2 records stay untouched as history.
-ADMITTED_MODULE_COUNT = 13
-RECORD_VERSION = 3
+# #317 rebuilds the strict chain for fifteen admitted modules on catalog 0.15.0.
+# Chain-1 through chain-3 records stay untouched as history.
+ADMITTED_MODULE_COUNT = 15
+RECORD_VERSION = 4
 METADATA_VERSION = "module-metadata-1.2.0"
 ACOUSTIC_FIELDS = (
     "mean_distance_m",
@@ -118,6 +117,22 @@ def record_paths(root: Path = ROOT) -> list[Path]:
     return _record_candidates(root)
 
 
+def record_paths_for_version(version: int, root: Path = ROOT) -> list[Path]:
+    """Return one immutable metadata generation's authored and source records."""
+    if version == RECORD_VERSION:
+        return record_paths(root)
+    if version < 1 or version >= RECORD_VERSION:
+        raise ValueError(f"unsupported module metadata version: {version}")
+    authored = sorted((root / OUTPUT).glob(f"*-v{version}.json"))
+    sources = sorted(
+        root.glob(
+            "godot_walk/source_library/sources/*/rooms/*/"
+            f"module_metadata_v{version}.json"
+        )
+    )
+    return sorted([*authored, *sources])
+
+
 def _record_coverage_errors(
     paths: list[Path], expected: dict[str, Path], root: Path
 ) -> list[str]:
@@ -156,26 +171,26 @@ def _record_coverage_errors(
 def _module_inputs(root: Path) -> list[dict[str, Any]]:
     profiles = [
         path
-        for path in (root / CATALOG / "module_profiles").glob("*-v3.json")
+        for path in (root / CATALOG / "module_profiles").glob("*-v4.json")
         if "-t6-" not in path.name
     ]
     profiles.extend(
-        root.glob("godot_walk/source_library/sources/*/rooms/*/module_profile_v3.json")
+        root.glob("godot_walk/source_library/sources/*/rooms/*/module_profile_v4.json")
     )
     descriptors = list(
         (root / CATALOG / "module_surface_palettes").glob(
-            "*_surface_palette_v3.json"
+              "*_surface_palette_v4.json"
         )
     )
     descriptors.extend(
         root.glob(
-            "godot_walk/source_library/sources/*/rooms/*/module_surface_palette_v3.json"
+          "godot_walk/source_library/sources/*/rooms/*/module_surface_palette_v4.json"
         )
     )
-    t6_files = list((root / CATALOG / "module_profiles").glob("*-t6-v3.json"))
+    t6_files = list((root / CATALOG / "module_profiles").glob("*-t6-v4.json"))
     t6_files.extend(
         root.glob(
-            "godot_walk/source_library/sources/*/rooms/*/module_profile_t6_v3.json"
+            "godot_walk/source_library/sources/*/rooms/*/module_profile_t6_v4.json"
         )
     )
     by_id = lambda paths: {_load(path)["module_id"]: path for path in paths}

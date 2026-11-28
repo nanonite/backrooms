@@ -1,11 +1,9 @@
 """Fail loudly when an admitted module is still bound to a superseded version.
 
-Issue #311 rebuilt the strict chain for all twelve admitted modules on catalog
-``0.12.0``: module profile (chain 2), T6 overlay (chain 2), surface descriptor
-(chain 2), acoustic record (``v0.5.0``) and the strict ``module-metadata``
-record (``1.1.0``). Issue #318 rebuilt chain 3 on catalog ``0.14.0`` and added
-the wooden-verdure-hall socket module (thirteen modules). This command is the
-guard the operator asked for: it does not compare numbers, it compares bindings.
+Issue #311 rebuilt chain 2 for twelve modules on catalog ``0.12.0``. Issue #318
+rebuilt chain 3 on ``0.14.0`` with thirteen modules. Issue #317 rebuilt chain 4
+on ``0.15.0`` with fifteen modules, including the tested chevron variants. This
+guard compares bindings and checks that no prior chain files were overwritten.
 Any newest-name chain file that still names a superseded index, snapshot,
 poetics record, profile or acoustic document is reported, and every module
 missing its newest chain file is reported.
@@ -23,7 +21,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-import module_acoustics_v6 as acoustics
+import module_acoustics_v7 as acoustics
 import module_metadata as metadata
 import module_profile_t6 as t6_profiles
 import module_surface_palette as palette
@@ -153,9 +151,9 @@ def _binding_errors(root: Path = ROOT) -> list[str]:
         errors.append(
             f"{acoustics.OUTPUT.as_posix()}: acoustic source index is superseded"
         )
-    if len(acoustic_document.get("modules", {})) != 13:
+    if len(acoustic_document.get("modules", {})) != 15:
         errors.append(
-            f"{acoustics.OUTPUT.as_posix()}: expected 13 measured modules, "
+            f"{acoustics.OUTPUT.as_posix()}: expected 15 measured modules, "
             f"found {len(acoustic_document.get('modules', {}))}"
         )
     return errors

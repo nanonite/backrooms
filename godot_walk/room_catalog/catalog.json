@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "catalog_id": "godot_psx_room_kit",
-  "catalog_version": "0.14.0",
+  "catalog_version": "0.15.0",
   "engine": "Godot 4.6.3",
   "registration_accepted": false,
   "scale_calibrated": false,
@@ -156,6 +156,57 @@
         "godot_walk/evidence/2026-11-27-issue-313-wooden-verdure-integration/catalog_pair_admission_decision.json"
       ],
       "scope": "This exact socket pair and placement only. It does not approve arbitrary placements, general socket interchangeability, layout eligibility, registration or scale calibration."
+    },
+    {
+      "id": "chevron_corridor_v2_north__chevron_cross_v2_south_v1",
+      "status": "operator_approved_tested_pair",
+      "from": [
+        "video_2671b32f256a4ee7_chevron_corridor_v2_north_south_socket_v1",
+        "north"
+      ],
+      "to": [
+        "video_61b91dbeb9026dc7_chevron_cross_corridor_v2_north_south_socket_v1",
+        "south"
+      ],
+      "compatibility_type": "level_doorway_2m_v1",
+      "mechanical_status": "tested_pair",
+      "operator_status": "approved",
+      "operator_approval": {
+        "date": "2026-11-27",
+        "source": "Explicit user authorization in the current task: review and make both #317 chevron variants layout-eligible after meaningful pair and runtime checks."
+      },
+      "placement": {
+        "from_socket_id": "north",
+        "from_origin_xyz": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "from_yaw_degrees": 0,
+        "to_socket_id": "south",
+        "to_origin_xyz": [
+          0.0,
+          0.0,
+          -20.0
+        ],
+        "to_yaw_degrees": 0
+      },
+      "limitations": [
+        "The mechanical test checks socket fit, collision clearance, floor continuity and straight-line bidirectional traversal; it does not establish visual approval or lighting continuity.",
+        "No audio was rendered, probed or listened to; acoustic compatibility is unknown.",
+        "Jumping, sprinting, oblique approaches and long dwell are not tested.",
+        "The connection is an authored game connection and does not establish source-video adjacency.",
+        "registration_accepted and scale_calibrated remain false for both modules.",
+        "Only the corridor north and cross-corridor south sockets are tested; corridor south and cross-corridor north remain untested."
+      ],
+      "evidence": [
+        "godot_walk/evidence/2026-11-27-issue-317-chevron-pair/REPORT.md",
+        "godot_walk/evidence/2026-11-27-issue-317-chevron-pair/test_chevron_pair.gd",
+        "godot_walk/evidence/2026-11-27-issue-317-chevron-pair/chevron_pair_scene.gd",
+        "godot_walk/evidence/2026-11-27-issue-317-chevron-pair/traversal.json",
+        "godot_walk/evidence/2026-11-27-issue-317-chevron-pair/catalog_pair_admission_decision.json"
+      ],
+      "scope": "This exact corridor north / cross-corridor south pair and placement only. The two participating modules may be used in layouts that respect this tested connection. No arbitrary socket placement, registration, metric scale or visual/audio approval is implied."
     }
   ],
   "modules": [
@@ -3022,8 +3073,8 @@
       "kind": "authored_room_variant",
       "psx_profile_id": "library-psx-ursc-1.5-native-compositor",
       "scene": "res://source_library/sources/video-2671b32f256a4ee7/rooms/chevron-corridor-v2-north-south-socket/room.tscn",
-      "variant_status": "operator_declared_sockets_untested_not_layout_eligible",
-      "layout_eligible": false,
+      "variant_status": "operator_pair_tested_layout_eligible",
+      "layout_eligible": true,
       "coordinate_units": "uncalibrated_godot_world_units",
       "registration_accepted": false,
       "scale_calibrated": false,
@@ -3178,8 +3229,11 @@
           "approach_clearance_m": 1.2,
           "compatibility_type": "level_doorway_2m_v1",
           "circulation_role": "through",
-          "test_status": "untested",
-          "closure_behavior": "Open visual doorway with matching collider returns and header; untested, pair-only until the operator approves a connector pair."
+          "test_status": "tested",
+          "closure_behavior": "Open visual doorway with matching collider returns and header; untested, pair-only until the operator approves a connector pair.",
+          "tested_connectors": [
+            "chevron_corridor_v2_north__chevron_cross_v2_south_v1"
+          ]
         },
         {
           "id": "south",
@@ -3205,8 +3259,10 @@
           "closure_behavior": "Open visual doorway with matching collider returns and header; untested, pair-only until the operator approves a connector pair."
         }
       ],
-      "tested_connectors": [],
-      "integration_scope": "Two sockets declared and UNTESTED. Excluded from automatic layout; no connector pair may be inferred or generated. Connector-pair testing and any integration remain operator-only."
+      "tested_connectors": [
+        "chevron_corridor_v2_north__chevron_cross_v2_south_v1"
+      ],
+      "integration_scope": "Layout eligible for tested connector topology only; the opposite declared socket remains untested. Registration and metric scale remain unaccepted."
     },
     {
       "id": "video_61b91dbeb9026dc7_chevron_cross_corridor_v2_north_south_socket_v1",
@@ -3214,8 +3270,8 @@
       "kind": "authored_room_variant",
       "psx_profile_id": "library-psx-ursc-1.5-native-compositor",
       "scene": "res://source_library/sources/video-61b91dbeb9026dc7/rooms/chevron-cross-corridor-v2-north-south-socket/room.tscn",
-      "variant_status": "operator_declared_sockets_untested_not_layout_eligible",
-      "layout_eligible": false,
+      "variant_status": "operator_pair_tested_layout_eligible",
+      "layout_eligible": true,
       "coordinate_units": "uncalibrated_godot_world_units",
       "registration_accepted": false,
       "scale_calibrated": false,
@@ -3393,12 +3449,17 @@
           "approach_clearance_m": 1.2,
           "compatibility_type": "level_doorway_2m_v1",
           "circulation_role": "through",
-          "test_status": "untested",
-          "closure_behavior": "Open visual doorway with matching collider returns and header; untested, pair-only until the operator approves a connector pair."
+          "test_status": "tested",
+          "closure_behavior": "Open visual doorway with matching collider returns and header; untested, pair-only until the operator approves a connector pair.",
+          "tested_connectors": [
+            "chevron_corridor_v2_north__chevron_cross_v2_south_v1"
+          ]
         }
       ],
-      "tested_connectors": [],
-      "integration_scope": "Two sockets declared and UNTESTED. Excluded from automatic layout; no connector pair may be inferred or generated. Connector-pair testing and any integration remain operator-only."
+      "tested_connectors": [
+        "chevron_corridor_v2_north__chevron_cross_v2_south_v1"
+      ],
+      "integration_scope": "Layout eligible for tested connector topology only; the opposite declared socket remains untested. Registration and metric scale remain unaccepted."
     },
     {
       "id": "video_c9115d943f6c3fe4_wooden_verdure_hall_v2_north_south_socket_v1",

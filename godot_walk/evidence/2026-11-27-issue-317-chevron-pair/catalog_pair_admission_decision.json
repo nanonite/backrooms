@@ -1,0 +1,23 @@
+{
+  "decision_id": "issue-317-chevron-pair-admission-2026-11-27",
+  "issue": 317,
+  "date": "2026-11-27",
+  "catalog_version": "0.15.0",
+  "operator_authorization": "The user explicitly requested that the two #317 chevron variants be made layout-eligible after review and meaningful pair/runtime checks.",
+  "pair": {
+    "pair_id": "chevron_corridor_v2_north__chevron_cross_v2_south_v1",
+    "a": {"module_id": "video_2671b32f256a4ee7_chevron_corridor_v2_north_south_socket_v1", "socket_id": "north"},
+    "b": {"module_id": "video_61b91dbeb9026dc7_chevron_cross_corridor_v2_north_south_socket_v1", "socket_id": "south"},
+    "tested_origins": {"a": [0.0, 0.0, 0.0], "b": [0.0, 0.0, -20.0]},
+    "yaw_degrees": 0,
+    "result": "pass",
+    "evidence": "godot_walk/evidence/2026-11-27-issue-317-chevron-pair/traversal.json"
+  },
+  "eligibility_scope": "Only the tested corridor north to cross-corridor south connection. Corridor south and cross-corridor north remain untested.",
+  "limits": [
+    "No visual or lighting approval.",
+    "No audio was rendered or listened to.",
+    "Registration and scale eligibility remain false.",
+    "The authored connection does not establish source-video adjacency."
+  ]
+}

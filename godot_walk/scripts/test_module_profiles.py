@@ -1,4 +1,4 @@
-"""Backfilled module profiles for the 13 admitted modules (issue 215, issue 318)."""
+"""Backfilled module profiles for the current and frozen admitted chains."""
 
 from __future__ import annotations
 
@@ -24,6 +24,7 @@ SNAPSHOT_DIR = ROOT / "godot_walk/room_catalog/catalog_snapshots"
 SOURCE_ID = re.compile(r"^(video|picture-set)-[0-9a-f]{16}$")
 
 EXPECTED = backfill.expected_profiles()
+EXPECTED_V3 = backfill.expected_profiles_v3()
 PROFILE_PATHS = [item.path for item in EXPECTED]
 PROFILES = {item.module_id: json.loads(item.path.read_text(encoding="utf-8")) for item in EXPECTED}
 
@@ -50,15 +51,22 @@ def accepted_flags(value: Any, path: tuple[str, ...] = ()) -> list[tuple[str, An
 # --- inventory ------------------------------------------------------------
 
 
-def test_exactly_thirteen_admitted_modules_have_profiles() -> None:
-    assert len(EXPECTED) == backfill.ADMITTED_MODULE_COUNT == 13
+def test_current_chain_has_fifteen_admitted_modules() -> None:
+    assert len(EXPECTED) == backfill.ADMITTED_MODULE_COUNT == 15
     assert len(backfill.legacy_profiles()) == backfill.LEGACY_MODULE_COUNT == 11
-    assert len({item.module_id for item in EXPECTED}) == 13
+    assert len({item.module_id for item in EXPECTED}) == 15
+
+
+def test_frozen_chain3_keeps_thirteen_admitted_profiles() -> None:
+    assert len(EXPECTED_V3) == 13
+    assert len({item.module_id for item in EXPECTED_V3}) == 13
+    for item in EXPECTED_V3:
+        assert item.path.is_file()
 
 
 def test_committed_profile_paths_are_exactly_the_expected_sidecars() -> None:
     assert set(tv.module_profile_paths()) == set(PROFILE_PATHS)
-    assert len(tv.module_profile_paths()) == 13
+    assert len(tv.module_profile_paths()) == 15
 
 
 def test_profile_locations_never_overwrite_frozen_records() -> None:
@@ -194,7 +202,13 @@ def test_semantic_fields_are_unreviewed_placeholders(module_id: str) -> None:
         assert record["surfaces"][surface]["palette_id"] is None
     assert record["runtime"]["mutation_eligible"] is False
     assert record["runtime"]["mutation_classes"] == []
-    assert record["eligibility"]["catalog_layout_eligible"] in (None, False)
+    if module_id in {
+        "video_2671b32f256a4ee7_chevron_corridor_v2_north_south_socket_v1",
+        "video_61b91dbeb9026dc7_chevron_cross_corridor_v2_north_south_socket_v1",
+    }:
+        assert record["eligibility"]["catalog_layout_eligible"] is True
+    else:
+        assert record["eligibility"]["catalog_layout_eligible"] in (None, False)
 
 
 @pytest.mark.parametrize("module_id", sorted(PROFILES), ids=sorted(PROFILES))
@@ -211,7 +225,7 @@ def test_backfill_check_is_clean() -> None:
 
 def test_backfill_build_is_idempotent() -> None:
     results = backfill.build()
-    assert len(results) == 13
+    assert len(results) == 15
     assert {result["status"] for result in results} == {"unchanged"}
 
 
