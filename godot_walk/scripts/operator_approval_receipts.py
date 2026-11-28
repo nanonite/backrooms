@@ -15,7 +15,7 @@ RECEIPT_SCHEMA = Path("godot_walk/room_catalog/operator_approval_receipt.schema.
 RECEIPT_DIR = Path("godot_walk/room_catalog/operator_approval_receipts")
 APPROVED_ISSUE_IDS = frozenset({216, 217, 218, 219, 311})
 MAPPING_TABLE_PATH = (
-    "godot_walk/room_catalog/module_surface_palette_mapping_v0.4.0.md"
+    "godot_walk/room_catalog/module_surface_palette_mapping_v0.6.0.md"
 )
 # Frozen receipts keep pinning their own mapping table. Validation accepts a
 # derived approval against the table version its receipt was written for; new
@@ -24,6 +24,8 @@ FROZEN_MAPPING_TABLE_PATHS = frozenset(
     {
         "godot_walk/room_catalog/module_surface_palette_mapping_v0.1.0.md",
         "godot_walk/room_catalog/module_surface_palette_mapping_v0.3.0.md",
+        "godot_walk/room_catalog/module_surface_palette_mapping_v0.4.0.md",
+        "godot_walk/room_catalog/module_surface_palette_mapping_v0.5.0.md",
     }
 )
 MAPPING_TABLE_PATHS = FROZEN_MAPPING_TABLE_PATHS | {MAPPING_TABLE_PATH}

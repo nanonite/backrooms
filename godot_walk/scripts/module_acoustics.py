@@ -13,6 +13,8 @@ Usage:
     python3 godot_walk/scripts/module_acoustics.py check-v5
     python3 godot_walk/scripts/module_acoustics.py generate-v6
     python3 godot_walk/scripts/module_acoustics.py check-v6
+      python3 godot_walk/scripts/module_acoustics.py generate-v7
+      python3 godot_walk/scripts/module_acoustics.py check-v7
 """
 
 from __future__ import annotations
@@ -177,6 +179,20 @@ def check_v6(root: Path = ROOT) -> list[str]:
     return check_document(root)
 
 
+def generate_v7(root: Path = ROOT) -> dict[str, Any]:
+    """Generate the full-set chain-4 acoustic document (#317)."""
+    from module_acoustics_v7 import generate as generate_document
+
+    return generate_document(root)
+
+
+def check_v7(root: Path = ROOT) -> list[str]:
+    """Validate the full-set chain-4 acoustic document and its hash pin (#317)."""
+    from module_acoustics_v7 import check as check_document
+
+    return check_document(root)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -192,6 +208,8 @@ def main(argv: list[str] | None = None) -> int:
             "check-v5",
             "generate-v6",
             "check-v6",
+            "generate-v7",
+            "check-v7",
         ),
     )
     arguments = parser.parse_args(argv)
@@ -221,6 +239,13 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if arguments.command == "check-v6":
         errors = check_v6()
+        print(json.dumps({"valid": not errors, "errors": errors}, sort_keys=True))
+        return 1 if errors else 0
+    if arguments.command == "generate-v7":
+        print(json.dumps(generate_v7(), sort_keys=True))
+        return 0
+    if arguments.command == "check-v7":
+        errors = check_v7()
         print(json.dumps({"valid": not errors, "errors": errors}, sort_keys=True))
         return 1 if errors else 0
     library = load_library(ROOT / INDEX)

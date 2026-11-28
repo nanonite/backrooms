@@ -30,7 +30,7 @@ from typing import Any
 from backfill_module_profiles import (
     WOODEN_HALL_MODULE_ID,
     ExpectedProfile,
-    expected_profiles,
+    expected_profiles_v3 as expected_profiles,
 )
 from deterministic_json import (
     ROOT,

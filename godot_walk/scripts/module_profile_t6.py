@@ -1,4 +1,4 @@
-"""Build and check additive chain-3 T6 descriptors for the 13 admitted modules."""
+"""Build and check additive chain-4 T6 descriptors for the 15 admitted modules."""
 
 from __future__ import annotations
 
@@ -30,10 +30,20 @@ WOODEN_PROBE_RESULTS = Path(
     "godot_walk/evidence/2026-11-27-issue-318/"
     "module_acoustics_probe_results_wooden.json"
 )
+CHEVRON_CORRIDOR_PROBE_RESULTS = Path(
+    "godot_walk/evidence/2026-11-27-issue-317-chevron-pair/"
+    "module_acoustics_probe_corridor.json"
+)
+CHEVRON_CROSS_PROBE_RESULTS = Path(
+    "godot_walk/evidence/2026-11-27-issue-317-chevron-pair/"
+    "module_acoustics_probe_cross.json"
+)
 PROBE_RESULTS_PATHS = (
     PROBE_RESULTS,
     EXTENSION_PROBE_RESULTS,
     WOODEN_PROBE_RESULTS,
+    CHEVRON_CORRIDOR_PROBE_RESULTS,
+    CHEVRON_CROSS_PROBE_RESULTS,
 )
 REVIEW_STATUS = "agent_proposed_draft_pending_operator_review"
 PROBE_CEILING_NOTE = "Issue 216 headless probe; up-ray result is capped by the profile ceiling hint"
@@ -141,14 +151,16 @@ def _measurements(root: Path) -> dict[str, tuple[Path, dict[str, Any]]]:
 
 
 def t6_path(base_path: Path) -> Path:
-    if base_path.name == "module_profile_v3.json":
-        return base_path.with_name("module_profile_t6_v3.json")
+    if base_path.name.startswith("module_profile_v") and base_path.suffix == ".json":
+        version = base_path.stem.removeprefix("module_profile_v")
+        return base_path.with_name(f"module_profile_t6_v{version}.json")
     module_id = base_path.stem.rsplit("-v", 1)[0]
-    return base_path.with_name(f"{module_id}-t6-v3.json")
+    version = base_path.stem.rsplit("-v", 1)[-1]
+    return base_path.with_name(f"{module_id}-t6-v{version}.json")
 
 
 def build_records(root: Path = ROOT) -> list[tuple[Path, dict[str, Any]]]:
-    """Derive chain-3 T6 files from chain-3 profiles, headless measurements and drafts."""
+    """Derive chain-4 T6 files from chain-4 profiles, headless measurements and drafts."""
     measurements = _measurements(root)
     output = []
     for item in expected_profiles(root):
@@ -231,8 +243,8 @@ def check(root: Path = ROOT) -> list[str]:
     errors = []
     expected = build_records(root)
     expected_paths = {path for path, _ in expected}
-    existing = set((root / "godot_walk/room_catalog/module_profiles").glob("*-t6-v3.json"))
-    existing.update(root.glob("godot_walk/source_library/sources/*/rooms/*/module_profile_t6_v3.json"))
+    existing = set((root / "godot_walk/room_catalog/module_profiles").glob("*-t6-v4.json"))
+    existing.update(root.glob("godot_walk/source_library/sources/*/rooms/*/module_profile_t6_v4.json"))
     for path in sorted(expected_paths - existing):
         errors.append(f"{repo_relative(path, root)}: missing T6 sidecar")
     for path in sorted(existing - expected_paths):

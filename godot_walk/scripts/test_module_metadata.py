@@ -15,7 +15,7 @@ from deterministic_json import ROOT, canonical_bytes, sha256_file
 
 def _admitted_test_inputs(item: dict) -> list[dict]:
     return [item] + [
-        {**item, "module_id": f"test_module_{index}"} for index in range(12)
+        {**item, "module_id": f"test_module_{index}"} for index in range(14)
     ]
 
 
@@ -57,7 +57,7 @@ def _frozen_item() -> dict:
 def test_committed_records_are_deterministic_and_validate() -> None:
     paths = metadata.record_paths(ROOT)
     before = {path: path.read_bytes() for path in paths}
-    assert len(paths) == 13
+    assert len(paths) == 15
     assert metadata.generate(ROOT) == []
     assert {path: path.read_bytes() for path in paths} == before
     assert metadata.validate_repository(ROOT) == []
@@ -76,6 +76,9 @@ def test_generation_refuses_to_change_a_locked_value(
     changed = copy.deepcopy(record)
     changed["surfaces"]["surfaces"]["floor"]["material_id"] = "edited-under-lock"
     target.write_bytes(canonical_bytes(changed))
+    acoustics = tmp_path / metadata.ACOUSTICS
+    acoustics.parent.mkdir(parents=True, exist_ok=True)
+    acoustics.write_bytes((ROOT / metadata.ACOUSTICS).read_bytes())
     monkeypatch.setattr(
         metadata, "_module_inputs", lambda _root: _admitted_test_inputs(item)
     )
@@ -97,6 +100,9 @@ def test_generation_refuses_removed_lock_with_changed_value(
     del saved["locks"][name]
     saved["surfaces"]["surfaces"]["floor"]["material_id"] = "edited-with-lock-removed"
     target.write_bytes(canonical_bytes(saved))
+    acoustics = tmp_path / metadata.ACOUSTICS
+    acoustics.parent.mkdir(parents=True, exist_ok=True)
+    acoustics.write_bytes((ROOT / metadata.ACOUSTICS).read_bytes())
     monkeypatch.setattr(
         metadata, "_module_inputs", lambda _root: _admitted_test_inputs(item)
     )

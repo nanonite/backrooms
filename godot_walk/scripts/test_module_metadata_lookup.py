@@ -136,6 +136,9 @@ def test_catalog_011_reads_the_versioned_record_and_rejects_older_bindings():
 INDEX_014 = (
     ROOT / "godot_walk/room_catalog/library_index/godot_psx_room_kit-0.14.0.json"
 )
+INDEX_015 = (
+    ROOT / "godot_walk/room_catalog/library_index/godot_psx_room_kit-0.15.0.json"
+)
 
 
 def test_chevron_socket_variants_are_accepted_but_stay_untested_and_ineligible():
@@ -157,3 +160,34 @@ def test_chevron_socket_variants_are_accepted_but_stay_untested_and_ineligible()
             "catalog_layout_eligible": False,
             "layout_eligible_derived": False,
         }
+
+
+def test_chevron_variants_are_layout_usable_only_through_the_tested_pair():
+    library = load_library(INDEX_015)
+    variants = {
+        "video_2671b32f256a4ee7_chevron_corridor_v2_north_south_socket_v1": {
+            "tested": {"north"},
+            "untested": {"south"},
+        },
+        "video_61b91dbeb9026dc7_chevron_cross_corridor_v2_north_south_socket_v1": {
+            "tested": {"south"},
+            "untested": {"north"},
+        },
+    }
+    modules = {module.module_id: module for module in library.modules}
+    pairs = set(variants)
+    for module_id, expected in variants.items():
+        module = modules[module_id]
+        assert module.layout_usable and module.usability_reason == ""
+        assert module.tested_socket_count == 1
+        assert {socket.socket_id for socket in module.sockets if socket.tested} == expected["tested"]
+        assert {socket.socket_id for socket in module.sockets if not socket.tested} == expected["untested"]
+        assert module.metadata_record is not None
+        entry = next(item for item in load_verified_index(INDEX_015, ROOT)["modules"] if item["module_id"] == module_id)
+        resolved = resolve_accepted_metadata(entry, "0.15.0", sha256_file(INDEX_015), ROOT)
+        assert resolved.found, resolved.reason
+        assert resolved.record["eligibility"]["layout_eligible_derived"] is True
+        assert resolved.record["eligibility"]["catalog_layout_eligible"] is True
+    index = load_verified_index(INDEX_015, ROOT)
+    pair = next(item for item in index["connector_pairs"] if item["id"] == "chevron_corridor_v2_north__chevron_cross_v2_south_v1")
+    assert {endpoint[0] for endpoint in (pair["from"], pair["to"])} == pairs

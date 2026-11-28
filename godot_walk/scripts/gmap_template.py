@@ -8,7 +8,7 @@ from typing import Any
 
 from deterministic_json import ROOT, repo_relative, sha256_file
 from gmap_reverb import polygon_area_m2
-from module_metadata import record_paths
+from module_metadata import RECORD_VERSION, record_paths_for_version
 
 TEMPLATE_PATH = Path("docs/GENERATIVE_MAP_TEMPLATE_PROPOSAL.md")
 TEMPLATE_VERSION = "generation-template-0.1.0"
@@ -17,6 +17,7 @@ TEMPLATE_VERSION = "generation-template-0.1.0"
 def consolidated_records(
     root: Path = ROOT,
     references: list[dict[str, str]] | None = None,
+    metadata_version: int | None = None,
 ) -> dict[str, dict[str, Any]]:
     """Load one strict record per module.
 
@@ -26,7 +27,7 @@ def consolidated_records(
     """
     records: dict[str, dict[str, Any]] = {}
     paths = (
-        record_paths(root)
+        record_paths_for_version(metadata_version or RECORD_VERSION, root)
         if references is None
         else [root / reference["path"] for reference in references]
     )
@@ -110,8 +111,9 @@ def add_template_fields(
     document: dict[str, Any],
     root: Path = ROOT,
     references: list[dict[str, str]] | None = None,
+    metadata_version: int | None = None,
 ) -> None:
-    available = consolidated_records(root, references)
+    available = consolidated_records(root, references, metadata_version)
     used_ids = _module_ids(document)
     missing = sorted(used_ids - available.keys())
     if missing:
