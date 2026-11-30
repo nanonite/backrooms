@@ -1,0 +1,461 @@
+{
+	"contract": {
+		"specs_checked": 13
+	},
+	"failures": [],
+	"map_id": "gmap-3158-gmap-0.14.0",
+	"mode": "all_walkable",
+	"negative_controls": {
+		"diagonal_collision_removed": {
+			"applicable": true,
+			"failed_as_expected": true,
+			"push_samples": 56,
+			"push_stopped": 0,
+			"wall_failures": 6
+		},
+		"diagonal_floor_without_declared_link": {
+			"applicable": true,
+			"failed_as_expected": true,
+			"first_failure": "c03: floor present at 10 samples outside the polygon and unconnected",
+			"unconnected_floor_failures": 3
+		},
+		"diagonal_frame_unaligned": {
+			"applicable": true,
+			"diagonal_headers": 2,
+			"failed_as_expected": true,
+			"removed_failures": 1,
+			"unrotated_failures": 1
+		},
+		"diagonal_link_doorway_removed": {
+			"applicable": true,
+			"edge_failures": 2,
+			"failed_as_expected": true,
+			"first_failure": "dp00:b -> c08:d0 forward: blocked by Wall_01_0 at (19.05305, -14.94695)",
+			"passage": "dp00"
+		},
+		"diagonal_passage_collision_removed": {
+			"applicable": true,
+			"failed_as_expected": true,
+			"push_samples": 56,
+			"push_stopped": 0
+		},
+		"doorway_removed": {
+			"applicable": true,
+			"edge_failures": 2,
+			"failed_as_expected": true,
+			"first_failure": "c00:p0 -> c01:p0 forward: blocked by Wall_04_0 at (19.6, 11.5)",
+			"flood_failures": 0,
+			"removed_doorway": "c00:p0"
+		},
+		"floor_rect_removed": {
+			"applicable": true,
+			"failed_as_expected": true,
+			"failure_count": 6,
+			"first_failure": "c01: floor missing at 864 of 1056 polygon samples",
+			"room": "c01"
+		},
+		"module_joint_recess_removed": {
+			"applicable": true,
+			"failed_as_expected": true,
+			"module_check_failures": 8,
+			"reveal_coplanar_faces": 8
+		},
+		"module_socket_closed": {
+			"applicable": true,
+			"edge_failures": 2,
+			"failed_as_expected": true,
+			"first_failure": "c07:p2 -> c12:p0 forward: blocked by NorthBoundary at (7.0, -11.5)",
+			"module_cell": "c12",
+			"module_check_failures": 2
+		},
+		"module_socket_unsealed": {
+			"applicable": true,
+			"failed_as_expected": true,
+			"failures": 1,
+			"first_failure": "c13: free socket south is unsealed; a player can walk through the black opening and fall off the map",
+			"free_sockets": 1,
+			"sealed": 0
+		},
+		"unmitred_joint": {
+			"applicable": true,
+			"failed_as_expected": true,
+			"joint_samples": 4099,
+			"joint_uncovered": 1560
+		},
+		"wrong_palette": {
+			"applicable": true,
+			"failed_as_expected": true,
+			"first_failure": "c00: floor FloorPolygon does not match palette backrooms_yellow",
+			"mismatches": 258,
+			"rooms": 13,
+			"surfaces": 258
+		}
+	},
+	"positive": {
+		"diagonal": {
+			"coplanar_faces": 0,
+			"diagonal_edges": 20,
+			"failures": [],
+			"floor_missing": 0,
+			"floor_samples": 116351,
+			"joint_samples": 4099,
+			"joint_uncovered": 0,
+			"module_overhang_samples": 0,
+			"push_samples": 56,
+			"push_stopped": 56
+		},
+		"diagonal_links": {
+			"diagonal_edges": 2,
+			"failures": [],
+			"frames_checked": 2,
+			"lane_sweeps": 12,
+			"lane_sweeps_passed": 12,
+			"links": 1,
+			"passage_wall_colliders": 6
+		},
+		"edges": {
+			"closed_blocked": 1,
+			"closed_edges": 1,
+			"direct_edges": 15,
+			"direct_edges_checked": 15,
+			"failures": [],
+			"passed_forward": 15,
+			"passed_reverse": 15
+		},
+		"flood": {
+			"clear_samples": 7859,
+			"enclosed_clear_samples_in_module_cells": 8,
+			"expected_cells": 15,
+			"failures": [],
+			"reached_cells": 15,
+			"reached_samples": 7851,
+			"unreached_clear_samples_in_expected_cells": 0,
+			"void_cells_reached": 0
+		},
+		"modules": {
+			"apertures_clear": 2,
+			"clearance_control_conflicts": 14,
+			"failures": [],
+			"floors_supported": 2,
+			"joints": [
+				{
+					"aperture_clear": true,
+					"cell_id": "c12",
+					"floors_supported": true,
+					"landed": true,
+					"landing_miss_m": 0.0200004577636719,
+					"module_id": "video_ccf9722164a0bdc8_debris_window_rock_north_socket_v1",
+					"open": true
+				},
+				{
+					"aperture_clear": true,
+					"cell_id": "c13",
+					"floors_supported": true,
+					"landed": true,
+					"landing_miss_m": 0.0200004577636719,
+					"module_id": "video_102caf53423018b7_chevron_corridor_v2_north_south_socket_v1",
+					"open": true
+				}
+			],
+			"module_cells": 2,
+			"reveal_coplanar_faces": 0,
+			"sockets_landed": 2,
+			"sockets_open": 2,
+			"wall_coplanar_conflicts": 0
+		},
+		"palette": {
+			"failures": [],
+			"mismatches": 0,
+			"palettes": {
+				"backrooms_yellow": 9,
+				"metal_service": 1,
+				"plaster_debris": 2,
+				"tiled_institutional": 1
+			},
+			"rooms": 13,
+			"surfaces": 258
+		},
+		"ramps": {
+			"failures": [],
+			"passed": 2,
+			"ramps": 2,
+			"samples": 1218,
+			"worst_slope_ratio": 0.923100113868713,
+			"worst_step_m": 0.0
+		},
+		"rooms": [
+			{
+				"approach_clear": 92,
+				"approach_samples": 92,
+				"cell_id": "c00",
+				"closed_blocked": 0,
+				"closed_doorways": 0,
+				"failures": [],
+				"floor_inside": 1254,
+				"floor_inside_supported": 1254,
+				"floor_outside": 22,
+				"floor_outside_connector_supported": 0,
+				"floor_outside_supported": 0,
+				"open_clear": 3,
+				"open_doorways": 3,
+				"open_failures": [],
+				"wall_blocked": 124,
+				"wall_samples": 124
+			},
+			{
+				"approach_clear": 94,
+				"approach_samples": 94,
+				"cell_id": "c01",
+				"closed_blocked": 0,
+				"closed_doorways": 0,
+				"failures": [],
+				"floor_inside": 1056,
+				"floor_inside_supported": 1056,
+				"floor_outside": 224,
+				"floor_outside_connector_supported": 0,
+				"floor_outside_supported": 0,
+				"open_clear": 3,
+				"open_doorways": 3,
+				"open_failures": [],
+				"wall_blocked": 118,
+				"wall_samples": 118
+			},
+			{
+				"approach_clear": 18,
+				"approach_samples": 18,
+				"cell_id": "c02",
+				"closed_blocked": 0,
+				"closed_doorways": 0,
+				"failures": [],
+				"floor_inside": 460,
+				"floor_inside_supported": 460,
+				"floor_outside": 108,
+				"floor_outside_connector_supported": 0,
+				"floor_outside_supported": 0,
+				"open_clear": 3,
+				"open_doorways": 3,
+				"open_failures": [],
+				"wall_blocked": 54,
+				"wall_samples": 54
+			},
+			{
+				"approach_clear": 96,
+				"approach_samples": 96,
+				"cell_id": "c03",
+				"closed_blocked": 0,
+				"closed_doorways": 0,
+				"failures": [],
+				"floor_inside": 945,
+				"floor_inside_supported": 945,
+				"floor_outside": 10,
+				"floor_outside_connector_supported": 10,
+				"floor_outside_supported": 10,
+				"open_clear": 2,
+				"open_doorways": 2,
+				"open_failures": [],
+				"wall_blocked": 114,
+				"wall_samples": 114
+			},
+			{
+				"approach_clear": 65,
+				"approach_samples": 65,
+				"cell_id": "c04",
+				"closed_blocked": 1,
+				"closed_doorways": 1,
+				"failures": [],
+				"floor_inside": 731,
+				"floor_inside_supported": 731,
+				"floor_outside": 221,
+				"floor_outside_connector_supported": 0,
+				"floor_outside_supported": 0,
+				"open_clear": 2,
+				"open_doorways": 2,
+				"open_failures": [],
+				"wall_blocked": 103,
+				"wall_samples": 103
+			},
+			{
+				"approach_clear": 67,
+				"approach_samples": 67,
+				"cell_id": "c05",
+				"closed_blocked": 0,
+				"closed_doorways": 0,
+				"failures": [],
+				"floor_inside": 480,
+				"floor_inside_supported": 480,
+				"floor_outside": 0,
+				"floor_outside_connector_supported": 0,
+				"floor_outside_supported": 0,
+				"open_clear": 1,
+				"open_doorways": 1,
+				"open_failures": [],
+				"wall_blocked": 82,
+				"wall_samples": 82
+			},
+			{
+				"approach_clear": 52,
+				"approach_samples": 52,
+				"cell_id": "c06",
+				"closed_blocked": 0,
+				"closed_doorways": 0,
+				"failures": [],
+				"floor_inside": 204,
+				"floor_inside_supported": 204,
+				"floor_outside": 756,
+				"floor_outside_connector_supported": 0,
+				"floor_outside_supported": 0,
+				"open_clear": 2,
+				"open_doorways": 2,
+				"open_failures": [],
+				"wall_blocked": 68,
+				"wall_samples": 68
+			},
+			{
+				"approach_clear": 68,
+				"approach_samples": 68,
+				"cell_id": "c07",
+				"closed_blocked": 0,
+				"closed_doorways": 0,
+				"failures": [],
+				"floor_inside": 429,
+				"floor_inside_supported": 429,
+				"floor_outside": 529,
+				"floor_outside_connector_supported": 0,
+				"floor_outside_supported": 0,
+				"open_clear": 3,
+				"open_doorways": 3,
+				"open_failures": [],
+				"wall_blocked": 105,
+				"wall_samples": 105
+			},
+			{
+				"approach_clear": 10,
+				"approach_samples": 10,
+				"cell_id": "c08",
+				"closed_blocked": 0,
+				"closed_doorways": 0,
+				"failures": [],
+				"floor_inside": 129,
+				"floor_inside_supported": 129,
+				"floor_outside": 10,
+				"floor_outside_connector_supported": 10,
+				"floor_outside_supported": 10,
+				"open_clear": 3,
+				"open_doorways": 3,
+				"open_failures": [],
+				"wall_blocked": 28,
+				"wall_samples": 28
+			},
+			{
+				"approach_clear": 106,
+				"approach_samples": 106,
+				"cell_id": "c09",
+				"closed_blocked": 0,
+				"closed_doorways": 0,
+				"failures": [],
+				"floor_inside": 960,
+				"floor_inside_supported": 960,
+				"floor_outside": 0,
+				"floor_outside_connector_supported": 0,
+				"floor_outside_supported": 0,
+				"open_clear": 1,
+				"open_doorways": 1,
+				"open_failures": [],
+				"wall_blocked": 122,
+				"wall_samples": 122
+			},
+			{
+				"approach_clear": 64,
+				"approach_samples": 64,
+				"cell_id": "c10",
+				"closed_blocked": 0,
+				"closed_doorways": 0,
+				"failures": [],
+				"floor_inside": 336,
+				"floor_inside_supported": 336,
+				"floor_outside": 944,
+				"floor_outside_connector_supported": 0,
+				"floor_outside_supported": 0,
+				"open_clear": 2,
+				"open_doorways": 2,
+				"open_failures": [],
+				"wall_blocked": 88,
+				"wall_samples": 88
+			},
+			{
+				"approach_clear": 102,
+				"approach_samples": 102,
+				"cell_id": "c11",
+				"closed_blocked": 0,
+				"closed_doorways": 0,
+				"failures": [],
+				"floor_inside": 957,
+				"floor_inside_supported": 957,
+				"floor_outside": 1,
+				"floor_outside_connector_supported": 0,
+				"floor_outside_supported": 0,
+				"open_clear": 1,
+				"open_doorways": 1,
+				"open_failures": [],
+				"wall_blocked": 121,
+				"wall_samples": 121
+			},
+			{
+				"approach_clear": 12,
+				"approach_samples": 12,
+				"cell_id": "dp00",
+				"closed_blocked": 0,
+				"closed_doorways": 0,
+				"failures": [],
+				"floor_inside": 49,
+				"floor_inside_supported": 49,
+				"floor_outside": 51,
+				"floor_outside_connector_supported": 9,
+				"floor_outside_supported": 9,
+				"open_clear": 2,
+				"open_doorways": 2,
+				"open_failures": [],
+				"wall_blocked": 20,
+				"wall_samples": 20
+			}
+		],
+		"socket_seals": {
+			"cap_nodes": 1,
+			"failures": [],
+			"free_sockets": 1,
+			"modules": 2,
+			"sealed": 1
+		},
+		"surface": {
+			"failures": [],
+			"floor_colliders": 13,
+			"resolved_floors": 13,
+			"rooms": 13,
+			"surface_tags": 52
+		},
+		"trim": {
+			"back_to_back_contacts": 129,
+			"degenerate_conflicts": 0,
+			"degenerate_trim_boxes": 0,
+			"floor_underside_contacts": 8,
+			"negative_controls": {
+				"old_outside_trim_detected": true,
+				"shared_plane_detected": true
+			},
+			"pairs_checked": 257,
+			"same_facing": [],
+			"same_facing_count": 0,
+			"solid_boxes": 204,
+			"trim_boxes": 83
+		}
+	},
+	"rooms_checked": 13,
+	"scene": {
+		"origin_cell": "c00",
+		"player_spawned": true,
+		"reset_restores_spawn": true,
+		"safety_net_present": true,
+		"spawn_floor_supported": true,
+		"spawn_inside_origin_polygon": true
+	}
+}

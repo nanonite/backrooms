@@ -15,6 +15,7 @@ const PALETTE_CHECKS := preload("res://scripts/issue192_palette_checks.gd")
 const SURFACE_CHECKS := preload("res://scripts/issue199_surface_checks.gd")
 const DIAGONAL_LINK_CHECKS := preload("res://scripts/issue193_diagonal_link_checks.gd")
 const RAMP_CHECKS := preload("res://scripts/issue297_ramp_checks.gd")
+const SOCKET_SEAL_CHECKS := preload("res://scripts/issue319_socket_seal_checks.gd")
 const DIAGONAL := preload("res://scripts/shape_room_diagonal.gd")
 const PROBE := preload("res://scripts/shape_room_probe.gd")
 const SCENE_PATH := "res://scenes/generative_map_walkthrough.tscn"
@@ -48,6 +49,7 @@ func _run() -> void:
 	_write_report(report)
 	var positive: Dictionary = report.positive
 	var modules: Dictionary = positive.modules
+	var seals: Dictionary = positive.socket_seals
 	var diagonal: Dictionary = positive.diagonal
 	var summary := "ISSUE183_SHAPE_ROOMS: %s map=%s mode=%s rooms=%d edges_both_ways=%d/%d closed_blocked=%d/%d flood_cells=%d/%d void_reached=%d trim_pairs=%d trim_coplanar=%d degenerate_trim=%d/%d modules=%d landed=%d open=%d aperture_clear=%d wall_coplanar=%d reveal_faces=%d diagonal_edges=%d diagonal_stopped=%d/%d floor_missing=%d/%d joint_uncovered=%d/%d diagonal_coplanar=%d controls=%s" % [
 		"PASS" if failures.is_empty() else "FAIL", map.map_id, index.mode, specs.size(),
@@ -59,7 +61,10 @@ func _run() -> void:
 		modules.get("module_cells", 0), modules.get("sockets_landed", 0), modules.get("sockets_open", 0),
 		modules.get("apertures_clear", 0), modules.get("wall_coplanar_conflicts", 0),
 		modules.get("reveal_coplanar_faces", 0), diagonal.diagonal_edges, diagonal.push_stopped, diagonal.push_samples,
-		diagonal.floor_missing, diagonal.floor_samples, diagonal.joint_uncovered, diagonal.joint_samples, diagonal.coplanar_faces, str(report.negative_controls.keys())]
+		diagonal.floor_missing, diagonal.floor_samples, diagonal.joint_uncovered, diagonal.joint_samples, diagonal.coplanar_faces,
+		str(report.negative_controls.keys())]
+	summary += " free_sockets=%d/%d sealed socket_caps=%d" % [
+		seals.get("sealed", 0), seals.get("free_sockets", 0), seals.get("cap_nodes", 0)]
 	var ramps: Dictionary = positive.get("ramps", {"ramps": 0, "passed": 0, "worst_step_m": 0.0})
 	if ramps.ramps > 0:
 		summary += " ramp_thresholds=%d/%d ramp_step_cm=%.1f" % [
@@ -124,10 +129,11 @@ func _check_margins(cell_id: String, spec: Dictionary) -> void:
 
 
 func _build(map_data: Dictionary, room_specs: Dictionary, open_modules: bool = true, recess_joints: bool = true,
-		diagonal_collision: bool = true, diagonal_pullback: float = 0.0) -> Node3D:
+		diagonal_collision: bool = true, diagonal_pullback: float = 0.0, seal_module_sockets: bool = true) -> Node3D:
 	var assembly := ASSEMBLY.new()
 	assembly.auto_start = false
 	assembly.open_modules = open_modules
+	assembly.seal_module_sockets = seal_module_sockets
 	assembly.recess_joints = recess_joints
 	assembly.diagonal_collision = diagonal_collision
 	assembly.diagonal_pullback = diagonal_pullback
@@ -164,6 +170,8 @@ func _run_positive() -> Dictionary:
 	if not assembly.module_rooms.is_empty():
 		modules = MODULE_CHECKS.check(space, assembly)
 		_fail_all(modules.failures)
+	var seals := SOCKET_SEAL_CHECKS.check(space, assembly)
+	_fail_all(seals.failures)
 	var diagonal := DIAGONAL_CHECKS.check(assembly)
 	_fail_all(diagonal.failures)
 	var diagonal_links := DIAGONAL_LINK_CHECKS.check(assembly)
@@ -178,8 +186,8 @@ func _run_positive() -> Dictionary:
 	_fail_all(ramps.failures)
 	var lighting := _check_lighting(assembly) if map.get("generator_version", "") in ["gmap-0.8.0", "gmap-0.9.0", "gmap-0.10.0", "gmap-0.11.0", "gmap-0.12.0"] else {}
 	await _release(assembly)
-	var positive := {"rooms": rooms.rooms, "edges": edges, "flood": flood, "trim": trim, "modules": modules, "diagonal": diagonal,
-		"diagonal_links": diagonal_links, "ramps": ramps}
+	var positive := {"rooms": rooms.rooms, "edges": edges, "flood": flood, "trim": trim, "modules": modules,
+		"socket_seals": seals, "diagonal": diagonal, "diagonal_links": diagonal_links, "ramps": ramps}
 	if not lighting.is_empty():
 		positive["lighting"] = lighting
 	if palette.rooms > 0:  # only shape-room-0.5.0 maps: older reports keep their keys
@@ -194,6 +202,7 @@ func _run_negative_controls() -> Dictionary:
 	controls["doorway_removed"] = await _control_doorway_removed()
 	controls["floor_rect_removed"] = await _control_floor_removed()
 	controls["module_socket_closed"] = await _control_module_closed()
+	controls["module_socket_unsealed"] = await _control_socket_cap_removed()
 	controls["module_joint_recess_removed"] = await _control_joint_recess_removed()
 	controls["diagonal_collision_removed"] = await _control_diagonal_collision_removed()
 	controls["unmitred_joint"] = await _control_unmitred_joint()
@@ -379,6 +388,19 @@ func _control_module_closed() -> Dictionary:
 	return {"applicable": true, "module_cell": joint, "failed_as_expected": not blocked.is_empty() and not modules.failures.is_empty(),
 		"edge_failures": edges.failures.size(), "module_check_failures": modules.failures.size(),
 		"first_failure": blocked[0] if not blocked.is_empty() else ""}
+
+
+## A module socket the map does not connect (the far opening of a through room) stays open:
+## the seal check must report it and the regression must fail. This is the pre-#319 state.
+func _control_socket_cap_removed() -> Dictionary:
+	var assembly := await _build(map, specs, true, true, true, 0.0, false)
+	var space := assembly.get_world_3d().direct_space_state
+	var seals := SOCKET_SEAL_CHECKS.check(space, assembly)
+	await _release(assembly)
+	return {"applicable": seals.free_sockets > 0,
+		"failed_as_expected": seals.free_sockets > 0 and seals.sealed < seals.free_sockets and not seals.failures.is_empty(),
+		"free_sockets": seals.free_sockets, "sealed": seals.sealed, "failures": seals.failures.size(),
+		"first_failure": seals.failures[0] if not seals.failures.is_empty() else ""}
 
 
 ## The pre-#189 parent doorway (cut exactly as large as the library opening): the reveal
