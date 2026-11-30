@@ -425,6 +425,19 @@ def test_postcheck_fails_on_one_unpinned_stale_draft(upgrade: Upgrade) -> None:
     assert any(failure.get("path") == relative for failure in report["failures"])
 
 
+def test_postcheck_carries_a_report_only_version_table_block(upgrade: Upgrade) -> None:
+    upgrade.admit()
+    upgrade.derive()
+    upgrade.accept()
+    report, code = lu.postcheck(root=upgrade.root)
+    assert code == 0, report["failures"]
+    block = report["version_table"]
+    assert set(block) == {"table_version", "entries_checked", "failures", "exit_code"}
+    # The tmp tree has no table: the block says so, but phase 2 is report-only.
+    assert block["exit_code"] == 2
+    assert block["failures"][0]["code"] == "table_invalid"
+
+
 def test_postcheck_reports_an_old_map_as_for_older_index(upgrade: Upgrade) -> None:
     old_map = upgrade.make_map(STANDARD)
     upgrade.bump()

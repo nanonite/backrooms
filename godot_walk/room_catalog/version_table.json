@@ -1,15 +1,697 @@
 {
-  "schema_version": 1,
-  "table_version": 1,
-  "catalog_id": "godot_psx_room_kit",
   "approved_by": "operator",
-  "issue": 295,
-  "comment_id": 0,
-  "date": "2026-11-30",
-  "entries": [],
+  "catalog_id": "godot_psx_room_kit",
   "chain_releases": [],
-  "known_versions": {},
-  "frozen": [],
+  "comment_id": 755,
+  "date": "2026-11-30",
+  "entries": [
+    {
+      "bump": "operator",
+      "class": "descriptor_schema",
+      "history_only": false,
+      "id": "descriptor_schema",
+      "newest_only": true,
+      "owner": "operator",
+      "path": "godot_walk/room_catalog/module_surface_palette.schema.json",
+      "sha256": "b15ac01d2b65771a1537e1561b79c321bf321cc76454078d77825bb417bd263c",
+      "version": "module-surface-palette-0.3.0",
+      "version_field": "properties.descriptor_version.const"
+    },
+    {
+      "bump": "operator",
+      "class": "generation_template",
+      "history_only": false,
+      "id": "generation_template",
+      "newest_only": true,
+      "owner": "operator",
+      "path_globs": [
+        "godot_walk/room_catalog/module_profiles/*-v4.json",
+        "godot_walk/source_library/sources/*/rooms/*/module_profile_v4.json"
+      ],
+      "version": "generation-template-0.1.0",
+      "version_field": "template_ref.version"
+    },
+    {
+      "bump": "operator",
+      "class": "layout_schema",
+      "history_only": false,
+      "id": "layout_schema",
+      "newest_only": true,
+      "owner": "operator",
+      "path": "godot_walk/room_catalog/layout.schema.json",
+      "sha256": "11ea7f02588d8935f42ab4b03d074a44824ba42200c700cac8851538d80e56f1",
+      "version": "1",
+      "version_field": "properties.schema_version.const"
+    },
+    {
+      "bump": "worker_write_then_operator_accept",
+      "class": "library_index_generator",
+      "history_only": false,
+      "id": "library_index_generator",
+      "newest_only": true,
+      "owner": "worker",
+      "path": "godot_walk/room_catalog/library_index/godot_psx_room_kit-0.15.0.json",
+      "reader": "library_index.load_verified_index",
+      "version": "library-index-0.1.0",
+      "version_field": "index_generator_version"
+    },
+    {
+      "bump": "operator",
+      "class": "library_index_pins",
+      "history_only": false,
+      "id": "library_index_pins",
+      "newest_only": true,
+      "owner": "operator",
+      "path": "godot_walk/room_catalog/library_index_pins.json",
+      "reader": "library_index_pins.load_pins",
+      "sha256": "124180992ae0a5738da95b0f77e8d4f1c36edd1ad5ced5fd41bc557b8e3a1888",
+      "version": "1",
+      "version_field": "schema_version"
+    },
+    {
+      "bump": "operator",
+      "class": "lighting_schema",
+      "history_only": false,
+      "id": "lighting_schema",
+      "newest_only": true,
+      "owner": "operator",
+      "path": "godot_walk/room_catalog/lighting_scale_overlay.schema.json",
+      "sha256": "da7976c03e807b7956d7b747a3e5e21d5e8bc271179e1accb13fe1e321df65a2",
+      "version": "lighting-scale-overlay-0.1.0",
+      "version_field": "properties.profile_version.const"
+    },
+    {
+      "bump": "operator",
+      "class": "map_fill_schema",
+      "history_only": false,
+      "id": "map_fill_schema",
+      "newest_only": true,
+      "owner": "operator",
+      "path": "godot_walk/room_catalog/generative_map_fill.schema.json",
+      "sha256": "7541ea7bb702a3d7ce595c548754a07c707ab67f210220a990427f3185eea09d",
+      "version": "1",
+      "version_field": "properties.schema_version.const"
+    },
+    {
+      "bump": "worker_write_then_operator_accept",
+      "class": "map_generator",
+      "history_only": false,
+      "id": "map_generator",
+      "newest_only": true,
+      "owner": "worker",
+      "path_glob": "godot_walk/room_catalog/generative_maps/gmap-*.json",
+      "reader": "gmap_build",
+      "version": "gmap-0.14.0",
+      "version_field": "generator_version"
+    },
+    {
+      "bump": "operator",
+      "class": "map_schema",
+      "history_only": false,
+      "id": "map_schema",
+      "newest_only": true,
+      "owner": "operator",
+      "path": "godot_walk/room_catalog/generative_map_v2.schema.json",
+      "sha256": "4da87dab26f2c9cb09b607ce3f8c786b864da9f099ff772792a989840d526113",
+      "version": "2",
+      "version_field": "properties.schema_version.const"
+    },
+    {
+      "bump": "operator",
+      "class": "material_palette_schema",
+      "history_only": false,
+      "id": "material_palette_schema",
+      "newest_only": true,
+      "owner": "operator",
+      "path": "godot_walk/room_catalog/material_palettes/material_palette_v3.schema.json",
+      "sha256": "5d2d6fe897e173a836fb09553211824cf5075fe0febb6d06a4445cbf666f2a2e",
+      "version": "3",
+      "version_field": "properties.schema_version.const"
+    },
+    {
+      "bump": "operator",
+      "class": "metadata_schema",
+      "history_only": false,
+      "id": "metadata_schema",
+      "newest_only": true,
+      "owner": "operator",
+      "path": "godot_walk/room_catalog/module_metadata.schema.json",
+      "sha256": "7be2c5ac1ff5013debf69dfcd007ec2c4ba877fb9e3cab15f83b9be7421f3e1e",
+      "version": "module-metadata-1.2.0",
+      "version_field": "properties.metadata_version.const"
+    },
+    {
+      "bump": "worker_write_then_operator_accept",
+      "class": "module_acoustics",
+      "history_only": false,
+      "id": "module_acoustics",
+      "newest_only": true,
+      "owner": "worker",
+      "path": "godot_walk/room_catalog/module_acoustics_v0.7.0.json",
+      "reader": "module_chain_versions.check",
+      "sha256": "a2f49dbd92bbd5abee04c3ac8c80d033a53f4240b9437e5b93dc7d22d97c5c02",
+      "version": "module-acoustics-0.7.0",
+      "version_field": "generator_version"
+    },
+    {
+      "bump": "worker_write_then_operator_accept",
+      "class": "module_descriptor",
+      "history_only": false,
+      "id": "module_descriptor",
+      "newest_only": true,
+      "owner": "worker",
+      "path_globs": [
+        "godot_walk/room_catalog/module_surface_palettes/*-v4_surface_palette_v4.json",
+        "godot_walk/source_library/sources/*/rooms/*/module_surface_palette_v4.json"
+      ],
+      "reader": "module_chain_versions.check",
+      "version": "module-surface-palette-0.3.0",
+      "version_field": "descriptor_version"
+    },
+    {
+      "bump": "worker_write_then_operator_accept",
+      "class": "module_metadata",
+      "history_only": false,
+      "id": "module_metadata",
+      "newest_only": true,
+      "owner": "worker",
+      "path_globs": [
+        "godot_walk/room_catalog/module_metadata/*-v4.json",
+        "godot_walk/source_library/sources/*/rooms/*/module_metadata_v4.json"
+      ],
+      "reader": "module_chain_versions.check",
+      "version": "module-metadata-1.2.0",
+      "version_field": "metadata_version"
+    },
+    {
+      "bump": "worker_write_then_operator_accept",
+      "class": "module_profile",
+      "history_only": false,
+      "id": "module_profile",
+      "newest_only": true,
+      "owner": "worker",
+      "path_globs": [
+        "godot_walk/room_catalog/module_profiles/*-v4.json",
+        "godot_walk/source_library/sources/*/rooms/*/module_profile_v4.json"
+      ],
+      "reader": "module_chain_versions.check",
+      "version": "module-profile-0.3.0",
+      "version_field": "profile_version"
+    },
+    {
+      "bump": "worker_write_then_operator_accept",
+      "class": "module_profile_t6",
+      "history_only": false,
+      "id": "module_profile_t6",
+      "newest_only": true,
+      "owner": "worker",
+      "path_globs": [
+        "godot_walk/room_catalog/module_profiles/*-t6-v4.json",
+        "godot_walk/source_library/sources/*/rooms/*/module_profile_t6_v4.json"
+      ],
+      "reader": "module_chain_versions.check",
+      "version": "module-profile-t6-0.3.0",
+      "version_field": "profile_version"
+    },
+    {
+      "bump": "worker_write_then_operator_accept",
+      "class": "palette_registry",
+      "history_only": false,
+      "id": "palette_registry",
+      "newest_only": true,
+      "owner": "worker",
+      "path": "godot_walk/room_catalog/material_palettes/palettes-0.3.0.json",
+      "reader": "gmap_palette_registry.load_registry",
+      "sha256": "56072eb92bd709e3a36d96a095908d9d08963dd6a3e9015bb2d0ae0215509c4e",
+      "version": "0.3.0",
+      "version_field": "registry_version"
+    },
+    {
+      "bump": "operator",
+      "class": "poetics_schema",
+      "history_only": false,
+      "id": "poetics_schema",
+      "newest_only": true,
+      "owner": "operator",
+      "path": "godot_walk/room_catalog/module_poetics.schema.json",
+      "sha256": "ffcd945334f501e0ab256ccc60ee7757a8b7e1f9c75ff6e4c31e5ac733157cd6",
+      "version": "1",
+      "version_field": "properties.schema_version.const"
+    },
+    {
+      "bump": "operator",
+      "class": "profile_schema",
+      "history_only": false,
+      "id": "profile_schema",
+      "newest_only": true,
+      "owner": "operator",
+      "path": "godot_walk/room_catalog/module_profile.schema.json",
+      "sha256": "b1f1f3b2bf4e247e7daa706e7ec4061a18d716147f842104b5ef126c7b712762",
+      "version": "1",
+      "version_field": "properties.schema_version.const"
+    },
+    {
+      "bump": "operator",
+      "class": "proposal_schema",
+      "history_only": false,
+      "id": "proposal_schema",
+      "newest_only": true,
+      "owner": "operator",
+      "path": "godot_walk/room_catalog/integration_proposal.schema.json",
+      "sha256": "c14cc2c9ee57a883dcd5c8999c7da19669baa94391d33fa30cd5eace57b6badc",
+      "version": "1",
+      "version_field": "properties.schema_version.const"
+    },
+    {
+      "bump": "operator",
+      "class": "receipt_schema",
+      "history_only": false,
+      "id": "receipt_schema",
+      "newest_only": true,
+      "owner": "operator",
+      "path": "godot_walk/room_catalog/operator_approval_receipt.schema.json",
+      "sha256": "bed7451dba6aa34b90ff60c22f0537eb791ab428c3e474a54cf6396532d682ff",
+      "version": "operator-approval-receipt-1.0.0",
+      "version_field": "properties.schema_version.const"
+    },
+    {
+      "bump": "operator",
+      "class": "shape_room_schema",
+      "history_only": false,
+      "id": "shape_room_schema",
+      "newest_only": true,
+      "owner": "operator",
+      "path": "godot_walk/room_catalog/shape_room.schema.json",
+      "sha256": "7a8116cdd8281746736dc2997b98996301080097cb48ab19dbadff0cac7738ef",
+      "version": "1",
+      "version_field": "properties.schema_version.const"
+    },
+    {
+      "bump": "operator",
+      "class": "source_manifest_schema",
+      "history_only": false,
+      "id": "source_manifest_schema",
+      "newest_only": true,
+      "owner": "operator",
+      "path": "godot_walk/source_library/source_manifest_v3.schema.json",
+      "sha256": "e9d99656f6a9e09dff2136c8f8e315cf5383ce38cb9f16b2a6fd8098b87a0a6b",
+      "version": "3",
+      "version_field": "properties.schema_version.const"
+    },
+    {
+      "bump": "worker_write_then_operator_accept",
+      "class": "surface_coverage",
+      "history_only": false,
+      "id": "surface_coverage",
+      "newest_only": true,
+      "owner": "worker",
+      "path": "godot_walk/room_catalog/module_surface_palette_coverage_v0.5.0.json",
+      "reader": "module_chain_versions.check",
+      "sha256": "56d586b66bb0b2e614ad38cb9c0d68c9bb0a03c6bfb647233b1232e69a0e5975",
+      "version": "module-surface-palette-coverage-0.4.0",
+      "version_field": "report_version"
+    },
+    {
+      "bump": "worker_write_then_operator_accept",
+      "class": "surface_mapping",
+      "history_only": false,
+      "id": "surface_mapping",
+      "newest_only": true,
+      "owner": "worker",
+      "path": "godot_walk/room_catalog/module_surface_palette_mapping_v0.6.0.md",
+      "reader": "module_surface_palette",
+      "sha256": "67ec82cf3898d72dc284de10aacc517cc79ba3c85c4c2ecbc7800c524c49612a",
+      "version": "0.6.0",
+      "version_field": "file_name"
+    },
+    {
+      "bump": "operator",
+      "class": "t6_schema",
+      "history_only": false,
+      "id": "t6_schema",
+      "newest_only": true,
+      "owner": "operator",
+      "path": "godot_walk/room_catalog/module_profile_t6.schema.json",
+      "sha256": "acfa3916fcb3a4eea55e47257cd084d11315aa83e30e11e749b2bfd11b0eebb1",
+      "version": "module-profile-t6-0.3.0",
+      "version_field": "properties.profile_version.const"
+    },
+    {
+      "bump": "operator",
+      "class": "video_adaptation_schema",
+      "history_only": false,
+      "id": "video_adaptation_schema",
+      "newest_only": true,
+      "owner": "operator",
+      "path": "godot_walk/room_catalog/video_adaptation.schema.json",
+      "sha256": "c29358b1ff1b240b0eeebe77b7f6b111e4bd254fe2f94bd14149669e564a7f5b",
+      "version": "1.0.0",
+      "version_field": "properties.contract_version.const"
+    }
+  ],
   "exceptions": [],
-  "excluded_classes": []
+  "excluded_classes": [],
+  "frozen": [
+    {
+      "path": "godot_walk/evidence/2026-10-22-issue-149/layout_seed_0_south.json",
+      "reason": "Evidence layout. Never edited.",
+      "sha256": "ef440a054bf0cfe1fc8bc93636a263d6096f0c43ee8f4392617956153eb966c2",
+      "since_table_version": 1
+    },
+    {
+      "path": "godot_walk/evidence/2026-10-22-issue-149/layout_seed_149.json",
+      "reason": "Evidence layout. Never edited.",
+      "sha256": "80bf95100493049973b767976cd555bb8b97d37bedb742960ca5793381bf34d4",
+      "since_table_version": 1
+    },
+    {
+      "path": "godot_walk/evidence/2026-10-23-issue-156/layout_seed_149.json",
+      "reason": "Evidence layout. Never edited.",
+      "sha256": "e55fc622a620b4739f2cbaa4defaa270ddd5293732cff49183980b1ed560a3f2",
+      "since_table_version": 1
+    },
+    {
+      "path": "godot_walk/evidence/2026-10-24-issue-164/layout_three_room.json",
+      "reason": "Evidence layout. Never edited.",
+      "sha256": "b2744d199a3f0596042780b5cc425d76b39fbc4f4e01d4ec6b46786b692723b7",
+      "since_table_version": 1
+    },
+    {
+      "path": "godot_walk/evidence/2026-10-26-four-room-transfer/layout_four_room.json",
+      "reason": "Evidence layout. Never edited.",
+      "sha256": "85b298b3efd408007bfdd9145adb0e3bc5cc8e5850d9a2d7ecf22725fa957b18",
+      "since_table_version": 1
+    },
+    {
+      "path": "godot_walk/room_catalog/contract_freeze_v1.json",
+      "reason": "Contract freeze. Never edited.",
+      "sha256": "e6ccc0971e368e17a736f294ffdff47107b99c4f3dc9a09a555ef6c5b22d9d77",
+      "since_table_version": 1
+    },
+    {
+      "path": "godot_walk/room_catalog/contract_freeze_v1.sha256",
+      "reason": "Hash pin. Never edited.",
+      "sha256": "c044232ce38025a660282f93499f2e262c632db2f5c9d2dfe42bbd8ff9df930d",
+      "since_table_version": 1
+    },
+    {
+      "path": "godot_walk/room_catalog/contract_freeze_v2.json",
+      "reason": "Contract freeze. Never edited.",
+      "sha256": "5b7ea416e7b7b7a69012960295e06dea5952a125fb297e1456335bdc5d44263e",
+      "since_table_version": 1
+    },
+    {
+      "path": "godot_walk/room_catalog/contract_freeze_v2.sha256",
+      "reason": "Hash pin. Never edited.",
+      "sha256": "972b189a1bba22c2e6083f01f7eb24c6fb57c1afab855d58c5a70289ffae7f5e",
+      "since_table_version": 1
+    },
+    {
+      "path": "godot_walk/room_catalog/contract_freeze_v3.json",
+      "reason": "Contract freeze. Never edited.",
+      "sha256": "91c0cb1b47f980193a47d8e221b366f2d452256fa7b383adc818a177c9813ba1",
+      "since_table_version": 1
+    },
+    {
+      "path": "godot_walk/room_catalog/contract_freeze_v3.sha256",
+      "reason": "Hash pin. Never edited.",
+      "sha256": "b6a17cd82c3b60616934861a9ea6a93d01c680516ab431daba2a2401e92547aa",
+      "since_table_version": 1
+    },
+    {
+      "path": "godot_walk/room_catalog/contract_freeze_v4.json",
+      "reason": "Contract freeze. Never edited.",
+      "sha256": "805f3a037a673453e19125effb2e96eb008782d8d5998621518587ee5f01b69c",
+      "since_table_version": 1
+    },
+    {
+      "path": "godot_walk/room_catalog/contract_freeze_v4.sha256",
+      "reason": "Hash pin. Never edited.",
+      "sha256": "6216dd2defd29fc7b8aa52b2d662e760585d7ea96feed378abe80ef11c75a72b",
+      "since_table_version": 1
+    },
+    {
+      "path": "godot_walk/room_catalog/footstep_materials_v0.1.0.json",
+      "reason": "Footstep material contract. Never edited.",
+      "sha256": "b97df067fd013087cb2f0e6bbe2ef9994765d6a28894dd02a7b1aa64081706e0",
+      "since_table_version": 1
+    },
+    {
+      "path": "godot_walk/room_catalog/footstep_materials_v0.1.0.json.sha256",
+      "reason": "Hash pin. Never edited.",
+      "sha256": "b706cca37709825d817a0c51996843a320456f24a14a91af0d3ffbf768b4b7d3",
+      "since_table_version": 1
+    },
+    {
+      "path": "godot_walk/room_catalog/module_acoustics_v0.2.0.json.sha256",
+      "reason": "Hash pin. Never edited.",
+      "sha256": "466d77512e82e7293482c291e3d6cb0c42bd0e9651fa2bae32b256c4e3c2e0e0",
+      "since_table_version": 1
+    },
+    {
+      "path": "godot_walk/room_catalog/module_acoustics_v0.3.0.json.sha256",
+      "reason": "Hash pin. Never edited.",
+      "sha256": "c3d2b927ce943a2688675fbc6eac901b8e027802210229c433dde73c86867e2c",
+      "since_table_version": 1
+    },
+    {
+      "path": "godot_walk/room_catalog/module_acoustics_v0.4.0.json.sha256",
+      "reason": "Hash pin. Never edited.",
+      "sha256": "a9f8a22be1ab8b7a006fef9f2c198420de732c5ee9d5084f27aec3c415bf6917",
+      "since_table_version": 1
+    },
+    {
+      "path": "godot_walk/room_catalog/module_acoustics_v0.5.0.json.sha256",
+      "reason": "Hash pin. Never edited.",
+      "sha256": "935d18baf35594426cc14906ec6e6cd7697acf454fa4a2ca3334afa56d6da7bc",
+      "since_table_version": 1
+    },
+    {
+      "path": "godot_walk/room_catalog/module_acoustics_v0.6.0.json.sha256",
+      "reason": "Hash pin. Never edited.",
+      "sha256": "29b8fd88aadf16a07da6620e78aa93fd69a3f861b257e1ef46c6c170d1f0acc4",
+      "since_table_version": 1
+    },
+    {
+      "path": "godot_walk/room_catalog/module_acoustics_v0.7.0.json.sha256",
+      "reason": "Hash pin. Never edited.",
+      "sha256": "1a1151f3e29be9e5773028d81175ac70e883567439ace03d1b9b1e66a6334eda",
+      "since_table_version": 1
+    },
+    {
+      "path": "godot_walk/room_catalog/module_metadata/godot_early_pocket_pass_through_v1-v1.json.sha256",
+      "reason": "Hash pin. Never edited.",
+      "sha256": "eeb6d66b0407922de1fa2ab621644fc4bd560bffcf1b447d215c0a751b975daa",
+      "since_table_version": 1
+    },
+    {
+      "path": "godot_walk/room_catalog/module_metadata/godot_early_pocket_pass_through_v1-v2.json.sha256",
+      "reason": "Hash pin. Never edited.",
+      "sha256": "248d01d1f9eb2d48009b5c1946f557d23e05b490624d9f9cb18bb237cd5463c9",
+      "since_table_version": 1
+    },
+    {
+      "path": "godot_walk/room_catalog/module_metadata/godot_early_pocket_pass_through_v1-v3.json.sha256",
+      "reason": "Hash pin. Never edited.",
+      "sha256": "541297e4aeb40ec0bfda3118da4470a2c017573ad49d2905582b7ed1942f62b8",
+      "since_table_version": 1
+    },
+    {
+      "path": "godot_walk/room_catalog/module_metadata/godot_early_pocket_pass_through_v1-v4.json.sha256",
+      "reason": "Hash pin. Never edited.",
+      "sha256": "4b6fd69bc6a49124ea420fdcbf135e43fbe3066c40094b57c3be0bbc17f23b96",
+      "since_table_version": 1
+    },
+    {
+      "path": "godot_walk/room_catalog/module_metadata/godot_early_pocket_single_west_v1-v1.json.sha256",
+      "reason": "Hash pin. Never edited.",
+      "sha256": "14300dfa980e7a56f63d50d9dc3ebbb40f65a7ba65d07a958a7c59ef4e6d22f1",
+      "since_table_version": 1
+    },
+    {
+      "path": "godot_walk/room_catalog/module_metadata/godot_early_pocket_single_west_v1-v2.json.sha256",
+      "reason": "Hash pin. Never edited.",
+      "sha256": "2e4f56b08ac1983f414d1c00e00df6cdf4651e306d22b1d9a79c1add49110ac6",
+      "since_table_version": 1
+    },
+    {
+      "path": "godot_walk/room_catalog/module_metadata/godot_early_pocket_single_west_v1-v3.json.sha256",
+      "reason": "Hash pin. Never edited.",
+      "sha256": "f3b16b7c80786997d89d76db01272fecb9705b6db7c61e54b96c5c8e25e3edb3",
+      "since_table_version": 1
+    },
+    {
+      "path": "godot_walk/room_catalog/module_metadata/godot_early_pocket_single_west_v1-v4.json.sha256",
+      "reason": "Hash pin. Never edited.",
+      "sha256": "7eaa4330ffd73a9707530fff3e1f45b128fa5915c9a8b2e1b50c007b5f1ca7c8",
+      "since_table_version": 1
+    },
+    {
+      "path": "godot_walk/room_catalog/module_metadata/godot_early_pocket_three_way_v1-v1.json.sha256",
+      "reason": "Hash pin. Never edited.",
+      "sha256": "dadd1ca603d67a07cc2bff288963c85751730c6131d5a442921415a6100de9ae",
+      "since_table_version": 1
+    },
+    {
+      "path": "godot_walk/room_catalog/module_metadata/godot_early_pocket_three_way_v1-v2.json.sha256",
+      "reason": "Hash pin. Never edited.",
+      "sha256": "d7d7b32443c87092952b424dfe76ef029f2b8b68aebec2e1815dbaab79459ac7",
+      "since_table_version": 1
+    },
+    {
+      "path": "godot_walk/room_catalog/module_metadata/godot_early_pocket_three_way_v1-v3.json.sha256",
+      "reason": "Hash pin. Never edited.",
+      "sha256": "842339ca8bf350e4f303cd253c3a4492ae6df2e1f92c25251b41a208abbdca2d",
+      "since_table_version": 1
+    },
+    {
+      "path": "godot_walk/room_catalog/module_metadata/godot_early_pocket_three_way_v1-v4.json.sha256",
+      "reason": "Hash pin. Never edited.",
+      "sha256": "8bbbc0107e69b6131238aa0d162ab4ef58bd2fefec54368764c425f9072e3af8",
+      "since_table_version": 1
+    },
+    {
+      "path": "godot_walk/room_catalog/module_metadata/godot_later_bay_column_bounded_v1-v1.json.sha256",
+      "reason": "Hash pin. Never edited.",
+      "sha256": "316b53031374d3766e0dc0b9d5d179bd0f2a00f6ae99702e72ec8aadc1d63f08",
+      "since_table_version": 1
+    },
+    {
+      "path": "godot_walk/room_catalog/module_metadata/godot_later_bay_column_bounded_v1-v2.json.sha256",
+      "reason": "Hash pin. Never edited.",
+      "sha256": "50a5a6698d07db545c1cf4f9572de0608a6a2d93da2fb8b310c7267aa91ee309",
+      "since_table_version": 1
+    },
+    {
+      "path": "godot_walk/room_catalog/module_metadata/godot_later_bay_column_bounded_v1-v3.json.sha256",
+      "reason": "Hash pin. Never edited.",
+      "sha256": "601cba8b82f29b322f53411da52bf497243f05de068281795a0d8e6803c535cb",
+      "since_table_version": 1
+    },
+    {
+      "path": "godot_walk/room_catalog/module_metadata/godot_later_bay_column_bounded_v1-v4.json.sha256",
+      "reason": "Hash pin. Never edited.",
+      "sha256": "06715ba36c71632f182adff4d57500d806a8e7bfb159ad25d6bff83440854528",
+      "since_table_version": 1
+    },
+    {
+      "path": "godot_walk/room_catalog/module_metadata/godot_source_textured_large_room_hall_end_v1-v1.json.sha256",
+      "reason": "Hash pin. Never edited.",
+      "sha256": "7266f4ce1c64d36accdeb74ee46b8f1ca215bf568ca332bb02f33aa616730583",
+      "since_table_version": 1
+    },
+    {
+      "path": "godot_walk/room_catalog/module_metadata/godot_source_textured_large_room_hall_end_v1-v2.json.sha256",
+      "reason": "Hash pin. Never edited.",
+      "sha256": "69d549c08db648dd83f35430f2ac22511b5d0b76191cb626d1583883ae690bd4",
+      "since_table_version": 1
+    },
+    {
+      "path": "godot_walk/room_catalog/module_metadata/godot_source_textured_large_room_hall_end_v1-v3.json.sha256",
+      "reason": "Hash pin. Never edited.",
+      "sha256": "d53bcb56e132b8609ea57543f866f101b3e64bc5b0989da6fc78b0ee43bc645a",
+      "since_table_version": 1
+    },
+    {
+      "path": "godot_walk/room_catalog/module_metadata/godot_source_textured_large_room_hall_end_v1-v4.json.sha256",
+      "reason": "Hash pin. Never edited.",
+      "sha256": "1d3a9d6aea6ffaa34e86f7a05ae9dec3d781d294ea2e542d99a3c3707031c186",
+      "since_table_version": 1
+    },
+    {
+      "path": "godot_walk/room_catalog/module_metadata/godot_source_textured_large_room_v1-v1.json.sha256",
+      "reason": "Hash pin. Never edited.",
+      "sha256": "29a29eca16c42b593e76a3b72e6409abb0eb85664cfc638bb232a8aa3434dec9",
+      "since_table_version": 1
+    },
+    {
+      "path": "godot_walk/room_catalog/module_metadata/godot_source_textured_large_room_v1-v2.json.sha256",
+      "reason": "Hash pin. Never edited.",
+      "sha256": "22c50e002f3ec6c577490779b9c0e3017911eb60bc1972da7ac937286e30bc45",
+      "since_table_version": 1
+    },
+    {
+      "path": "godot_walk/room_catalog/module_metadata/godot_source_textured_large_room_v1-v3.json.sha256",
+      "reason": "Hash pin. Never edited.",
+      "sha256": "e748190ec370d4df4d2ccf26e7b0cca2bf598984890c5ab2b2273504407195ca",
+      "since_table_version": 1
+    },
+    {
+      "path": "godot_walk/room_catalog/module_metadata/godot_source_textured_large_room_v1-v4.json.sha256",
+      "reason": "Hash pin. Never edited.",
+      "sha256": "00b66f3bc47a7c59f1e3a3d6eb06940568938a38e97bd91cb865b779f37e9470",
+      "since_table_version": 1
+    },
+    {
+      "path": "godot_walk/room_catalog/operator_approval_receipts/issue-216.json",
+      "reason": "Approval receipt. Never edited.",
+      "sha256": "77e1ea48816b9ab17e2e6b04bce08f8715640a27752580ac4b469e77a0fe0e51",
+      "since_table_version": 1
+    },
+    {
+      "path": "godot_walk/room_catalog/operator_approval_receipts/issue-217.json",
+      "reason": "Approval receipt. Never edited.",
+      "sha256": "cdf41de20748b6a416a8647e78f3a20a9ecaa70cadb814734fdc746999739258",
+      "since_table_version": 1
+    },
+    {
+      "path": "godot_walk/room_catalog/operator_approval_receipts/issue-218.json",
+      "reason": "Approval receipt. Never edited.",
+      "sha256": "566eceeef01b9457ca713fc047bdf583bf694cb539a16a55f186b11538fce528",
+      "since_table_version": 1
+    },
+    {
+      "path": "godot_walk/room_catalog/operator_approval_receipts/issue-219.json",
+      "reason": "Approval receipt. Never edited.",
+      "sha256": "76aafbb3a989600e355b3596dfdabc9c797f650140aca9c2d09baf831503586d",
+      "since_table_version": 1
+    },
+    {
+      "path": "godot_walk/room_catalog/operator_approval_receipts/issue-311.json",
+      "reason": "Approval receipt. Never edited.",
+      "sha256": "aec752f70409434305786bb9877c0bd455f6210a25ab7d03e620fdc39a619022",
+      "since_table_version": 1
+    }
+  ],
+  "issue": 295,
+  "known_versions": {
+    "map_generator": [
+      "gmap-0.1.0",
+      "gmap-0.2.0",
+      "gmap-0.3.0",
+      "gmap-0.4.0",
+      "gmap-0.5.0",
+      "gmap-0.6.0",
+      "gmap-0.6.1",
+      "gmap-0.7.0",
+      "gmap-0.8.0",
+      "gmap-0.9.0",
+      "gmap-0.10.0",
+      "gmap-0.11.0",
+      "gmap-0.12.0",
+      "gmap-0.13.0",
+      "gmap-0.14.0"
+    ],
+    "map_schema": [
+      "1",
+      "2"
+    ],
+    "material_palette_schema": [
+      "1",
+      "2",
+      "3"
+    ],
+    "palette_registry": [
+      "0.1.0",
+      "0.2.0",
+      "0.3.0"
+    ],
+    "source_manifest_schema": [
+      "1",
+      "2",
+      "3"
+    ]
+  },
+  "schema_version": 1,
+  "table_version": 1
 }

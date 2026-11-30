@@ -1,13 +1,18 @@
 """Build the adoption proposal for the global version table (issue #295).
 
 ``adopt`` records the current state of the repository at ``table_version 1``.
-Phase 1 only previews that record: the proposal is deterministic, it is
-validated against the table schema, and it writes no file. Phase 2 adds the
-operator-only ``--apply`` step.
+The proposal is deterministic and validated against the table schema.
+``version_table.py adopt --dry-run`` prints it; ``adopt --apply`` writes it with
+the operator comment id that approves the baseline.
+
+``catalog.json`` owns ``catalog_version`` (Amendment 1, A1.4). This module never
+copies it into the table: the snapshot and index are not entries, and the
+current catalog version is read through ``current_catalog_version``.
 """
 
 from __future__ import annotations
 
+import datetime
 import re
 from pathlib import Path
 from typing import Any
@@ -15,14 +20,19 @@ from typing import Any
 from deterministic_json import ROOT, repo_relative, sha256_file
 from version_table import (
     CATALOG_PATH,
+    PIN_SUFFIX,
     TABLE_PATH,
     VersionTableError,
+    current_index,
     read_json,
     validate_document,
+    version_key,
 )
 
 CATALOG_DIR = Path("godot_walk/room_catalog")
 VERSION_TOKEN = re.compile(r"^[0-9A-Za-z][0-9A-Za-z._-]*$")
+# The t6 chain has its own entry; the plain profile entry must not read it.
+T6_FILE_PATTERN = "*-t6-v4.json"
 
 # (entry id, class, repo-relative schema file, version field) for every schema.
 SCHEMA_ENTRIES = (
@@ -102,17 +112,10 @@ FROZEN_PATTERNS = (
 )
 
 
-def _version_key(version: str) -> tuple[tuple[int, int | str], ...]:
-    parts: list[tuple[int, int | str]] = []
-    for chunk in re.split(r"[._-]", version):
-        parts.append((0, int(chunk)) if chunk.isdigit() else (1, chunk))
-    return tuple(parts)
-
-
 def _newest(versions: list[str]) -> str:
     if not versions:
         raise VersionTableError("No version was found for a table entry")
-    return max(versions, key=_version_key)
+    return max(versions, key=version_key)
 
 
 def _versioned_tokens(directory: Path, prefix: str, suffix: str) -> list[str]:
@@ -140,9 +143,15 @@ def _relative_digest(root: Path, relative: str) -> str:
     return sha256_file(target)
 
 
-def _first_existing(root: Path, patterns: tuple[str, ...]) -> Path:
+def _first_existing(
+    root: Path, patterns: tuple[str, ...], exclude: tuple[str, ...] = ()
+) -> Path:
     for pattern in patterns:
-        matches = sorted(root.glob(pattern))
+        matches = [
+            path
+            for path in sorted(root.glob(pattern))
+            if not any(path.match(blocked) for blocked in exclude)
+        ]
         if matches:
             return matches[0]
     raise VersionTableError(f"Adopt found no file for {patterns[0]}")
@@ -185,61 +194,21 @@ def _entry(
     return entry
 
 
-def _catalog_entries(root: Path, catalog_id: str, catalog_version: str) -> list[dict[str, Any]]:
+def _index_entries(root: Path) -> list[dict[str, Any]]:
+    """The index generator and the pin register, both derived from the catalog."""
+    index_path, index, _ = current_index(root)
     entries = [
-        _entry(
-            "catalog",
-            "live_catalog",
-            "catalog_version",
-            catalog_version,
-            path=CATALOG_PATH.as_posix(),
-            sha256=_relative_digest(root, CATALOG_PATH.as_posix()),
-            owner="operator",
-            bump="operator",
-            reader="integration_preconditions.current_index",
-        )
-    ]
-    snapshot = (CATALOG_DIR / "catalog_snapshots" / f"{catalog_id}-{catalog_version}.json").as_posix()
-    entries.append(
-        _entry(
-            "catalog_snapshot",
-            "catalog_snapshot",
-            "catalog_version",
-            catalog_version,
-            path=snapshot,
-            sha256=_relative_digest(root, snapshot),
-            owner="operator",
-            bump="operator",
-            reader="library_index.load_verified_index",
-        )
-    )
-    index_path = (CATALOG_DIR / "library_index" / f"{catalog_id}-{catalog_version}.json").as_posix()
-    index = read_json(root / index_path)
-    entries.append(
-        _entry(
-            "library_index",
-            "library_index",
-            "catalog_version",
-            catalog_version,
-            path=index_path,
-            sha256=_relative_digest(root, index_path),
-            owner="operator",
-            bump="operator",
-            reader="library_index.load_verified_index",
-        )
-    )
-    entries.append(
         _entry(
             "library_index_generator",
             "library_index_generator",
             "index_generator_version",
             str(index["index_generator_version"]),
-            path=index_path,
+            path=repo_relative(index_path, root),
             owner="worker",
             bump="worker_write_then_operator_accept",
             reader="library_index.load_verified_index",
         )
-    )
+    ]
     pins_path = (CATALOG_DIR / "library_index_pins.json").as_posix()
     pins = read_json(root / pins_path)
     entries.append(
@@ -266,7 +235,7 @@ def _schema_entries(root: Path) -> list[dict[str, Any]]:
             _entry(
                 entry_id,
                 class_,
-                field,
+                f"properties.{field}.const",
                 _const_version(document, field, relative),
                 path=relative,
                 sha256=_relative_digest(root, relative),
@@ -278,21 +247,30 @@ def _schema_entries(root: Path) -> list[dict[str, Any]]:
 
 
 def _template_entry(root: Path) -> dict[str, Any] | None:
-    matches = sorted(root.glob("godot_walk/room_catalog/module_profiles/*-v4.json"))
+    """The template version that the module profiles carry in template_ref.
+
+    The template document has no machine field of its own, so the entry records
+    the profiles that cite it. Amendment 1 A1.4 keeps the doc hash in those
+    profiles, not in a second stored copy here.
+    """
+    patterns = next(patterns for entry_id, _, patterns, _ in CHAIN_ENTRIES if entry_id == "module_profile")
+    matches = [
+        path
+        for path in sorted(root.glob(patterns[0]))
+        if not path.match(T6_FILE_PATTERN)
+    ]
     if not matches:
         return None
     profile = read_json(matches[0])
     reference = profile.get("template_ref")
     if not isinstance(reference, dict) or "version" not in reference:
         return None
-    relative = str(reference.get("path", "docs/GENERATIVE_MAP_TEMPLATE_PROPOSAL.md"))
     return _entry(
         "generation_template",
         "generation_template",
         "template_ref.version",
         str(reference["version"]),
-        path=relative,
-        sha256=_relative_digest(root, relative),
+        path_globs=patterns,
         owner="operator",
         bump="operator",
     )
@@ -301,7 +279,8 @@ def _template_entry(root: Path) -> dict[str, Any] | None:
 def _chain_entries(root: Path) -> list[dict[str, Any]]:
     entries: list[dict[str, Any]] = []
     for entry_id, class_, patterns, field in CHAIN_ENTRIES:
-        source = _first_existing(root, patterns)
+        exclude = (T6_FILE_PATTERN,) if entry_id == "module_profile" else ()
+        source = _first_existing(root, patterns, exclude)
         version = read_json(source).get(field)
         if not isinstance(version, str):
             raise VersionTableError(f"{source.name} has no string {field}")
@@ -374,11 +353,9 @@ def _generator_entries(root: Path) -> list[dict[str, Any]]:
     return entries
 
 
-def _known_versions(root: Path, catalog_id: str) -> dict[str, list[str]]:
+def _known_versions(root: Path) -> dict[str, list[str]]:
     catalog_dir = root / CATALOG_DIR
     known = {
-        "live_catalog": _versioned_tokens(catalog_dir / "catalog_snapshots", catalog_id, ".json"),
-        "library_index": _versioned_tokens(catalog_dir / "library_index", catalog_id, ".json"),
         "palette_registry": _versioned_tokens(catalog_dir / "material_palettes", "palettes", ".json"),
         "map_schema": ["1", "2"],
         "source_manifest_schema": ["1", "2", "3"],
@@ -389,17 +366,26 @@ def _known_versions(root: Path, catalog_id: str) -> dict[str, list[str]]:
         generator_version = read_json(path).get("generator_version")
         if isinstance(generator_version, str):
             map_versions.add(generator_version)
-    known["map_generator"] = sorted(map_versions, key=_version_key)
-    return {name: sorted(set(values), key=_version_key) for name, values in known.items()}
+    known["map_generator"] = sorted(map_versions, key=version_key)
+    return {name: sorted(set(values), key=version_key) for name, values in known.items()}
 
 
 def _frozen_records(root: Path) -> list[dict[str, Any]]:
+    """Every frozen file and its hash.
+
+    The table's own hash pin is not a frozen record: it hashes the table that
+    would contain it, so the table cannot record its own pin. ``check``
+    verifies that pin as ``table_hash_changed`` instead.
+    """
     records: dict[str, dict[str, Any]] = {}
+    table_pin = f"{TABLE_PATH.as_posix()}{PIN_SUFFIX}"
     for pattern, reason in FROZEN_PATTERNS:
         for path in sorted(root.glob(pattern)):
             if not path.is_file() or path.is_symlink():
                 continue
             relative = repo_relative(path, root)
+            if relative == table_pin:
+                continue
             records[relative] = {
                 "path": relative,
                 "sha256": sha256_file(path),
@@ -415,14 +401,16 @@ def _header(root: Path) -> dict[str, Any]:
         existing = read_json(target)
         keys = ("schema_version", "table_version", "catalog_id", "approved_by", "issue", "comment_id", "date")
         return {key: existing[key] for key in keys if key in existing}
+    catalog = read_json(root / CATALOG_PATH)
+    catalog_id = catalog.get("catalog_id") if isinstance(catalog, dict) else None
     return {
         "schema_version": 1,
         "table_version": 1,
-        "catalog_id": "godot_psx_room_kit",
+        "catalog_id": str(catalog_id),
         "approved_by": "operator",
         "issue": 295,
         "comment_id": 0,
-        "date": "2026-11-30",
+        "date": datetime.datetime.now(tz=datetime.timezone.utc).date().isoformat(),
     }
 
 
@@ -435,10 +423,7 @@ def build_proposed_table(root: Path = ROOT) -> dict[str, Any]:
     catalog_path = root / CATALOG_PATH
     if not catalog_path.is_file():
         raise VersionTableError(f"Adopt cannot find {CATALOG_PATH.as_posix()}")
-    catalog = read_json(catalog_path)
-    catalog_id = str(catalog["catalog_id"])
-    catalog_version = str(catalog["catalog_version"])
-    entries = _catalog_entries(root, catalog_id, catalog_version)
+    entries = _index_entries(root)
     entries.extend(_schema_entries(root))
     templated = _template_entry(root)
     if templated is not None:
@@ -452,7 +437,7 @@ def build_proposed_table(root: Path = ROOT) -> dict[str, Any]:
         {
             "entries": entries,
             "chain_releases": [],
-            "known_versions": _known_versions(root, catalog_id),
+            "known_versions": _known_versions(root),
             "frozen": _frozen_records(root),
             "exceptions": [],
             "excluded_classes": [],
