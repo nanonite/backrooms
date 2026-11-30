@@ -70,6 +70,7 @@ from library_upgrade_inventory import (
 )
 from source_event_reconciliation import validate_decision_event_coverage
 from source_ingestion_policy import WorkflowGateError
+from version_table import check as version_table_check
 from video_source_library import SourceLibraryError
 
 EVIDENCE_ROOT = "godot_walk/evidence"
@@ -521,7 +522,13 @@ def _pin_or_fail(
 def postcheck(
     root: Path = ROOT, pins_path: Path | None = None, report_path: Path | None = None
 ) -> tuple[dict[str, Any], int]:
-    """Prove every artifact is current, pinned, frozen or for an older index."""
+    """Prove every artifact is current, pinned, frozen or for an older index.
+
+    The report also carries the ``version_table`` block from
+    ``version_table.check()``. In phase 2 that block is report-only (A1.5): its
+    exit code is recorded and does not change the postcheck exit code.
+    """
+    table_block = version_table_check(root)
     try:
         current = _current_state(root)
     except (WorkflowGateError, LibraryIndexError, OSError, ValueError, KeyError) as error:
@@ -529,6 +536,7 @@ def postcheck(
             "schema_version": 1, "command": "postcheck",
             "current": None,
             "failures": [_error("current_index_unavailable", str(error))],
+            "version_table": table_block,
             "exit_code": EXIT_INVALID_INPUT,
         }
         if report_path is not None:
@@ -618,6 +626,7 @@ def postcheck(
         "groups": groups,
         "seals": {"checked": seals_checked, "problems": seal_list},
         "decision_event_coverage": coverage,
+        "version_table": table_block,
         "failures": failures,
         "exit_code": EXIT_HAZARD if failures else EXIT_OK,
     }

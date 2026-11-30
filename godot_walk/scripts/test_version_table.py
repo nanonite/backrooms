@@ -1,4 +1,4 @@
-"""Tests for the global version table loader and adoption preview (issue #295)."""
+"""Tests for the global version table loader, baseline and check (issue #295)."""
 
 from __future__ import annotations
 
@@ -15,6 +15,7 @@ import version_table as vt
 from deterministic_json import ROOT
 
 ZERO_HASH = "0" * 64
+COMMENT_ID = 755
 
 
 def live_entry(**overrides: object) -> dict:
@@ -41,7 +42,7 @@ def valid_table() -> dict:
         "catalog_id": "godot_psx_room_kit",
         "approved_by": "operator",
         "issue": 295,
-        "comment_id": 0,
+        "comment_id": COMMENT_ID,
         "date": "2026-11-30",
         "entries": [live_entry()],
         "chain_releases": [],
@@ -52,16 +53,29 @@ def valid_table() -> dict:
     }
 
 
+def baseline_table() -> dict:
+    """The adopted table, deep-copied so a test cannot change the file."""
+    return copy.deepcopy(vt.load_table())
+
+
 def write_table(path: Path, document: dict) -> Path:
     path.write_text(json.dumps(document), encoding="utf-8")
     return path
+
+
+def write_pin(table: Path, digest: str) -> Path:
+    pin = table.with_name(table.name + vt.PIN_SUFFIX)
+    pin.write_text(f"{digest}  {table.name}\n", encoding="utf-8")
+    return pin
+
+
+# --- loader ------------------------------------------------------------------------
 
 
 def test_live_table_loads() -> None:
     table = vt.load_table()
     assert table["catalog_id"] == "godot_psx_room_kit"
     assert table["table_version"] == 1
-    assert table["entries"] == []
 
 
 def test_load_a_valid_table(tmp_path: Path) -> None:
@@ -95,6 +109,9 @@ def test_reject_malformed_hash(tmp_path: Path) -> None:
         vt.load_table(target, root=ROOT)
 
 
+# --- adoption ----------------------------------------------------------------------
+
+
 def test_adopt_dry_run_is_idempotent_and_writes_nothing(capsys: pytest.CaptureFixture[str]) -> None:
     table_path = ROOT / vt.TABLE_PATH
     catalog_dir = ROOT / "godot_walk/room_catalog"
@@ -116,8 +133,180 @@ def test_adopt_dry_run_is_idempotent_and_writes_nothing(capsys: pytest.CaptureFi
     assert (table_path.read_bytes() if table_path.is_file() else None) == table_before
 
 
-def test_adopt_apply_is_refused(capsys: pytest.CaptureFixture[str]) -> None:
+def test_adopt_apply_requires_a_comment_id(capsys: pytest.CaptureFixture[str]) -> None:
     assert vt.main(["adopt", "--apply"]) == 2
     payload = json.loads(capsys.readouterr().out)
     assert payload["valid"] is False
-    assert "phase 2" in payload["error"]
+    assert "comment id" in payload["error"]
+    assert vt.main(["adopt", "--apply", "--comment-id", "0"]) == 2
+    assert json.loads(capsys.readouterr().out)["valid"] is False
+
+
+def test_adopt_apply_writes_a_baseline_that_passes_the_check(tmp_path: Path) -> None:
+    target = tmp_path / "table.json"
+    document = vt.apply_baseline(COMMENT_ID, table_path=target)
+
+    assert document["table_version"] == 1
+    assert document["comment_id"] == COMMENT_ID
+    assert document["entries"]
+    assert vt.load_table(target, root=ROOT) == document
+    assert (tmp_path / "table.json.sha256").is_file()
+    block = vt.check(table_path=target)
+    assert block["exit_code"] == 0, block["failures"]
+
+
+def test_adopt_apply_refuses_to_replace_a_baseline(tmp_path: Path) -> None:
+    target = write_table(tmp_path / "table.json", baseline_table())
+    with pytest.raises(vt.VersionTableError, match="already holds a baseline"):
+        vt.apply_baseline(COMMENT_ID, table_path=target)
+
+
+# --- the adopted baseline ----------------------------------------------------------
+
+
+def test_baseline_derives_catalog_version_instead_of_storing_it() -> None:
+    table = vt.load_table()
+    assert table["comment_id"] >= 1
+    assert table["frozen"]
+    assert table["entries"]
+    assert not [
+        entry for entry in table["entries"] if entry["version_field"] == "catalog_version"
+    ]
+    assert "live_catalog" not in table["known_versions"]
+    assert "library_index" not in table["known_versions"]
+    assert vt.current_catalog_version() == "0.15.0"
+    index_path, index, digest = vt.current_index()
+    assert index_path.name == f"{table['catalog_id']}-{vt.current_catalog_version()}.json"
+    assert index["catalog_version"] == vt.current_catalog_version()
+    assert len(digest) == 64
+
+
+def test_index_entry_is_derived_from_the_current_catalog() -> None:
+    table = vt.load_table()
+    entries = {entry["id"]: entry for entry in table["entries"]}
+    index_path, index, _ = vt.current_index()
+    generator = entries["library_index_generator"]
+    assert generator["path"] == index_path.relative_to(ROOT).as_posix()
+    assert generator["version"] == index["index_generator_version"]
+    assert "sha256" not in generator
+
+
+# --- the check ---------------------------------------------------------------------
+
+
+def test_check_passes_on_the_live_baseline() -> None:
+    block = vt.check()
+    assert block["failures"] == []
+    assert block["exit_code"] == 0
+    assert block["table_version"] == 1
+    assert block["entries_checked"] == len(vt.load_table()["entries"])
+
+
+def test_check_reports_a_wrong_version(tmp_path: Path) -> None:
+    document = baseline_table()
+    entry = next(item for item in document["entries"] if item["id"] == "layout_schema")
+    entry["version"] = "7"
+    target = write_table(tmp_path / "table.json", document)
+
+    block = vt.check(table_path=target)
+
+    assert block["exit_code"] == 1
+    assert any(
+        failure["code"] == "version_mismatch"
+        and failure["path"] == entry["path"]
+        and failure["found"] == "1"
+        for failure in block["failures"]
+    )
+
+
+def test_check_reports_a_changed_frozen_file(tmp_path: Path) -> None:
+    document = baseline_table()
+    document["frozen"][0]["sha256"] = ZERO_HASH
+    target = write_table(tmp_path / "table.json", document)
+
+    block = vt.check(table_path=target)
+
+    assert block["exit_code"] == 1
+    assert any(
+        failure["code"] == "frozen_changed"
+        and failure["path"] == document["frozen"][0]["path"]
+        for failure in block["failures"]
+    )
+
+
+def test_check_reports_a_changed_table_hash(tmp_path: Path) -> None:
+    document = baseline_table()
+    target = write_table(tmp_path / "table.json", document)
+    write_pin(target, ZERO_HASH)
+
+    block = vt.check(table_path=target)
+
+    assert block["exit_code"] == 1
+    assert any(failure["code"] == "table_hash_changed" for failure in block["failures"])
+
+
+def test_check_reports_a_placeholder_comment_id(tmp_path: Path) -> None:
+    document = baseline_table()
+    document["comment_id"] = 0
+    target = write_table(tmp_path / "table.json", document)
+
+    block = vt.check(table_path=target)
+
+    assert block["exit_code"] == 1
+    assert any(failure["code"] == "comment_missing" for failure in block["failures"])
+
+
+def test_check_fails_closed_on_a_missing_table(tmp_path: Path) -> None:
+    block = vt.check(table_path=tmp_path / "absent.json")
+    assert block["exit_code"] == 2
+    assert block["table_version"] is None
+    assert [failure["code"] for failure in block["failures"]] == ["table_invalid"]
+
+
+# --- exceptions --------------------------------------------------------------------
+
+
+def exception_row(**overrides: object) -> dict:
+    row = {
+        "path": "godot_walk/source_library/batches/issue-195.json",
+        "retired_literal": "godot_psx_room_kit-0.5.0.json",
+        "reason": "The issue-195 batch is a historical replay.",
+        "issue": 321,
+        "approved_by": "operator",
+        "expires": "never",
+    }
+    row.update(overrides)
+    return row
+
+
+def test_check_accepts_an_exception_that_names_its_phase_issue(tmp_path: Path) -> None:
+    document = baseline_table()
+    document["exceptions"] = [exception_row()]
+    target = write_table(tmp_path / "table.json", document)
+
+    block = vt.check(table_path=target)
+
+    assert block["exit_code"] == 0, block["failures"]
+
+
+def test_check_fails_an_expired_exception(tmp_path: Path) -> None:
+    document = baseline_table()
+    document["exceptions"] = [exception_row(expires="2020-01-01")]
+    target = write_table(tmp_path / "table.json", document)
+
+    block = vt.check(table_path=target)
+
+    assert block["exit_code"] == 1
+    assert any(failure["code"] == "exception_expired" for failure in block["failures"])
+
+
+def test_check_fails_closed_when_an_exception_has_no_phase_issue(tmp_path: Path) -> None:
+    document = baseline_table()
+    document["exceptions"] = [exception_row(issue=0)]
+    target = write_table(tmp_path / "table.json", document)
+
+    block = vt.check(table_path=target)
+
+    assert block["exit_code"] == 2
+    assert [failure["code"] for failure in block["failures"]] == ["table_invalid"]
+    assert "issue" in block["failures"][0]["found"]
