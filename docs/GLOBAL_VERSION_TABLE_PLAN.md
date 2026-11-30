@@ -1082,3 +1082,54 @@ issue is invalid.
 | 5 | unchanged, plus the `pending` state (A1.2) |
 | 6, 7, 8, 10 | deferred (A1.1) |
 | 9 | reduced to constants replaced in 3a, 3b and 5 |
+
+## Amendment 2 (2026-11-30): rebase on the #321 baseline and #322
+The operator asked for this plan to be updated now that #321 is the baseline for
+version control. #320 (phase 1) and #321 (phase 2) are done (commits 1e764a9 and
+589c093). Where this amendment and an earlier section disagree, this amendment
+wins.
+
+### A2.1 What #321 built (verified by reading the commit and running its tests)
+- The table has 27 entries, 50 `frozen[]` records and 5 `known_versions`
+  classes. `table_version` is 1. `comment_id` is 755 (the Amendment 1 approval).
+- `version_table.py` has `show`, `adopt`, `current_catalog_version()`,
+  `current_index()` and `check()`. `check()` is report-only in the postcheck.
+- There is no catalog, snapshot or index entry that copies `catalog_version`.
+  Exceptions rows must name the removing phase issue (A1.6).
+
+### A2.2 Gaps in the baseline
+| # | Gap | Fix | Phase |
+|---|---|---|---|
+| G1 | The `library_index_generator` entry stores the literal path `godot_psx_room_kit-0.15.0.json`. It is a stored copy of a catalog-derived value (A1.4). It goes stale on the next catalog bump. | Derive the path with `current_index()`. The entry keeps the generator version only. | 3a |
+| G2 | `exceptions[]` is empty. The five 0.5.0 references and the #311 schema edits are live drift (D12 says to record them). | Record each with the phase issue that removes it: 3a for refs 1 and 5, 3b for refs 2 to 4, 4 for the schema edits. | 2b (small) |
+| G3 | `chain_releases[]` is empty. | Add the chain-4 row. | 5 (unchanged) |
+| G4 | `version_table.py` has no `check` command. | Add `check` with exit codes 0, 1 and 2 (section 11.3). | 2b |
+| G5 | The `comment_id` is not verifiable offline. | Accept as a convention (A1.5). No fix. | none |
+
+Phase 2b is one small issue that fixes G2 and G4 before phase 3.
+
+### A2.3 #322 (common version record pilot)
+#322 is blocked by #321. It is a read-only exporter and check for one catalog
+and library index pair, with a record of `artifact_id`, `revision`,
+`schema_version`, `producer_version`, `sha256` and `inputs`. The format is
+shared with Ligature and Failure Atlas.
+- #322 reads the catalog version from `catalog.json` and the index identity from
+  `current_index()`. It must not add a second reader. It uses the phase 3a
+  functions. **Order: phase 3a, then #322.**
+- The common record is an export view. It is not the table. The table stays the
+  single source for this repository. #322 must not store a version the table
+  already stores.
+- Native version values stay (section 5.2). The record reports `unknown`
+  explicitly where the old record gives no evidence.
+- The cross-project field meanings are #322's decision. This plan does not
+  define them.
+
+### A2.4 Revised phase order
+| Phase | Status |
+|---|---|
+| 1 (#320), 2 (#321) | done |
+| 2b | new: record exceptions (G2), add the `check` CLI (G4) |
+| 3a | index reads to the table, fix G1 |
+| 322 | after 3a: common record pilot |
+| 3b, 4, 5, 9 | unchanged (Amendment 1) |
+| 6, 7, 8, 10 | deferred (Amendment 1) |
