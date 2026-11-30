@@ -42,6 +42,15 @@ const MODULE_SWITCHES := {
 }
 const SPAWN_HEIGHT := 0.6
 const SAFETY_MARGIN := 10.0
+## #319: a free module socket is capped by a wall panel with this overlap into the module's
+## own returns and lintel, and this thickness (the module wall the opening was cut from).
+const SOCKET_CAP_THICKNESS_M := 0.4
+const SOCKET_CAP_INWARD_M := 0.1
+const SOCKET_CAP_WALL_OVERLAP_M := 0.1
+const SOCKET_CAP_LINTEL_OVERLAP_M := 0.1
+const SOCKET_CAP_PORT_TOLERANCE_M := 0.05
+## The cap reads as a sealed end, not a texture-continuation: a solid PSX-safe wall colour.
+const SOCKET_CAP_COLOR := Color(0.80, 0.76, 0.58)
 const GENERATED_LIGHT_LAYER_COUNT := 19
 const MODULE_RENDER_LAYER := 20
 const LIGHT_CULL_DISTANCE_M := 6.2
@@ -71,6 +80,11 @@ var exit_visual: Dictionary = {}
 var door_plan: Dictionary = {}
 ## cell_id -> {placement, entry, socket, floor_offset} for each module cell.
 var module_info: Dictionary = {}
+## #319: seals every module socket the map does not connect, so a through room's far
+## opening is a wall instead of a hole above the void.
+var seal_module_sockets := true
+## One record per sealed free socket, for the headless checks.
+var socket_caps: Array[Dictionary] = []
 ## False in the unopened-socket negative control.
 var open_modules := true
 ## True everywhere except the #312 negative control that keeps a module's own
@@ -779,6 +793,8 @@ func _place_module(cell: Dictionary, library_entries: Dictionary) -> void:
 	_strip_embedded_viewers(room)
 	_strip_world_environments(room)
 	_tag_module_floor(room, entry)
+	if seal_module_sockets:
+		_seal_free_sockets(String(cell.cell_id), cell, room, entry, placement)
 	if String(map.get("generator_version", "")) in LIT_VERSIONS:
 		_set_module_render_layer(room)
 	room.set_meta("cell_id", String(cell.cell_id))
@@ -796,6 +812,105 @@ static func _entry_socket(entry: Dictionary, socket_id: String) -> Dictionary:
 		if String(socket.id) == socket_id:
 			return socket
 	return {}
+
+
+## #319: a library module can open more than one socket (the chevron corridor and the
+## wooden-verdure hall both have north and south). The map connects exactly one, so the
+## other is a free opening with the void behind it. The runtime caps every free socket with
+## a wall panel and a collider; no library scene is edited. The cap sits in the wall plane
+## the module already built its opening into, so it reads as a closed end, not a doorway.
+func _seal_free_sockets(cell_id: String, cell: Dictionary, room: Node3D, entry: Dictionary, placement: Dictionary) -> void:
+	var connected := _connected_socket_ids(cell, room, entry, placement)
+	for socket: Dictionary in entry.sockets:
+		if connected.has(String(socket.id)):
+			continue
+		_add_socket_cap(cell_id, room, socket)
+
+
+## A socket is connected when it is the placement socket or when its world centre lands on one
+## of the cell's required ports. A map that joins a module at both ends therefore keeps both
+## openings, and only a genuinely free socket is capped.
+func _connected_socket_ids(cell: Dictionary, room: Node3D, entry: Dictionary, placement: Dictionary) -> Dictionary:
+	var connected := {String(placement.socket_id): true}
+	var ports: Array = cell.get("required_ports", [])
+	for socket: Dictionary in entry.sockets:
+		var local_center := _vec3(socket.local_floor_center)
+		var world_center := room.to_global(local_center)
+		for port: Dictionary in ports:
+			var port_point := Vector2(float(port.pos_xz[0]), float(port.pos_xz[1]))
+			if Vector2(world_center.x, world_center.z).distance_to(port_point) <= SOCKET_CAP_PORT_TOLERANCE_M:
+				connected[String(socket.id)] = true
+	return connected
+
+
+func _add_socket_cap(cell_id: String, room: Node3D, socket: Dictionary) -> void:
+	var clear: Array = socket.clear_size_m
+	var width := float(clear[0]) + SOCKET_CAP_WALL_OVERLAP_M * 2.0
+	var height := float(clear[1]) + SOCKET_CAP_LINTEL_OVERLAP_M
+	var local_center := _vec3(socket.local_floor_center)
+	var normal := _vec3(socket.outward_normal)
+	normal.y = 0.0
+	normal = normal.normalized()
+	var cap_center := Vector3(local_center.x, local_center.y + height * 0.5,
+		local_center.z) + normal * (SOCKET_CAP_THICKNESS_M * 0.5 - SOCKET_CAP_INWARD_M)
+	var basis := _wall_basis(normal)
+	var cap_name := "SocketCap_%s_%s" % [cell_id, String(socket.id)]
+	var visual := MeshInstance3D.new()
+	visual.name = cap_name + "Visual"
+	visual.transform = Transform3D(basis, cap_center)
+	var mesh := BoxMesh.new()
+	mesh.size = Vector3(width, height, SOCKET_CAP_THICKNESS_M)
+	visual.mesh = mesh
+	var look := _module_wall_look(room)
+	visual.material_override = _socket_cap_material(look.material)
+	visual.layers = int(look.layers)
+	room.add_child(visual)
+	var body := StaticBody3D.new()
+	body.name = cap_name
+	body.transform = Transform3D(basis, cap_center)
+	room.add_child(body)
+	var collision := CollisionShape3D.new()
+	collision.name = "CollisionShape3D"
+	var shape := BoxShape3D.new()
+	shape.size = mesh.size
+	collision.shape = shape
+	body.add_child(collision)
+	socket_caps.append({"cell_id": cell_id, "socket_id": String(socket.id), "node": cap_name})
+
+
+## A right-handed basis whose local +Z is the socket's outward normal and whose +Y is up.
+static func _wall_basis(normal: Vector3) -> Basis:
+	var x_axis := Vector3.UP.cross(normal).normalized()
+	return Basis(x_axis, normal.cross(x_axis).normalized(), normal)
+
+
+## The module's boundary render layer, so the cap is lit and culled with the room it closes.
+## The cap colour is solid: reusing a textured wall's UVs on a box face samples an arbitrary
+## (often dark) tile and can still read as a hole.
+func _module_wall_look(room: Node3D) -> Dictionary:
+	for node: Node in room.find_children("*Boundary*Visual", "MeshInstance3D", true, false):
+		return {"material": (node as MeshInstance3D).material_override, "layers": (node as MeshInstance3D).layers}
+	for node: Node in room.find_children("*Wall*", "MeshInstance3D", true, false):
+		return {"material": (node as MeshInstance3D).material_override, "layers": (node as MeshInstance3D).layers}
+	return {"material": null, "layers": 1}
+
+
+static func _socket_cap_material(wall_material: Material) -> Material:
+	if wall_material is StandardMaterial3D and (wall_material as StandardMaterial3D).albedo_texture == null:
+		return wall_material
+	var material := StandardMaterial3D.new()
+	material.albedo_color = SOCKET_CAP_COLOR
+	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	return material
+
+
+func socket_cap_count() -> int:
+	return socket_caps.size()
+
+
+static func _vec3(values: Array) -> Vector3:
+	return Vector3(float(values[0]), float(values[1]), float(values[2]))
 
 
 ## The table is a projection of accepted module poetics (#200); it carries each
