@@ -999,3 +999,86 @@ python3 -m pytest -q godot_walk/scripts
 | 11 | The batch accept in section 15.3. | |
 | 12 | D1, D2, D3, D6, D7, D8, D11, D13 and D19. | |
 | 13 | The open questions in section 17. | |
+
+## Amendment 1 (2026-11-30): adversarial review result
+The operator asked for an adversarial review of this plan. This amendment
+replaces the parts of sections 6, 8, 11.4, 14, 16 and 17 that it names. Where
+this amendment and an earlier section disagree, this amendment wins.
+
+### A1.1 Scope: build the cheap part first
+Phases 1 to 5 stay (table, baseline, five 0.5.0 reads, canonical schemas,
+table-driven chain check). Phases 6, 7, 8 and 10 are **deferred**. The operator
+re-approves each deferred phase after phase 5 lands and the check has run on
+real changes. No issue for a deferred phase is filed before then. Phase 9
+(remove old constants) stays, but only the constants that phases 3a, 3b and 5
+replaced.
+
+### A1.2 Pending state (replaces section 6.2 step 9 and section 6.4 conflict)
+A bump has two states, `pending` and `complete`.
+- `pending`: the table is written. Worker refreshes and operator accepts are
+  not finished. The check reports each unfinished file as `pending`, exit code
+  0, and prints the bump id.
+- `complete`: every dependent file is refreshed and accepted. Any other state
+  fails.
+- A `pending` bump older than 7 days, or older than the next bump, fails the
+  check (exit 1). A second bump cannot start while one is `pending`.
+This removes the contradiction between a bump that needs `check` exit 0 and a
+check that fails until the accepts are done.
+
+### A1.3 "Any change upgrades all" (replaces D16 and D17)
+The operator rule stands in full. Any change to a versioned artifact bumps the
+whole live set: the catalog version, the table entry and every dependent chain
+file move together in one bump. A schema-only or palette-only change is **not**
+a smaller bump. The check fails a live entry whose version is not the current
+table version for its class. D16 and D17 are withdrawn. The integer
+`table_version` stays as the proof that one bump moved every entry.
+
+### A1.4 No second source of truth (new rule)
+`catalog.json` stays the owner of `catalog_version`. The table does not store a
+copy of it. `version_table.current_catalog_version()` reads `catalog.json`.
+`current_index()` derives the index path from that value. The table stores only
+what `catalog.json` cannot say: schema versions, chain rows, frozen records,
+exceptions. This removes the risk that table and catalog disagree. Phase 1
+(#320) is unaffected: the empty table has no catalog entry, and the loader
+exposes the two functions in phase 3a.
+
+### A1.5 Enforcement is stated honestly (replaces D8, D9 and section 11.4)
+- Operator-only is a **convention plus a receipt**, not a technical lock. The
+  plan does not claim otherwise. The table check verifies that a bump receipt
+  exists and cites an operator comment id. It does not verify authorship.
+- The `.sha256` pin is tamper-evidence for accidents, not security.
+- The pre-commit hook and CI are **not** part of phases 1 to 5. `.git/hooks`
+  is local and `.forgejo` is Rust-only. The check runs in `library_upgrade.py
+  postcheck` and in `python3 -m pytest -q godot_walk/scripts`
+  (a test that calls `version_table.check()`). Every loop already runs both.
+  A hook or CI job is a separate decision after phase 5.
+
+### A1.6 Exceptions expire (replaces D12 detail)
+Each `exceptions[]` row names the phase issue that removes it. The check fails
+a row whose phase issue is closed while the row remains. A row with no phase
+issue is invalid.
+
+### A1.7 Revised decisions
+| ID | Status |
+|---|---|
+| D1, D2, D3, D4, D5, D6, D7, D11, D13, D14, D15, D18 | unchanged |
+| D8 | changed: check blocks in postcheck and pytest only (A1.5) |
+| D9 | changed: operator-only by convention and receipt (A1.5) |
+| D10 | deferred with phase 8 |
+| D12 | changed: expiring exceptions (A1.6) |
+| D16, D17 | withdrawn: any change bumps the whole live set (A1.3) |
+| D19 | deferred with phase 10 |
+| D20 (new) | `catalog.json` owns `catalog_version`; the table derives it (A1.4) |
+| D21 (new) | A bump has `pending` and `complete` states (A1.2) |
+
+### A1.8 Revised phase list
+| Phase | Status |
+|---|---|
+| 0 | approved |
+| 1 (#320) | in progress, unchanged |
+| 2 | unchanged, check in report-only mode |
+| 3a, 3b | unchanged, table functions derive from `catalog.json` (A1.4) |
+| 4 | unchanged |
+| 5 | unchanged, plus the `pending` state (A1.2) |
+| 6, 7, 8, 10 | deferred (A1.1) |
+| 9 | reduced to constants replaced in 3a, 3b and 5 |
