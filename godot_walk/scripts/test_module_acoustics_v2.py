@@ -14,20 +14,46 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import module_acoustics_v2
 from deterministic_json import ROOT
 from module_acoustics import check_v2, load_v2
-from module_acoustics_v2 import METRIC_FIELDS, PROBE_RESULTS
+from module_acoustics_v2 import METRIC_FIELDS, PROBE_RESULTS, mapping_document
 
 PROJECT = ROOT / "godot_walk"
 RUNNER = "res://scripts/probe_module_acoustics.gd"
 
 
+def _recorded_index(document: dict) -> Path:
+    return ROOT / document["source_index"]["path"]
+
+
 def test_v2_document_and_hash_pins_are_valid() -> None:
     document = load_v2()
-    assert check_v2() == []
+    assert check_v2(_recorded_index(document)) == []
     assert document["generator_version"] == "module-acoustics-0.2.0"
     assert document["probe_method"]["module_count"] == 11
     assert document["operator_listening"] == "pending"
+
+
+def test_v2_builder_reads_the_recorded_index() -> None:
+    document = load_v2()
+    assert mapping_document(_recorded_index(document)) == document
+
+
+def test_v2_builder_requires_an_explicit_index() -> None:
+    with pytest.raises(TypeError):
+        mapping_document()
+
+
+def test_v2_builder_fails_on_a_missing_index() -> None:
+    with pytest.raises((FileNotFoundError, ValueError, OSError)):
+        mapping_document(ROOT / "godot_walk/room_catalog/library_index/absent.json")
+
+
+def test_v2_does_not_import_a_live_legacy_index() -> None:
+    source = Path(module_acoustics_v2.__file__).read_text(encoding="utf-8")
+    assert "from module_acoustics import INDEX" not in source
+    assert "godot_psx_room_kit-0.5.0.json" not in source
 
 
 def test_every_admitted_module_has_measured_probe_values() -> None:

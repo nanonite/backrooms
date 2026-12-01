@@ -47,9 +47,7 @@ from video_source_library import (
 )
 
 BATCH_PATH = Path("godot_walk/source_library/batches/issue-195.json")
-LIBRARY_INDEX_PATH = Path(
-    "godot_walk/room_catalog/library_index/godot_psx_room_kit-0.5.0.json"
-)
+LIBRARY_INDEX_FIELD = "library_index"
 TEMPLATE_VERSION = "generation-template-0.1.0"
 UPGRADE_EVENT = "source_manifest_v3_recorded"
 EXPECTED_BATCH_SIZE = 10
@@ -88,6 +86,22 @@ def load_batch(root: Path = ROOT) -> dict[str, Any]:
     return record
 
 
+def batch_library_index(batch: dict[str, Any], root: Path = ROOT) -> Path:
+    """The library index recorded in the batch descriptor.
+
+    The replay is history-only: it must read the index the descriptor names.
+    A descriptor without the field fails loudly instead of falling back to a
+    live default.
+    """
+    relative = batch.get(LIBRARY_INDEX_FIELD)
+    if not isinstance(relative, str) or not relative:
+        raise BatchError(
+            f"batch descriptor has no {LIBRARY_INDEX_FIELD}; "
+            "the issue-195 replay must name its library index"
+        )
+    return root / relative
+
+
 def batch_record_errors(record: dict[str, Any]) -> list[str]:
     errors = []
     if record.get("schema_version") != 1:
@@ -96,6 +110,11 @@ def batch_record_errors(record: dict[str, Any]) -> list[str]:
         errors.append("batch identity must be issue-195")
     if record.get("template_version") != TEMPLATE_VERSION:
         errors.append(f"batch template_version must be {TEMPLATE_VERSION}")
+    library_index = record.get(LIBRARY_INDEX_FIELD)
+    if not isinstance(library_index, str) or not library_index:
+        errors.append(
+            f"batch {LIBRARY_INDEX_FIELD} must name the recorded library index"
+        )
     sources = record.get("sources")
     if not isinstance(sources, list) or len(sources) != EXPECTED_BATCH_SIZE:
         errors.append(f"batch must list {EXPECTED_BATCH_SIZE} sources")
@@ -321,7 +340,7 @@ def batch_status(root: Path = ROOT) -> dict[str, Any]:
     """Return per-source gate state and the module contract for the batch."""
     batch = load_batch(root)
     entries = validate_index(root)
-    modules = load_verified_index(root / LIBRARY_INDEX_PATH, root)["modules"]
+    modules = load_verified_index(batch_library_index(batch, root), root)["modules"]
     sources = []
     for source in batch["sources"]:
         source_id = source["source_id"]
@@ -367,7 +386,7 @@ def batch_errors(root: Path = ROOT) -> list[str]:
     try:
         batch = load_batch(root)
         entries = validate_index(root)
-        modules = load_verified_index(root / LIBRARY_INDEX_PATH, root)["modules"]
+        modules = load_verified_index(batch_library_index(batch, root), root)["modules"]
     except (BatchError, SourceLibraryError, OSError, ValueError) as error:
         return [str(error)]
     errors: list[str] = []

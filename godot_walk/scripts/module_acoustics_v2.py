@@ -9,7 +9,7 @@ from typing import Any
 
 from deterministic_json import ROOT, repo_relative, sha256_file, write_deterministic
 from gmap_library import load_library
-from module_acoustics import INDEX, mapping_document as legacy_mapping_document
+from module_acoustics import mapping_document as legacy_mapping_document
 
 OUTPUT = Path("godot_walk/room_catalog/module_acoustics_v0.2.0.json")
 PROBE_RESULTS = Path(
@@ -45,9 +45,14 @@ def load_v2(root: Path = ROOT) -> dict[str, Any]:
     return document
 
 
-def mapping_document(root: Path = ROOT) -> dict[str, Any]:
-    """Project actual headless probe output and accepted references into v0.2.0."""
-    library = load_library(root / INDEX, root)
+def mapping_document(index_path: Path, root: Path = ROOT) -> dict[str, Any]:
+    """Project actual headless probe output and accepted references into v0.2.0.
+
+    ``index_path`` is explicit because the v0.2.0 builder is history-only. There
+    is no live index default; a caller that omits the index fails.
+    """
+    resolved_index = index_path if index_path.is_absolute() else root / index_path
+    library = load_library(resolved_index, root)
     legacy = legacy_mapping_document(library)
     measurements = _read_probe_results(root / PROBE_RESULTS)
     expected_keys = set(legacy["modules"])
@@ -169,9 +174,9 @@ def _checksum(path: Path, root: Path) -> Path:
     return root / Path(f"{path.as_posix()}.sha256")
 
 
-def generate(root: Path = ROOT) -> dict[str, Any]:
+def generate(index_path: Path, root: Path = ROOT) -> dict[str, Any]:
     """Create the v0.2.0 sidecar and its detached sha256 pin, refusing replacement."""
-    document = mapping_document(root)
+    document = mapping_document(index_path, root)
     data = (json.dumps(document, indent=2, sort_keys=True) + "\n").encode("utf-8")
     output = root / OUTPUT
     status = write_deterministic(output, data)
@@ -191,12 +196,12 @@ def generate(root: Path = ROOT) -> dict[str, Any]:
     }
 
 
-def check(root: Path = ROOT) -> list[str]:
+def check(index_path: Path, root: Path = ROOT) -> list[str]:
     """Check source hashes, exact projection, and detached pins for v0.2.0."""
     errors: list[str] = []
     try:
         document = load_v2(root)
-        expected = mapping_document(root)
+        expected = mapping_document(index_path, root)
     except (OSError, ValueError, KeyError, TypeError) as error:
         return [str(error)]
     if document != expected:
