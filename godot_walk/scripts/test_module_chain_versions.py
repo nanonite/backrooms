@@ -6,11 +6,11 @@ import json
 import shutil
 from pathlib import Path
 
-import pytest
-
 import module_acoustics_v7 as acoustics
 import module_chain_versions as chain
 import module_metadata as metadata
+import pytest
+import version_table as vt
 from backfill_module_profiles import expected_profiles
 from deterministic_json import ROOT, sha256_file
 from library_index import load_json
@@ -25,8 +25,13 @@ def _copy_chain(root: Path) -> list:
     relatives = {
         index_path.resolve().relative_to(ROOT.resolve()),
         Path("godot_walk/room_catalog/catalog.json"),
+        Path("godot_walk/room_catalog/version_table.json"),
+        Path("godot_walk/room_catalog/version_table.json.sha256"),
+        Path("godot_walk/room_catalog/version_table.schema.json"),
         Path(index["snapshot_path"]),
         Path("docs/GENERATIVE_MAP_TEMPLATE_PROPOSAL.md"),
+        Path("godot_walk/room_catalog/module_surface_palette_coverage_v0.5.0.json"),
+        Path("godot_walk/room_catalog/module_surface_palette_mapping_v0.6.0.md"),
         acoustics.OUTPUT,
     }
     for module in modules:
@@ -114,3 +119,68 @@ def test_a_superseded_acoustic_version_fails_loudly(tmp_path: Path) -> None:
     (tmp_path / acoustics.OUTPUT).write_text(json.dumps(document), encoding="utf-8")
     errors = chain.check(tmp_path)
     assert any("value-preserving carry" in error for error in errors)
+
+
+def _copy_table(root: Path) -> dict:
+    return json.loads((root / vt.TABLE_PATH).read_text(encoding="utf-8"))
+
+
+def _write_table(root: Path, document: dict) -> None:
+    (root / vt.TABLE_PATH).write_text(json.dumps(document), encoding="utf-8")
+
+
+def test_the_current_row_comes_from_the_table(tmp_path: Path) -> None:
+    _copy_chain(tmp_path)
+    document = _copy_table(tmp_path)
+    row = next(row for row in document["chain_releases"] if row["current"])
+    row["profile_version"] = "module-profile-0.2.0"
+    _write_table(tmp_path, document)
+
+    errors = chain.check(tmp_path)
+
+    assert errors
+    assert all("leftover_chain_file" in error for error in errors)
+    assert all("module-profile-0.2.0" in error for error in errors)
+
+
+def test_a_profile_citing_a_non_current_row_fails(tmp_path: Path) -> None:
+    modules = _copy_chain(tmp_path)
+    relative = modules[0].path.resolve().relative_to(ROOT.resolve())
+    profile_path = tmp_path / relative
+    profile = json.loads(profile_path.read_text(encoding="utf-8"))
+    profile["profile_version"] = "module-profile-0.2.0"
+    profile_path.write_text(json.dumps(profile), encoding="utf-8")
+
+    errors = chain.check(tmp_path)
+
+    assert any(
+        "leftover_chain_file" in error
+        and modules[0].module_id in error
+        and "profile cites module-profile-0.2.0" in error
+        for error in errors
+    )
+
+
+def test_a_missing_current_chain_file_fails(tmp_path: Path) -> None:
+    modules = _copy_chain(tmp_path)
+    relative = t6_path(modules[0].path.resolve().relative_to(ROOT.resolve()))
+    (tmp_path / relative).unlink()
+
+    errors = chain.check(tmp_path)
+
+    assert any(
+        "missing_chain_file" in error and relative.name in error for error in errors
+    )
+
+
+def test_the_live_table_records_one_current_chain_row() -> None:
+    rows = vt.load_table()["chain_releases"]
+
+    assert [row["chain_id"] for row in rows] == [
+        "chain-1",
+        "chain-2",
+        "chain-3",
+        "chain-4",
+    ]
+    assert [row["current"] for row in rows] == [False, False, False, True]
+    assert chain.current_chain_release()["catalog_version"] == "0.15.0"
