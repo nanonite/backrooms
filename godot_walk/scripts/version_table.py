@@ -50,6 +50,12 @@ NEVER = "never"
 DATE_PATTERN = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 PHASE_LABEL_PATTERN = re.compile(r"^phase-[0-9]+[a-z]?$")
 FILE_NAME_VERSION = re.compile(r"_v([0-9][0-9A-Za-z._-]*)\.[A-Za-z0-9]+$")
+RECEIPT_DIR = Path("godot_walk/room_catalog/operator_approval_receipts")
+RECEIPT_ENUM_POINTERS = (
+    "properties.issue_id.enum",
+    "properties.source.properties.issue_id.enum",
+)
+RECEIPT_ENUM_PATTERN = re.compile(rb'("issue_id":\s*\{"enum":\s*)\[[^\]]*\]')
 
 
 class VersionTableError(ValueError):
@@ -199,6 +205,143 @@ def resolve_entries(
     return [resolve_entry(entry, root) for entry in entries]
 
 
+def approval_issues(table: dict[str, Any]) -> tuple[int, ...]:
+    """The operator-approved receipt issue ids recorded in the table.
+
+    Plan section 10.1 moves the receipt ``issue_id`` enum to
+    ``approval_issues[]`` in the table. The list is the only source for an
+    approved issue; a missing or malformed list fails closed.
+    """
+    issues = table.get("approval_issues")
+    if not isinstance(issues, list) or not issues:
+        raise VersionTableError("The version table needs a non-empty approval_issues array")
+    values: set[int] = set()
+    for issue in issues:
+        if isinstance(issue, bool) or not isinstance(issue, int) or issue < 1:
+            raise VersionTableError(f"approval_issues holds an invalid issue id: {issue!r}")
+        if issue in values:
+            raise VersionTableError(f"approval_issues repeats issue id: {issue}")
+        values.add(issue)
+    return tuple(sorted(values))
+
+
+def _receipt_file_issue_ids(root: Path) -> frozenset[int]:
+    directory = root / RECEIPT_DIR
+    if not directory.is_dir():
+        raise VersionTableError(f"Receipt directory is missing: {RECEIPT_DIR.as_posix()}")
+    issues: set[int] = set()
+    for path in sorted(directory.glob("*.json")):
+        document = read_json(path)
+        issue = document.get("issue_id") if isinstance(document, dict) else None
+        if isinstance(issue, bool) or not isinstance(issue, int) or issue < 1:
+            raise VersionTableError(f"Receipt has no issue_id: {_display(path, root)}")
+        issues.add(issue)
+    if not issues:
+        raise VersionTableError(f"Receipt directory has no receipts: {RECEIPT_DIR.as_posix()}")
+    return frozenset(issues)
+
+
+def receipt_issue_ids(
+    root: Path = ROOT, table: dict[str, Any] | None = None
+) -> tuple[int, ...]:
+    """Generate the receipt issue list from the receipt files and the table.
+
+    The table records the approved ids and the committed receipts must name
+    exactly the same ids. A mismatch fails closed instead of guessing.
+    """
+    if table is None:
+        table = load_table(root=root)
+    approved = approval_issues(table)
+    observed = _receipt_file_issue_ids(root)
+    if set(approved) != observed:
+        missing = sorted(observed - set(approved))
+        extra = sorted(set(approved) - observed)
+        raise VersionTableError(
+            "Receipt issues disagree with the table: "
+            f"receipts without a table row {missing}, table rows without a receipt {extra}"
+        )
+    return approved
+
+
+def receipt_schema_bytes(source: bytes, issue_ids: tuple[int, ...]) -> bytes:
+    """Rewrite both generated receipt enums in one schema document.
+
+    Only the two ``issue_id`` enum arrays change; every other byte of the
+    canonical file is preserved, so a generation over unchanged receipts is
+    byte-identical to the committed alias.
+    """
+    enum = b"[" + b", ".join(str(issue).encode("ascii") for issue in issue_ids) + b"]"
+
+    def replace(match: re.Match[bytes]) -> bytes:
+        return match.group(1) + enum
+
+    generated, count = RECEIPT_ENUM_PATTERN.subn(replace, source)
+    if count != len(RECEIPT_ENUM_POINTERS):
+        raise VersionTableError(
+            f"Receipt schema needs {len(RECEIPT_ENUM_POINTERS)} generated issue_id enums; "
+            f"found {count}"
+        )
+    return generated
+
+
+def schema_alias_bytes(
+    entry: dict[str, Any],
+    root: Path = ROOT,
+    table: dict[str, Any] | None = None,
+) -> bytes:
+    """Generate the canonical bytes for one entry with a canonical schema.
+
+    The canonical file is the source once it exists; the alias supplies the
+    bytes before the first generation. A receipt schema has its two
+    ``issue_id`` enums generated from the receipt files and the table.
+    """
+    canonical = root / entry["canonical_path"]
+    source = canonical if canonical.is_file() else root / entry["path"]
+    try:
+        data = source.read_bytes()
+    except OSError as error:
+        raise VersionTableError(f"Cannot read schema source: {source}") from error
+    if entry["class"] != "receipt_schema":
+        return data
+    return receipt_schema_bytes(data, receipt_issue_ids(root, table))
+
+
+def write_schema_aliases(
+    root: Path = ROOT,
+    table: dict[str, Any] | None = None,
+    apply: bool = False,
+) -> list[dict[str, Any]]:
+    """Generate canonical schema files and their byte-identical aliases.
+
+    Returns one record per schema entry: ``canonical_path``, ``alias_path`` and
+    ``sha256``. ``apply=False`` writes nothing; ``apply=True`` writes both
+    copies. The alias is always a byte copy of the canonical file.
+    """
+    if table is None:
+        table = load_table(root=root)
+    records: list[dict[str, Any]] = []
+    for entry in table["entries"]:
+        if "canonical_path" not in entry:
+            continue
+        alias_rel = entry.get("alias_path", entry["path"])
+        data = schema_alias_bytes(entry, root, table)
+        canonical = root / entry["canonical_path"]
+        alias = root / alias_rel
+        if apply:
+            _write_bytes(canonical, data)
+            _write_bytes(alias, data)
+        records.append(
+            {
+                "canonical_path": entry["canonical_path"],
+                "alias_path": alias_rel,
+                "sha256": sha256_bytes(data),
+                "written": apply,
+            }
+        )
+    return records
+
+
+
 def resolved_table(table: dict[str, Any], root: Path = ROOT) -> dict[str, Any]:
     """A copy of the table whose entries carry their catalog-derived paths."""
     return {**table, "entries": resolve_entries(table["entries"], root)}
@@ -319,6 +462,7 @@ def check(
     entries = resolved["entries"]
     for entry in entries:
         failures.extend(_entry_failures(entry, root))
+        failures.extend(_schema_alias_failures(entry, root, table))
     failures.extend(_frozen_failures(table["frozen"], root))
     failures.extend(_exception_failures(table["exceptions"]))
     return _block(
@@ -463,6 +607,116 @@ def _newest_glob_failure(
     return []
 
 
+def _schema_alias_failures(
+    entry: dict[str, Any], root: Path, table: dict[str, Any]
+) -> list[dict[str, Any]]:
+    """Check one canonical schema and its generated stable alias.
+
+    ``sha256`` seals the canonical bytes and ``alias_sha256`` seals the alias
+    bytes (plan section 8.2). An edited alias is ``schema_alias_drift``; an
+    edited canonical file without a bumped table row is
+    ``schema_canonical_changed``.
+    """
+    canonical_rel = entry.get("canonical_path")
+    alias_rel = entry.get("alias_path")
+    if canonical_rel is None and alias_rel is None:
+        return []
+    path = entry["path"]
+    if canonical_rel is None or not isinstance(canonical_rel, str):
+        return [_failure("schema_alias_drift", path, "canonical_path in the table", canonical_rel)]
+    if alias_rel is None:
+        alias_rel = path
+    failures: list[dict[str, Any]] = []
+    if entry.get("path") != alias_rel:
+        failures.append(
+            _failure("schema_alias_drift", alias_rel, entry.get("path"), alias_rel)
+        )
+    canonical = root / canonical_rel
+    canonical_bytes_value: bytes | None = None
+    if not canonical.is_file():
+        failures.append(
+            _failure("schema_canonical_changed", canonical_rel, entry.get("sha256"), "file is missing")
+        )
+    else:
+        canonical_bytes_value = canonical.read_bytes()
+        canonical_hash = sha256_bytes(canonical_bytes_value)
+        expected = entry.get("sha256")
+        if canonical_hash != expected:
+            failures.append(
+                _failure("schema_canonical_changed", canonical_rel, expected, canonical_hash)
+            )
+    alias = root / alias_rel
+    alias_bytes_value: bytes | None = None
+    if not alias.is_file():
+        failures.append(
+            _failure("schema_alias_drift", alias_rel, entry.get("alias_sha256"), "file is missing")
+        )
+    else:
+        alias_bytes_value = alias.read_bytes()
+        alias_hash = sha256_bytes(alias_bytes_value)
+        expected_alias = entry.get("alias_sha256")
+        if not expected_alias:
+            failures.append(
+                _failure("schema_alias_drift", alias_rel, "alias_sha256 in the table", None)
+            )
+        elif alias_hash != expected_alias:
+            failures.append(
+                _failure("schema_alias_drift", alias_rel, expected_alias, alias_hash)
+            )
+    if (
+        canonical_bytes_value is not None
+        and alias_bytes_value is not None
+        and canonical_bytes_value != alias_bytes_value
+    ):
+        failures.append(
+            _failure(
+                "schema_alias_drift",
+                alias_rel,
+                "the canonical schema bytes",
+                "the alias bytes differ",
+            )
+        )
+    if entry["class"] == "receipt_schema":
+        failures.extend(_receipt_enum_failures(entry, root, table, alias_rel))
+    return failures
+
+
+def _receipt_enum_failures(
+    entry: dict[str, Any], root: Path, table: dict[str, Any], alias_rel: str
+) -> list[dict[str, Any]]:
+    """The receipt schema enums must equal the generated issue list."""
+    try:
+        expected = list(receipt_issue_ids(root, table))
+    except VersionTableError as error:
+        return [
+            _failure(
+                "receipt_enum_mismatch",
+                alias_rel,
+                "receipt issues that agree with the table",
+                str(error),
+            )
+        ]
+    try:
+        document = read_json(root / alias_rel)
+    except VersionTableError as error:
+        return [_failure("receipt_enum_mismatch", alias_rel, expected, str(error))]
+    failures: list[dict[str, Any]] = []
+    for pointer in RECEIPT_ENUM_POINTERS:
+        found = _dig(document, pointer)
+        if found != expected:
+            failures.append(_failure("receipt_enum_mismatch", alias_rel, expected, found))
+    return failures
+
+
+def _dig(document: Any, pointer: str) -> Any:
+    value = document
+    for part in pointer.split("."):
+        if not isinstance(value, dict) or part not in value:
+            return None
+        value = value[part]
+    return value
+
+
 def _frozen_failures(frozen: list[dict[str, Any]], root: Path) -> list[dict[str, Any]]:
     failures: list[dict[str, Any]] = []
     for record in frozen:
@@ -549,6 +803,12 @@ def main(argv: list[str] | None = None) -> int:
         default=None,
         help="optional path for the JSON report (standard output still carries it)",
     )
+    sync_command = commands.add_parser(
+        "schema-sync", help="print or write canonical schema files and their aliases"
+    )
+    sync_command.add_argument(
+        "--apply", action="store_true", help="write the canonical files and the aliases"
+    )
     args = parser.parse_args(argv)
     try:
         if args.command == "show":
@@ -561,6 +821,10 @@ def main(argv: list[str] | None = None) -> int:
                 _write_bytes(args.report, (payload + "\n").encode("utf-8"))
             print(payload)
             return block["exit_code"]
+        if args.command == "schema-sync":
+            records = write_schema_aliases(apply=args.apply)
+            print(json.dumps({"schemas": records}, indent=2, sort_keys=True))
+            return 0
         if args.apply:
             document = apply_baseline(args.comment_id)
             print(json.dumps(document, indent=2, sort_keys=True))

@@ -50,6 +50,7 @@ def valid_table() -> dict:
         "frozen": [],
         "exceptions": [],
         "excluded_classes": [],
+        "approval_issues": [295],
     }
 
 
@@ -384,22 +385,11 @@ def test_check_fails_an_unreadable_expiry(tmp_path: Path) -> None:
     assert [failure["code"] for failure in block["failures"]] == ["exception_expires_invalid"]
 
 
-def test_live_baseline_records_the_phase_2b_exceptions() -> None:
+def test_live_baseline_has_no_phase_4_exception_rows() -> None:
     table = vt.load_table()
-    rows = {row["path"]: row for row in table["exceptions"]}
 
-    assert len(table["exceptions"]) == len(rows) == 4
-    expected_phases = {
-        "godot_walk/room_catalog/module_metadata.schema.json": "phase-4",
-        "godot_walk/room_catalog/module_profile_t6.schema.json": "phase-4",
-        "godot_walk/room_catalog/module_surface_palette.schema.json": "phase-4",
-        "godot_walk/room_catalog/operator_approval_receipt.schema.json": "phase-4",
-    }
-    assert {path: row["expires"] for path, row in rows.items()} == expected_phases
-    for path, row in rows.items():
-        assert row["issue"] >= 1
-        assert row["approved_by"] == "operator"
-        assert row["retired_literal"] in (ROOT / path).read_text(encoding="utf-8")
+    assert not table["exceptions"]
+    assert table["approval_issues"] == [216, 217, 218, 219, 311]
     assert vt.check()["exit_code"] == 0
 
 
@@ -425,6 +415,108 @@ def test_phase_3a_exception_rows_are_gone() -> None:
     )
     assert "godot_psx_room_kit-0.15.0.json" not in backfill
     assert "CATALOG_VERSION = " not in backfill
+
+
+# --- canonical schemas and generated aliases ---------------------------------------
+
+
+def schema_entries() -> list[dict]:
+    return [entry for entry in vt.load_table()["entries"] if "canonical_path" in entry]
+
+
+def schema_test_repository(tmp_path: Path, entry: dict) -> tuple[Path, Path, Path]:
+    """A minimal repository that holds one canonical schema and its alias."""
+    table_schema = tmp_path / vt.SCHEMA_PATH
+    table_schema.parent.mkdir(parents=True, exist_ok=True)
+    table_schema.write_bytes((ROOT / vt.SCHEMA_PATH).read_bytes())
+    canonical = tmp_path / entry["canonical_path"]
+    canonical.parent.mkdir(parents=True, exist_ok=True)
+    canonical.write_bytes((ROOT / entry["canonical_path"]).read_bytes())
+    alias = tmp_path / entry["alias_path"]
+    alias.parent.mkdir(parents=True, exist_ok=True)
+    alias.write_bytes((ROOT / entry["alias_path"]).read_bytes())
+    target = tmp_path / vt.TABLE_PATH
+    document = {
+        "schema_version": 1,
+        "table_version": 1,
+        "catalog_id": "godot_psx_room_kit",
+        "approved_by": "operator",
+        "issue": 295,
+        "comment_id": COMMENT_ID,
+        "date": "2026-12-01",
+        "entries": [copy.deepcopy(entry)],
+        "chain_releases": [],
+        "known_versions": {},
+        "frozen": [],
+        "exceptions": [],
+        "excluded_classes": [],
+        "approval_issues": [216, 217, 218, 219, 311],
+    }
+    write_table(target, document)
+    return tmp_path, target, canonical
+
+
+def test_schema_aliases_are_byte_identical_to_their_canonical_files() -> None:
+    entries = schema_entries()
+    assert {entry["id"] for entry in entries} == {
+        "metadata_schema",
+        "t6_schema",
+        "descriptor_schema",
+        "receipt_schema",
+    }
+    for entry in entries:
+        canonical = ROOT / entry["canonical_path"]
+        alias = ROOT / entry["alias_path"]
+        assert canonical.is_file()
+        assert alias.is_file()
+        assert canonical.read_bytes() == alias.read_bytes()
+        assert vt.sha256_file(canonical) == entry["sha256"]
+        assert vt.sha256_file(alias) == entry["alias_sha256"]
+
+
+def test_schema_generation_is_byte_identical() -> None:
+    for entry in schema_entries():
+        assert vt.schema_alias_bytes(entry) == (ROOT / entry["alias_path"]).read_bytes()
+
+
+def test_edited_alias_fails_schema_alias_drift(tmp_path: Path) -> None:
+    entry = next(item for item in schema_entries() if item["id"] == "metadata_schema")
+    root, target, _canonical = schema_test_repository(tmp_path, entry)
+    alias = root / entry["alias_path"]
+    alias.write_bytes(alias.read_bytes() + b" ")
+
+    block = vt.check(table_path=target, root=root)
+
+    assert block["exit_code"] == 1
+    assert any(
+        failure["code"] == "schema_alias_drift"
+        and failure["path"] == entry["alias_path"]
+        for failure in block["failures"]
+    )
+
+
+def test_edited_canonical_fails_schema_canonical_changed(tmp_path: Path) -> None:
+    entry = next(item for item in schema_entries() if item["id"] == "metadata_schema")
+    root, target, canonical = schema_test_repository(tmp_path, entry)
+    canonical.write_bytes(canonical.read_bytes() + b" ")
+
+    block = vt.check(table_path=target, root=root)
+
+    assert block["exit_code"] == 1
+    assert any(
+        failure["code"] == "schema_canonical_changed"
+        and failure["path"] == entry["canonical_path"]
+        for failure in block["failures"]
+    )
+
+
+def test_receipt_enum_matches_the_receipt_files() -> None:
+    entry = next(item for item in schema_entries() if item["id"] == "receipt_schema")
+    schema = json.loads((ROOT / entry["alias_path"]).read_text(encoding="utf-8"))
+    expected = list(vt.receipt_issue_ids())
+    assert expected == [216, 217, 218, 219, 311]
+    assert schema["properties"]["issue_id"]["enum"] == expected
+    assert schema["properties"]["source"]["properties"]["issue_id"]["enum"] == expected
 
 
 # --- the check CLI -----------------------------------------------------------------

@@ -18,7 +18,8 @@
     "known_versions",
     "frozen",
     "exceptions",
-    "excluded_classes"
+    "excluded_classes",
+    "approval_issues"
   ],
   "properties": {
     "schema_version": {
@@ -141,6 +142,15 @@
       "type": "array",
       "items": {
         "$ref": "#/$defs/excluded_class"
+      }
+    },
+    "approval_issues": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "integer",
+        "minimum": 1
       }
     }
   },

@@ -8,12 +8,15 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
+import version_table
 from deterministic_json import ROOT, repository_state
 from jsonschema import Draft202012Validator
 
 RECEIPT_SCHEMA = Path("godot_walk/room_catalog/operator_approval_receipt.schema.json")
 RECEIPT_DIR = Path("godot_walk/room_catalog/operator_approval_receipts")
-APPROVED_ISSUE_IDS = frozenset({216, 217, 218, 219, 311})
+# Generated from the receipt files and approval_issues[] in the version table
+# (plan section 10.1). Never hand-edit this list.
+APPROVED_ISSUE_IDS = frozenset(version_table.receipt_issue_ids())
 MAPPING_TABLE_PATH = (
     "godot_walk/room_catalog/module_surface_palette_mapping_v0.6.0.md"
 )
