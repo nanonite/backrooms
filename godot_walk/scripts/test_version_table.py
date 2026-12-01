@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+import datetime
 import json
 import sys
 from pathlib import Path
@@ -212,6 +213,9 @@ def test_index_entry_follows_a_simulated_catalog_version_change(
     )
     monkeypatch.setattr(vt, "CATALOG_PATH", catalog)
     monkeypatch.setattr(vt, "INDEX_DIR", index_dir)
+    # This test isolates the index derivation; the chain guard needs the real
+    # repository and is covered by the chain tests.
+    monkeypatch.setattr(vt, "_chain_failures", lambda root, table: [])
 
     table = vt.load_table()
     raw = {entry["id"]: entry for entry in table["entries"]}["library_index_generator"]
@@ -333,7 +337,7 @@ def exception_row(**overrides: object) -> dict:
 
 def test_check_accepts_an_exception_that_names_its_phase_issue(tmp_path: Path) -> None:
     document = baseline_table()
-    document["exceptions"] = [exception_row()]
+    document["exceptions"] = [*document["exceptions"], exception_row()]
     target = write_table(tmp_path / "table.json", document)
 
     block = vt.check(table_path=target)
@@ -343,7 +347,10 @@ def test_check_accepts_an_exception_that_names_its_phase_issue(tmp_path: Path) -
 
 def test_check_fails_an_expired_exception(tmp_path: Path) -> None:
     document = baseline_table()
-    document["exceptions"] = [exception_row(expires="2020-01-01")]
+    document["exceptions"] = [
+        *document["exceptions"],
+        exception_row(expires="2020-01-01"),
+    ]
     target = write_table(tmp_path / "table.json", document)
 
     block = vt.check(table_path=target)
@@ -366,7 +373,10 @@ def test_check_fails_closed_when_an_exception_has_no_phase_issue(tmp_path: Path)
 
 def test_check_accepts_a_phase_label_expiry(tmp_path: Path) -> None:
     document = baseline_table()
-    document["exceptions"] = [exception_row(expires="phase-3a")]
+    document["exceptions"] = [
+        *document["exceptions"],
+        exception_row(expires="phase-3a"),
+    ]
     target = write_table(tmp_path / "table.json", document)
 
     block = vt.check(table_path=target)
@@ -376,7 +386,10 @@ def test_check_accepts_a_phase_label_expiry(tmp_path: Path) -> None:
 
 def test_check_fails_an_unreadable_expiry(tmp_path: Path) -> None:
     document = baseline_table()
-    document["exceptions"] = [exception_row(expires="when phase 3a lands")]
+    document["exceptions"] = [
+        *document["exceptions"],
+        exception_row(expires="when phase 3a lands"),
+    ]
     target = write_table(tmp_path / "table.json", document)
 
     block = vt.check(table_path=target)
@@ -388,7 +401,8 @@ def test_check_fails_an_unreadable_expiry(tmp_path: Path) -> None:
 def test_live_baseline_has_no_phase_4_exception_rows() -> None:
     table = vt.load_table()
 
-    assert not table["exceptions"]
+    assert not [row for row in table["exceptions"] if row["issue"] == 311]
+    assert [row["issue"] for row in table["exceptions"]] == [327]
     assert table["approval_issues"] == [216, 217, 218, 219, 311]
     assert vt.check()["exit_code"] == 0
 
@@ -558,3 +572,282 @@ def test_check_cli_returns_the_check_exit_code(
 
     assert vt.main(["check"]) == exit_code
     assert json.loads(capsys.readouterr().out)["exit_code"] == exit_code
+
+
+# --- chain rows and the coverage field version -------------------------------------
+
+COVERAGE_PATH = "godot_walk/room_catalog/module_surface_palette_coverage_v0.5.0.json"
+COVERAGE_LITERAL = "module-surface-palette-coverage-0.4.0"
+
+
+def test_the_live_table_records_one_current_chain_row() -> None:
+    table = vt.load_table()
+    rows = {row["chain_id"]: row for row in table["chain_releases"]}
+
+    assert list(rows) == ["chain-1", "chain-2", "chain-3", "chain-4"]
+    assert [row["current"] for row in table["chain_releases"]] == [
+        False,
+        False,
+        False,
+        True,
+    ]
+    current = rows["chain-4"]
+    assert current["catalog_version"] == vt.current_catalog_version()
+    assert current["profile_file_version"] == "v4"
+    assert current["profile_version"] == "module-profile-0.3.0"
+    assert current["t6_file_version"] == "v4"
+    assert current["t6_version"] == "module-profile-t6-0.3.0"
+    assert current["descriptor_file_version"] == "v4"
+    assert current["descriptor_version"] == "module-surface-palette-0.3.0"
+    assert current["acoustics_file_version"] == "v0.7.0"
+    assert current["acoustics_version"] == "module-acoustics-0.7.0"
+    assert current["metadata_file_version"] == "v4"
+    assert current["metadata_version"] == "module-metadata-1.2.0"
+    assert current["coverage_file_version"] == "v0.5.0"
+    assert current["mapping_file_version"] == "v0.6.0"
+    assert (ROOT / "godot_walk/room_catalog" / "module_acoustics_v0.7.0.json").is_file()
+    assert (ROOT / COVERAGE_PATH).is_file()
+    assert (ROOT / "godot_walk/room_catalog/module_surface_palette_mapping_v0.6.0.md").is_file()
+
+
+def test_the_coverage_entry_records_the_file_and_field_versions() -> None:
+    table = vt.load_table()
+    entry = next(
+        item for item in table["entries"] if item["id"] == "surface_coverage"
+    )
+    current = next(row for row in table["chain_releases"] if row["current"])
+
+    assert entry["file_version"] == "v0.5.0"
+    assert current["coverage_file_version"] == entry["file_version"]
+    assert entry["version"] == "module-surface-palette-coverage-0.5.0"
+    assert not [
+        failure
+        for failure in vt.check()["failures"]
+        if failure["path"] == COVERAGE_PATH
+    ]
+
+
+def test_a_file_version_that_disagrees_with_the_file_name_fails(
+    tmp_path: Path,
+) -> None:
+    document = baseline_table()
+    entry = next(
+        item for item in document["entries"] if item["id"] == "surface_coverage"
+    )
+    entry["file_version"] = "v0.4.0"
+    target = write_table(tmp_path / "table.json", document)
+
+    block = vt.check(table_path=target)
+
+    assert block["exit_code"] == 1
+    assert any(
+        failure["code"] == "file_version_mismatch"
+        and failure["path"] == COVERAGE_PATH
+        and failure["expected"] == "v0.4.0"
+        and failure["found"] == "0.5.0"
+        for failure in block["failures"]
+    )
+
+
+def test_the_table_check_fails_a_coverage_report_version_mismatch(
+    tmp_path: Path,
+) -> None:
+    document = baseline_table()
+    document["exceptions"] = []
+    target = write_table(tmp_path / "table.json", document)
+
+    block = vt.check(table_path=target)
+
+    assert block["exit_code"] == 1
+    assert any(
+        failure["code"] == "version_mismatch"
+        and failure["path"] == COVERAGE_PATH
+        and failure["found"] == COVERAGE_LITERAL
+        for failure in block["failures"]
+    )
+
+
+def test_the_exception_row_suppresses_only_its_literal(tmp_path: Path) -> None:
+    document = baseline_table()
+    document["exceptions"] = [
+        {
+            **document["exceptions"][0],
+            "retired_literal": "module-surface-palette-coverage-0.3.0",
+        }
+    ]
+    target = write_table(tmp_path / "table.json", document)
+
+    block = vt.check(table_path=target)
+
+    assert block["exit_code"] == 1
+    assert any(failure["path"] == COVERAGE_PATH for failure in block["failures"])
+
+
+def test_an_expired_exception_stops_suppressing(tmp_path: Path) -> None:
+    document = baseline_table()
+    document["exceptions"] = [
+        {**document["exceptions"][0], "expires": "2020-01-01"}
+    ]
+    target = write_table(tmp_path / "table.json", document)
+
+    block = vt.check(table_path=target)
+
+    codes = {failure["code"] for failure in block["failures"]}
+    assert block["exit_code"] == 1
+    assert "exception_expired" in codes
+    assert any(failure["path"] == COVERAGE_PATH for failure in block["failures"])
+
+
+# --- the pending bump state (Amendment 1, A1.2) -------------------------------------
+
+
+def today() -> str:
+    return datetime.datetime.now(tz=datetime.timezone.utc).date().isoformat()
+
+
+def bump_receipt(**overrides: object) -> dict:
+    receipt = {
+        "table_version": 2,
+        "state": "pending",
+        "date": today(),
+        "issue": 327,
+        "operator_comment": COMMENT_ID,
+        "reason": "fixture bump",
+        "pending": [],
+    }
+    receipt.update(overrides)
+    return receipt
+
+
+def write_receipts(directory: Path, *receipts: dict) -> Path:
+    directory = directory / "receipts"
+    directory.mkdir(exist_ok=True)
+    for index, receipt in enumerate(receipts):
+        (directory / f"{receipt['table_version']}-{index}.json").write_text(
+            json.dumps(receipt), encoding="utf-8"
+        )
+    return directory
+
+
+def bumped_table(version: int = 2) -> dict:
+    document = baseline_table()
+    document["table_version"] = version
+    return document
+
+
+def test_a_fresh_pending_bump_is_tolerated(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(vt, "BUMP_RECEIPT_DIR", write_receipts(tmp_path, bump_receipt()))
+    target = write_table(tmp_path / "table.json", bumped_table())
+
+    block = vt.check(table_path=target)
+
+    assert block["exit_code"] == 0, block["failures"]
+    assert block["failures"] == []
+
+
+def test_a_pending_bump_reports_its_unfinished_files_with_the_bump_id(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    receipt = bump_receipt(pending=[COVERAGE_PATH])
+    monkeypatch.setattr(vt, "BUMP_RECEIPT_DIR", write_receipts(tmp_path, receipt))
+    document = bumped_table()
+    document["exceptions"] = []
+    target = write_table(tmp_path / "table.json", document)
+
+    block = vt.check(table_path=target)
+
+    assert block["exit_code"] == 0, block["failures"]
+    assert block["failures"] == [
+        {
+            "code": "pending",
+            "path": COVERAGE_PATH,
+            "expected": "module-surface-palette-coverage-0.5.0",
+            "found": f"pending bump 2: {COVERAGE_LITERAL}",
+        }
+    ]
+
+
+def test_a_pending_bump_older_than_seven_days_fails(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    old = (
+        datetime.datetime.now(tz=datetime.timezone.utc).date()
+        - datetime.timedelta(days=8)
+    ).isoformat()
+    monkeypatch.setattr(
+        vt, "BUMP_RECEIPT_DIR", write_receipts(tmp_path, bump_receipt(date=old))
+    )
+    target = write_table(tmp_path / "table.json", bumped_table())
+
+    block = vt.check(table_path=target)
+
+    assert block["exit_code"] == 1
+    assert any(failure["code"] == "pending_bump_expired" for failure in block["failures"])
+
+
+def test_a_second_bump_cannot_start_while_one_is_pending(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(
+        vt,
+        "BUMP_RECEIPT_DIR",
+        write_receipts(
+            tmp_path,
+            bump_receipt(table_version=2),
+            bump_receipt(table_version=3, state="complete"),
+        ),
+    )
+    target = write_table(tmp_path / "table.json", bumped_table(version=3))
+
+    block = vt.check(table_path=target)
+
+    assert block["exit_code"] == 1
+    assert any(
+        failure["code"] == "bump_started_while_pending" for failure in block["failures"]
+    )
+
+
+def test_an_unknown_bump_state_fails(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(
+        vt,
+        "BUMP_RECEIPT_DIR",
+        write_receipts(tmp_path, bump_receipt(state="started")),
+    )
+    target = write_table(tmp_path / "table.json", bumped_table())
+
+    block = vt.check(table_path=target)
+
+    assert block["exit_code"] == 1
+    assert any(failure["code"] == "bump_receipt_invalid" for failure in block["failures"])
+
+
+def test_a_completed_bump_passes(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(
+        vt,
+        "BUMP_RECEIPT_DIR",
+        write_receipts(tmp_path, bump_receipt(state="complete")),
+    )
+    target = write_table(tmp_path / "table.json", bumped_table())
+
+    block = vt.check(table_path=target)
+
+    assert block["exit_code"] == 0, block["failures"]
+    assert block["failures"] == []
+
+
+def test_a_bumped_table_without_a_receipt_fails(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(vt, "BUMP_RECEIPT_DIR", write_receipts(tmp_path))
+    target = write_table(tmp_path / "table.json", bumped_table())
+
+    block = vt.check(table_path=target)
+
+    assert block["exit_code"] == 1
+    assert any(failure["code"] == "bump_receipt_missing" for failure in block["failures"])

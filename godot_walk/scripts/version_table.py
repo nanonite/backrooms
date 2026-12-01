@@ -50,7 +50,11 @@ NEVER = "never"
 DATE_PATTERN = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 PHASE_LABEL_PATTERN = re.compile(r"^phase-[0-9]+[a-z]?$")
 FILE_NAME_VERSION = re.compile(r"_v([0-9][0-9A-Za-z._-]*)\.[A-Za-z0-9]+$")
+FILE_TOKEN_PATTERN = re.compile(r"[-_]v([0-9][0-9.]*)\.[A-Za-z0-9]+$")
 RECEIPT_DIR = Path("godot_walk/room_catalog/operator_approval_receipts")
+BUMP_RECEIPT_DIR = Path("godot_walk/room_catalog/version_table_receipts")
+BUMP_STATES = ("pending", "complete")
+PENDING_MAX_AGE_DAYS = 7
 RECEIPT_ENUM_POINTERS = (
     "properties.issue_id.enum",
     "properties.source.properties.issue_id.enum",
@@ -430,12 +434,18 @@ def check(
     table_path: Path | None = None,
     pin_path: Path | None = None,
 ) -> dict[str, Any]:
-    """Report-only consistency check of the table against the tree.
+    """Consistency check of the table against the tree.
 
     Returns the ``version_table`` block of ``POSTCHECK.json``:
     ``table_version``, ``entries_checked``, ``failures`` and ``exit_code``.
     Exit 0 means every checked artifact agrees, 1 means at least one disagrees,
     2 means the table is missing or invalid. The check never writes a file.
+
+    A ``pending`` bump is tolerated (Amendment 1, A1.2): its unfinished files
+    are reported with the code ``pending`` and do not change the exit code. A
+    pending bump older than seven days, or a bump that started while one was
+    pending, fails. An ``exceptions[]`` row suppresses the one failure it names
+    while the row is active (Amendment 1, A1.6).
     """
     target = _table_target(table_path, root)
     try:
@@ -447,6 +457,7 @@ def check(
             [_failure("table_invalid", _display(target, root), "a valid version table", str(error))],
             2,
         )
+    today = datetime.datetime.now(tz=datetime.timezone.utc).date()
     failures: list[dict[str, Any]] = []
     if isinstance(table.get("comment_id"), int) and table["comment_id"] < 1:
         failures.append(
@@ -463,13 +474,23 @@ def check(
     for entry in entries:
         failures.extend(_entry_failures(entry, root))
         failures.extend(_schema_alias_failures(entry, root, table))
+    failures.extend(_chain_failures(root, table))
     failures.extend(_frozen_failures(table["frozen"], root))
-    failures.extend(_exception_failures(table["exceptions"]))
+    exceptions = table["exceptions"]
+    exception_failures, active_exceptions = _exception_rows(exceptions, today)
+    failures.extend(exception_failures)
+    bump = _bump_state(root, table, today)
+    failures.extend(bump["failures"])
+    failures = _mark_pending(
+        failures, bump["pending_paths"], bump["pending_version"]
+    )
+    failures = _suppress_exceptions(failures, active_exceptions)
+    blocking = [failure for failure in failures if failure["code"] != "pending"]
     return _block(
         table["table_version"],
         len(entries),
         failures,
-        1 if failures else 0,
+        1 if blocking else 0,
     )
 
 
@@ -540,6 +561,7 @@ def _single_entry_failures(entry: dict[str, Any], root: Path) -> list[dict[str, 
             failures.append(
                 _failure("artifact_changed", relative, entry["sha256"], found_hash)
             )
+    failures.extend(_file_version_failures(entry, target, relative))
     try:
         found = _entry_version(target, entry)
     except VersionTableError as error:
@@ -548,6 +570,25 @@ def _single_entry_failures(entry: dict[str, Any], root: Path) -> list[dict[str, 
     if found != entry["version"]:
         failures.append(_failure("version_mismatch", relative, entry["version"], found))
     return failures
+
+
+def _file_version_failures(
+    entry: dict[str, Any], target: Path, relative: str
+) -> list[dict[str, Any]]:
+    """A file name version token must equal the entry's ``file_version``.
+
+    The coverage report is named ``..._v0.5.0.json`` while its
+    ``report_version`` carries the contract string (plan section 10.2). The
+    entry records both; a file whose name token disagrees fails.
+    """
+    expected = entry.get("file_version")
+    if expected is None:
+        return []
+    match = FILE_TOKEN_PATTERN.search(target.name)
+    found = match.group(1) if match else None
+    if found is not None and found == str(expected).lstrip("v"):
+        return []
+    return [_failure("file_version_mismatch", relative, expected, found)]
 
 
 def _glob_entry_failures(entry: dict[str, Any], root: Path) -> list[dict[str, Any]]:
@@ -735,18 +776,21 @@ def _frozen_failures(frozen: list[dict[str, Any]], root: Path) -> list[dict[str,
     return failures
 
 
-def _exception_failures(exceptions: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Validate the exception rows against A1.6 and the expiry contract.
+def _exception_rows(
+    exceptions: list[dict[str, Any]], today: datetime.date
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Validate the exception rows against A1.6 and return the active ones.
 
     ``issue`` is the operator-approved issue that admits the row. ``expires``
     names when the row is removed: ``never``, an ISO date, or a plan phase
     label such as ``phase-3a`` (A1.6). Phase issues for the drift recorded in
     phase 2b are not filed yet, so the baseline uses phase labels. The check
-    cannot test whether a phase issue is closed offline; it only rejects a row
-    that names no readable removal condition.
+    cannot test whether a phase issue is closed offline; it rejects a row that
+    names no readable removal condition and a row whose date has passed. Only a
+    valid, unexpired row suppresses a failure.
     """
     failures: list[dict[str, Any]] = []
-    today = datetime.datetime.now(tz=datetime.timezone.utc).date()
+    active: list[dict[str, Any]] = []
     for row in exceptions:
         relative = str(row.get("path", ""))
         issue = row.get("issue")
@@ -762,8 +806,10 @@ def _exception_failures(exceptions: list[dict[str, Any]]) -> list[dict[str, Any]
             continue
         expires = row.get("expires")
         if expires == NEVER:
+            active.append(row)
             continue
         if isinstance(expires, str) and PHASE_LABEL_PATTERN.match(expires):
+            active.append(row)
             continue
         if not isinstance(expires, str) or not DATE_PATTERN.match(expires):
             failures.append(
@@ -778,7 +824,244 @@ def _exception_failures(exceptions: list[dict[str, Any]]) -> list[dict[str, Any]
             failures.append(
                 _failure("exception_expired", relative, "an expiry today or later", expires)
             )
+        else:
+            active.append(row)
+    return failures, active
+
+
+def _chain_failures(root: Path, table: dict[str, Any]) -> list[dict[str, Any]]:
+    """The current chain row against every admitted module (plan section 10.2).
+
+    The module chain guard owns the check; this module maps its structured
+    issues onto the table check's failure codes: ``missing_chain_file``,
+    ``leftover_chain_file`` and ``chain_drift``.
+    """
+    rows = table.get("chain_releases") or []
+    current = [row for row in rows if row.get("current") is True]
+    if not current:
+        return []
+    if len(current) > 1:
+        return [
+            _failure(
+                "chain_drift",
+                TABLE_PATH.as_posix(),
+                "exactly one current chain row",
+                len(current),
+            )
+        ]
+    if not (root / CATALOG_PATH).is_file():
+        return []
+    from module_chain_versions import VersionTableError as ChainError
+    from module_chain_versions import issues as chain_issues
+
+    try:
+        catalog_version = current_catalog_version(root)
+    except VersionTableError as error:
+        return [_failure("chain_drift", TABLE_PATH.as_posix(), "a readable catalog", str(error))]
+    failures: list[dict[str, Any]] = []
+    row = current[0]
+    if row.get("catalog_version") != catalog_version:
+        failures.append(
+            _failure(
+                "chain_drift",
+                TABLE_PATH.as_posix(),
+                catalog_version,
+                row.get("catalog_version"),
+            )
+        )
+    try:
+        issues = chain_issues(root, table)
+    except (ChainError, OSError, ValueError, KeyError) as error:
+        failures.append(
+            _failure("chain_drift", TABLE_PATH.as_posix(), "a readable chain", str(error))
+        )
+        return failures
+    for issue in issues:
+        failures.append(
+            _failure(issue["code"], issue["path"], issue["expected"], issue["found"])
+        )
     return failures
+
+
+def _read_bump_receipt(path: Path, root: Path) -> dict[str, Any]:
+    display = _display(path, root)
+    document = read_json(path)
+    if not isinstance(document, dict):
+        raise VersionTableError(f"Bump receipt is not an object: {display}")
+    return {**document, "_path": display}
+
+
+def _receipt_problems(receipt: dict[str, Any]) -> list[str]:
+    problems: list[str] = []
+    version = receipt.get("table_version")
+    if isinstance(version, bool) or not isinstance(version, int) or version < 2:
+        problems.append("table_version must be an integer of 2 or more")
+    if receipt.get("state") not in BUMP_STATES:
+        problems.append(f"state must be one of {', '.join(BUMP_STATES)}")
+    date = receipt.get("date")
+    if not isinstance(date, str) or not DATE_PATTERN.match(date):
+        problems.append("date must be YYYY-MM-DD")
+    issue = receipt.get("issue")
+    if isinstance(issue, bool) or not isinstance(issue, int) or issue < 1:
+        problems.append("issue must be a positive integer")
+    comment = receipt.get("operator_comment")
+    if isinstance(comment, bool) or not isinstance(comment, int) or comment < 1:
+        problems.append("operator_comment must be a positive integer")
+    pending = receipt.get("pending", [])
+    if not isinstance(pending, list) or not all(isinstance(item, str) for item in pending):
+        problems.append("pending must be an array of paths")
+    return problems
+
+
+def _bump_state(root: Path, table: dict[str, Any], today: datetime.date) -> dict[str, Any]:
+    """Read the bump receipts and return the A1.2 state of the table.
+
+    A bump is ``pending`` until every worker refresh and operator accept is
+    done. A fresh pending bump is tolerated; its ``pending[]`` paths are
+    reported with the code ``pending``. A pending bump older than seven days,
+    a bump that started while one was pending, and any other state fail.
+    """
+    directory = root / BUMP_RECEIPT_DIR
+    failures: list[dict[str, Any]] = []
+    receipts: list[dict[str, Any]] = []
+    if directory.is_dir():
+        for path in sorted(directory.glob("*.json")):
+            display = _display(path, root)
+            try:
+                receipt = _read_bump_receipt(path, root)
+            except VersionTableError as error:
+                failures.append(
+                    _failure("bump_receipt_invalid", display, "a bump receipt", str(error))
+                )
+                continue
+            problems = _receipt_problems(receipt)
+            if problems:
+                failures.append(
+                    _failure(
+                        "bump_receipt_invalid", display, "a valid bump receipt", "; ".join(problems)
+                    )
+                )
+                continue
+            receipts.append(receipt)
+    seen: dict[int, str] = {}
+    for receipt in receipts:
+        version = receipt["table_version"]
+        if version in seen:
+            failures.append(
+                _failure(
+                    "bump_receipt_invalid",
+                    receipt["_path"],
+                    f"one receipt for table_version {version}",
+                    seen[version],
+                )
+            )
+        seen[version] = receipt["_path"]
+    ordered = sorted(receipts, key=lambda receipt: receipt["table_version"])
+    pending_paths: list[str] = []
+    pending_version: int | None = None
+    for receipt in ordered:
+        if receipt["state"] != "pending":
+            continue
+        later = [
+            other
+            for other in ordered
+            if other["table_version"] > receipt["table_version"]
+        ]
+        if later or receipt["table_version"] < table["table_version"]:
+            failures.append(
+                _failure(
+                    "bump_started_while_pending",
+                    receipt["_path"],
+                    f"no bump after table_version {receipt['table_version']}",
+                    later[0]["table_version"]
+                    if later
+                    else table["table_version"],
+                )
+            )
+            continue
+        age = (today - datetime.date.fromisoformat(receipt["date"])).days
+        if age > PENDING_MAX_AGE_DAYS:
+            failures.append(
+                _failure(
+                    "pending_bump_expired",
+                    receipt["_path"],
+                    f"a pending bump no older than {PENDING_MAX_AGE_DAYS} days",
+                    f"{age} days old",
+                )
+            )
+            continue
+        pending_paths = [item for item in receipt.get("pending", [])]
+        pending_version = receipt["table_version"]
+    if table["table_version"] > 1 and table["table_version"] not in seen:
+        failures.append(
+            _failure(
+                "bump_receipt_missing",
+                TABLE_PATH.as_posix(),
+                f"a bump receipt for table_version {table['table_version']}",
+                "no receipt",
+            )
+        )
+    return {
+        "failures": failures,
+        "pending_paths": pending_paths,
+        "pending_version": pending_version,
+    }
+
+
+def _mark_pending(
+    failures: list[dict[str, Any]],
+    pending_paths: list[str],
+    pending_version: int | None,
+) -> list[dict[str, Any]]:
+    """Report a failure on a pending bump path as ``pending``, not a failure."""
+    if not pending_paths:
+        return failures
+    pending = set(pending_paths)
+    marked: list[dict[str, Any]] = []
+    for failure in failures:
+        if failure["code"] == "pending" or failure["path"] not in pending:
+            marked.append(failure)
+            continue
+        marked.append(
+            _failure(
+                "pending",
+                failure["path"],
+                failure["expected"],
+                f"pending bump {pending_version}: {failure['found']}",
+            )
+        )
+    return marked
+
+
+def _suppress_exceptions(
+    failures: list[dict[str, Any]], exceptions: list[dict[str, Any]]
+) -> list[dict[str, Any]]:
+    """Drop the one failure an active exception row names (A1.6).
+
+    A row suppresses only the failure on its path whose expected or found value
+    is the row's ``retired_literal``. A different value on the same path still
+    fails, so a recorded exception cannot hide a new drift.
+    """
+    if not exceptions:
+        return failures
+    remaining: list[dict[str, Any]] = []
+    for failure in failures:
+        if failure["code"] != "pending" and _is_excepted(failure, exceptions):
+            continue
+        remaining.append(failure)
+    return remaining
+
+
+def _is_excepted(
+    failure: dict[str, Any], exceptions: list[dict[str, Any]]
+) -> bool:
+    for row in exceptions:
+        if str(row.get("path", "")) != failure["path"]:
+            continue
+        literal = str(row.get("retired_literal", ""))
+        if literal and literal in {str(failure["expected"]), str(failure["found"])}:
+            return True
+    return False
 
 
 def main(argv: list[str] | None = None) -> int:
