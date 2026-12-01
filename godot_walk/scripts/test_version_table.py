@@ -398,11 +398,11 @@ def test_check_fails_an_unreadable_expiry(tmp_path: Path) -> None:
     assert [failure["code"] for failure in block["failures"]] == ["exception_expires_invalid"]
 
 
-def test_live_baseline_has_no_phase_4_exception_rows() -> None:
+def test_live_baseline_has_no_exception_rows() -> None:
     table = vt.load_table()
 
     assert not [row for row in table["exceptions"] if row["issue"] == 311]
-    assert [row["issue"] for row in table["exceptions"]] == [327]
+    assert table["exceptions"] == []
     assert table["approval_issues"] == [216, 217, 218, 219, 311]
     assert vt.check()["exit_code"] == 0
 
@@ -576,8 +576,31 @@ def test_check_cli_returns_the_check_exit_code(
 
 # --- chain rows and the coverage field version -------------------------------------
 
-COVERAGE_PATH = "godot_walk/room_catalog/module_surface_palette_coverage_v0.5.0.json"
-COVERAGE_LITERAL = "module-surface-palette-coverage-0.4.0"
+COVERAGE_PATH = "godot_walk/room_catalog/module_surface_palette_coverage_v0.6.0.json"
+COVERAGE_VERSION = "module-surface-palette-coverage-0.6.0"
+# A synthetic contract value the live artifact does not carry. A table row that
+# expects it exercises the version-field check without editing the committed
+# coverage file.
+STALE_COVERAGE_VERSION = "module-surface-palette-coverage-0.7.0"
+
+
+def coverage_entry(document: dict) -> dict:
+    return next(
+        item for item in document["entries"] if item["id"] == "surface_coverage"
+    )
+
+
+def coverage_exception(**overrides: object) -> dict:
+    row = {
+        "path": COVERAGE_PATH,
+        "retired_literal": STALE_COVERAGE_VERSION,
+        "reason": "Fixture exception for the coverage version-field check.",
+        "issue": 327,
+        "approved_by": "operator",
+        "expires": "phase-9",
+    }
+    row.update(overrides)
+    return row
 
 
 def test_the_live_table_records_one_current_chain_row() -> None:
@@ -603,7 +626,7 @@ def test_the_live_table_records_one_current_chain_row() -> None:
     assert current["acoustics_version"] == "module-acoustics-0.7.0"
     assert current["metadata_file_version"] == "v4"
     assert current["metadata_version"] == "module-metadata-1.2.0"
-    assert current["coverage_file_version"] == "v0.5.0"
+    assert current["coverage_file_version"] == "v0.6.0"
     assert current["mapping_file_version"] == "v0.6.0"
     assert (ROOT / "godot_walk/room_catalog" / "module_acoustics_v0.7.0.json").is_file()
     assert (ROOT / COVERAGE_PATH).is_file()
@@ -612,14 +635,12 @@ def test_the_live_table_records_one_current_chain_row() -> None:
 
 def test_the_coverage_entry_records_the_file_and_field_versions() -> None:
     table = vt.load_table()
-    entry = next(
-        item for item in table["entries"] if item["id"] == "surface_coverage"
-    )
+    entry = coverage_entry(table)
     current = next(row for row in table["chain_releases"] if row["current"])
 
-    assert entry["file_version"] == "v0.5.0"
+    assert entry["file_version"] == "v0.6.0"
     assert current["coverage_file_version"] == entry["file_version"]
-    assert entry["version"] == "module-surface-palette-coverage-0.5.0"
+    assert entry["version"] == COVERAGE_VERSION
     assert not [
         failure
         for failure in vt.check()["failures"]
@@ -631,10 +652,7 @@ def test_a_file_version_that_disagrees_with_the_file_name_fails(
     tmp_path: Path,
 ) -> None:
     document = baseline_table()
-    entry = next(
-        item for item in document["entries"] if item["id"] == "surface_coverage"
-    )
-    entry["file_version"] = "v0.4.0"
+    coverage_entry(document)["file_version"] = "v0.5.0"
     target = write_table(tmp_path / "table.json", document)
 
     block = vt.check(table_path=target)
@@ -643,8 +661,8 @@ def test_a_file_version_that_disagrees_with_the_file_name_fails(
     assert any(
         failure["code"] == "file_version_mismatch"
         and failure["path"] == COVERAGE_PATH
-        and failure["expected"] == "v0.4.0"
-        and failure["found"] == "0.5.0"
+        and failure["expected"] == "v0.5.0"
+        and failure["found"] == "0.6.0"
         for failure in block["failures"]
     )
 
@@ -653,7 +671,7 @@ def test_the_table_check_fails_a_coverage_report_version_mismatch(
     tmp_path: Path,
 ) -> None:
     document = baseline_table()
-    document["exceptions"] = []
+    coverage_entry(document)["version"] = STALE_COVERAGE_VERSION
     target = write_table(tmp_path / "table.json", document)
 
     block = vt.check(table_path=target)
@@ -662,20 +680,23 @@ def test_the_table_check_fails_a_coverage_report_version_mismatch(
     assert any(
         failure["code"] == "version_mismatch"
         and failure["path"] == COVERAGE_PATH
-        and failure["found"] == COVERAGE_LITERAL
+        and failure["expected"] == STALE_COVERAGE_VERSION
+        and failure["found"] == COVERAGE_VERSION
         for failure in block["failures"]
     )
 
 
 def test_the_exception_row_suppresses_only_its_literal(tmp_path: Path) -> None:
     document = baseline_table()
-    document["exceptions"] = [
-        {
-            **document["exceptions"][0],
-            "retired_literal": "module-surface-palette-coverage-0.3.0",
-        }
-    ]
+    coverage_entry(document)["version"] = STALE_COVERAGE_VERSION
+    document["exceptions"] = [coverage_exception()]
     target = write_table(tmp_path / "table.json", document)
+    assert vt.check(table_path=target)["exit_code"] == 0
+
+    document["exceptions"] = [
+        coverage_exception(retired_literal="module-surface-palette-coverage-0.3.0")
+    ]
+    target = write_table(tmp_path / "table-second.json", document)
 
     block = vt.check(table_path=target)
 
@@ -685,9 +706,8 @@ def test_the_exception_row_suppresses_only_its_literal(tmp_path: Path) -> None:
 
 def test_an_expired_exception_stops_suppressing(tmp_path: Path) -> None:
     document = baseline_table()
-    document["exceptions"] = [
-        {**document["exceptions"][0], "expires": "2020-01-01"}
-    ]
+    coverage_entry(document)["version"] = STALE_COVERAGE_VERSION
+    document["exceptions"] = [coverage_exception(expires="2020-01-01")]
     target = write_table(tmp_path / "table.json", document)
 
     block = vt.check(table_path=target)
@@ -754,6 +774,7 @@ def test_a_pending_bump_reports_its_unfinished_files_with_the_bump_id(
     monkeypatch.setattr(vt, "BUMP_RECEIPT_DIR", write_receipts(tmp_path, receipt))
     document = bumped_table()
     document["exceptions"] = []
+    coverage_entry(document)["version"] = STALE_COVERAGE_VERSION
     target = write_table(tmp_path / "table.json", document)
 
     block = vt.check(table_path=target)
@@ -763,8 +784,8 @@ def test_a_pending_bump_reports_its_unfinished_files_with_the_bump_id(
         {
             "code": "pending",
             "path": COVERAGE_PATH,
-            "expected": "module-surface-palette-coverage-0.5.0",
-            "found": f"pending bump 2: {COVERAGE_LITERAL}",
+            "expected": STALE_COVERAGE_VERSION,
+            "found": f"pending bump 2: {COVERAGE_VERSION}",
         }
     ]
 

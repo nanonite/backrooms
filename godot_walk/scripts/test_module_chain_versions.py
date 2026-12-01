@@ -30,7 +30,7 @@ def _copy_chain(root: Path) -> list:
         Path("godot_walk/room_catalog/version_table.schema.json"),
         Path(index["snapshot_path"]),
         Path("docs/GENERATIVE_MAP_TEMPLATE_PROPOSAL.md"),
-        Path("godot_walk/room_catalog/module_surface_palette_coverage_v0.5.0.json"),
+        Path("godot_walk/room_catalog/module_surface_palette_coverage_v0.6.0.json"),
         Path("godot_walk/room_catalog/module_surface_palette_mapping_v0.6.0.md"),
         acoustics.OUTPUT,
     }

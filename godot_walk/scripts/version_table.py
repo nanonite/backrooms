@@ -577,9 +577,9 @@ def _file_version_failures(
 ) -> list[dict[str, Any]]:
     """A file name version token must equal the entry's ``file_version``.
 
-    The coverage report is named ``..._v0.5.0.json`` while its
-    ``report_version`` carries the contract string (plan section 10.2). The
-    entry records both; a file whose name token disagrees fails.
+    The coverage report's file token and its ``report_version`` are two
+    different values the table records (plan section 10.2). A file whose name
+    token disagrees with ``file_version`` fails.
     """
     expected = entry.get("file_version")
     if expected is None:

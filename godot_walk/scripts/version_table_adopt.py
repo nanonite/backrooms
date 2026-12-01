@@ -97,7 +97,7 @@ CHAIN_ENTRIES = (
 # (entry id, class, path, version field) for single-file chain records.
 SINGLE_CHAIN_ENTRIES = (
     ("module_acoustics", "module_acoustics", "godot_walk/room_catalog/module_acoustics_v0.7.0.json", "generator_version"),
-    ("surface_coverage", "surface_coverage", "godot_walk/room_catalog/module_surface_palette_coverage_v0.5.0.json", "report_version"),
+    ("surface_coverage", "surface_coverage", "godot_walk/room_catalog/module_surface_palette_coverage_v0.6.0.json", "report_version"),
 )
 
 # Frozen path patterns and the reason recorded for each match.
