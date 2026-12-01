@@ -4,9 +4,10 @@ Issue #311 rebuilt chain 2 for twelve modules on catalog ``0.12.0``. Issue #318
 rebuilt chain 3 on ``0.14.0`` with thirteen modules. Issue #317 rebuilt chain 4
 on ``0.15.0`` with fifteen modules, including the tested chevron variants. This
 guard compares bindings and checks that no prior chain files were overwritten.
-Any newest-name chain file that still names a superseded index, snapshot,
-poetics record, profile or acoustic document is reported, and every module
-missing its newest chain file is reported.
+The current index comes from ``version_table.current_index``; no constant names
+it (plan section 9 row 5). Any newest-name chain file that still names a
+superseded index, snapshot, poetics record, profile or acoustic document is
+reported, and every module missing its newest chain file is reported.
 
 Usage:
     python3 godot_walk/scripts/module_chain_versions.py check
@@ -25,10 +26,11 @@ import module_acoustics_v7 as acoustics
 import module_metadata as metadata
 import module_profile_t6 as t6_profiles
 import module_surface_palette as palette
-from backfill_module_profiles import INDEX, expected_profiles
+from backfill_module_profiles import expected_profiles
 from deterministic_json import ROOT, repo_relative, sha256_file
-from library_index import load_json, load_verified_index
+from library_index import load_json
 from module_profile_t6 import t6_path
+from version_table import current_index
 
 
 def _relative(path: Path, root: Path) -> str:
@@ -37,8 +39,8 @@ def _relative(path: Path, root: Path) -> str:
 
 def _binding_errors(root: Path = ROOT) -> list[str]:
     errors: list[str] = []
-    index = load_verified_index(root / INDEX, root)
-    current_index = INDEX.as_posix()
+    index_path, index, _ = current_index(root)
+    current_index_label = _relative(index_path, root)
     current_snapshot = index["snapshot_sha256"]
     acoustic_document = load_json(root / acoustics.OUTPUT)
     for module in expected_profiles(root):
@@ -147,7 +149,7 @@ def _binding_errors(root: Path = ROOT) -> list[str]:
                 errors.append(
                     f"{label}: strict record layer {layer} is bound to a superseded file"
                 )
-    if acoustic_document.get("source_index", {}).get("path") != current_index:
+    if acoustic_document.get("source_index", {}).get("path") != current_index_label:
         errors.append(
             f"{acoustics.OUTPUT.as_posix()}: acoustic source index is superseded"
         )

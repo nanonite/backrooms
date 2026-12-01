@@ -183,12 +183,63 @@ def test_baseline_derives_catalog_version_instead_of_storing_it() -> None:
 
 def test_index_entry_is_derived_from_the_current_catalog() -> None:
     table = vt.load_table()
-    entries = {entry["id"]: entry for entry in table["entries"]}
+    raw = {entry["id"]: entry for entry in table["entries"]}["library_index_generator"]
     index_path, index, _ = vt.current_index()
-    generator = entries["library_index_generator"]
+    generator = vt.resolve_entry(raw)
+
+    assert "path" not in raw and "path_glob" not in raw and "path_globs" not in raw
+    assert "sha256" not in raw
+    assert raw["version"] == index["index_generator_version"]
     assert generator["path"] == index_path.relative_to(ROOT).as_posix()
     assert generator["version"] == index["index_generator_version"]
-    assert "sha256" not in generator
+
+
+def test_index_entry_follows_a_simulated_catalog_version_change(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    catalog = tmp_path / "catalog.json"
+    catalog.write_text(
+        json.dumps({"catalog_id": "godot_psx_room_kit", "catalog_version": "0.16.0"}),
+        encoding="utf-8",
+    )
+    index_dir = tmp_path / "library_index"
+    index_dir.mkdir()
+    bumped = index_dir / "godot_psx_room_kit-0.16.0.json"
+    bumped.write_text(
+        json.dumps({"index_generator_version": "library-index-0.1.0"}),
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(vt, "CATALOG_PATH", catalog)
+    monkeypatch.setattr(vt, "INDEX_DIR", index_dir)
+
+    table = vt.load_table()
+    raw = {entry["id"]: entry for entry in table["entries"]}["library_index_generator"]
+    generator = vt.resolve_entry(raw)
+
+    assert generator["path"] == bumped.as_posix()
+    assert generator["version"] == "library-index-0.1.0"
+    block = vt.check()
+    assert block["exit_code"] == 0, block["failures"]
+
+
+def test_check_fails_closed_when_the_derived_index_is_missing(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    catalog = tmp_path / "catalog.json"
+    catalog.write_text(
+        json.dumps({"catalog_id": "godot_psx_room_kit", "catalog_version": "0.17.0"}),
+        encoding="utf-8",
+    )
+    index_dir = tmp_path / "library_index"
+    index_dir.mkdir()
+    monkeypatch.setattr(vt, "CATALOG_PATH", catalog)
+    monkeypatch.setattr(vt, "INDEX_DIR", index_dir)
+
+    block = vt.check()
+
+    assert block["exit_code"] == 2
+    assert [failure["code"] for failure in block["failures"]] == ["table_invalid"]
+    assert "0.17.0" in block["failures"][0]["found"]
 
 
 # --- the check ---------------------------------------------------------------------
@@ -337,10 +388,8 @@ def test_live_baseline_records_the_phase_2b_exceptions() -> None:
     table = vt.load_table()
     rows = {row["path"]: row for row in table["exceptions"]}
 
-    assert len(table["exceptions"]) == len(rows) == 9
+    assert len(table["exceptions"]) == len(rows) == 7
     expected_phases = {
-        "godot_walk/scripts/module_poetics.py": "phase-3a",
-        "godot_walk/scripts/backfill_module_profiles.py": "phase-3a",
         "godot_walk/scripts/template_batch_ingest.py": "phase-3b",
         "godot_walk/scripts/module_acoustics.py": "phase-3b",
         "godot_walk/scripts/module_acoustics_v2.py": "phase-3b",
@@ -355,6 +404,21 @@ def test_live_baseline_records_the_phase_2b_exceptions() -> None:
         assert row["approved_by"] == "operator"
         assert row["retired_literal"] in (ROOT / path).read_text(encoding="utf-8")
     assert vt.check()["exit_code"] == 0
+
+
+def test_phase_3a_exception_rows_are_gone() -> None:
+    table = vt.load_table()
+    retired = {row["path"] for row in table["exceptions"]}
+    assert "godot_walk/scripts/module_poetics.py" not in retired
+    assert "godot_walk/scripts/backfill_module_profiles.py" not in retired
+    assert "DEFAULT_INDEX" not in (
+        ROOT / "godot_walk/scripts/module_poetics.py"
+    ).read_text(encoding="utf-8")
+    backfill = (ROOT / "godot_walk/scripts/backfill_module_profiles.py").read_text(
+        encoding="utf-8"
+    )
+    assert "godot_psx_room_kit-0.15.0.json" not in backfill
+    assert "CATALOG_VERSION = " not in backfill
 
 
 # --- the check CLI -----------------------------------------------------------------

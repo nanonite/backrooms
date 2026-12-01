@@ -50,11 +50,14 @@ from library_index import load_json, load_verified_index
 from module_metadata_lookup import resolve_accepted_metadata
 from module_poetics_paths import SOURCE_ROOM_PREFIX
 from module_profile import SURFACES, build_profile
+from version_table import current_catalog_version, current_index
 
-INDEX = Path("godot_walk/room_catalog/library_index/godot_psx_room_kit-0.15.0.json")
-CATALOG_VERSION = "0.15.0"
-CHAIN3_INDEX = Path("godot_walk/room_catalog/library_index/godot_psx_room_kit-0.14.0.json")
-FROZEN_INDEX = Path(
+# History only. The live chain reads the table (plan section 9 row 5); chain 3
+# and chain 1 keep the indexes they were built against as explicit arguments.
+CHAIN3_HISTORY_INDEX = Path(
+    "godot_walk/room_catalog/library_index/godot_psx_room_kit-0.14.0.json"
+)
+FROZEN_HISTORY_INDEX = Path(
     "godot_walk/room_catalog/library_index/godot_psx_room_kit-0.5.0.json"
 )
 CHEVRON_V2_MODULE_ID = (
@@ -189,16 +192,19 @@ def _checked_poetics(
     return record, repo_relative(resolved.path, root)
 
 
-def _profiles_from_index(
-    index_path: Path, module_ids: tuple[str, ...], path_for, root: Path
+def _profiles_from_loaded_index(
+    index_path: Path,
+    index: dict[str, Any],
+    module_ids: tuple[str, ...],
+    path_for,
+    root: Path,
 ) -> list[ExpectedProfile]:
-    index = load_verified_index(root / index_path, root)
-    index_sha256 = sha256_file(root / index_path)
+    index_sha256 = sha256_file(index_path)
     by_id = {entry["module_id"]: entry for entry in index["modules"]}
     missing = [module_id for module_id in module_ids if module_id not in by_id]
     if missing:
         raise BackfillError(
-            f"{index_path.as_posix()} does not admit {', '.join(missing)}"
+            f"{index_path.name} does not admit {', '.join(missing)}"
         )
     expected = []
     for module_id in module_ids:
@@ -215,9 +221,38 @@ def _profiles_from_index(
     return expected
 
 
+def _resolve_index_path(index_path: Path, root: Path) -> Path:
+    """Absolute path for an explicit history argument or a CLI path."""
+    return index_path if index_path.is_absolute() else root / index_path
+
+
+def _profiles_from_index(
+    index_path: Path, module_ids: tuple[str, ...], path_for, root: Path
+) -> list[ExpectedProfile]:
+    """Load one history index from its recorded path, then project the profiles."""
+    resolved = _resolve_index_path(index_path, root)
+    index = load_verified_index(resolved, root)
+    return _profiles_from_loaded_index(resolved, index, module_ids, path_for, root)
+
+
+def _current_index_document(root: Path) -> tuple[Path, dict[str, Any]]:
+    """The current index, refusing a document that names another catalog version."""
+    index_path, index, _ = current_index(root)
+    version = current_catalog_version(root)
+    if index.get("catalog_version") != version:
+        raise BackfillError(
+            f"{index_path.name} is a superseded index: it names catalog "
+            f"{index.get('catalog_version')}, not the current {version}"
+        )
+    return index_path, index
+
+
 def expected_profiles(root: Path = ROOT) -> list[ExpectedProfile]:
-    """Derive the newest profile for every admitted module from catalog 0.15.0."""
-    expected = _profiles_from_index(INDEX, ADMITTED_MODULE_IDS, profile_path, root)
+    """Derive the newest profile for every admitted module from the current index."""
+    index_path, index = _current_index_document(root)
+    expected = _profiles_from_loaded_index(
+        index_path, index, ADMITTED_MODULE_IDS, profile_path, root
+    )
     if len(expected) != ADMITTED_MODULE_COUNT:
         raise BackfillError(
             f"expected {ADMITTED_MODULE_COUNT} profiles, found {len(expected)}"
@@ -225,17 +260,24 @@ def expected_profiles(root: Path = ROOT) -> list[ExpectedProfile]:
     return expected
 
 
-def expected_profiles_v3(root: Path = ROOT) -> list[ExpectedProfile]:
+def expected_profiles_v3(
+    root: Path = ROOT, index_path: Path = CHAIN3_HISTORY_INDEX
+) -> list[ExpectedProfile]:
     """Reproduce the frozen 0.14.0 / chain-3 projection for historical checks."""
-    expected = _profiles_from_index(CHAIN3_INDEX, CHAIN3_MODULE_IDS, chain3_profile_path, root)
+    expected = _profiles_from_index(
+        index_path, CHAIN3_MODULE_IDS, chain3_profile_path, root
+    )
     if len(expected) != CHAIN3_MODULE_COUNT:
         raise BackfillError(f"expected {CHAIN3_MODULE_COUNT} chain-3 profiles, found {len(expected)}")
     return expected
 
 
-def frozen_legacy_profiles(root: Path = ROOT) -> list[ExpectedProfile]:
+def frozen_legacy_profiles(
+    root: Path = ROOT, index_path: Path = FROZEN_HISTORY_INDEX
+) -> list[ExpectedProfile]:
     """The original eleven chain-1 profiles, reproduced from the frozen 0.5.0 index."""
-    index = load_verified_index(root / FROZEN_INDEX, root)
+    resolved = _resolve_index_path(index_path, root)
+    index = load_verified_index(resolved, root)
     entries = index["modules"]
     if len(entries) != LEGACY_MODULE_COUNT:
         raise BackfillError(

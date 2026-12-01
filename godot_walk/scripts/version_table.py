@@ -8,7 +8,9 @@ report-only consistency check (phase 2). It writes no file unless ``adopt
 
 ``catalog.json`` owns ``catalog_version`` (Amendment 1, A1.4). The table never
 stores a copy: ``current_catalog_version`` reads the catalog and
-``current_index`` derives the index path from that value.
+``current_index`` derives the index path from that value. The
+``library_index_generator`` entry stores the index generator version only and
+``resolve_entry`` fills its path from ``current_index`` (Amendment 2, G1).
 
 Usage:
     python3 godot_walk/scripts/version_table.py show
@@ -80,7 +82,12 @@ def entry_classes(root: Path = ROOT) -> tuple[str, ...]:
 
 
 def validate_document(document: Any, root: Path = ROOT) -> dict[str, Any]:
-    """Validate one table document and return it. Fails on the first problem."""
+    """Validate one table document and return it. Fails on the first problem.
+
+    Catalog-derived entry paths are filled in before the schema runs (Amendment
+    2, G1): the stored table names the generator version only and the loader
+    supplies the current index path. The document itself is returned unchanged.
+    """
     if not isinstance(document, dict):
         raise VersionTableError("The version table must be a JSON object")
     classes = set(entry_classes(root))
@@ -100,7 +107,8 @@ def validate_document(document: Any, root: Path = ROOT) -> dict[str, Any]:
                 f"Unknown class in entry {entry_id}: {entry.get('class')}"
             )
     schema = load_schema(root)
-    problems = list(Draft202012Validator(schema).iter_errors(document))
+    resolved = {**document, "entries": resolve_entries(entries, root)}
+    problems = list(Draft202012Validator(schema).iter_errors(resolved))
     if problems:
         first = problems[0]
         raise VersionTableError(
@@ -159,6 +167,41 @@ def current_index(root: Path = ROOT) -> tuple[Path, dict[str, Any], str]:
     if not isinstance(document, dict):
         raise VersionTableError(f"Library index is not an object: {_display(path, root)}")
     return path, document, sha256_file(path)
+
+
+INDEX_ENTRY_CLASS = "library_index_generator"
+
+
+def resolve_entry(entry: dict[str, Any], root: Path = ROOT) -> dict[str, Any]:
+    """One entry with its catalog-derived path filled in from ``current_index``.
+
+    The ``library_index_generator`` entry stores the generator version only
+    (Amendment 2, G1). Its path is derived here so a catalog bump moves the
+    entry without a second stored copy of ``catalog_version`` (A1.4). Every
+    other entry is returned unchanged.
+    """
+    if entry.get("class") != INDEX_ENTRY_CLASS:
+        return entry
+    path, _, _ = current_index(root)
+    resolved = {
+        key: value
+        for key, value in entry.items()
+        if key not in ("path", "path_glob", "path_globs")
+    }
+    resolved["path"] = _display(path, root)
+    return resolved
+
+
+def resolve_entries(
+    entries: list[dict[str, Any]], root: Path = ROOT
+) -> list[dict[str, Any]]:
+    """Apply ``resolve_entry`` to every entry in order."""
+    return [resolve_entry(entry, root) for entry in entries]
+
+
+def resolved_table(table: dict[str, Any], root: Path = ROOT) -> dict[str, Any]:
+    """A copy of the table whose entries carry their catalog-derived paths."""
+    return {**table, "entries": resolve_entries(table["entries"], root)}
 
 
 def version_key(version: str) -> tuple[tuple[int, int | str], ...]:
@@ -272,7 +315,8 @@ def check(
             )
         )
     failures.extend(_pin_failures(target, pin_path, root))
-    entries = table["entries"]
+    resolved = resolved_table(table, root)
+    entries = resolved["entries"]
     for entry in entries:
         failures.extend(_entry_failures(entry, root))
     failures.extend(_frozen_failures(table["frozen"], root))
@@ -508,7 +552,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     try:
         if args.command == "show":
-            print(json.dumps(load_table(), indent=2, sort_keys=True))
+            print(json.dumps(resolved_table(load_table()), indent=2, sort_keys=True))
             return 0
         if args.command == "check":
             block = check()

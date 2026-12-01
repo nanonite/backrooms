@@ -6,21 +6,25 @@ import json
 import shutil
 from pathlib import Path
 
+import pytest
+
 import module_acoustics_v7 as acoustics
 import module_chain_versions as chain
 import module_metadata as metadata
-from backfill_module_profiles import INDEX, expected_profiles
-from deterministic_json import ROOT
+from backfill_module_profiles import expected_profiles
+from deterministic_json import ROOT, sha256_file
 from library_index import load_json
 from module_profile_t6 import t6_path
 from module_surface_palette import descriptor_path
+from version_table import current_index
 
 
 def _copy_chain(root: Path) -> list:
     modules = expected_profiles(ROOT)
-    index = load_json(ROOT / INDEX)
+    index_path, index, _ = current_index(ROOT)
     relatives = {
-        INDEX,
+        index_path.resolve().relative_to(ROOT.resolve()),
+        Path("godot_walk/room_catalog/catalog.json"),
         Path(index["snapshot_path"]),
         Path("docs/GENERATIVE_MAP_TEMPLATE_PROPOSAL.md"),
         acoustics.OUTPUT,
@@ -54,6 +58,23 @@ def _copy_chain(root: Path) -> list:
 
 def test_committed_chain_is_bound_to_the_newest_versions_only() -> None:
     assert chain.check(ROOT) == []
+
+
+def test_the_chain_check_reads_the_current_index_from_the_table(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    old_path = ROOT / "godot_walk/room_catalog/library_index/godot_psx_room_kit-0.14.0.json"
+    old_index = load_json(old_path)
+    monkeypatch.setattr(
+        chain,
+        "current_index",
+        lambda root=ROOT: (old_path, old_index, sha256_file(old_path)),
+    )
+
+    errors = chain.check(ROOT)
+
+    assert any("acoustic source index is superseded" in error for error in errors)
+    assert any("bound to a superseded snapshot" in error for error in errors)
 
 
 def test_a_profile_bound_to_superseded_poetics_fails_loudly(tmp_path: Path) -> None:

@@ -57,10 +57,10 @@ def test_wooden_hall_copies_the_committed_probe_result() -> None:
 
 
 def test_poetics_and_profile_references_point_at_chain_three() -> None:
-    from backfill_module_profiles import CHAIN3_INDEX, expected_profiles_v3
+    from backfill_module_profiles import CHAIN3_HISTORY_INDEX, expected_profiles_v3
     from library_index import load_verified_index
 
-    snapshot = load_verified_index(ROOT / CHAIN3_INDEX, ROOT)["snapshot_sha256"]
+    snapshot = load_verified_index(ROOT / CHAIN3_HISTORY_INDEX, ROOT)["snapshot_sha256"]
     for module in expected_profiles_v3(ROOT):
         key = f"{module.module_id}@{module.version}"
         record = _document()["modules"][key]

@@ -16,6 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import backfill_module_profiles as backfill
 import module_metadata as metadata
 import template_validate as tv
+import version_table
 from deterministic_json import ROOT, sha256_file
 from module_profile import PLACEHOLDER_CIRCULATION_ROLE, PROFILE_VERSION, SURFACES
 
@@ -55,6 +56,38 @@ def test_current_chain_has_fifteen_admitted_modules() -> None:
     assert len(EXPECTED) == backfill.ADMITTED_MODULE_COUNT == 15
     assert len(backfill.legacy_profiles()) == backfill.LEGACY_MODULE_COUNT == 11
     assert len({item.module_id for item in EXPECTED}) == 15
+
+
+def test_the_current_chain_reads_the_index_from_the_version_table() -> None:
+    index_path, index, _ = version_table.current_index()
+    expected = backfill.expected_profiles(ROOT)
+    assert index_path.name == f"godot_psx_room_kit-{index['catalog_version']}.json"
+    assert all(
+        item.record["catalog_snapshot_sha256"] == index["snapshot_sha256"]
+        for item in expected
+    )
+
+
+def test_expected_profiles_rejects_a_superseded_index(tmp_path: Path) -> None:
+    catalog_dir = tmp_path / "godot_walk/room_catalog"
+    index_dir = catalog_dir / "library_index"
+    index_dir.mkdir(parents=True)
+    (catalog_dir / "catalog.json").write_text(
+        json.dumps(
+            {"catalog_id": "godot_psx_room_kit", "catalog_version": "9.9.9"}
+        ),
+        encoding="utf-8",
+    )
+    stale = index_dir / "godot_psx_room_kit-9.9.9.json"
+    stale.write_text(
+        (ROOT / "godot_walk/room_catalog/library_index/godot_psx_room_kit-0.15.0.json").read_text(
+            encoding="utf-8"
+        ),
+        encoding="utf-8",
+    )
+
+    with pytest.raises(backfill.BackfillError, match="superseded index"):
+        backfill.expected_profiles(tmp_path)
 
 
 def test_frozen_chain3_keeps_thirteen_admitted_profiles() -> None:
