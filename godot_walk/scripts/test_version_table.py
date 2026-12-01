@@ -388,11 +388,8 @@ def test_live_baseline_records_the_phase_2b_exceptions() -> None:
     table = vt.load_table()
     rows = {row["path"]: row for row in table["exceptions"]}
 
-    assert len(table["exceptions"]) == len(rows) == 7
+    assert len(table["exceptions"]) == len(rows) == 4
     expected_phases = {
-        "godot_walk/scripts/template_batch_ingest.py": "phase-3b",
-        "godot_walk/scripts/module_acoustics.py": "phase-3b",
-        "godot_walk/scripts/module_acoustics_v2.py": "phase-3b",
         "godot_walk/room_catalog/module_metadata.schema.json": "phase-4",
         "godot_walk/room_catalog/module_profile_t6.schema.json": "phase-4",
         "godot_walk/room_catalog/module_surface_palette.schema.json": "phase-4",
@@ -403,6 +400,15 @@ def test_live_baseline_records_the_phase_2b_exceptions() -> None:
         assert row["issue"] >= 1
         assert row["approved_by"] == "operator"
         assert row["retired_literal"] in (ROOT / path).read_text(encoding="utf-8")
+    assert vt.check()["exit_code"] == 0
+
+
+def test_phase_3b_exception_rows_are_gone() -> None:
+    table = vt.load_table()
+    retired = {row["path"] for row in table["exceptions"]}
+    assert "godot_walk/scripts/template_batch_ingest.py" not in retired
+    assert "godot_walk/scripts/module_acoustics.py" not in retired
+    assert "godot_walk/scripts/module_acoustics_v2.py" not in retired
     assert vt.check()["exit_code"] == 0
 
 

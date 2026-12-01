@@ -5,10 +5,10 @@ a small, auditable projection: acoustic tag, matched style evidence, and the
 accepted poetics record path/hash. Library scenes are never edited.
 
 Usage:
-    python3 godot_walk/scripts/module_acoustics.py generate
-    python3 godot_walk/scripts/module_acoustics.py check
-    python3 godot_walk/scripts/module_acoustics.py generate-v2
-    python3 godot_walk/scripts/module_acoustics.py check-v2
+    python3 godot_walk/scripts/module_acoustics.py generate --index <index>
+    python3 godot_walk/scripts/module_acoustics.py check --index <index>
+    python3 godot_walk/scripts/module_acoustics.py generate-v2 --index <index>
+    python3 godot_walk/scripts/module_acoustics.py check-v2 --index <index>
     python3 godot_walk/scripts/module_acoustics.py generate-v5
     python3 godot_walk/scripts/module_acoustics.py check-v5
     python3 godot_walk/scripts/module_acoustics.py generate-v6
@@ -31,7 +31,10 @@ from deterministic_json import ROOT, plan_write, sha256_file, write_new
 from gmap_library import Library, load_library
 from gmap_palette_registry import ACOUSTIC_TAGS
 
-INDEX = Path("godot_walk/room_catalog/library_index/godot_psx_room_kit-0.5.0.json")
+INDEX_HELP = (
+    "explicit history library index for the legacy v0.1.0 and measured v0.2.0 "
+    "builders; there is no live default"
+)
 OUTPUT = Path("godot_walk/room_catalog/module_acoustics.json")
 SCRIPT_VERSION = "module-acoustics-0.1.0"
 PRECEDENCE = (
@@ -123,18 +126,18 @@ def load_v2(root: Path = ROOT) -> dict[str, Any]:
     return load_document(root)
 
 
-def generate_v2(root: Path = ROOT) -> dict[str, Any]:
+def generate_v2(index_path: Path, root: Path = ROOT) -> dict[str, Any]:
     """Generate the versioned measured sidecar from committed probe output."""
     from module_acoustics_v2 import generate as generate_document
 
-    return generate_document(root)
+    return generate_document(index_path, root)
 
 
-def check_v2(root: Path = ROOT) -> list[str]:
+def check_v2(index_path: Path, root: Path = ROOT) -> list[str]:
     """Validate the versioned measured sidecar and its hash pins."""
     from module_acoustics_v2 import check as check_document
 
-    return check_document(root)
+    return check_document(index_path, root)
 
 
 def generate_v4(root: Path = ROOT) -> dict[str, Any]:
@@ -196,6 +199,12 @@ def check_v7(root: Path = ROOT) -> list[str]:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
+        "--index",
+        type=Path,
+        default=None,
+        help=INDEX_HELP,
+    )
+    parser.add_argument(
         "command",
         choices=(
             "generate",
@@ -213,11 +222,24 @@ def main(argv: list[str] | None = None) -> int:
         ),
     )
     arguments = parser.parse_args(argv)
+    history_commands = {"generate", "check", "generate-v2", "check-v2"}
+    if arguments.command in history_commands and arguments.index is None:
+        parser.error(
+            f"{arguments.command} is a history-only builder and requires "
+            "--index <library index>"
+        )
+    index_path = None
+    if arguments.index is not None:
+        index_path = (
+            arguments.index
+            if arguments.index.is_absolute()
+            else ROOT / arguments.index
+        )
     if arguments.command == "generate-v2":
-        print(json.dumps(generate_v2(), sort_keys=True))
+        print(json.dumps(generate_v2(index_path), sort_keys=True))
         return 0
     if arguments.command == "check-v2":
-        errors = check_v2()
+        errors = check_v2(index_path)
         print(json.dumps({"valid": not errors, "errors": errors}, sort_keys=True))
         return 1 if errors else 0
     if arguments.command == "generate-v4":
@@ -248,7 +270,7 @@ def main(argv: list[str] | None = None) -> int:
         errors = check_v7()
         print(json.dumps({"valid": not errors, "errors": errors}, sort_keys=True))
         return 1 if errors else 0
-    library = load_library(ROOT / INDEX)
+    library = load_library(index_path)
     if arguments.command == "generate":
         print(json.dumps(generate(library), sort_keys=True))
         return 0

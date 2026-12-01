@@ -72,6 +72,9 @@ def _batch_root(tmp_path: Path) -> tuple[Path, list[str]]:
         "batch_id": "issue-195",
         "issue": 195,
         "template_version": "generation-template-0.1.0",
+        "library_index": (
+            "godot_walk/room_catalog/library_index/godot_psx_room_kit-0.5.0.json"
+        ),
         "sources": [
             {"issue": 171 + index, "source_id": source_id}
             for index, source_id in enumerate(source_ids)
@@ -114,6 +117,32 @@ def test_batch_descriptor_rejects_missing_or_duplicate_issues() -> None:
     )
     duplicate["sources"][1]["source_id"] = duplicate["sources"][0]["source_id"]
     assert any("unique" in error for error in batch.batch_record_errors(duplicate))
+
+
+def test_batch_replay_reads_the_recorded_index() -> None:
+    record = batch.load_batch(ROOT)
+    recorded = batch.batch_library_index(record)
+    assert recorded == ROOT / record["library_index"]
+    assert recorded.is_file()
+    assert not hasattr(batch, "LIBRARY_INDEX_PATH")
+    source = Path(batch.__file__).read_text(encoding="utf-8")
+    assert "godot_psx_room_kit-0.5.0.json" not in source
+
+
+def test_batch_descriptor_without_a_library_index_fails_loudly(
+    tmp_path: Path,
+) -> None:
+    record = batch.load_batch(ROOT)
+    del record["library_index"]
+    assert any(
+        "library_index" in error for error in batch.batch_record_errors(record)
+    )
+    root = tmp_path / "repo"
+    target = root / batch.BATCH_PATH
+    target.parent.mkdir(parents=True)
+    target.write_text(json.dumps(record), encoding="utf-8")
+    with pytest.raises(batch.BatchError, match="library_index"):
+        batch.load_batch(root)
 
 
 def test_upgrade_writes_a_v2_bridge_then_a_v3_snapshot(tmp_path: Path) -> None:

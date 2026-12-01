@@ -351,30 +351,6 @@
   "exceptions": [
     {
       "approved_by": "operator",
-      "expires": "phase-3b",
-      "issue": 295,
-      "path": "godot_walk/scripts/template_batch_ingest.py",
-      "reason": "LIBRARY_INDEX_PATH replays the issue-195 batch against the hardcoded 0.5.0 library index (G2, plan section 9 row 2). Phase 3b reads the index recorded in the batch descriptor.",
-      "retired_literal": "godot_psx_room_kit-0.5.0.json"
-    },
-    {
-      "approved_by": "operator",
-      "expires": "phase-3b",
-      "issue": 295,
-      "path": "godot_walk/scripts/module_acoustics.py",
-      "reason": "INDEX keeps the legacy generate command on the hardcoded 0.5.0 library index (G2, plan section 9 row 3). Phase 3b replaces it with version_table.current_index().",
-      "retired_literal": "godot_psx_room_kit-0.5.0.json"
-    },
-    {
-      "approved_by": "operator",
-      "expires": "phase-3b",
-      "issue": 295,
-      "path": "godot_walk/scripts/module_acoustics_v2.py",
-      "reason": "The v0.2.0 builder imports the legacy 0.5.0 INDEX from module_acoustics (G2, plan section 9 row 4). Phase 3b removes the import and takes an explicit index_path.",
-      "retired_literal": "from module_acoustics import INDEX"
-    },
-    {
-      "approved_by": "operator",
       "expires": "phase-4",
       "issue": 295,
       "path": "godot_walk/room_catalog/module_metadata.schema.json",
