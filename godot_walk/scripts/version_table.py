@@ -14,6 +14,7 @@ Usage:
     python3 godot_walk/scripts/version_table.py show
     python3 godot_walk/scripts/version_table.py adopt --dry-run
     python3 godot_walk/scripts/version_table.py adopt --apply --comment-id <id>
+    python3 godot_walk/scripts/version_table.py check [--report <path>]
 """
 
 from __future__ import annotations
@@ -45,6 +46,7 @@ INDEX_DIR = Path("godot_walk/room_catalog/library_index")
 PIN_SUFFIX = ".sha256"
 NEVER = "never"
 DATE_PATTERN = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+PHASE_LABEL_PATTERN = re.compile(r"^phase-[0-9]+[a-z]?$")
 FILE_NAME_VERSION = re.compile(r"_v([0-9][0-9A-Za-z._-]*)\.[A-Za-z0-9]+$")
 
 
@@ -436,7 +438,15 @@ def _frozen_failures(frozen: list[dict[str, Any]], root: Path) -> list[dict[str,
 
 
 def _exception_failures(exceptions: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Every exception names the phase issue that removes it (A1.6)."""
+    """Validate the exception rows against A1.6 and the expiry contract.
+
+    ``issue`` is the operator-approved issue that admits the row. ``expires``
+    names when the row is removed: ``never``, an ISO date, or a plan phase
+    label such as ``phase-3a`` (A1.6). Phase issues for the drift recorded in
+    phase 2b are not filed yet, so the baseline uses phase labels. The check
+    cannot test whether a phase issue is closed offline; it only rejects a row
+    that names no readable removal condition.
+    """
     failures: list[dict[str, Any]] = []
     today = datetime.datetime.now(tz=datetime.timezone.utc).date()
     for row in exceptions:
@@ -447,7 +457,7 @@ def _exception_failures(exceptions: list[dict[str, Any]]) -> list[dict[str, Any]
                 _failure(
                     "exception_without_phase_issue",
                     relative,
-                    "the phase issue that removes this exception",
+                    "the operator issue that approves this exception",
                     issue,
                 )
             )
@@ -455,9 +465,16 @@ def _exception_failures(exceptions: list[dict[str, Any]]) -> list[dict[str, Any]
         expires = row.get("expires")
         if expires == NEVER:
             continue
+        if isinstance(expires, str) and PHASE_LABEL_PATTERN.match(expires):
+            continue
         if not isinstance(expires, str) or not DATE_PATTERN.match(expires):
             failures.append(
-                _failure("exception_expires_invalid", relative, "a date or 'never'", expires)
+                _failure(
+                    "exception_expires_invalid",
+                    relative,
+                    "a date, 'never' or a phase label such as 'phase-3a'",
+                    expires,
+                )
             )
         elif datetime.date.fromisoformat(expires) < today:
             failures.append(
@@ -479,18 +496,34 @@ def main(argv: list[str] | None = None) -> int:
         default=None,
         help="operator comment id that approves the baseline (required with --apply)",
     )
+    check_command = commands.add_parser(
+        "check", help="run the report-only consistency check (exit 0, 1 or 2)"
+    )
+    check_command.add_argument(
+        "--report",
+        type=Path,
+        default=None,
+        help="optional path for the JSON report (standard output still carries it)",
+    )
     args = parser.parse_args(argv)
     try:
         if args.command == "show":
             print(json.dumps(load_table(), indent=2, sort_keys=True))
             return 0
+        if args.command == "check":
+            block = check()
+            payload = json.dumps(block, indent=2, sort_keys=True)
+            if args.report is not None:
+                _write_bytes(args.report, (payload + "\n").encode("utf-8"))
+            print(payload)
+            return block["exit_code"]
         if args.apply:
             document = apply_baseline(args.comment_id)
             print(json.dumps(document, indent=2, sort_keys=True))
             return 0
         print(json.dumps(proposed_table(), indent=2, sort_keys=True))
         return 0
-    except VersionTableError as error:
+    except (VersionTableError, OSError) as error:
         print(json.dumps({"valid": False, "error": str(error)}, indent=2))
         return 2
 

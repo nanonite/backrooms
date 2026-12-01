@@ -310,3 +310,89 @@ def test_check_fails_closed_when_an_exception_has_no_phase_issue(tmp_path: Path)
     assert block["exit_code"] == 2
     assert [failure["code"] for failure in block["failures"]] == ["table_invalid"]
     assert "issue" in block["failures"][0]["found"]
+
+
+def test_check_accepts_a_phase_label_expiry(tmp_path: Path) -> None:
+    document = baseline_table()
+    document["exceptions"] = [exception_row(expires="phase-3a")]
+    target = write_table(tmp_path / "table.json", document)
+
+    block = vt.check(table_path=target)
+
+    assert block["exit_code"] == 0, block["failures"]
+
+
+def test_check_fails_an_unreadable_expiry(tmp_path: Path) -> None:
+    document = baseline_table()
+    document["exceptions"] = [exception_row(expires="when phase 3a lands")]
+    target = write_table(tmp_path / "table.json", document)
+
+    block = vt.check(table_path=target)
+
+    assert block["exit_code"] == 1
+    assert [failure["code"] for failure in block["failures"]] == ["exception_expires_invalid"]
+
+
+def test_live_baseline_records_the_phase_2b_exceptions() -> None:
+    table = vt.load_table()
+    rows = {row["path"]: row for row in table["exceptions"]}
+
+    assert len(table["exceptions"]) == len(rows) == 9
+    expected_phases = {
+        "godot_walk/scripts/module_poetics.py": "phase-3a",
+        "godot_walk/scripts/backfill_module_profiles.py": "phase-3a",
+        "godot_walk/scripts/template_batch_ingest.py": "phase-3b",
+        "godot_walk/scripts/module_acoustics.py": "phase-3b",
+        "godot_walk/scripts/module_acoustics_v2.py": "phase-3b",
+        "godot_walk/room_catalog/module_metadata.schema.json": "phase-4",
+        "godot_walk/room_catalog/module_profile_t6.schema.json": "phase-4",
+        "godot_walk/room_catalog/module_surface_palette.schema.json": "phase-4",
+        "godot_walk/room_catalog/operator_approval_receipt.schema.json": "phase-4",
+    }
+    assert {path: row["expires"] for path, row in rows.items()} == expected_phases
+    for path, row in rows.items():
+        assert row["issue"] >= 1
+        assert row["approved_by"] == "operator"
+        assert row["retired_literal"] in (ROOT / path).read_text(encoding="utf-8")
+    assert vt.check()["exit_code"] == 0
+
+
+# --- the check CLI -----------------------------------------------------------------
+
+
+def test_check_cli_passes_on_the_live_baseline(capsys: pytest.CaptureFixture[str]) -> None:
+    assert vt.main(["check"]) == 0
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["exit_code"] == 0
+    assert payload["failures"] == []
+
+
+def test_check_cli_writes_an_optional_report(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    report = tmp_path / "version_table_report.json"
+
+    assert vt.main(["check", "--report", str(report)]) == 0
+    assert json.loads(report.read_text(encoding="utf-8")) == json.loads(capsys.readouterr().out)
+
+
+@pytest.mark.parametrize(
+    ("exit_code", "code"),
+    [(1, "version_mismatch"), (2, "table_invalid")],
+)
+def test_check_cli_returns_the_check_exit_code(
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    exit_code: int,
+    code: str,
+) -> None:
+    block = {
+        "table_version": None,
+        "entries_checked": 0,
+        "failures": [{"code": code, "path": "x", "expected": "a", "found": "b"}],
+        "exit_code": exit_code,
+    }
+    monkeypatch.setattr(vt, "check", lambda: block)
+
+    assert vt.main(["check"]) == exit_code
+    assert json.loads(capsys.readouterr().out)["exit_code"] == exit_code

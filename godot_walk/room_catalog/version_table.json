@@ -349,7 +349,80 @@
       "version_field": "properties.contract_version.const"
     }
   ],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "approved_by": "operator",
+      "expires": "phase-3a",
+      "issue": 295,
+      "path": "godot_walk/scripts/module_poetics.py",
+      "reason": "DEFAULT_INDEX is the hardcoded 0.5.0 library index used as the default for validate, kit and refresh (G2, plan section 9 row 1). Phase 3a replaces it with version_table.current_index().",
+      "retired_literal": "godot_psx_room_kit-0.5.0.json"
+    },
+    {
+      "approved_by": "operator",
+      "expires": "phase-3b",
+      "issue": 295,
+      "path": "godot_walk/scripts/template_batch_ingest.py",
+      "reason": "LIBRARY_INDEX_PATH replays the issue-195 batch against the hardcoded 0.5.0 library index (G2, plan section 9 row 2). Phase 3b reads the index recorded in the batch descriptor.",
+      "retired_literal": "godot_psx_room_kit-0.5.0.json"
+    },
+    {
+      "approved_by": "operator",
+      "expires": "phase-3b",
+      "issue": 295,
+      "path": "godot_walk/scripts/module_acoustics.py",
+      "reason": "INDEX keeps the legacy generate command on the hardcoded 0.5.0 library index (G2, plan section 9 row 3). Phase 3b replaces it with version_table.current_index().",
+      "retired_literal": "godot_psx_room_kit-0.5.0.json"
+    },
+    {
+      "approved_by": "operator",
+      "expires": "phase-3b",
+      "issue": 295,
+      "path": "godot_walk/scripts/module_acoustics_v2.py",
+      "reason": "The v0.2.0 builder imports the legacy 0.5.0 INDEX from module_acoustics (G2, plan section 9 row 4). Phase 3b removes the import and takes an explicit index_path.",
+      "retired_literal": "from module_acoustics import INDEX"
+    },
+    {
+      "approved_by": "operator",
+      "expires": "phase-3a",
+      "issue": 295,
+      "path": "godot_walk/scripts/backfill_module_profiles.py",
+      "reason": "FROZEN_INDEX still names the hardcoded 0.5.0 library index for the chain-1 rebuild, and INDEX and CATALOG_VERSION are hardcoded current values (G2, plan section 9 row 5). Phase 3a reads the current values from the table and moves the frozen index to chain history.",
+      "retired_literal": "godot_psx_room_kit-0.5.0.json"
+    },
+    {
+      "approved_by": "operator",
+      "expires": "phase-4",
+      "issue": 295,
+      "path": "godot_walk/room_catalog/module_metadata.schema.json",
+      "reason": "#311 edited metadata_version in place (1.1.0 to 1.2.0) instead of writing a versioned canonical file (G2, plan section 10.1). Phase 4 adds the canonical schema and the generated alias.",
+      "retired_literal": "module-metadata-1.2.0"
+    },
+    {
+      "approved_by": "operator",
+      "expires": "phase-4",
+      "issue": 295,
+      "path": "godot_walk/room_catalog/module_profile_t6.schema.json",
+      "reason": "#311 edited profile_version in place (0.1.0 to 0.3.0) instead of writing a versioned canonical file (G2, plan section 10.1). Phase 4 adds the canonical schema and the generated alias.",
+      "retired_literal": "module-profile-t6-0.3.0"
+    },
+    {
+      "approved_by": "operator",
+      "expires": "phase-4",
+      "issue": 295,
+      "path": "godot_walk/room_catalog/module_surface_palette.schema.json",
+      "reason": "#311 edited descriptor_version in place (0.1.0 to 0.3.0) instead of writing a versioned canonical file (G2, plan section 10.1). Phase 4 adds the canonical schema and the generated alias.",
+      "retired_literal": "module-surface-palette-0.3.0"
+    },
+    {
+      "approved_by": "operator",
+      "expires": "phase-4",
+      "issue": 295,
+      "path": "godot_walk/room_catalog/operator_approval_receipt.schema.json",
+      "reason": "#311 extended the issue_id enum in place (216-219 plus 311) instead of generating it from the receipt files (G2, plan section 10.1). Phase 4 generates the enum from the table.",
+      "retired_literal": "216, 217, 218, 219, 311"
+    }
+  ],
   "excluded_classes": [],
   "frozen": [
     {
