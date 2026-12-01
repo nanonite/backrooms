@@ -18,9 +18,9 @@ evidence-limited suggestion as `proposed`. Unsupported materials carry a null
 palette ID and an explicit null/bespoke reason. No 0.4.0 registry was needed.
 
 The operator mapping table is
-`module_surface_palette_mapping_v0.4.0.md`; operator review is **pending**.
+`module_surface_palette_mapping_v0.6.0.md`; operator review is **pending**.
 The re-runnable coverage report is
-`module_surface_palette_coverage_v0.4.0.json`.
+`module_surface_palette_coverage_v0.6.0.json`.
 
 Issue #318 rebuilt the chain for thirteen modules against catalog `0.14.0` and
 added the wooden-verdure hall. The newest descriptor version is

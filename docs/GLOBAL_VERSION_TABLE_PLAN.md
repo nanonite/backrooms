@@ -22,8 +22,8 @@ drift. Measured examples at catalog `0.15.0`:
 - The strict metadata file is chain `v4`, but its `metadata_version` is
   `module-metadata-1.2.0`.
 - The acoustic record is `v0.7.0`. The surface coverage report file is
-  `v0.5.0`, but its `report_version` is `coverage-0.4.0`. The mapping table is
-  `v0.6.0`.
+  `v0.6.0` and its `report_version` is `module-surface-palette-coverage-0.6.0`.
+  The mapping table is `v0.6.0`.
 - Live code still names the retired `0.5.0` index in five places (#307 section
   8.5; re-measured in section 9 below).
 - #311 edited four schema files in place. #311 also found that 0 of 12 admitted
@@ -151,7 +151,7 @@ file changes. The class ID is stable.
 | `module_profile_t6` | `module_profile_t6_v4.json` or `<module_id>-t6-v4.json` | File chain `v4`; `profile_version` = `module-profile-t6-0.3.0` | `module_profile_t6.py:23` and `:153-160` | `template_validate.py:37` and `:266`; `module_chain_versions.py:71-84` |
 | `module_descriptor` | `module_surface_palette_v4.json` or `<module_id>-v4_surface_palette_v4.json` | File chain `v4`; `descriptor_version` = `module-surface-palette-0.3.0` | `module_surface_palette.py:14` and `:46-54` | `module_surface_palette.py:386-398`; `module_chain_versions.py:85-96` |
 | `module_acoustics` | `module_acoustics_v0.7.0.json` | `generator_version` = `module-acoustics-0.7.0`; `schema_version` = `7` | `module_acoustics_v7.py:15` and `:22` | `module_surface_palette.py:21`; `module_chain_versions.py:34` and `:104-118` |
-| `surface_coverage` | `module_surface_palette_coverage_v0.5.0.json` | File `v0.5.0`; `report_version` = `module-surface-palette-coverage-0.4.0` (drift) | `module_surface_palette.py:25-27` and `:351` | `module_surface_palette.py:407-417` |
+| `surface_coverage` | `module_surface_palette_coverage_v0.6.0.json` | File `v0.6.0`; `report_version` = `module-surface-palette-coverage-0.6.0` | `module_surface_palette.py:25-27` and `:351` | `module_surface_palette.py:407-417` |
 | `surface_mapping` | `module_surface_palette_mapping_v0.6.0.md` | Heading `(0.6.0)` | `module_surface_palette.py:28-30` and `:360-362` | `module_surface_palette.py:418-421`; `operator_approval_receipts.py:17-28` |
 | `module_metadata` | `module_metadata_v4.json` or `<module_id>-v4.json` | File chain `v4`; `metadata_version` = `module-metadata-1.2.0` | `module_metadata.py:31-32` and `:95-120` | `template_validate.py` metadata path; `module_chain_versions.py:104-121` |
 
@@ -195,7 +195,7 @@ These counts are from a read-only run on 2026-11-30.
 | Approval receipts | 5 files: issues 216, 217, 218, 219, 311 |
 | Chain-4 files | 12 kit profiles, 9 source-room profiles, 12 kit T6, 9 source-room T6, 12 kit descriptors, 9 source-room descriptors, 12 kit metadata, 9 source-room metadata |
 | Acoustic records | `v0.2.0` (11 modules), `v0.3.0` (6), `v0.4.0` (1), `v0.5.0` (12), `v0.6.0` (13), `v0.7.0` (15) |
-| Coverage reports | `v0.1.0` to `v0.5.0` |
+| Coverage reports | `v0.1.0` to `v0.6.0` |
 | Mapping tables | `v0.1.0` to `v0.6.0` |
 
 The chain file count and the module count differ because kit modules and source
@@ -300,7 +300,7 @@ The proposed shape is:
       "acoustics_version": "module-acoustics-0.7.0",
       "metadata_file_version": "v4",
       "metadata_version": "module-metadata-1.2.0",
-      "coverage_file_version": "v0.5.0",
+      "coverage_file_version": "v0.6.0",
       "mapping_file_version": "v0.6.0"
     }
   ],
@@ -645,12 +645,14 @@ Current chain-4 values to record:
 `profile v4 / module-profile-0.3.0`; `t6 v4 /
 module-profile-t6-0.3.0`; `descriptor v4 / module-surface-palette-0.3.0`;
 `acoustics v0.7.0 / module-acoustics-0.7.0`; `metadata v4 /
-module-metadata-1.2.0`; `coverage v0.5.0`; `mapping v0.6.0`.
+module-metadata-1.2.0`; `coverage v0.6.0`; `mapping v0.6.0`.
 
-The coverage drift is a concrete example: the file is `v0.5.0` but
-`report_version` at `module_surface_palette.py:351` is
-`module-surface-palette-coverage-0.4.0`. The table row must record both the file
-version and the field version. The check fails when they differ.
+The coverage drift is a concrete example: the `v0.5.0` file carried a
+`report_version` at `module_surface_palette.py:351` of
+`module-surface-palette-coverage-0.4.0`. Issue #328 fixed it with a versioned
+bump: `v0.6.0` carries `module-surface-palette-coverage-0.6.0`, and the `v0.5.0`
+file stays as history. The table row must record both the file version and the
+field version. The check fails when they differ.
 
 The profile record has a related gap. `module_profile.schema.json:31-34` accepts
 any string that matches `^module-profile-[0-9]+\.[0-9]+\.[0-9]+$`. No code

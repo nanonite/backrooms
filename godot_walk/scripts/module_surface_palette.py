@@ -23,7 +23,7 @@ ACOUSTICS_PATHS = (ACOUSTICS_PATH,)
 SCHEMA_PATH = Path("godot_walk/room_catalog/module_surface_palette.schema.json")
 PROFILE_SCHEMA_PATH = Path("godot_walk/room_catalog/module_profile.schema.json")
 REPORT_PATH = Path(
-    "godot_walk/room_catalog/module_surface_palette_coverage_v0.5.0.json"
+    "godot_walk/room_catalog/module_surface_palette_coverage_v0.6.0.json"
 )
 TABLE_PATH = Path(
     "godot_walk/room_catalog/module_surface_palette_mapping_v0.6.0.md"
@@ -348,7 +348,7 @@ def coverage_report(descriptors: list[dict[str, Any]]) -> dict[str, Any]:
             }
         rows.append({"module_id": descriptor["module_id"], "surfaces": surfaces})
     return {
-        "report_version": "module-surface-palette-coverage-0.4.0",
+        "report_version": "module-surface-palette-coverage-0.6.0",
         "module_count": len(rows),
         "surface_count": len(rows) * len(SURFACES),
         "counts": counts,
