@@ -373,6 +373,19 @@ def _known_versions(root: Path) -> dict[str, list[str]]:
     return {name: sorted(set(values), key=version_key) for name, values in known.items()}
 
 
+def _approval_issues(root: Path) -> list[int]:
+    """Generate the approved receipt issue ids from the committed receipts."""
+    directory = root / CATALOG_DIR / "operator_approval_receipts"
+    issues: set[int] = set()
+    for path in sorted(directory.glob("*.json")):
+        issue = read_json(path).get("issue_id")
+        if isinstance(issue, int) and not isinstance(issue, bool) and issue >= 1:
+            issues.add(issue)
+    if not issues:
+        raise VersionTableError("Adopt found no approval receipt issue ids")
+    return sorted(issues)
+
+
 def _frozen_records(root: Path) -> list[dict[str, Any]]:
     """Every frozen file and its hash.
 
@@ -444,6 +457,7 @@ def build_proposed_table(root: Path = ROOT) -> dict[str, Any]:
             "frozen": _frozen_records(root),
             "exceptions": [],
             "excluded_classes": [],
+            "approval_issues": _approval_issues(root),
         }
     )
     return validate_document(document, root)
