@@ -195,15 +195,18 @@ def _entry(
 
 
 def _index_entries(root: Path) -> list[dict[str, Any]]:
-    """The index generator and the pin register, both derived from the catalog."""
-    index_path, index, _ = current_index(root)
+    """The index generator and the pin register, both derived from the catalog.
+
+    The generator entry stores the generator version only. Its path is derived
+    from ``current_index`` at load time (Amendment 2, G1).
+    """
+    _, index, _ = current_index(root)
     entries = [
         _entry(
             "library_index_generator",
             "library_index_generator",
             "index_generator_version",
             str(index["index_generator_version"]),
-            path=repo_relative(index_path, root),
             owner="worker",
             bump="worker_write_then_operator_accept",
             reader="library_index.load_verified_index",

@@ -16,9 +16,13 @@ import library_index as li
 import module_poetics as mp
 import poetics_geometry as geometry
 import poetics_signs as signs
+import version_table as vt
 from deterministic_json import ROOT, DeterministicWriteError, sha256_file
 
 CATALOG_DIR = ROOT / "godot_walk/room_catalog"
+HISTORY_INDEX = Path(
+    "godot_walk/room_catalog/library_index/godot_psx_room_kit-0.5.0.json"
+)
 FRAME = "godot_walk/source_library/sources/video-aaaaaaaaaaaaaaaa/frames/seed/frame_0001.png"
 SCENE = "res://source_library/sources/video-aaaaaaaaaaaaaaaa/rooms/r1/room.tscn"
 RECT = [[0, 0], [6, 0], [6, 4], [0, 4]]
@@ -219,7 +223,7 @@ def test_module_poetics_schema_rejects_wrong_sign() -> None:
 
 
 def real_records() -> list[tuple[Path, dict]]:
-    return mp.derive_all_records(ROOT / mp.DEFAULT_INDEX)
+    return mp.derive_all_records(ROOT / HISTORY_INDEX)
 
 
 def test_real_snapshot_yields_eleven_valid_drafts() -> None:
@@ -269,9 +273,36 @@ def test_real_far_right_gap_is_a_void_and_an_index_feature() -> None:
     assert kinds["obstacle:support_post_00"] == "symbol"
 
 
-def test_committed_drafts_validate() -> None:
-    result = mp.validate_drafts(ROOT / mp.DEFAULT_INDEX)
-    assert result == {"valid": True, "draft_count": 11, "errors": []}
+def test_committed_drafts_validate_against_the_current_index() -> None:
+    index_path, index, _ = vt.current_index()
+    result = mp.validate_drafts(index_path)
+    assert result == {
+        "valid": True,
+        "draft_count": len(index["modules"]),
+        "errors": [],
+    }
+
+
+def test_cli_validate_defaults_to_the_current_index(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    _, index, _ = vt.current_index()
+
+    assert mp.main(["validate"]) == 0
+    payload = json.loads(capsys.readouterr().out)
+    assert payload == {
+        "valid": True,
+        "draft_count": len(index["modules"]),
+        "errors": [],
+    }
+
+
+def test_cli_validate_accepts_an_explicit_history_index(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    assert mp.main(["validate", "--index", str(ROOT / HISTORY_INDEX)]) == 0
+    payload = json.loads(capsys.readouterr().out)
+    assert payload == {"valid": True, "draft_count": 11, "errors": []}
 
 
 # --- derive-all / validate behaviour in a scratch workspace ------------------

@@ -4,6 +4,10 @@ Only mechanical fields are filled. Poetics fields stay null or empty until an
 operator accepts them. Nothing here edits a module, the catalog or an earlier
 record. `refresh-kit` appends one record to the append-only kit metadata ledger
 and `accept-kit` appends one acceptance record (#309).
+
+The `validate`, `accept-kit` and `refresh-kit` commands read the current index
+from the version table by default; an explicit `--index` names a history index
+(plan section 9 row 1, D1).
 """
 
 from __future__ import annotations
@@ -36,15 +40,15 @@ from library_index import (  # noqa: E402
 from module_metadata_accept import AcceptError, accept_kit, add_accept_flags, flags_from_args  # noqa: E402
 from module_poetics_paths import draft_path, versioned_draft_path
 from poetics_geometry import analyze_shape, num, port_slots  # noqa: E402
-
 from poetics_signs import build_features, build_voids, translation_chain  # noqa: E402
+from version_table import current_index  # noqa: E402
 
 DERIVER_VERSION = "module-poetics-0.1.0"
 SCHEMA_PATH = Path("godot_walk/room_catalog/module_poetics.schema.json")
-DEFAULT_INDEX = Path(
-    "godot_walk/room_catalog/library_index/godot_psx_room_kit-0.5.0.json"
-)
 LIGHT_NOTE = "not derived"
+INDEX_HELP = (
+    "a named history index; the default is the current index from the version table"
+)
 
 
 def tested_socket_map(
@@ -254,21 +258,25 @@ def main(argv: list[str] | None = None) -> int:
     derive = commands.add_parser("derive-all", help="Write one draft per indexed module")
     derive.add_argument("--index", type=Path, required=True)
     validate = commands.add_parser("validate", help="Check drafts against schema and hashes")
-    validate.add_argument("--index", type=Path, default=ROOT / DEFAULT_INDEX)
+    validate.add_argument("--index", type=Path, default=None, help=INDEX_HELP)
     kit = commands.add_parser("accept-kit", help="Operator-accept a kit module (no source video)")
-    kit.add_argument("--index", type=Path, default=ROOT / DEFAULT_INDEX)
+    kit.add_argument("--index", type=Path, default=None, help=INDEX_HELP)
     kit.add_argument("--module-id", required=True)
     add_accept_flags(kit)
     refresh = commands.add_parser(
         "refresh-kit",
         help="Worker step: supersede a stale kit draft with a versioned refreshed draft",
     )
-    refresh.add_argument("--index", type=Path, default=ROOT / DEFAULT_INDEX)
+    refresh.add_argument("--index", type=Path, default=None, help=INDEX_HELP)
     refresh.add_argument("--module-id", required=True)
     refresh.add_argument("--reason", required=True)
     arguments = parser.parse_args(argv)
-    index_path = resolve_cli_path(arguments.index)
     try:
+        index_path = (
+            resolve_cli_path(arguments.index)
+            if arguments.index is not None
+            else current_index()[0]
+        )
         if arguments.command == "derive-all":
             print(json.dumps(derive_all(index_path), sort_keys=True, indent=2))
             return 0
