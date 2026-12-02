@@ -1,0 +1,329 @@
+"""Tests for the version table bump command (issue #295 phase 6a).
+
+Every test builds a throw-away copy of the repository data under ``tmp_path``.
+No test reads or writes the live catalog, the live table, a snapshot or an
+index. The bump is never applied to the working repository here.
+"""
+
+from __future__ import annotations
+
+import json
+import shutil
+import sys
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import version_table as vt
+import version_table_bump as vb
+from deterministic_json import ROOT, sha256_file
+
+CATALOG = Path("godot_walk/room_catalog/catalog.json")
+TABLE = vt.TABLE_PATH
+SCRIPTS = (
+    "godot_walk/scripts/backfill_module_profiles.py",
+    "godot_walk/scripts/module_acoustics_v4.py",
+    "godot_walk/scripts/module_acoustics_v5.py",
+    "godot_walk/scripts/module_acoustics_v6.py",
+)
+COPY_SUFFIXES = (".json", ".md", ".toml")
+
+
+def _copy_data(source: Path, target: Path) -> None:
+    """Copy only the files the table check reads, never the live tree."""
+    ignore = shutil.ignore_patterns("__pycache__", "*.pyc")
+    shutil.copytree(source / "godot_walk/room_catalog", target / "godot_walk/room_catalog", ignore=ignore)
+    for relative in SCRIPTS:
+        destination = target / relative
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(source / relative, destination)
+    template = Path("docs/GENERATIVE_MAP_TEMPLATE_PROPOSAL.md")
+    (target / template).parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(source / template, target / template)
+    for path in (source / "godot_walk/source_library").rglob("*"):
+        if path.is_file() and path.suffix in COPY_SUFFIXES:
+            destination = target / path.relative_to(source)
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(path, destination)
+    table = json.loads((source / TABLE).read_text(encoding="utf-8"))
+    for record in table["frozen"]:
+        if not record["path"].startswith("godot_walk/room_catalog"):
+            destination = target / record["path"]
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(source / record["path"], destination)
+
+
+@pytest.fixture(scope="session")
+def pristine(tmp_path_factory: pytest.TempPathFactory) -> Path:
+    root = tmp_path_factory.mktemp("pristine") / "repo"
+    _copy_data(ROOT, root)
+    return root
+
+
+@pytest.fixture
+def repo(pristine: Path, tmp_path: Path) -> Path:
+    root = tmp_path / "repo"
+    shutil.copytree(pristine, root)
+    return root
+
+
+def candidate(root: Path, version: str) -> Path:
+    document = json.loads((root / CATALOG).read_text(encoding="utf-8"))
+    document["catalog_version"] = version
+    target = root.parent / f"candidate-{version}.json"
+    target.write_text(json.dumps(document, indent=2) + "\n", encoding="utf-8")
+    return target
+
+
+def tree_state(root: Path) -> dict[str, str]:
+    catalog = root / "godot_walk/room_catalog"
+    return {
+        path.relative_to(root).as_posix(): sha256_file(path)
+        for path in sorted(catalog.rglob("*"))
+        if path.is_file()
+    }
+
+
+def bump_catalog(root: Path, version: str = "0.16.0") -> dict:
+    return vb.apply_bump(
+        "live_catalog",
+        version,
+        330,
+        "fixture catalog bump",
+        755,
+        candidate(root, version),
+        root=root,
+    )
+
+
+def bump_schema(root: Path, version: str = "module-metadata-1.3.0") -> dict:
+    return vb.apply_bump(
+        "metadata_schema", version, 330, "fixture schema bump", 755, None, root=root
+    )
+
+
+# --- the dry run -------------------------------------------------------------------
+
+
+def test_plan_writes_nothing(repo: Path) -> None:
+    before = tree_state(repo)
+    plan = vb.build_plan(
+        "live_catalog",
+        "0.16.0",
+        330,
+        "fixture plan",
+        755,
+        candidate(repo, "0.16.0"),
+        root=repo,
+    )
+    printed = vb.public_plan(plan)
+
+    assert printed["applied"] is False
+    assert printed["table_version_before"] == 1
+    assert printed["table_version_after"] == 2
+    paths = {item["path"] for item in printed["files"]}
+    assert "godot_walk/room_catalog/catalog_snapshots/godot_psx_room_kit-0.16.0.json" in paths
+    assert "godot_walk/room_catalog/library_index/godot_psx_room_kit-0.16.0.json" in paths
+    assert "godot_walk/room_catalog/version_table_receipts/2.json" in paths
+    assert tree_state(repo) == before
+    assert not (repo / "godot_walk/room_catalog/version_table_receipts").exists()
+
+
+def test_plan_prints_the_pending_worker_and_operator_work(repo: Path) -> None:
+    plan = vb.build_plan(
+        "live_catalog",
+        "0.16.0",
+        330,
+        "fixture plan",
+        755,
+        candidate(repo, "0.16.0"),
+        root=repo,
+    )
+
+    assert plan["pending_work"]
+    stages = {item["stage"] for item in plan["pending_work"]}
+    assert {"worker", "operator"} <= stages
+    assert stages <= {"worker", "operator", "refresh"}
+    assert plan["pending_worker"]
+    assert plan["pending_operator"]
+
+
+# --- the apply ---------------------------------------------------------------------
+
+
+def test_apply_writes_one_snapshot_one_index_and_one_receipt(repo: Path) -> None:
+    snapshots = repo / "godot_walk/room_catalog/catalog_snapshots"
+    indexes = repo / "godot_walk/room_catalog/library_index"
+    snapshots_before = len(list(snapshots.glob("*.json")))
+    indexes_before = len(list(indexes.glob("*.json")))
+
+    result = bump_catalog(repo)
+
+    assert result["exit_code"] == 0, result["check"]["failures"]
+    table = vt.load_table(root=repo)
+    assert table["table_version"] == 2
+    assert table["known_versions"]["live_catalog"] == ["0.16.0"]
+    assert vt.current_catalog_version(repo) == "0.16.0"
+    assert len(list(snapshots.glob("*.json"))) == snapshots_before + 1
+    assert len(list(indexes.glob("*.json"))) == indexes_before + 1
+    receipts = list((repo / "godot_walk/room_catalog/version_table_receipts").glob("*.json"))
+    assert len(receipts) == 1
+    receipt = json.loads(receipts[0].read_text(encoding="utf-8"))
+    assert receipt["state"] == "pending"
+    assert receipt["table_version"] == 2
+    assert receipt["operator_comment"] == 755
+    assert receipt["old_table_sha256"] != receipt["new_table_sha256"]
+    written = {item["path"] for item in receipt["files"]}
+    assert "godot_walk/room_catalog/catalog.json" in written
+    assert "godot_walk/room_catalog/version_table.json" in written
+    assert "godot_walk/room_catalog/version_table.json.sha256" in written
+    assert (repo / TABLE).with_name(TABLE.name + vt.PIN_SUFFIX).is_file()
+    block = vt.check(root=repo)
+    assert block["exit_code"] == 0, block["failures"]
+
+
+def test_apply_increments_table_version_by_exactly_one(repo: Path) -> None:
+    bump_schema(repo)
+
+    assert vt.load_table(root=repo)["table_version"] == 2
+
+
+def test_schema_apply_keeps_the_old_canonical_and_syncs_the_alias(repo: Path) -> None:
+    bump_schema(repo)
+    schemas = repo / "godot_walk/room_catalog/schemas"
+    new_canonical = schemas / "module_metadata-1.3.0.schema.json"
+    old_canonical = schemas / "module_metadata-1.2.0.schema.json"
+
+    assert new_canonical.is_file()
+    assert old_canonical.is_file()
+    alias = json.loads(
+        (repo / "godot_walk/room_catalog/module_metadata.schema.json").read_text(encoding="utf-8")
+    )
+    assert alias["properties"]["metadata_version"]["const"] == "module-metadata-1.3.0"
+    assert new_canonical.read_bytes() == (
+        repo / "godot_walk/room_catalog/module_metadata.schema.json"
+    ).read_bytes()
+    assert vt.check(root=repo)["exit_code"] == 0
+
+
+def test_a_chain_file_bump_moves_the_current_chain_row(repo: Path) -> None:
+    vb.apply_bump(
+        "surface_coverage",
+        "module-surface-palette-coverage-0.7.0",
+        330,
+        "fixture coverage bump",
+        755,
+        None,
+        root=repo,
+    )
+    table = vt.load_table(root=repo)
+    row = next(row for row in table["chain_releases"] if row["current"])
+    assert row["coverage_file_version"] == "v0.7.0"
+    assert vt.check(root=repo)["exit_code"] == 0
+
+
+# --- the refusals ------------------------------------------------------------------
+
+
+def test_a_second_apply_of_the_same_version_fails(repo: Path) -> None:
+    bump_schema(repo)
+    vb.complete_bump(2, root=repo)
+
+    with pytest.raises(vt.VersionTableError, match="already the current version"):
+        bump_schema(repo)
+
+
+def test_an_in_place_edit_is_refused(repo: Path) -> None:
+    target = repo / "godot_walk/room_catalog/module_acoustics_v0.7.0.json"
+    document = json.loads(target.read_text(encoding="utf-8"))
+    document["generator_version"] = "module-acoustics-0.7.1"
+    target.write_text(json.dumps(document), encoding="utf-8")
+
+    with pytest.raises(vt.VersionTableError, match="does not pass before the bump"):
+        bump_schema(repo)
+
+
+def test_a_frozen_change_is_refused(repo: Path) -> None:
+    target = repo / "godot_walk/room_catalog/contract_freeze_v1.json"
+    target.write_bytes(target.read_bytes() + b"\n")
+
+    with pytest.raises(vt.VersionTableError, match="does not pass before the bump"):
+        bump_schema(repo)
+
+
+def test_a_second_bump_while_one_is_pending_is_refused(repo: Path) -> None:
+    bump_catalog(repo)
+
+    with pytest.raises(vt.VersionTableError, match="already pending"):
+        bump_catalog(repo, "0.17.0")
+
+
+def test_new_bytes_at_an_existing_path_are_refused(repo: Path) -> None:
+    target = repo / "godot_walk/room_catalog/module_surface_palette_coverage_v0.7.0.json"
+    target.write_text("{}\n", encoding="utf-8")
+
+    with pytest.raises(vt.VersionTableError, match="new bytes at existing path"):
+        vb.apply_bump(
+            "surface_coverage",
+            "module-surface-palette-coverage-0.7.0",
+            330,
+            "fixture coverage bump",
+            755,
+            None,
+            root=repo,
+        )
+
+
+def test_a_dirty_worktree_is_refused(repo: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(vb, "_git_dirty", lambda root: ["godot_walk/scripts/rogue.py"])
+
+    with pytest.raises(vt.VersionTableError, match="worktree is dirty"):
+        bump_schema(repo)
+
+
+def test_a_missing_operator_comment_is_refused(repo: Path) -> None:
+    with pytest.raises(vt.VersionTableError, match="operator comment"):
+        vb.build_plan(
+            "metadata_schema", "module-metadata-1.3.0", 330, "fixture", 0, None, root=repo
+        )
+
+
+def test_a_catalog_candidate_version_must_match_the_request(repo: Path) -> None:
+    with pytest.raises(vt.VersionTableError, match="does not match --version"):
+        vb.build_plan(
+            "live_catalog",
+            "0.17.0",
+            330,
+            "fixture",
+            755,
+            candidate(repo, "0.16.0"),
+            root=repo,
+        )
+
+
+# --- the complete transition -------------------------------------------------------
+
+
+def test_complete_refuses_while_the_check_reports_pending(repo: Path) -> None:
+    bump_catalog(repo)
+
+    with pytest.raises(vt.VersionTableError, match="cannot complete"):
+        vb.complete_bump(2, root=repo)
+
+
+def test_complete_marks_a_finished_bump_complete(repo: Path) -> None:
+    bump_schema(repo)
+
+    result = vb.complete_bump(2, root=repo)
+
+    assert result["state"] == "complete"
+    receipt = json.loads(
+        (repo / "godot_walk/room_catalog/version_table_receipts/2.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    assert receipt["state"] == "complete"
+    assert receipt["completed_date"]
+    assert vt.check(root=repo)["exit_code"] == 0
