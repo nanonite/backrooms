@@ -2,9 +2,10 @@
 
 The table at ``godot_walk/room_catalog/version_table.json`` is the single source
 for the current version of every versioned artifact. The operator owns it. This
-module reads and validates the table, exposes the adoption command and runs the
-report-only consistency check (phase 2). It writes no file unless ``adopt
---apply`` is called with an operator comment id.
+module reads and validates the table, exposes the adoption command, runs the
+consistency check (phase 2) and dispatches the single bump command (phase 6a).
+It writes no file unless ``adopt --apply`` or ``bump --apply`` is called with an
+operator comment id.
 
 ``catalog.json`` owns ``catalog_version`` (Amendment 1, A1.4). The table never
 stores a copy: ``current_catalog_version`` reads the catalog and
@@ -17,6 +18,8 @@ Usage:
     python3 godot_walk/scripts/version_table.py adopt --dry-run
     python3 godot_walk/scripts/version_table.py adopt --apply --comment-id <id>
     python3 godot_walk/scripts/version_table.py check [--report <path>]
+    python3 godot_walk/scripts/version_table.py bump --entry <id> ... [--plan|--apply]
+    python3 godot_walk/scripts/version_table.py bump --complete <table_version>
 """
 
 from __future__ import annotations
@@ -1194,6 +1197,51 @@ def _is_excepted(
     return False
 
 
+def _bump_command(args: Any) -> int:
+    """Dispatch ``bump --plan``, ``bump --apply`` and ``bump --complete``."""
+    from version_table_bump import (
+        apply_bump,
+        build_plan,
+        complete_bump,
+        public_plan,
+    )
+
+    if args.complete is not None:
+        result = complete_bump(args.complete)
+        print(json.dumps(result, indent=2, sort_keys=True))
+        return 0
+    missing = [
+        name
+        for name in ("entry", "version", "issue", "reason", "operator_comment")
+        if getattr(args, name) in (None, "")
+    ]
+    if missing:
+        raise VersionTableError(
+            "bump needs " + ", ".join("--" + name.replace("_", "-") for name in missing)
+        )
+    if args.apply:
+        result = apply_bump(
+            args.entry,
+            args.version,
+            args.issue,
+            args.reason,
+            args.operator_comment,
+            args.candidate,
+        )
+        print(json.dumps(public_plan(result), indent=2, sort_keys=True))
+        return int(result.get("exit_code", 0))
+    plan = build_plan(
+        args.entry,
+        args.version,
+        args.issue,
+        args.reason,
+        args.operator_comment,
+        args.candidate,
+    )
+    print(json.dumps(public_plan(plan), indent=2, sort_keys=True))
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -1222,6 +1270,31 @@ def main(argv: list[str] | None = None) -> int:
     sync_command.add_argument(
         "--apply", action="store_true", help="write the canonical files and the aliases"
     )
+    bump_command = commands.add_parser(
+        "bump", help="plan, apply or complete one global version table bump"
+    )
+    bump_command.add_argument("--entry", help="the table entry id, or live_catalog")
+    bump_command.add_argument("--version", help="the new version")
+    bump_command.add_argument("--issue", type=int, help="the issue that requests the bump")
+    bump_command.add_argument("--reason", help="why the artifact changed")
+    bump_command.add_argument(
+        "--operator-comment",
+        type=int,
+        default=None,
+        help="the operator comment id that approves the bump",
+    )
+    bump_command.add_argument(
+        "--candidate", type=Path, default=None, help="the candidate catalog.json"
+    )
+    mode = bump_command.add_mutually_exclusive_group()
+    mode.add_argument("--plan", action="store_true", help="print the plan and write nothing")
+    mode.add_argument("--apply", action="store_true", help="write the bump")
+    bump_command.add_argument(
+        "--complete",
+        type=int,
+        default=None,
+        help="mark the pending bump receipt for this table_version complete",
+    )
     args = parser.parse_args(argv)
     try:
         if args.command == "show":
@@ -1238,6 +1311,8 @@ def main(argv: list[str] | None = None) -> int:
             records = write_schema_aliases(apply=args.apply)
             print(json.dumps({"schemas": records}, indent=2, sort_keys=True))
             return 0
+        if args.command == "bump":
+            return _bump_command(args)
         if args.apply:
             document = apply_baseline(args.comment_id)
             print(json.dumps(document, indent=2, sort_keys=True))
