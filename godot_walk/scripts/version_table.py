@@ -3,9 +3,10 @@
 The table at ``godot_walk/room_catalog/version_table.json`` is the single source
 for the current version of every versioned artifact. The operator owns it. This
 module reads and validates the table, exposes the adoption command, runs the
-consistency check (phase 2) and dispatches the single bump command (phase 6a).
-It writes no file unless ``adopt --apply`` or ``bump --apply`` is called with an
-operator comment id.
+consistency check (phase 2) and dispatches the single bump command (phase 6a)
+and its worker refresh and accept-script modes (phase 6b). It writes no file
+unless ``adopt --apply``, ``bump --apply``, ``bump --refresh``,
+``bump --accept-script`` or ``bump --complete`` is called.
 
 ``catalog.json`` owns ``catalog_version`` (Amendment 1, A1.4). The table never
 stores a copy: ``current_catalog_version`` reads the catalog and
@@ -19,6 +20,8 @@ Usage:
     python3 godot_walk/scripts/version_table.py adopt --apply --comment-id <id>
     python3 godot_walk/scripts/version_table.py check [--report <path>]
     python3 godot_walk/scripts/version_table.py bump --entry <id> ... [--plan|--apply]
+    python3 godot_walk/scripts/version_table.py bump --refresh <table_version>
+    python3 godot_walk/scripts/version_table.py bump --accept-script <table_version>
     python3 godot_walk/scripts/version_table.py bump --complete <table_version>
 """
 
@@ -1198,7 +1201,7 @@ def _is_excepted(
 
 
 def _bump_command(args: Any) -> int:
-    """Dispatch ``bump --plan``, ``bump --apply`` and ``bump --complete``."""
+    """Dispatch ``bump --plan``, ``--apply``, ``--complete``, ``--refresh`` and ``--accept-script``."""
     from version_table_bump import (
         apply_bump,
         build_plan,
@@ -1208,6 +1211,18 @@ def _bump_command(args: Any) -> int:
 
     if args.complete is not None:
         result = complete_bump(args.complete)
+        print(json.dumps(result, indent=2, sort_keys=True))
+        return 0
+    if args.refresh is not None:
+        from version_table_refresh import refresh_bump
+
+        result = refresh_bump(args.refresh)
+        print(json.dumps(result, indent=2, sort_keys=True))
+        return int(result.get("exit_code", 0))
+    if args.accept_script is not None:
+        from version_table_accept_script import generate_accept_script
+
+        result = generate_accept_script(args.accept_script)
         print(json.dumps(result, indent=2, sort_keys=True))
         return 0
     missing = [
@@ -1289,6 +1304,19 @@ def main(argv: list[str] | None = None) -> int:
     mode = bump_command.add_mutually_exclusive_group()
     mode.add_argument("--plan", action="store_true", help="print the plan and write nothing")
     mode.add_argument("--apply", action="store_true", help="write the bump")
+    mode.add_argument(
+        "--refresh",
+        type=int,
+        default=None,
+        help="run the worker refresh stages for this pending table_version",
+    )
+    mode.add_argument(
+        "--accept-script",
+        type=int,
+        default=None,
+        dest="accept_script",
+        help="write the operator accept script for this pending table_version",
+    )
     bump_command.add_argument(
         "--complete",
         type=int,

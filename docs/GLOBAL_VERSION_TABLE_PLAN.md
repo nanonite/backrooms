@@ -819,8 +819,10 @@ constants.
 
 Status at 2026-12-02 (phase 9, #329): phase 1 (#320), phase 2 (#321), phase 2b
 (#323), phase 3a (#324), phase 3b (#325), phase 4 (#326), phase 5 (#327 and
-#328) and phase 9 (#329) are done. Phase 6, phase 7, phase 8 and phase 10 stay
-deferred (Amendment 1, A1.1). The history text above is kept.
+#328) and phase 9 (#329) are done. Phase 6a (#330) adds the bump plan, apply and
+complete. Phase 6b (#331) adds the worker refresh and the operator accept
+script. Phase 7, phase 8 and phase 10 stay deferred (Amendment 1, A1.1). The
+history text above is kept.
 
 ## 15. Operator-only steps and batchable accepts
 ### 15.1 Steps that stay operator-only

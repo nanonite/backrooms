@@ -1,0 +1,392 @@
+"""Tests for the bump refresh and accept-script stages (issue #295 phase 6b).
+
+Every test runs against a throw-away copy of the repository data. The live
+catalog, table, snapshot, index, receipts and evidence are never read for a
+write and never changed. The accept commands are simulated by the test only;
+the tool itself never runs one.
+"""
+
+from __future__ import annotations
+
+import ast
+import json
+import shutil
+import sys
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import chain_rebuild as cr
+import module_chain_versions as mcv
+import test_version_table_bump as base
+import version_table as vt
+import version_table_accept_script as accept_script
+import version_table_bump as vb
+import version_table_refresh as refresh
+from deterministic_json import ROOT, sha256_file
+
+CATALOG = Path("godot_walk/room_catalog/catalog.json")
+TABLE = vt.TABLE_PATH
+SOURCE_LIBRARY = Path("godot_walk/source_library")
+PROBE_FILES = (
+    "godot_walk/evidence/2026-11-11-issue-216/module_acoustics_probe_results.json",
+    "godot_walk/evidence/2026-11-25-issue-308/module_acoustics_probe_results_chevron_v2.json",
+    "godot_walk/evidence/2026-11-27-issue-318/module_acoustics_probe_results_wooden.json",
+    "godot_walk/evidence/2026-11-27-issue-317-chevron-pair/module_acoustics_probe_corridor.json",
+    "godot_walk/evidence/2026-11-27-issue-317-chevron-pair/module_acoustics_probe_cross.json",
+)
+DATA_SUFFIXES = (".json", ".jsonl", ".md", ".toml", ".tscn")
+
+
+def _copy_tree(root: Path) -> None:
+    base._copy_data(ROOT, root)
+    for path in (ROOT / SOURCE_LIBRARY).rglob("*"):
+        if not path.is_file() or path.suffix not in DATA_SUFFIXES:
+            continue
+        destination = root / path.relative_to(ROOT)
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(path, destination)
+    pictures = ROOT / "data/pictures"
+    if pictures.is_dir():
+        shutil.copytree(pictures, root / "data/pictures")
+    for relative in ("docs/GENERATIVE_MAP_TEMPLATE_PROPOSAL.md", *PROBE_FILES):
+        destination = root / relative
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(ROOT / relative, destination)
+
+
+def _source_index(root: Path) -> dict:
+    for candidate in sorted((root / SOURCE_LIBRARY).glob("*.json")):
+        document = json.loads(candidate.read_text(encoding="utf-8"))
+        if isinstance(document, dict) and "sources" in document:
+            return document
+    return {"sources": []}
+
+
+def _stub_media(root: Path) -> None:
+    """Empty video files and frame files so the copy needs no media bytes."""
+    videos = root / "data/videos"
+    videos.mkdir(parents=True, exist_ok=True)
+    for entry in _source_index(root)["sources"]:
+        source_path = entry.get("source_path")
+        if not source_path or not source_path.startswith("data/videos/"):
+            continue
+        target = root / source_path
+        if not target.is_file():
+            target.write_bytes(b"")
+    for accepted in (root / SOURCE_LIBRARY).rglob("module_poetics_v2*.json"):
+        record = json.loads(accepted.read_text(encoding="utf-8"))
+        for detail in (record.get("poetics") or {}).get("unique_details") or []:
+            frame = root / detail["source_frame"]
+            frame.parent.mkdir(parents=True, exist_ok=True)
+            if not frame.exists():
+                frame.write_bytes(b"")
+
+
+@pytest.fixture(scope="session")
+def pristine(tmp_path_factory: pytest.TempPathFactory) -> Path:
+    root = tmp_path_factory.mktemp("pristine") / "repo"
+    _copy_tree(root)
+    _stub_media(root)
+    return root
+
+
+@pytest.fixture
+def repo(pristine: Path, tmp_path: Path) -> Path:
+    root = tmp_path / "repo"
+    shutil.copytree(pristine, root)
+    return root
+
+
+@pytest.fixture
+def media(monkeypatch: pytest.MonkeyPatch, repo: Path) -> None:
+    """Accept the copy's placeholder media as the registered bytes."""
+    import video_source_library as source_library
+
+    digests = {
+        str((repo / entry["source_path"]).resolve()): entry["source_sha256"]
+        for entry in _source_index(repo)["sources"]
+        if entry.get("source_path", "").startswith("data/videos/")
+    }
+    original = source_library.sha256_file
+
+    def fake_sha256(path: Path) -> str:
+        return digests.get(str(Path(path).resolve()), original(path))
+
+    monkeypatch.setattr(source_library, "sha256_file", fake_sha256)
+    monkeypatch.setattr(
+        source_library, "_verify_artifact_reference", lambda reference, root: None
+    )
+
+
+def _candidate(root: Path, version: str = "0.16.0") -> Path:
+    document = json.loads((root / CATALOG).read_text(encoding="utf-8"))
+    document["catalog_version"] = version
+    target = root.parent / f"candidate-{version}.json"
+    target.write_text(json.dumps(document, indent=2) + "\n", encoding="utf-8")
+    return target
+
+
+def _bump(root: Path) -> dict:
+    return vb.apply_bump(
+        "live_catalog", "0.16.0", 331, "fixture catalog bump", 755, _candidate(root), root=root
+    )
+
+
+def _module_ids(root: Path) -> tuple[set[str], set[str]]:
+    index = json.loads(
+        (root / "godot_walk/room_catalog/library_index/godot_psx_room_kit-0.16.0.json").read_text()
+    )
+    source = {entry["module_id"] for entry in index["modules"] if entry.get("room_dir")}
+    kit = {entry["module_id"] for entry in index["modules"] if not entry.get("room_dir")}
+    return source, kit
+
+
+def simulate_accepts(root: Path) -> int:
+    """Test-only operator accept simulation; the tool never calls these."""
+    from module_metadata_accept import AcceptFlags, accept_kit
+    from module_poetics_paths import draft_path as kit_draft_path
+    from source_ingestion_runner import accept_module_metadata
+
+    index_path = root / "godot_walk/room_catalog/library_index/godot_psx_room_kit-0.16.0.json"
+    receipt = json.loads(
+        (root / "godot_walk/room_catalog/version_table_receipts/2.json").read_text()
+    )
+    seen: set[tuple[str, str]] = set()
+    for item in receipt["pending_work"]:
+        relative = item["path"]
+        if item["class"] == "source_accepted_metadata":
+            parts = Path(relative).parts
+            index = parts.index("sources")
+            source_id, room_id = parts[index + 1], parts[index + 3]
+            key = ("source", source_id, room_id)
+        elif item["class"] == "kit_accepted_metadata":
+            module_id = Path(relative).name.removesuffix(".accepted.json").rsplit("-v", 1)[0]
+            key = ("kit", module_id)
+            source_id = room_id = None
+        else:
+            continue
+        if key in seen:
+            continue
+        seen.add(key)
+        record = json.loads((root / relative).read_text(encoding="utf-8"))
+        poetics = record["poetics"]
+        flags = AcceptFlags(
+            form_role=poetics["form_role"],
+            rarity_tier=poetics["rarity_tier"],
+            apollonian=poetics["apollonian"],
+            dionysian=poetics["dionysian"],
+            style_tags=tuple(poetics["style_tags"]),
+            unique_details=tuple(
+                f"{detail['source_frame']}::{detail['description']}"
+                for detail in poetics["unique_details"]
+            ),
+            surface_salience=poetics["surface_salience"],
+            reason="simulated operator accept for the fixture",
+        )
+        if key[0] == "source":
+            accept_module_metadata(source_id, room_id, flags, root=root)
+        else:
+            accept_kit(index_path, key[1], flags, kit_draft_path, root=root)
+    return len(seen)
+
+
+def _tree_hashes(root: Path, paths: list[Path]) -> dict[str, str]:
+    return {path.relative_to(root).as_posix(): sha256_file(path) for path in paths}
+
+
+# --- the refresh stage -------------------------------------------------------------
+
+
+def test_refresh_writes_versioned_drafts_and_keeps_the_old_files(repo: Path, media: None) -> None:
+    _bump(repo)
+    old_drafts = sorted(
+        list((repo / SOURCE_LIBRARY).rglob("module_poetics_v1.0.15.0.json"))
+        + list((repo / "godot_walk/room_catalog/module_poetics").glob("*-v1.0.15.0.json"))
+    )
+    old_chain = sorted(
+        list((repo / "godot_walk/room_catalog/module_profiles").glob("*-v4.json"))
+        + list((repo / "godot_walk/room_catalog/module_surface_palettes").glob("*-v4*.json"))
+    )
+    before_drafts = _tree_hashes(repo, old_drafts)
+    before_chain = _tree_hashes(repo, old_chain)
+
+    result = refresh.refresh_bump(2, root=repo)
+
+    assert result["exit_code"] == 0
+    stages = {stage["name"]: stage for stage in result["stages"]}
+    assert stages["refresh-module-metadata"]["status"] == "ran"
+    assert len(stages["refresh-module-metadata"]["written"]) == 16
+    assert stages["refresh-kit"]["status"] == "ran"
+    assert len(stages["refresh-kit"]["written"]) == 6
+    assert stages["chain-rebuild"]["status"] == "deferred"
+    assert stages["propose-integrations"]["status"] == "skipped"
+    assert "for_older_index" in stages["propose-integrations"]["reason"]
+    new_drafts = list((repo / SOURCE_LIBRARY).rglob("module_poetics_v1.0.16.0.json"))
+    new_kit = list((repo / "godot_walk/room_catalog/module_poetics").glob("*-v1.0.16.0.json"))
+    assert len(new_drafts) == 16
+    assert len(new_kit) == 6
+    assert _tree_hashes(repo, old_drafts) == before_drafts
+    assert _tree_hashes(repo, old_chain) == before_chain
+    assert not list((repo / SOURCE_LIBRARY).rglob("module_poetics_v2.0.16.0.json"))
+    receipt = json.loads(
+        (repo / "godot_walk/room_catalog/version_table_receipts/2.json").read_text()
+    )
+    assert receipt["state"] == "pending"
+    assert receipt["refresh"]["stages"]
+    assert len(receipt["pending"]) < 370
+
+
+def test_a_second_refresh_writes_nothing_new(repo: Path, media: None) -> None:
+    _bump(repo)
+    refresh.refresh_bump(2, root=repo)
+    second = refresh.refresh_bump(2, root=repo)
+
+    assert second["written"] == []
+    stages = {stage["name"]: stage for stage in second["stages"]}
+    assert stages["refresh-module-metadata"]["status"] == "skipped"
+    assert stages["refresh-kit"]["status"] == "skipped"
+
+
+def test_refresh_refuses_a_completed_or_foreign_bump(repo: Path) -> None:
+    _bump(repo)
+    with pytest.raises(refresh.RefreshError):
+        refresh.refresh_bump(99, root=repo)
+
+
+# --- the accept script -------------------------------------------------------------
+
+
+def test_accept_script_lists_every_module_and_nothing_else(
+    repo: Path, media: None
+) -> None:
+    _bump(repo)
+    refresh.refresh_bump(2, root=repo)
+    result = accept_script.generate_accept_script(2, root=repo)
+
+    script = (repo / result["script"]).read_text(encoding="utf-8")
+    source_modules, kit_modules = _module_ids(repo)
+    source_lines = [
+        line for line in script.splitlines() if line.startswith("python3 ") and " accept-module-metadata " in line
+    ]
+    kit_lines = [
+        line for line in script.splitlines() if line.startswith("python3 ") and " accept-kit " in line
+    ]
+    assert len(source_lines) == len(source_modules) == 16
+    assert len(kit_lines) == len(kit_modules) == 6
+    for module_id in source_modules | kit_modules:
+        assert script.count(module_id) >= 1
+    assert not [
+        line
+        for line in script.splitlines()
+        if line.startswith("python3 ") and "decide-integration" in line
+    ]
+    assert script.count("DECISION NEEDED") == 15
+    assert 'cd "$(dirname "$0")/../../.."' in script
+    assert result["script"].startswith("godot_walk/evidence/2026-12-02-bump-2/")
+    assert result["source_commands"] == 16
+    assert result["kit_commands"] == 6
+    assert len(result["modules"]) == 22
+
+
+# --- the whole sequence ------------------------------------------------------------
+
+
+def test_the_full_sequence_completes_only_after_the_accepts(
+    repo: Path, media: None
+) -> None:
+    _bump(repo)
+    refresh.refresh_bump(2, root=repo)
+    with pytest.raises(vt.VersionTableError, match="cannot complete"):
+        vb.complete_bump(2, root=repo)
+
+    old_acoustics = repo / "godot_walk/room_catalog/module_acoustics_v0.7.0.json"
+    old_coverage = repo / "godot_walk/room_catalog/module_surface_palette_coverage_v0.6.0.json"
+    before = _tree_hashes(repo, [old_acoustics, old_coverage])
+
+    accepted = simulate_accepts(repo)
+    assert accepted == 22
+    second = refresh.refresh_bump(2, root=repo)
+    stages = {stage["name"]: stage for stage in second["stages"]}
+    assert stages["chain-rebuild"]["status"] == "ran"
+    assert stages["chain-rebuild"]["written"]
+    assert _tree_hashes(repo, [old_acoustics, old_coverage]) == before
+    assert (repo / "godot_walk/room_catalog/module_acoustics_v0.8.0.json").is_file()
+    assert (
+        repo / "godot_walk/room_catalog/module_surface_palette_coverage_v0.7.0.json"
+    ).is_file()
+    assert not mcv.check(root=repo)
+    block = vt.check(root=repo)
+    assert block["exit_code"] == 0, block["failures"]
+    assert not [failure for failure in block["failures"] if failure["code"] == "pending"]
+    table = vt.load_table(root=repo)
+    row = next(row for row in table["chain_releases"] if row["current"])
+    assert row["chain_id"] == "chain-5"
+    assert row["catalog_version"] == "0.16.0"
+    assert row["profile_file_version"] == "v5"
+    third = refresh.refresh_bump(2, root=repo)
+    assert third["written"] == []
+    third_stages = {stage["name"]: stage for stage in third["stages"]}
+    assert third_stages["chain-rebuild"]["status"] == "ran"
+    assert third_stages["chain-rebuild"]["written"] == []
+    assert vb.complete_bump(2, root=repo)["state"] == "complete"
+
+
+def test_pending_shrinks_as_accepts_are_simulated(repo: Path, media: None) -> None:
+    _bump(repo)
+    first = refresh.refresh_bump(2, root=repo)
+    simulate_accepts(repo)
+    second = refresh.refresh_bump(2, root=repo)
+
+    assert len(first["pending"]) > len(second["pending"])
+
+
+# --- the operator-command guard ----------------------------------------------------
+
+
+def test_the_tool_cannot_reach_an_operator_command() -> None:
+    scripts = (
+        Path("version_table_refresh.py"),
+        Path("version_table_accept_script.py"),
+        Path("chain_rebuild.py"),
+    )
+    forbidden = (
+        "accept_module_metadata",
+        "accept_kit",
+        "decide_integration",
+        "plan_accept",
+        "plan_decide",
+        "layout_eligible",
+        "subprocess",
+    )
+    for name in scripts:
+        source = (Path(__file__).resolve().parent / name).read_text(encoding="utf-8")
+        tree = ast.parse(source)
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Name) and node.id in forbidden:
+                raise AssertionError(f"{name} references {node.id}")
+            if isinstance(node, ast.Attribute) and node.attr in forbidden:
+                raise AssertionError(f"{name} references {node.attr}")
+
+
+def test_the_chain_row_tokens_move_one_step() -> None:
+    row = {
+        "profile_file_version": "v4",
+        "t6_file_version": "v4",
+        "descriptor_file_version": "v4",
+        "metadata_file_version": "v4",
+        "acoustics_file_version": "v0.7.0",
+        "coverage_file_version": "v0.6.0",
+        "mapping_file_version": "v0.6.0",
+        "chain_id": "chain-4",
+        "catalog_version": "0.15.0",
+    }
+    new = cr.next_chain_row(row, "0.16.0")
+    assert new["profile_file_version"] == "v5"
+    assert new["acoustics_file_version"] == "v0.8.0"
+    assert new["coverage_file_version"] == "v0.7.0"
+    assert new["mapping_file_version"] == "v0.7.0"
+    assert new["chain_id"] == "chain-5"
+    assert new["catalog_version"] == "0.16.0"
