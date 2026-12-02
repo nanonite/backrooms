@@ -1,0 +1,935 @@
+{
+  "generator": "godot_walk/scripts/module_acoustics_v7.py",
+  "generator_version": "module-acoustics-0.7.0",
+  "issue": 317,
+  "modules": {
+    "godot_early_pocket_pass_through_v1@1": {
+      "absorption": {
+        "ceiling": null,
+        "confidence": 0.0,
+        "floor": null,
+        "source": "#213",
+        "status": "unknown",
+        "trim": null,
+        "wall": null
+      },
+      "acoustic": "carpet",
+      "evidence": [
+        "carpet_floor"
+      ],
+      "measurement_carry_forward": {
+        "module_key": "godot_early_pocket_pass_through_v1@1",
+        "reason": "copies the committed 0.6.0 probe values unchanged while rebinding to the 0.15.0 index and chain-4 profile",
+        "source": "godot_walk/room_catalog/module_acoustics_v0.6.0.json",
+        "source_sha256": "a8cd94d14bffa883a4dbecb222569de2efba01993d4c523a8d1fdb531630ae35",
+        "values_changed": false
+      },
+      "poetics": {
+        "path": "godot_walk/room_catalog/module_poetics/godot_early_pocket_pass_through_v1-v1.0.16.0.accepted.json",
+        "sha256": "4676589e7350c2c80ec8cebe7447c698c709091605bfb8d6a123f513a2f79b9e"
+      },
+      "probe": {
+        "ceiling_height_m": 2.4,
+        "damping": 0.616099302191483,
+        "evidence": [
+          {
+            "path": "godot_walk/evidence/2026-11-11-issue-216/module_acoustics_probe_results.json",
+            "sha256": "3fbdd8ea4ffb7ce69402bc3a5825dbdbef065d26d1ac36586dd629d02b91b6c2"
+          }
+        ],
+        "max_distance_m": 20.0,
+        "mean_distance_m": 7.6380337079366,
+        "openness": 0.166666666666667,
+        "predelay_msec": 22.2683198482117,
+        "probe_version": "room-acoustic-probe-#205",
+        "provenance": "measured",
+        "room_size": 0.702082418692739,
+        "sample_points": [
+          {
+            "ceiling_hint_m": 2.4,
+            "floor_y_m": -1.27099049,
+            "method": "accepted_footprint_area_centroid",
+            "position_m": [
+              3.0,
+              -0.170990496873856,
+              6.89999961853027
+            ]
+          }
+        ],
+        "wet": 0.521677720089963
+      },
+      "profile": {
+        "path": "godot_walk/room_catalog/module_profiles/godot_early_pocket_pass_through_v1-v5.json",
+        "sha256": "325c755ed1c71a150197e5d181e57822b46c18519ad75d002906485451554828"
+      }
+    },
+    "godot_early_pocket_single_west_v1@1": {
+      "absorption": {
+        "ceiling": null,
+        "confidence": 0.0,
+        "floor": null,
+        "source": "#213",
+        "status": "unknown",
+        "trim": null,
+        "wall": null
+      },
+      "acoustic": "carpet",
+      "evidence": [
+        "carpet_floor"
+      ],
+      "measurement_carry_forward": {
+        "module_key": "godot_early_pocket_single_west_v1@1",
+        "reason": "copies the committed 0.6.0 probe values unchanged while rebinding to the 0.15.0 index and chain-4 profile",
+        "source": "godot_walk/room_catalog/module_acoustics_v0.6.0.json",
+        "source_sha256": "a8cd94d14bffa883a4dbecb222569de2efba01993d4c523a8d1fdb531630ae35",
+        "values_changed": false
+      },
+      "poetics": {
+        "path": "godot_walk/room_catalog/module_poetics/godot_early_pocket_single_west_v1-v1.0.16.0.accepted.json",
+        "sha256": "8bc91536d893dfb90683ecacbdf4b2075a7c78530aee0e18eeff6254c26d8e44"
+      },
+      "probe": {
+        "ceiling_height_m": 2.4,
+        "damping": 0.538099302191483,
+        "evidence": [
+          {
+            "path": "godot_walk/evidence/2026-11-11-issue-216/module_acoustics_probe_results.json",
+            "sha256": "3fbdd8ea4ffb7ce69402bc3a5825dbdbef065d26d1ac36586dd629d02b91b6c2"
+          }
+        ],
+        "max_distance_m": 20.0,
+        "mean_distance_m": 6.22136704126994,
+        "openness": 0.0833333333333333,
+        "predelay_msec": 18.1380963302331,
+        "probe_version": "room-acoustic-probe-#205",
+        "provenance": "measured",
+        "room_size": 0.591582418692739,
+        "sample_points": [
+          {
+            "ceiling_hint_m": 2.4,
+            "floor_y_m": -1.27099049,
+            "method": "accepted_footprint_area_centroid",
+            "position_m": [
+              3.0,
+              -0.170990496873856,
+              6.89999961853027
+            ]
+          }
+        ],
+        "wet": 0.471819212895109
+      },
+      "profile": {
+        "path": "godot_walk/room_catalog/module_profiles/godot_early_pocket_single_west_v1-v5.json",
+        "sha256": "4535e8cea1a43d5ee1a9931b87cac90fd6e72845db779c5c5278b7ab7914881d"
+      }
+    },
+    "godot_early_pocket_three_way_v1@1": {
+      "absorption": {
+        "ceiling": null,
+        "confidence": 0.0,
+        "floor": null,
+        "source": "#213",
+        "status": "unknown",
+        "trim": null,
+        "wall": null
+      },
+      "acoustic": "carpet",
+      "evidence": [
+        "carpet_floor"
+      ],
+      "measurement_carry_forward": {
+        "module_key": "godot_early_pocket_three_way_v1@1",
+        "reason": "copies the committed 0.6.0 probe values unchanged while rebinding to the 0.15.0 index and chain-4 profile",
+        "source": "godot_walk/room_catalog/module_acoustics_v0.6.0.json",
+        "source_sha256": "a8cd94d14bffa883a4dbecb222569de2efba01993d4c523a8d1fdb531630ae35",
+        "values_changed": false
+      },
+      "poetics": {
+        "path": "godot_walk/room_catalog/module_poetics/godot_early_pocket_three_way_v1-v1.0.16.0.accepted.json",
+        "sha256": "ea110e0300f426fc6f1e03d6dc90b1ad5f9bfdb59119ab5f677e5b7ebaf8aa75"
+      },
+      "probe": {
+        "ceiling_height_m": 2.4,
+        "damping": 0.678499303717362,
+        "evidence": [
+          {
+            "path": "godot_walk/evidence/2026-11-11-issue-216/module_acoustics_probe_results.json",
+            "sha256": "3fbdd8ea4ffb7ce69402bc3a5825dbdbef065d26d1ac36586dd629d02b91b6c2"
+          }
+        ],
+        "max_distance_m": 20.0,
+        "mean_distance_m": 8.72970040639242,
+        "openness": 0.25,
+        "predelay_msec": 25.4510215929808,
+        "probe_version": "room-acoustic-probe-#205",
+        "provenance": "measured",
+        "room_size": 0.787232421172293,
+        "sample_points": [
+          {
+            "ceiling_hint_m": 2.4,
+            "floor_y_m": -1.27099049,
+            "method": "accepted_footprint_area_centroid",
+            "position_m": [
+              3.0,
+              -0.170990496873856,
+              6.89999961853027
+            ]
+          }
+        ],
+        "wet": 0.553334562010514
+      },
+      "profile": {
+        "path": "godot_walk/room_catalog/module_profiles/godot_early_pocket_three_way_v1-v5.json",
+        "sha256": "8b289edb44c2cc48e0d2819b8a200b5c710707ceae80c8475e8be352dc5bf8a7"
+      }
+    },
+    "godot_gopro_industrial_hall_frame1097_v1@1": {
+      "absorption": {
+        "ceiling": null,
+        "confidence": 0.0,
+        "floor": null,
+        "source": "#213",
+        "status": "unknown",
+        "trim": null,
+        "wall": null
+      },
+      "acoustic": "concrete",
+      "evidence": [
+        "concrete_grey"
+      ],
+      "measurement_carry_forward": {
+        "module_key": "godot_gopro_industrial_hall_frame1097_v1@1",
+        "reason": "copies the committed 0.6.0 probe values unchanged while rebinding to the 0.15.0 index and chain-4 profile",
+        "source": "godot_walk/room_catalog/module_acoustics_v0.6.0.json",
+        "source_sha256": "a8cd94d14bffa883a4dbecb222569de2efba01993d4c523a8d1fdb531630ae35",
+        "values_changed": false
+      },
+      "poetics": {
+        "path": "godot_walk/source_library/sources/video-ccf9722164a0bdc8/rooms/industrial-hall-panorama-v3/module_poetics_v2.0.16.0.json",
+        "sha256": "ee58efd6e7dc2ebe1e587bcecdc01e67c63013e57368212ec23f3ded84ad3f6a"
+      },
+      "probe": {
+        "ceiling_height_m": 4.78,
+        "damping": 0.688416204301934,
+        "evidence": [
+          {
+            "path": "godot_walk/evidence/2026-11-11-issue-216/module_acoustics_probe_results.json",
+            "sha256": "3fbdd8ea4ffb7ce69402bc3a5825dbdbef065d26d1ac36586dd629d02b91b6c2"
+          }
+        ],
+        "max_distance_m": 9.23760414123535,
+        "mean_distance_m": 7.21261829137802,
+        "openness": 0.0,
+        "predelay_msec": 21.0280416658251,
+        "probe_version": "room-acoustic-probe-#205",
+        "provenance": "measured",
+        "room_size": 0.744057910938012,
+        "sample_points": [
+          {
+            "ceiling_hint_m": 4.78,
+            "floor_y_m": 0.0,
+            "method": "accepted_footprint_area_centroid",
+            "position_m": [
+              0.0,
+              1.10000002384186,
+              0.0
+            ]
+          }
+        ],
+        "wet": 0.621258309565092
+      },
+      "profile": {
+        "path": "godot_walk/source_library/sources/video-ccf9722164a0bdc8/rooms/industrial-hall-panorama-v3/module_profile_v5.json",
+        "sha256": "c64dcff93c1ebfc52135f93091c7ed79f9e2703b337e07c3c5f6e3db0e34303f"
+      }
+    },
+    "godot_gopro_industrial_hall_south_socket_v1@1": {
+      "absorption": {
+        "ceiling": null,
+        "confidence": 0.0,
+        "floor": null,
+        "source": "#213",
+        "status": "unknown",
+        "trim": null,
+        "wall": null
+      },
+      "acoustic": "concrete",
+      "evidence": [
+        "concrete_grey"
+      ],
+      "measurement_carry_forward": {
+        "module_key": "godot_gopro_industrial_hall_south_socket_v1@1",
+        "reason": "copies the committed 0.6.0 probe values unchanged while rebinding to the 0.15.0 index and chain-4 profile",
+        "source": "godot_walk/room_catalog/module_acoustics_v0.6.0.json",
+        "source_sha256": "a8cd94d14bffa883a4dbecb222569de2efba01993d4c523a8d1fdb531630ae35",
+        "values_changed": false
+      },
+      "poetics": {
+        "path": "godot_walk/source_library/sources/video-ccf9722164a0bdc8/rooms/industrial-hall-panorama-v4-south-socket/module_poetics_v2.0.16.0.json",
+        "sha256": "b9907028ad24bb612f63e515bfc951bdf29fd3f3aa60bdc999bfa1cd62b8170d"
+      },
+      "probe": {
+        "ceiling_height_m": 4.78,
+        "damping": 0.688416204301934,
+        "evidence": [
+          {
+            "path": "godot_walk/evidence/2026-11-11-issue-216/module_acoustics_probe_results.json",
+            "sha256": "3fbdd8ea4ffb7ce69402bc3a5825dbdbef065d26d1ac36586dd629d02b91b6c2"
+          }
+        ],
+        "max_distance_m": 9.23760414123535,
+        "mean_distance_m": 7.21261829137802,
+        "openness": 0.0,
+        "predelay_msec": 21.0280416658251,
+        "probe_version": "room-acoustic-probe-#205",
+        "provenance": "measured",
+        "room_size": 0.744057910938012,
+        "sample_points": [
+          {
+            "ceiling_hint_m": 4.78,
+            "floor_y_m": 0.0,
+            "method": "accepted_footprint_area_centroid",
+            "position_m": [
+              0.0,
+              1.10000002384186,
+              0.0
+            ]
+          }
+        ],
+        "wet": 0.621258309565092
+      },
+      "profile": {
+        "path": "godot_walk/source_library/sources/video-ccf9722164a0bdc8/rooms/industrial-hall-panorama-v4-south-socket/module_profile_v5.json",
+        "sha256": "65d76f6d69dd0539605da31ffd72aa534905ac73349b4cb1849a2f52df476c24"
+      }
+    },
+    "godot_later_bay_column_bounded_v1@1": {
+      "absorption": {
+        "ceiling": null,
+        "confidence": 0.0,
+        "floor": null,
+        "source": "#213",
+        "status": "unknown",
+        "trim": null,
+        "wall": null
+      },
+      "acoustic": "carpet",
+      "evidence": [
+        "carpet_floor"
+      ],
+      "measurement_carry_forward": {
+        "module_key": "godot_later_bay_column_bounded_v1@1",
+        "reason": "copies the committed 0.6.0 probe values unchanged while rebinding to the 0.15.0 index and chain-4 profile",
+        "source": "godot_walk/room_catalog/module_acoustics_v0.6.0.json",
+        "source_sha256": "a8cd94d14bffa883a4dbecb222569de2efba01993d4c523a8d1fdb531630ae35",
+        "values_changed": false
+      },
+      "poetics": {
+        "path": "godot_walk/room_catalog/module_poetics/godot_later_bay_column_bounded_v1-v1.0.16.0.accepted.json",
+        "sha256": "ff92f4484ad8513dfc0035ffd769320637a9c1028c1a030b00095143a396d357"
+      },
+      "probe": {
+        "ceiling_height_m": 2.39999982714653,
+        "damping": 0.459962902840815,
+        "evidence": [
+          {
+            "path": "godot_walk/evidence/2026-11-11-issue-216/module_acoustics_probe_results.json",
+            "sha256": "3fbdd8ea4ffb7ce69402bc3a5825dbdbef065d26d1ac36586dd629d02b91b6c2"
+          }
+        ],
+        "max_distance_m": 20.0,
+        "mean_distance_m": 4.5935255587101,
+        "openness": 0.0833333333333333,
+        "predelay_msec": 13.3922027950732,
+        "probe_version": "room-acoustic-probe-#205",
+        "provenance": "measured",
+        "room_size": 0.464610777594541,
+        "sample_points": [
+          {
+            "ceiling_hint_m": 2.4,
+            "floor_y_m": -1.27099049,
+            "method": "accepted_footprint_area_centroid",
+            "position_m": [
+              -0.407189100980759,
+              -0.170990496873856,
+              2.19179081916809
+            ]
+          }
+        ],
+        "wet": 0.395961793625276
+      },
+      "profile": {
+        "path": "godot_walk/room_catalog/module_profiles/godot_later_bay_column_bounded_v1-v5.json",
+        "sha256": "9ba2c44e7e8a87ecf60f8cddec56e640f57756bff4c7bc119356ab41b4739f8b"
+      }
+    },
+    "godot_source_textured_large_room_hall_end_v1@1": {
+      "absorption": {
+        "ceiling": null,
+        "confidence": 0.0,
+        "floor": null,
+        "source": "#213",
+        "status": "unknown",
+        "trim": null,
+        "wall": null
+      },
+      "acoustic": "carpet",
+      "evidence": [
+        "carpet_floor"
+      ],
+      "measurement_carry_forward": {
+        "module_key": "godot_source_textured_large_room_hall_end_v1@1",
+        "reason": "copies the committed 0.6.0 probe values unchanged while rebinding to the 0.15.0 index and chain-4 profile",
+        "source": "godot_walk/room_catalog/module_acoustics_v0.6.0.json",
+        "source_sha256": "a8cd94d14bffa883a4dbecb222569de2efba01993d4c523a8d1fdb531630ae35",
+        "values_changed": false
+      },
+      "poetics": {
+        "path": "godot_walk/room_catalog/module_poetics/godot_source_textured_large_room_hall_end_v1-v1.0.16.0.accepted.json",
+        "sha256": "1f6e86c41f962b4c8b5ce267663af0c53784e080d4ab54fe733a7788a11d7c07"
+      },
+      "probe": {
+        "ceiling_height_m": 4.47099,
+        "damping": 0.671719315338938,
+        "evidence": [
+          {
+            "path": "godot_walk/evidence/2026-11-11-issue-216/module_acoustics_probe_results.json",
+            "sha256": "3fbdd8ea4ffb7ce69402bc3a5825dbdbef065d26d1ac36586dd629d02b91b6c2"
+          }
+        ],
+        "max_distance_m": 20.0,
+        "mean_distance_m": 6.96137718359629,
+        "openness": 0.0833333333333333,
+        "predelay_msec": 20.29556030203,
+        "probe_version": "room-acoustic-probe-#205",
+        "provenance": "measured",
+        "room_size": 0.714702894004721,
+        "sample_points": [
+          {
+            "ceiling_hint_m": 4.47099,
+            "floor_y_m": -1.27099049,
+            "method": "accepted_footprint_area_centroid",
+            "position_m": [
+              1.42970263957977,
+              -0.170990496873856,
+              0.0
+            ]
+          }
+        ],
+        "wet": 0.580377911185412
+      },
+      "profile": {
+        "path": "godot_walk/room_catalog/module_profiles/godot_source_textured_large_room_hall_end_v1-v5.json",
+        "sha256": "dc0b6aee455a825627d5d378f911bb8b556fede155bc8c62321cba38c1b3e003"
+      }
+    },
+    "godot_source_textured_large_room_v1@1": {
+      "absorption": {
+        "ceiling": null,
+        "confidence": 0.0,
+        "floor": null,
+        "source": "#213",
+        "status": "unknown",
+        "trim": null,
+        "wall": null
+      },
+      "acoustic": "carpet",
+      "evidence": [
+        "carpet_floor"
+      ],
+      "measurement_carry_forward": {
+        "module_key": "godot_source_textured_large_room_v1@1",
+        "reason": "copies the committed 0.6.0 probe values unchanged while rebinding to the 0.15.0 index and chain-4 profile",
+        "source": "godot_walk/room_catalog/module_acoustics_v0.6.0.json",
+        "source_sha256": "a8cd94d14bffa883a4dbecb222569de2efba01993d4c523a8d1fdb531630ae35",
+        "values_changed": false
+      },
+      "poetics": {
+        "path": "godot_walk/room_catalog/module_poetics/godot_source_textured_large_room_v1-v1.0.16.0.accepted.json",
+        "sha256": "bd1284d2db2892cc9cd06477defc53d536d1f1416f5f93dd9eda2b80fb5b19cb"
+      },
+      "probe": {
+        "ceiling_height_m": 3.2,
+        "damping": 0.567795721505818,
+        "evidence": [
+          {
+            "path": "godot_walk/evidence/2026-11-11-issue-216/module_acoustics_probe_results.json",
+            "sha256": "3fbdd8ea4ffb7ce69402bc3a5825dbdbef065d26d1ac36586dd629d02b91b6c2"
+          }
+        ],
+        "max_distance_m": 11.5851058959961,
+        "mean_distance_m": 6.25890209277471,
+        "openness": 0.0,
+        "predelay_msec": 18.2475279672732,
+        "probe_version": "room-acoustic-probe-#205",
+        "provenance": "measured",
+        "room_size": 0.619773310604848,
+        "sample_points": [
+          {
+            "ceiling_hint_m": 3.2,
+            "floor_y_m": 0.0,
+            "method": "accepted_footprint_area_centroid",
+            "position_m": [
+              1.41489362716675,
+              1.10000002384186,
+              0.0
+            ]
+          }
+        ],
+        "wet": 0.517269405716344
+      },
+      "profile": {
+        "path": "godot_walk/room_catalog/module_profiles/godot_source_textured_large_room_v1-v5.json",
+        "sha256": "89024f0de94f4430973885259ee50fd550294ed3602ba8ba19665229f281a53a"
+      }
+    },
+    "video_102caf53423018b7_chevron_corridor_v2_north_south_socket_v1@1": {
+      "absorption": {
+        "ceiling": null,
+        "confidence": 0.0,
+        "floor": null,
+        "source": "#213",
+        "status": "unknown",
+        "trim": null,
+        "wall": null
+      },
+      "acoustic": "carpet",
+      "evidence": [
+        "carpet_floor"
+      ],
+      "measurement_carry_forward": {
+        "module_key": "video_102caf53423018b7_chevron_corridor_v2_north_south_socket_v1@1",
+        "reason": "copies the committed 0.6.0 probe values unchanged while rebinding to the 0.15.0 index and chain-4 profile",
+        "source": "godot_walk/room_catalog/module_acoustics_v0.6.0.json",
+        "source_sha256": "a8cd94d14bffa883a4dbecb222569de2efba01993d4c523a8d1fdb531630ae35",
+        "values_changed": false
+      },
+      "poetics": {
+        "path": "godot_walk/source_library/sources/video-102caf53423018b7/rooms/chevron-corridor-v2-north-south-socket/module_poetics_v2.0.16.0.json",
+        "sha256": "c15b3f9ca013ff4f7bfc79c83aefd95139bfd46c27644c7b94790ce210a458d4"
+      },
+      "probe": {
+        "ceiling_height_m": 3.6,
+        "damping": 0.737844534171255,
+        "evidence": [
+          {
+            "path": "godot_walk/evidence/2026-11-25-issue-308/module_acoustics_probe_results_chevron_v2.json",
+            "sha256": "eaf4d166be171a146fb4c1c433f1204e45b24eb64a71c2f7279da42812259db4"
+          }
+        ],
+        "max_distance_m": 20.0,
+        "mean_distance_m": 9.19851551453272,
+        "openness": 0.0833333333333333,
+        "predelay_msec": 26.8178294884336,
+        "probe_version": "room-acoustic-probe-#205",
+        "provenance": "measured",
+        "room_size": 0.861694736449342,
+        "sample_points": [
+          {
+            "ceiling_hint_m": 3.6,
+            "floor_y_m": 0.0,
+            "method": "accepted_footprint_area_centroid",
+            "position_m": [
+              0.0,
+              1.10000002384186,
+              0.0
+            ]
+          }
+        ],
+        "wet": 0.653475384380734
+      },
+      "profile": {
+        "path": "godot_walk/source_library/sources/video-102caf53423018b7/rooms/chevron-corridor-v2-north-south-socket/module_profile_v5.json",
+        "sha256": "cacf8639c4b9ef8cc8f4fa75f3b56f04310f7d34709eb95a22fddd0e6ec8aca6"
+      }
+    },
+    "video_2671b32f256a4ee7_chevron_corridor_v2_north_south_socket_v1@1": {
+      "absorption": {
+        "ceiling": null,
+        "confidence": 0.0,
+        "floor": null,
+        "source": "#213",
+        "status": "unknown",
+        "trim": null,
+        "wall": null
+      },
+      "acoustic": "default",
+      "evidence": [],
+      "measurement_carry_forward": {
+        "module_key": "video_2671b32f256a4ee7_chevron_corridor_v2_north_south_socket_v1@1",
+        "reason": "copies the fresh headless probe metrics unchanged; these are numeric measurements, not listening or acoustic approval",
+        "source": "godot_walk/evidence/2026-11-27-issue-317-chevron-pair/module_acoustics_probe_corridor.json",
+        "source_sha256": "d9156b5b555a241dd694298f20b43f85958d91f81ba673176702f6dfc60ae3c5",
+        "values_changed": false
+      },
+      "poetics": {
+        "path": "godot_walk/source_library/sources/video-2671b32f256a4ee7/rooms/chevron-corridor-v2-north-south-socket/module_poetics_v2.0.16.0.json",
+        "sha256": "f4665343ead8951647245ab05ef7b9ddcf1d3031ee9f2ada30273ae50ea2f295"
+      },
+      "probe": {
+        "ceiling_height_m": 4.2,
+        "damping": 0.759690886447304,
+        "evidence": [
+          {
+            "path": "godot_walk/evidence/2026-11-27-issue-317-chevron-pair/module_acoustics_probe_corridor.json",
+            "sha256": "d9156b5b555a241dd694298f20b43f85958d91f81ba673176702f6dfc60ae3c5"
+          }
+        ],
+        "max_distance_m": 20.0,
+        "mean_distance_m": 9.06154259045919,
+        "openness": 0.0833333333333333,
+        "predelay_msec": 26.4184915173737,
+        "probe_version": "room-acoustic-probe-#205",
+        "provenance": "measured",
+        "room_size": 0.869958216792659,
+        "sample_points": [
+          {
+            "ceiling_hint_m": 4.2,
+            "floor_y_m": 0.0,
+            "method": "accepted_footprint_area_centroid",
+            "position_m": [
+              0.0,
+              1.10000002384186,
+              0.0
+            ]
+          }
+        ],
+        "wet": 0.668552972434696
+      },
+      "profile": {
+        "path": "godot_walk/source_library/sources/video-2671b32f256a4ee7/rooms/chevron-corridor-v2-north-south-socket/module_profile_v5.json",
+        "sha256": "6e87db1fbef63bd10b16bee72e83e25b34beb80055caf6a8119ff7c11869a9de"
+      }
+    },
+    "video_61b91dbeb9026dc7_chevron_cross_corridor_v2_north_south_socket_v1@1": {
+      "absorption": {
+        "ceiling": null,
+        "confidence": 0.0,
+        "floor": null,
+        "source": "#213",
+        "status": "unknown",
+        "trim": null,
+        "wall": null
+      },
+      "acoustic": "default",
+      "evidence": [],
+      "measurement_carry_forward": {
+        "module_key": "video_61b91dbeb9026dc7_chevron_cross_corridor_v2_north_south_socket_v1@1",
+        "reason": "copies the fresh headless probe metrics unchanged; these are numeric measurements, not listening or acoustic approval",
+        "source": "godot_walk/evidence/2026-11-27-issue-317-chevron-pair/module_acoustics_probe_cross.json",
+        "source_sha256": "fab66095b0e31509f1e8d4b22ab76e0ea910c7981510a4705c2ccaedfba8e56e",
+        "values_changed": false
+      },
+      "poetics": {
+        "path": "godot_walk/source_library/sources/video-61b91dbeb9026dc7/rooms/chevron-cross-corridor-v2-north-south-socket/module_poetics_v2.0.16.0.json",
+        "sha256": "d91d80b58ee2b9192ce0ce183bb14f89d677b271b1e324dea6d1115ee6bcc2b2"
+      },
+      "probe": {
+        "ceiling_height_m": 4.2,
+        "damping": 0.759690886447304,
+        "evidence": [
+          {
+            "path": "godot_walk/evidence/2026-11-27-issue-317-chevron-pair/module_acoustics_probe_cross.json",
+            "sha256": "fab66095b0e31509f1e8d4b22ab76e0ea910c7981510a4705c2ccaedfba8e56e"
+          }
+        ],
+        "max_distance_m": 20.0,
+        "mean_distance_m": 9.06154259045919,
+        "openness": 0.0833333333333333,
+        "predelay_msec": 26.4184915173737,
+        "probe_version": "room-acoustic-probe-#205",
+        "provenance": "measured",
+        "room_size": 0.869958216792659,
+        "sample_points": [
+          {
+            "ceiling_hint_m": 4.2,
+            "floor_y_m": 0.0,
+            "method": "accepted_footprint_area_centroid",
+            "position_m": [
+              0.0,
+              1.10000002384186,
+              0.0
+            ]
+          }
+        ],
+        "wet": 0.668552972434696
+      },
+      "profile": {
+        "path": "godot_walk/source_library/sources/video-61b91dbeb9026dc7/rooms/chevron-cross-corridor-v2-north-south-socket/module_profile_v5.json",
+        "sha256": "c8f7bb80a94422d701bd91bdd9775ab19c2006237228557eb57b1feced748f47"
+      }
+    },
+    "video_b9161c467ed2d30a_bill_viola_single_room_v1@1": {
+      "absorption": {
+        "ceiling": null,
+        "confidence": 0.0,
+        "floor": null,
+        "source": "#213",
+        "status": "unknown",
+        "trim": null,
+        "wall": null
+      },
+      "acoustic": "carpet",
+      "evidence": [
+        "dark_carpet"
+      ],
+      "measurement_carry_forward": {
+        "module_key": "video_b9161c467ed2d30a_bill_viola_single_room_v1@1",
+        "reason": "copies the committed 0.6.0 probe values unchanged while rebinding to the 0.15.0 index and chain-4 profile",
+        "source": "godot_walk/room_catalog/module_acoustics_v0.6.0.json",
+        "source_sha256": "a8cd94d14bffa883a4dbecb222569de2efba01993d4c523a8d1fdb531630ae35",
+        "values_changed": false
+      },
+      "poetics": {
+        "path": "godot_walk/source_library/sources/video-b9161c467ed2d30a/rooms/bill-viola-single-room-v1/module_poetics_v2.0.16.0.json",
+        "sha256": "0644e59ff18f272ad23f27640257433001fee9a08418bcb74a3e06b1a1521ed1"
+      },
+      "probe": {
+        "ceiling_height_m": 2.8,
+        "damping": 0.449728291687212,
+        "evidence": [
+          {
+            "path": "godot_walk/evidence/2026-11-11-issue-216/module_acoustics_probe_results.json",
+            "sha256": "3fbdd8ea4ffb7ce69402bc3a5825dbdbef065d26d1ac36586dd629d02b91b6c2"
+          }
+        ],
+        "max_distance_m": 4.61880207061768,
+        "mean_distance_m": 4.19390081365903,
+        "openness": 0.0,
+        "predelay_msec": 12.2271160748077,
+        "probe_version": "room-acoustic-probe-#205",
+        "provenance": "measured",
+        "room_size": 0.446071631886457,
+        "sample_points": [
+          {
+            "ceiling_hint_m": 2.8,
+            "floor_y_m": 0.0,
+            "method": "accepted_footprint_area_centroid",
+            "position_m": [
+              0.0,
+              1.10000002384186,
+              0.0
+            ]
+          }
+        ],
+        "wet": 0.403412502213528
+      },
+      "profile": {
+        "path": "godot_walk/source_library/sources/video-b9161c467ed2d30a/rooms/bill-viola-single-room-v1/module_profile_v5.json",
+        "sha256": "de645a975f7eda5d2917558bec947e1ebda5a33498a3502e557f23397a6e0e4e"
+      }
+    },
+    "video_c9115d943f6c3fe4_wooden_verdure_hall_v2_north_south_socket_v1@1": {
+      "absorption": {
+        "ceiling": null,
+        "confidence": 0.0,
+        "floor": null,
+        "source": "#213",
+        "status": "unknown",
+        "trim": null,
+        "wall": null
+      },
+      "acoustic": "default",
+      "evidence": [],
+      "measurement_carry_forward": {
+        "module_key": "video_c9115d943f6c3fe4_wooden_verdure_hall_v2_north_south_socket_v1@1",
+        "reason": "copies the committed 0.6.0 probe values unchanged while rebinding to the 0.15.0 index and chain-4 profile",
+        "source": "godot_walk/room_catalog/module_acoustics_v0.6.0.json",
+        "source_sha256": "a8cd94d14bffa883a4dbecb222569de2efba01993d4c523a8d1fdb531630ae35",
+        "values_changed": false
+      },
+      "poetics": {
+        "path": "godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v2-north-south-socket/module_poetics_v2.0.16.0.json",
+        "sha256": "340a0e8efb68a7b7ce720b4e881047bacd00e966f6d59968fbb79f3af90afcc5"
+      },
+      "probe": {
+        "ceiling_height_m": 4.42,
+        "damping": 0.738266800529078,
+        "evidence": [
+          {
+            "path": "godot_walk/evidence/2026-11-27-issue-318/module_acoustics_probe_results_wooden.json",
+            "sha256": "d1c1899fc6580a5ba1e01bee5ec9c94fd8ca30beb32450f4294a554997aba809"
+          }
+        ],
+        "max_distance_m": 10.3923044204712,
+        "mean_distance_m": 8.60643553733826,
+        "openness": 0.0,
+        "predelay_msec": 25.0916487969045,
+        "probe_version": "room-acoustic-probe-#205",
+        "provenance": "measured",
+        "room_size": 0.841407235070279,
+        "sample_points": [
+          {
+            "ceiling_hint_m": 4.42,
+            "floor_y_m": 0.0,
+            "method": "accepted_footprint_area_centroid",
+            "position_m": [
+              0.0,
+              1.10000002384186,
+              0.0
+            ]
+          }
+        ],
+        "wet": 0.674898379476447
+      },
+      "profile": {
+        "path": "godot_walk/source_library/sources/video-c9115d943f6c3fe4/rooms/wooden-verdure-hall-v2-north-south-socket/module_profile_v5.json",
+        "sha256": "3da31ac1127b7892ae551855fde6ecbc9ab84cb1008195cd818a8bdccadcbec5"
+      }
+    },
+    "video_ccf9722164a0bdc8_debris_window_rock_north_socket_v1@1": {
+      "absorption": {
+        "ceiling": null,
+        "confidence": 0.0,
+        "floor": null,
+        "source": "#213",
+        "status": "unknown",
+        "trim": null,
+        "wall": null
+      },
+      "acoustic": "debris",
+      "evidence": [
+        "plaster_walls",
+        "rock_field"
+      ],
+      "measurement_carry_forward": {
+        "module_key": "video_ccf9722164a0bdc8_debris_window_rock_north_socket_v1@1",
+        "reason": "copies the committed 0.6.0 probe values unchanged while rebinding to the 0.15.0 index and chain-4 profile",
+        "source": "godot_walk/room_catalog/module_acoustics_v0.6.0.json",
+        "source_sha256": "a8cd94d14bffa883a4dbecb222569de2efba01993d4c523a8d1fdb531630ae35",
+        "values_changed": false
+      },
+      "poetics": {
+        "path": "godot_walk/source_library/sources/video-ccf9722164a0bdc8/rooms/debris-window-rock-room-v2-north-socket/module_poetics_v2.0.16.0.json",
+        "sha256": "e9213b5f1d4d9e97933430f87ed7dc1d25b57884c3876226faa8684c529b303c"
+      },
+      "probe": {
+        "ceiling_height_m": 3.92,
+        "damping": 0.581933736700761,
+        "evidence": [
+          {
+            "path": "godot_walk/evidence/2026-11-11-issue-216/module_acoustics_probe_results.json",
+            "sha256": "3fbdd8ea4ffb7ce69402bc3a5825dbdbef065d26d1ac36586dd629d02b91b6c2"
+          }
+        ],
+        "max_distance_m": 6.92820310592651,
+        "mean_distance_m": 5.84291776021322,
+        "openness": 0.0,
+        "predelay_msec": 17.0347456565983,
+        "probe_version": "room-acoustic-probe-#205",
+        "provenance": "measured",
+        "room_size": 0.610063374770315,
+        "sample_points": [
+          {
+            "ceiling_hint_m": 3.92,
+            "floor_y_m": 0.0,
+            "method": "accepted_footprint_area_centroid",
+            "position_m": [
+              0.0,
+              1.10000002384186,
+              0.0
+            ]
+          }
+        ],
+        "wet": 0.523828473542866
+      },
+      "profile": {
+        "path": "godot_walk/source_library/sources/video-ccf9722164a0bdc8/rooms/debris-window-rock-room-v2-north-socket/module_profile_v5.json",
+        "sha256": "8a8ec86a5f2c3e083a53a735937d0ea2affd99408caf03c018e81ee227d375ef"
+      }
+    },
+    "video_ccf9722164a0bdc8_debris_window_rock_room_v1@1": {
+      "absorption": {
+        "ceiling": null,
+        "confidence": 0.0,
+        "floor": null,
+        "source": "#213",
+        "status": "unknown",
+        "trim": null,
+        "wall": null
+      },
+      "acoustic": "debris",
+      "evidence": [
+        "plaster_walls",
+        "rock_field"
+      ],
+      "measurement_carry_forward": {
+        "module_key": "video_ccf9722164a0bdc8_debris_window_rock_room_v1@1",
+        "reason": "copies the committed 0.6.0 probe values unchanged while rebinding to the 0.15.0 index and chain-4 profile",
+        "source": "godot_walk/room_catalog/module_acoustics_v0.6.0.json",
+        "source_sha256": "a8cd94d14bffa883a4dbecb222569de2efba01993d4c523a8d1fdb531630ae35",
+        "values_changed": false
+      },
+      "poetics": {
+        "path": "godot_walk/source_library/sources/video-ccf9722164a0bdc8/rooms/debris-window-rock-room-v1/module_poetics_v2.0.16.0.json",
+        "sha256": "5be95b106db7d3d40e8a8fe7c7805253f07db7ed8be16cc82ea7ffda1e864547"
+      },
+      "probe": {
+        "ceiling_height_m": 3.92,
+        "damping": 0.581933736700761,
+        "evidence": [
+          {
+            "path": "godot_walk/evidence/2026-11-11-issue-216/module_acoustics_probe_results.json",
+            "sha256": "3fbdd8ea4ffb7ce69402bc3a5825dbdbef065d26d1ac36586dd629d02b91b6c2"
+          }
+        ],
+        "max_distance_m": 6.92820310592651,
+        "mean_distance_m": 5.84291776021322,
+        "openness": 0.0,
+        "predelay_msec": 17.0347456565983,
+        "probe_version": "room-acoustic-probe-#205",
+        "provenance": "measured",
+        "room_size": 0.610063374770315,
+        "sample_points": [
+          {
+            "ceiling_hint_m": 3.92,
+            "floor_y_m": 0.0,
+            "method": "accepted_footprint_area_centroid",
+            "position_m": [
+              0.0,
+              1.10000002384186,
+              0.0
+            ]
+          }
+        ],
+        "wet": 0.523828473542866
+      },
+      "profile": {
+        "path": "godot_walk/source_library/sources/video-ccf9722164a0bdc8/rooms/debris-window-rock-room-v1/module_profile_v5.json",
+        "sha256": "9b8ffcdd83b8f07227090f48db245e71c88ca041186809b3ef9d31b0f017745f"
+      }
+    }
+  },
+  "operator_listening": "pending",
+  "probe_method": {
+    "carry_forward_source": {
+      "path": "godot_walk/room_catalog/module_acoustics_v0.6.0.json",
+      "sha256": "a8cd94d14bffa883a4dbecb222569de2efba01993d4c523a8d1fdb531630ae35"
+    },
+    "comparison": "Thirteen existing measurement records are copied unchanged; two new variant measurements come from one headless probe each. No audio was rendered or listened to.",
+    "new_probe_results": [
+      {
+        "path": "godot_walk/evidence/2026-11-27-issue-317-chevron-pair/module_acoustics_probe_corridor.json",
+        "sha256": "d9156b5b555a241dd694298f20b43f85958d91f81ba673176702f6dfc60ae3c5"
+      },
+      {
+        "path": "godot_walk/evidence/2026-11-27-issue-317-chevron-pair/module_acoustics_probe_cross.json",
+        "sha256": "fab66095b0e31509f1e8d4b22ab76e0ea910c7981510a4705c2ccaedfba8e56e"
+      }
+    ],
+    "probe_version": "room-acoustic-probe-#205",
+    "runner": {
+      "path": "godot_walk/scripts/probe_module_acoustics_v3.gd",
+      "sha256": "adc28ae0ba20887d6ad30a8807591b2a3ae53a21afd552c807ea0d610197cf95"
+    }
+  },
+  "schema_version": 7,
+  "source_index": {
+    "path": "godot_walk/room_catalog/library_index/godot_psx_room_kit-0.16.0.json",
+    "sha256": "e8b4971554bad2ae7c056d7f640bdaa0fb0a2882d9b3138914f72ec61c2c7327"
+  },
+  "supersedes": {
+    "path": "godot_walk/room_catalog/module_acoustics_v0.7.0.json",
+    "sha256": "a2f49dbd92bbd5abee04c3ac8c80d033a53f4240b9437e5b93dc7d22d97c5c02"
+  }
+}

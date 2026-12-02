@@ -25,25 +25,25 @@
       "current": false
     },
     {
-      "acoustics_file_version": "v0.7.0",
+      "acoustics_file_version": "v0.8.0",
       "acoustics_version": "module-acoustics-0.7.0",
-      "catalog_version": "0.15.0",
-      "chain_id": "chain-4",
-      "coverage_file_version": "v0.6.0",
+      "catalog_version": "0.16.0",
+      "chain_id": "chain-5",
+      "coverage_file_version": "v0.7.0",
       "current": true,
-      "descriptor_file_version": "v4",
+      "descriptor_file_version": "v5",
       "descriptor_version": "module-surface-palette-0.3.0",
-      "mapping_file_version": "v0.6.0",
-      "metadata_file_version": "v4",
+      "mapping_file_version": "v0.7.0",
+      "metadata_file_version": "v5",
       "metadata_version": "module-metadata-1.2.0",
-      "profile_file_version": "v4",
+      "profile_file_version": "v5",
       "profile_version": "module-profile-0.3.0",
-      "t6_file_version": "v4",
+      "t6_file_version": "v5",
       "t6_version": "module-profile-t6-0.3.0"
     }
   ],
   "comment_id": 755,
-  "date": "2026-11-30",
+  "date": "2026-12-02",
   "entries": [
     {
       "alias_path": "godot_walk/room_catalog/module_surface_palette.schema.json",
@@ -192,9 +192,9 @@
       "id": "module_acoustics",
       "newest_only": true,
       "owner": "worker",
-      "path": "godot_walk/room_catalog/module_acoustics_v0.7.0.json",
+      "path": "godot_walk/room_catalog/module_acoustics_v0.8.0.json",
       "reader": "module_chain_versions.check",
-      "sha256": "a2f49dbd92bbd5abee04c3ac8c80d033a53f4240b9437e5b93dc7d22d97c5c02",
+      "sha256": "6d350643fcbf87d7479d685551851faa7c1749a5366e289ec47686ded4e73d8b",
       "version": "module-acoustics-0.7.0",
       "version_field": "generator_version"
     },
@@ -206,7 +206,7 @@
       "newest_only": true,
       "owner": "worker",
       "path_globs": [
-        "godot_walk/room_catalog/module_surface_palettes/*-v4_surface_palette_v4.json",
+        "godot_walk/room_catalog/module_surface_palettes/*-v5_surface_palette_v4.json",
         "godot_walk/source_library/sources/*/rooms/*/module_surface_palette_v4.json"
       ],
       "reader": "module_chain_versions.check",
@@ -221,7 +221,7 @@
       "newest_only": true,
       "owner": "worker",
       "path_globs": [
-        "godot_walk/room_catalog/module_metadata/*-v4.json",
+        "godot_walk/room_catalog/module_metadata/*-v5.json",
         "godot_walk/source_library/sources/*/rooms/*/module_metadata_v4.json"
       ],
       "reader": "module_chain_versions.check",
@@ -236,7 +236,7 @@
       "newest_only": true,
       "owner": "worker",
       "path_globs": [
-        "godot_walk/room_catalog/module_profiles/*-v4.json",
+        "godot_walk/room_catalog/module_profiles/*-v5.json",
         "godot_walk/source_library/sources/*/rooms/*/module_profile_v4.json"
       ],
       "reader": "module_chain_versions.check",
@@ -251,7 +251,7 @@
       "newest_only": true,
       "owner": "worker",
       "path_globs": [
-        "godot_walk/room_catalog/module_profiles/*-t6-v4.json",
+        "godot_walk/room_catalog/module_profiles/*-t6-v5.json",
         "godot_walk/source_library/sources/*/rooms/*/module_profile_t6_v4.json"
       ],
       "reader": "module_chain_versions.check",
@@ -349,12 +349,12 @@
     {
       "bump": "worker_write_then_operator_accept",
       "class": "surface_coverage",
-      "file_version": "v0.6.0",
+      "file_version": "v0.7.0",
       "history_only": false,
       "id": "surface_coverage",
       "newest_only": true,
       "owner": "worker",
-      "path": "godot_walk/room_catalog/module_surface_palette_coverage_v0.6.0.json",
+      "path": "godot_walk/room_catalog/module_surface_palette_coverage_v0.7.0.json",
       "reader": "module_chain_versions.check",
       "sha256": "6f73d9a9fe1ab75af2e7da1a7543cebf9df207d8fde8627c4ff234ca50e72406",
       "version": "module-surface-palette-coverage-0.6.0",
@@ -367,10 +367,10 @@
       "id": "surface_mapping",
       "newest_only": true,
       "owner": "worker",
-      "path": "godot_walk/room_catalog/module_surface_palette_mapping_v0.6.0.md",
+      "path": "godot_walk/room_catalog/module_surface_palette_mapping_v0.7.0.md",
       "reader": "module_surface_palette",
-      "sha256": "67ec82cf3898d72dc284de10aacc517cc79ba3c85c4c2ecbc7800c524c49612a",
-      "version": "0.6.0",
+      "sha256": "54fb2b572488530662f2a33068a2ba437a7355181aee05bb1cec7026d9b5b74d",
+      "version": "0.7.0",
       "version_field": "file_name"
     },
     {
@@ -744,6 +744,9 @@
   ],
   "issue": 295,
   "known_versions": {
+    "live_catalog": [
+      "0.16.0"
+    ],
     "map_generator": [
       "gmap-0.1.0",
       "gmap-0.2.0",
@@ -782,5 +785,5 @@
     ]
   },
   "schema_version": 1,
-  "table_version": 1
+  "table_version": 2
 }
