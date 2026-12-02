@@ -1040,6 +1040,107 @@ The commands, receipts and limits are in
 `godot_walk/evidence/2026-11-27-issue-318/REPORT.md`.
 
 
+## 19. The one-command bump flow (#295 phase 6b)
+
+Phase 6a added the sanctioned bump command. Phase 6b adds the worker refresh and
+the operator accept script, so one catalog bump is one reviewed sequence and no
+file is edited by hand.
+
+### 19.1 The three commands
+
+```
+# 1. Operator only: write the new catalog, snapshot, index and pending receipt.
+python3 godot_walk/scripts/version_table.py bump \
+  --entry live_catalog --version 0.16.0 --issue <issue> \
+  --reason "<text>" --operator-comment <comment-id> \
+  --candidate candidate.json --apply
+
+# 2. Worker: run every worker stage that the pending bump still needs.
+python3 godot_walk/scripts/version_table.py bump --refresh <table_version>
+
+# 3. Worker: write, never run, the operator accept script.
+python3 godot_walk/scripts/version_table.py bump --accept-script <table_version>
+```
+
+After the operator runs the generated script, the worker runs `bump --refresh`
+once more and then `bump --complete <table_version>`.
+
+### 19.2 What `bump --refresh` runs
+
+The command reads the pending receipt and refuses a receipt that is not
+`pending` or that is not the current `table_version`. It then runs, in order:
+
+1. `library_upgrade.py postcheck` for the before and after state. The report is
+   written to a temporary directory, outside the repository.
+2. `refresh-module-metadata` for every stale source room.
+3. `refresh-kit` for every stale kit module.
+4. The chain rebuild for every admitted module: profile, T6, descriptor,
+   acoustics, metadata, coverage and mapping at the next chain token. The table
+   `chain_releases[]` row and the chain entries move with the files, and the
+   table pin is rewritten.
+5. `propose-integrations` for every map that already cites the new index. A map
+   for an older index is left as history (the `for_older_index` rule); the stage
+   records that it skipped instead of regenerating a map.
+
+Every stage is idempotent: a refreshed draft or chain file that already has the
+right bytes is left alone, and a stage that has nothing to do reports `skipped`.
+
+The chain rebuild proves first that the new accepted record is a
+value-preserving carry-over of the old one. It rewrites binding fields and
+sibling references only. A changed content field needs a fresh derivation, so
+the stage stops instead of hiding the change.
+
+A catalog bump has two worker passes because the chain reads accepted metadata:
+
+- pass 1 refreshes the drafts, then leaves the chain `deferred` because the new
+  catalog has no accepted record yet;
+- the operator runs the accept script;
+- pass 2 sees the accepted records and rebuilds the chain.
+
+The receipt `pending[]` list shrinks on each pass. `bump --complete` still
+refuses while the check reports any `pending` row.
+
+### 19.3 The operator accept script
+
+The script is written under
+`godot_walk/evidence/<date>-bump-<table_version>/accept_bump_<version>.sh`. It
+contains one `accept-module-metadata` command for every stale source room and
+one `accept-kit` command for every stale kit module, each with the poetics
+values copied from the stale accepted record and a new `--reason`. It starts
+with `set -euo pipefail` and `cd "$(dirname "$0")/../../.."`.
+
+Each integration proposal that still needs a per-proposal decision is a comment
+marked `DECISION NEEDED`. Those are not batched (D10 intent); the script contains
+no `decide-integration` command.
+
+The worker writes the script and never runs it.
+
+### 19.4 The guard
+
+`version_table_refresh.py`, `version_table_accept_script.py` and
+`chain_rebuild.py` import no accept or decide function and start no subprocess.
+The test `test_the_tool_cannot_reach_an_operator_command` parses their source
+and fails on `accept_module_metadata`, `accept_kit`, `decide_integration`,
+`plan_accept`, `plan_decide`, a `layout_eligible` write or `subprocess`.
+
+### 19.5 The evidence and tests
+
+The phase 6b report is
+`godot_walk/evidence/2026-12-02-issue-295-phase6b/REPORT.md`. The tests build a
+copy of the repository data, bump `0.15.0` to `0.16.0`, run the whole sequence
+and check:
+
+- the versioned drafts and chain files exist, and the old files keep their
+  bytes;
+- the accept script lists every module and no other executable command;
+- the accept commands never run from the tool;
+- `pending[]` shrinks as accepts are simulated;
+- `bump --complete` refuses until the check is clean.
+
+The live repository was not bumped in phase 6b. The first live bump remains a
+separate operator-approved step.
+
+
 ## Appendix A: Measured facts
 
 Source: a read-only scan of this repository on 2026-11-23, at catalog `0.11.0`.

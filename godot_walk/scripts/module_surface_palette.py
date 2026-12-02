@@ -43,15 +43,28 @@ def profile_paths(root: Path = ROOT) -> list[Path]:
     return sorted(paths)
 
 
+def _profile_chain_token(profile_path: Path) -> str:
+    """The chain token that a profile file name carries (``4`` for ``-v4.json``)."""
+    if profile_path.name.startswith("module_profile_v"):
+        return profile_path.stem.removeprefix("module_profile_v")
+    return profile_path.stem.rsplit("-v", 1)[-1]
+
+
 def descriptor_path(profile_path: Path, root: Path = ROOT) -> Path:
+    """The surface descriptor that belongs to a profile, at the same chain token.
+
+    The token comes from the profile file name, so a catalog bump that moves the
+    chain token moves the descriptor with it (issue #295 phase 6b).
+    """
     relative = profile_path.resolve().relative_to(root.resolve())
+    token = _profile_chain_token(profile_path)
     if relative.parent == PROFILE_DIRECTORY:
         return (
             root
             / SURFACE_DESCRIPTOR_DIRECTORY
-            / (profile_path.stem + "_surface_palette_v4.json")
+            / f"{profile_path.stem}_surface_palette_v{token}.json"
         )
-    return profile_path.with_name("module_surface_palette_v4.json")
+    return profile_path.with_name(f"module_surface_palette_v{token}.json")
 
 
 def registry_surfaces(root: Path = ROOT) -> dict[str, dict[str, Any]]:
