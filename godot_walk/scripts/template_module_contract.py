@@ -19,9 +19,9 @@ from deterministic_json import ROOT, repo_relative, sha256_file
 from jsonschema import Draft202012Validator
 from module_metadata import RECORD_VERSION as MODULE_METADATA_VERSION
 from module_metadata import SCHEMA as MODULE_METADATA_SCHEMA
-from module_metadata import acoustics_record
 from module_metadata import validate_record as validate_module_metadata
 from module_surface_palette import descriptor_path, validate_descriptor
+from version_table import current_chain_file_version
 
 MODULE_METADATA_DIR = Path("godot_walk/room_catalog/module_metadata")
 PROBE_FIELDS = (
@@ -107,6 +107,15 @@ def _profile_errors(entry: dict[str, Any], profile: Path, root: Path) -> list[st
     return errors
 
 
+def _acoustics_path(root: Path) -> Path:
+    token = current_chain_file_version("acoustics_file_version", root=root)
+    return (
+        root
+        / "godot_walk/room_catalog"
+        / f"module_acoustics_v{token.removeprefix('v')}.json"
+    )
+
+
 def _acoustics_errors(
     entry: dict[str, Any],
     profile: Path,
@@ -114,11 +123,16 @@ def _acoustics_errors(
     root: Path,
 ) -> list[str]:
     key = _module_key(entry)
-    resolved = acoustics_record(key, root)
-    if resolved is None:
-        return [f"acoustics sidecars: missing {key}"]
-    path, record = resolved
-    label = repo_relative(root / path, root)
+    path = _acoustics_path(root)
+    if not path.is_file():
+        return [f"{repo_relative(path, root)}: acoustics sidecar missing"]
+    try:
+        record = _load(path)["modules"].get(key)
+    except (KeyError, ModuleContractError) as error:
+        return [str(error)]
+    if record is None:
+        return [f"{repo_relative(path, root)}: missing {key}"]
+    label = repo_relative(path, root)
     errors = []
     for field in ("acoustic", "evidence", "probe", "absorption"):
         if field not in record:

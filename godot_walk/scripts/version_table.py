@@ -185,6 +185,34 @@ def current_index(root: Path = ROOT) -> tuple[Path, dict[str, Any], str]:
     return path, document, sha256_file(path)
 
 
+def current_chain_release(
+    table: dict[str, Any] | None = None, root: Path = ROOT
+) -> dict[str, Any]:
+    """The single ``chain_releases[]`` row with ``current: true``."""
+    document = load_table(root=root) if table is None else table
+    rows = document.get("chain_releases")
+    if not isinstance(rows, list):
+        raise VersionTableError("The version table needs a chain_releases array")
+    current = [row for row in rows if row.get("current") is True]
+    if len(current) != 1:
+        raise VersionTableError(
+            f"chain_releases must hold exactly one current row; found {len(current)}"
+        )
+    return current[0]
+
+
+def current_chain_file_version(
+    field: str,
+    table: dict[str, Any] | None = None,
+    root: Path = ROOT,
+) -> str:
+    """One file token from the current chain row (``v5``, ``v0.8.0``)."""
+    value = current_chain_release(table, root).get(field)
+    if not isinstance(value, str) or not value:
+        raise VersionTableError(f"The current chain row has no {field}")
+    return value
+
+
 INDEX_ENTRY_CLASS = "library_index_generator"
 HISTORY_READERS_KEY = "history_readers"
 

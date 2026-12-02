@@ -1,4 +1,4 @@
-"""Build the chain-4 acoustic sidecar for fifteen modules on catalog 0.15.0."""
+"""Build the current-chain acoustic sidecar for the fifteen admitted modules."""
 
 from __future__ import annotations
 
@@ -11,9 +11,8 @@ from deterministic_json import ROOT, repo_relative, sha256_file, write_determini
 from library_index import load_json
 from module_acoustics import derive_acoustic
 from module_acoustics_v5 import METRIC_FIELDS, PROBE_VERSION, _validate_measurement
-from version_table import current_index
+from version_table import current_chain_release, current_index, load_table
 
-OUTPUT = Path("godot_walk/room_catalog/module_acoustics_v0.7.0.json")
 PREDECESSOR = Path("godot_walk/room_catalog/module_acoustics_v0.6.0.json")
 PROBE_RESULTS = (
     Path("godot_walk/evidence/2026-11-27-issue-317-chevron-pair/module_acoustics_probe_corridor.json"),
@@ -22,6 +21,24 @@ PROBE_RESULTS = (
 GENERATOR_VERSION = "module-acoustics-0.7.0"
 MODULE_COUNT = 15
 PROBE_RUNNER = Path("godot_walk/scripts/probe_module_acoustics_v3.gd")
+
+
+def output_path(root: Path = ROOT) -> Path:
+    """The acoustics file named by the current ``chain_releases[]`` row."""
+    token = current_chain_release(root=root)["acoustics_file_version"]
+    return root / "godot_walk/room_catalog" / f"module_acoustics_v{token.removeprefix('v')}.json"
+
+
+def _previous_acoustics_path(root: Path) -> Path:
+    """The acoustics file of the chain row immediately before the current one."""
+    rows = load_table(root=root)["chain_releases"]
+    index = next(
+        index for index, row in enumerate(rows) if row.get("current") is True
+    )
+    if index == 0:
+        raise ValueError("the current chain row has no predecessor")
+    token = rows[index - 1]["acoustics_file_version"]
+    return root / "godot_walk/room_catalog" / f"module_acoustics_v{token.removeprefix('v')}.json"
 
 
 def _reference(path: Path, root: Path) -> dict[str, str]:
@@ -113,7 +130,7 @@ def build_document(root: Path = ROOT) -> dict[str, Any]:
         "generator_version": GENERATOR_VERSION,
         "schema_version": 7,
         "issue": 317,
-        "supersedes": [_reference(PREDECESSOR, root)],
+        "supersedes": _reference(_previous_acoustics_path(root), root),
         "source_index": _reference(current_index(root)[0], root),
         "probe_method": {
             "probe_version": PROBE_VERSION,
@@ -129,27 +146,27 @@ def build_document(root: Path = ROOT) -> dict[str, Any]:
 
 def generate(root: Path = ROOT) -> dict[str, Any]:
     document = build_document(root)
-    target = root / OUTPUT
+    target = output_path(root)
     status = write_deterministic(target, json.dumps(document, indent=2, sort_keys=True).encode() + b"\n")
-    data = target.read_bytes()
-    pin = root / f"{OUTPUT.as_posix()}.sha256"
+    pin = root / f"{repo_relative(target, root)}.sha256"
     write_deterministic(pin, f"{sha256_file(target)}  {target.name}\n".encode("ascii"))
-    return {"path": OUTPUT.as_posix(), "status": status, "modules": len(document["modules"])}
+    return {"path": repo_relative(target, root), "status": status, "modules": len(document["modules"])}
 
 
 def check(root: Path = ROOT) -> list[str]:
-    target = root / OUTPUT
+    target = output_path(root)
+    output = repo_relative(target, root)
     errors = []
     if not target.is_file():
-        return [f"{OUTPUT}: missing"]
+        return [f"{output}: missing"]
     try:
         actual = json.loads(target.read_text(encoding="utf-8"))
         expected = build_document(root)
     except (OSError, ValueError, KeyError) as error:
         return [str(error)]
     if actual != expected:
-        errors.append(f"{OUTPUT}: differs from its current inputs")
-    pin = root / f"{OUTPUT.as_posix()}.sha256"
+        errors.append(f"{output}: differs from its current inputs")
+    pin = root / f"{output}.sha256"
     expected_pin = f"{sha256_file(target)}  {target.name}\n"
     if not pin.is_file() or pin.read_text(encoding="ascii") != expected_pin:
         errors.append(f"{pin}: missing or stale")

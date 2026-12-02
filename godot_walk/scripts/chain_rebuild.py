@@ -226,7 +226,10 @@ def _write_acoustics(
             continue
         record["profile"] = _ref(targets[module_id]["profile"], root)
         record["poetics"] = module.record["poetics_ref"]
-    _write(root, repo_relative(new_path, root), canonical_bytes(document), written)
+    relative = repo_relative(new_path, root)
+    _write(root, relative, canonical_bytes(document), written)
+    pin_data = f"{sha256_file(new_path)}  {new_path.name}\n".encode("ascii")
+    _write(root, f"{relative}.sha256", pin_data, written)
 
 
 def _write_t6(
@@ -235,15 +238,11 @@ def _write_t6(
     root: Path,
     written: list[str],
 ) -> None:
-    built = {
-        record["module_id"]: record
-        for _path, record in module_profile_t6.build_records(root)
-    }
     for module in modules:
-        record = deepcopy(built.get(module.module_id))
-        if record is None:
-            raise ChainRebuildError(f"No T6 record for {module.module_id}")
-        record["base_profile"] = _ref(targets[module.module_id]["profile"], root)
+        profile = targets[module.module_id]["profile"]
+        _path, record = module_profile_t6.build_record_for_profile(profile, root)
+        record = deepcopy(record)
+        record["base_profile"] = _ref(profile, root)
         relative = repo_relative(targets[module.module_id]["t6"], root)
         _write(root, relative, canonical_bytes(record), written)
 
@@ -337,6 +336,34 @@ def _write_shared_documents(
     _write(root, repo_relative(mapping_new, root), text.encode("utf-8"), written)
 
 
+def _record_chain_release(
+    table: dict[str, Any], row: dict[str, Any], new_row: dict[str, Any]
+) -> None:
+    """Move ``current`` to ``new_row`` without dropping the prior chain row.
+
+    Plan section 10.2 keeps one ``chain_releases[]`` row per chain. A rebuild
+    that moves to a new chain token therefore turns the old current row into
+    history and appends the new one. Re-running the same rebuild updates the
+    current row in place, so it never creates a duplicate.
+    """
+    rows = table["chain_releases"]
+    current = [release for release in rows if release.get("current") is True]
+    if len(current) != 1:
+        raise ChainRebuildError(
+            f"chain_releases must hold exactly one current row; found {len(current)}"
+        )
+    release = current[0]
+    if release.get("chain_id") == new_row.get("chain_id"):
+        release.clear()
+        release.update(new_row)
+        release["current"] = True
+        return
+    release["current"] = False
+    advanced = deepcopy(new_row)
+    advanced["current"] = True
+    rows.append(advanced)
+
+
 def _move_entries(table: dict[str, Any], row: dict[str, Any], new_row: dict[str, Any], root: Path) -> None:
     for entry_id, field in CHAIN_ENTRY_FIELDS.items():
         entry = _entry(table, entry_id)
@@ -357,10 +384,7 @@ def _move_entries(table: dict[str, Any], row: dict[str, Any], new_row: dict[str,
             entry["file_version"] = new_row[field]
         elif version_key == "version":
             entry["version"] = _token(new_row[field])
-    for release in table["chain_releases"]:
-        if release.get("current") is True:
-            release.clear()
-            release.update(new_row)
+    _record_chain_release(table, row, new_row)
 
 
 def _updated_table(table: dict[str, Any], row: dict[str, Any], new_row: dict[str, Any], root: Path) -> dict[str, Any]:

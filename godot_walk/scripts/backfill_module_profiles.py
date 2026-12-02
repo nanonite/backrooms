@@ -50,7 +50,11 @@ from library_index import load_json, load_verified_index
 from module_metadata_lookup import resolve_accepted_metadata
 from module_poetics_paths import SOURCE_ROOM_PREFIX
 from module_profile import SURFACES, build_profile
-from version_table import current_catalog_version, current_index
+from version_table import (
+    current_catalog_version,
+    current_chain_file_version,
+    current_index,
+)
 
 # History only. The live chain reads the table (plan section 9 row 5); chain 3
 # and chain 1 keep the indexes they were built against as explicit arguments.
@@ -100,12 +104,10 @@ CHAIN3_MODULE_IDS = tuple(
 )
 PROFILE_DIR = Path("godot_walk/room_catalog/module_profiles")
 LEGACY_PROFILE_DIR = PROFILE_DIR
-CHAIN_VERSION = 4
-SOURCE_PROFILE_NAME = "module_profile_v4.json"
 CHAIN3_SOURCE_PROFILE_NAME = "module_profile_v3.json"
 FROZEN_SOURCE_PROFILE_NAME = "module_profile_v1.json"
 # The eleven legacy modules keep chain-1 frozen profiles for the pinned 0.2.0
-# acoustic projection; the newest chain is chain 4 for all fifteen modules.
+# acoustic projection; the newest chain is read from the version table.
 LEGACY_MODULE_COUNT = 11
 ADMITTED_MODULE_COUNT = 15
 CHAIN3_MODULE_COUNT = 13
@@ -147,11 +149,17 @@ class ExpectedProfile:
 
 
 def profile_path(entry: dict[str, Any], root: Path = ROOT) -> Path:
-    """Newest chain profile; mirrors the two locations in section 4.2."""
+    """Newest chain profile; mirrors the two locations in section 4.2.
+
+    The chain token comes from the current ``chain_releases[]`` row, so a
+    catalog bump moves the expected sidecar with the table instead of needing
+    a code edit.
+    """
+    token = current_chain_file_version("profile_file_version", root=root)
     room_dir = entry.get("room_dir")
     if room_dir and room_dir.startswith(SOURCE_ROOM_PREFIX):
-        return root / room_dir / SOURCE_PROFILE_NAME
-    return root / PROFILE_DIR / f"{entry['module_id']}-v{CHAIN_VERSION}.json"
+        return root / room_dir / f"module_profile_{token}.json"
+    return root / PROFILE_DIR / f"{entry['module_id']}-{token}.json"
 
 
 def chain3_profile_path(entry: dict[str, Any], root: Path = ROOT) -> Path:

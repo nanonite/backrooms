@@ -8,7 +8,6 @@ from pathlib import Path
 
 import module_acoustics_v7 as acoustics
 import module_chain_versions as chain
-import module_metadata as metadata
 import pytest
 import version_table as vt
 from backfill_module_profiles import expected_profiles
@@ -22,6 +21,7 @@ from version_table import current_index
 def _copy_chain(root: Path) -> list:
     modules = expected_profiles(ROOT)
     index_path, index, _ = current_index(ROOT)
+    row = chain.current_chain_release(root=ROOT)
     relatives = {
         index_path.resolve().relative_to(ROOT.resolve()),
         Path("godot_walk/room_catalog/catalog.json"),
@@ -30,9 +30,11 @@ def _copy_chain(root: Path) -> list:
         Path("godot_walk/room_catalog/version_table.schema.json"),
         Path(index["snapshot_path"]),
         Path("docs/GENERATIVE_MAP_TEMPLATE_PROPOSAL.md"),
-        Path("godot_walk/room_catalog/module_surface_palette_coverage_v0.6.0.json"),
-        Path("godot_walk/room_catalog/module_surface_palette_mapping_v0.6.0.md"),
-        acoustics.OUTPUT,
+        Path("godot_walk/room_catalog")
+        / f"module_surface_palette_coverage_v{row['coverage_file_version'].removeprefix('v')}.json",
+        Path("godot_walk/room_catalog")
+        / f"module_surface_palette_mapping_v{row['mapping_file_version'].removeprefix('v')}.md",
+        acoustics.output_path(ROOT).resolve().relative_to(ROOT.resolve()),
     }
     for module in modules:
         relatives.add(module.path.resolve().relative_to(ROOT.resolve()))
@@ -43,16 +45,10 @@ def _copy_chain(root: Path) -> list:
         relatives.add(
             descriptor_path(module.path, ROOT).resolve().relative_to(ROOT.resolve())
         )
-        relative_profile = module.path.resolve().relative_to(ROOT.resolve())
-        item = {
-            "module_id": module.module_id,
-            "profile": module.path,
-            "origin": "authored_kit"
-            if relative_profile.parent.name == "module_profiles"
-            else "source_room",
-        }
         relatives.add(
-            metadata._output_path(item, ROOT).resolve().relative_to(ROOT.resolve())
+            chain._expected_metadata_path(module, module.path, row, ROOT)
+            .resolve()
+            .relative_to(ROOT.resolve())
         )
     for relative in relatives:
         target = root / relative
@@ -86,8 +82,14 @@ def test_a_profile_bound_to_superseded_poetics_fails_loudly(tmp_path: Path) -> N
     modules = _copy_chain(tmp_path)
     profile_path = tmp_path / modules[0].path.resolve().relative_to(ROOT.resolve())
     profile = json.loads(profile_path.read_text(encoding="utf-8"))
+    current = vt.current_catalog_version(ROOT)
+    history = next(
+        row["catalog_version"]
+        for row in vt.load_table()["chain_releases"]
+        if row["chain_id"] == "chain-3"
+    )
     profile["poetics_ref"]["path"] = profile["poetics_ref"]["path"].replace(
-        "0.15.0", "0.14.0"
+        current, history
     )
     profile_path.write_text(json.dumps(profile), encoding="utf-8")
     errors = chain.check(tmp_path)
@@ -112,11 +114,11 @@ def test_a_t6_overlay_bound_to_a_superseded_profile_fails_loudly(
 
 def test_a_superseded_acoustic_version_fails_loudly(tmp_path: Path) -> None:
     _copy_chain(tmp_path)
-    document = json.loads((tmp_path / acoustics.OUTPUT).read_text(encoding="utf-8"))
+    document = json.loads(acoustics.output_path(tmp_path).read_text(encoding="utf-8"))
     document["modules"][next(iter(document["modules"]))][
         "measurement_carry_forward"
     ]["values_changed"] = True
-    (tmp_path / acoustics.OUTPUT).write_text(json.dumps(document), encoding="utf-8")
+    acoustics.output_path(tmp_path).write_text(json.dumps(document), encoding="utf-8")
     errors = chain.check(tmp_path)
     assert any("value-preserving carry" in error for error in errors)
 
@@ -174,13 +176,17 @@ def test_a_missing_current_chain_file_fails(tmp_path: Path) -> None:
 
 
 def test_the_live_table_records_one_current_chain_row() -> None:
-    rows = vt.load_table()["chain_releases"]
+    table = vt.load_table()
+    rows = table["chain_releases"]
+    history = [row for row in rows if not row["current"]]
+    current = [row for row in rows if row["current"]]
 
-    assert [row["chain_id"] for row in rows] == [
+    assert len(current) == 1
+    assert [row["chain_id"] for row in history[:4]] == [
         "chain-1",
         "chain-2",
         "chain-3",
         "chain-4",
     ]
-    assert [row["current"] for row in rows] == [False, False, False, True]
-    assert chain.current_chain_release()["catalog_version"] == "0.15.0"
+    assert current[0]["catalog_version"] == vt.current_catalog_version()
+    assert chain.current_chain_release() == current[0]

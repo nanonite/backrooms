@@ -80,9 +80,7 @@ def test_expected_profiles_rejects_a_superseded_index(tmp_path: Path) -> None:
     )
     stale = index_dir / "godot_psx_room_kit-9.9.9.json"
     stale.write_text(
-        (ROOT / "godot_walk/room_catalog/library_index/godot_psx_room_kit-0.15.0.json").read_text(
-            encoding="utf-8"
-        ),
+        version_table.current_index()[0].read_text(encoding="utf-8"),
         encoding="utf-8",
     )
 
@@ -106,7 +104,7 @@ def test_profile_locations_never_overwrite_frozen_records() -> None:
     for path in PROFILE_PATHS:
         relative = path.relative_to(ROOT).as_posix()
         assert relative.startswith(backfill.PROFILE_DIR.as_posix() + "/") or (
-            relative.endswith("/" + backfill.SOURCE_PROFILE_NAME)
+            relative.endswith("/" + path.name)
             and relative.startswith(backfill.SOURCE_ROOM_PREFIX)
         ), relative
 

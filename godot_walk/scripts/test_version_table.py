@@ -79,7 +79,8 @@ def write_pin(table: Path, digest: str) -> Path:
 def test_live_table_loads() -> None:
     table = vt.load_table()
     assert table["catalog_id"] == "godot_psx_room_kit"
-    assert table["table_version"] == 1
+    assert isinstance(table["table_version"], int)
+    assert table["table_version"] >= 1
 
 
 def test_load_a_valid_table(tmp_path: Path) -> None:
@@ -176,9 +177,8 @@ def test_baseline_derives_catalog_version_instead_of_storing_it() -> None:
     assert not [
         entry for entry in table["entries"] if entry["version_field"] == "catalog_version"
     ]
-    assert "live_catalog" not in table["known_versions"]
+    assert vt.current_catalog_version() in table["known_versions"]["live_catalog"]
     assert "library_index" not in table["known_versions"]
-    assert vt.current_catalog_version() == "0.15.0"
     index_path, index, digest = vt.current_index()
     assert index_path.name == f"{table['catalog_id']}-{vt.current_catalog_version()}.json"
     assert index["catalog_version"] == vt.current_catalog_version()
@@ -256,7 +256,7 @@ def test_check_passes_on_the_live_baseline() -> None:
     block = vt.check()
     assert block["failures"] == []
     assert block["exit_code"] == 0
-    assert block["table_version"] == 1
+    assert block["table_version"] == vt.load_table()["table_version"]
     assert block["entries_checked"] == len(vt.load_table()["entries"])
 
 
@@ -429,7 +429,7 @@ def test_phase_3a_exception_rows_are_gone() -> None:
     backfill = (ROOT / "godot_walk/scripts/backfill_module_profiles.py").read_text(
         encoding="utf-8"
     )
-    assert "godot_psx_room_kit-0.15.0.json" not in backfill
+    assert vt.current_index()[0].name not in backfill
     assert "CATALOG_VERSION = " not in backfill
 
 
@@ -630,12 +630,30 @@ def test_check_cli_returns_the_check_exit_code(
 
 # --- chain rows and the coverage field version -------------------------------------
 
-COVERAGE_PATH = "godot_walk/room_catalog/module_surface_palette_coverage_v0.6.0.json"
-COVERAGE_VERSION = "module-surface-palette-coverage-0.6.0"
+COVERAGE_PATH = next(
+    item["path"] for item in vt.load_table()["entries"] if item["id"] == "surface_coverage"
+)
+COVERAGE_VERSION = next(
+    item["version"] for item in vt.load_table()["entries"] if item["id"] == "surface_coverage"
+)
+COVERAGE_FILE_VERSION = next(
+    item["file_version"]
+    for item in vt.load_table()["entries"]
+    if item["id"] == "surface_coverage"
+)
+
+
+def _next_patch(version: str) -> str:
+    match = re.search(r"(\d+)\.(\d+)\.(\d+)$", version)
+    assert match is not None
+    major, minor, patch = (int(part) for part in match.groups())
+    return f"{version[: match.start()]}{major}.{minor}.{patch + 1}"
+
+
 # A synthetic contract value the live artifact does not carry. A table row that
 # expects it exercises the version-field check without editing the committed
 # coverage file.
-STALE_COVERAGE_VERSION = "module-surface-palette-coverage-0.7.0"
+STALE_COVERAGE_VERSION = _next_patch(COVERAGE_VERSION)
 
 
 def coverage_entry(document: dict) -> dict:
@@ -659,32 +677,42 @@ def coverage_exception(**overrides: object) -> dict:
 
 def test_the_live_table_records_one_current_chain_row() -> None:
     table = vt.load_table()
-    rows = {row["chain_id"]: row for row in table["chain_releases"]}
+    rows = table["chain_releases"]
+    current = [row for row in rows if row["current"]]
+    by_id = {row["chain_id"]: row for row in rows}
 
-    assert list(rows) == ["chain-1", "chain-2", "chain-3", "chain-4"]
-    assert [row["current"] for row in table["chain_releases"]] == [
+    assert len(current) == 1
+    assert current[0]["catalog_version"] == vt.current_catalog_version()
+    # Chain 4 is history: the rebuild that moved to chain 5 must keep it.
+    history = by_id["chain-4"]
+    assert history["current"] is False
+    assert history["catalog_version"] == "0.15.0"
+    assert history["profile_file_version"] == "v4"
+    assert history["profile_version"] == "module-profile-0.3.0"
+    assert history["t6_file_version"] == "v4"
+    assert history["t6_version"] == "module-profile-t6-0.3.0"
+    assert history["descriptor_file_version"] == "v4"
+    assert history["descriptor_version"] == "module-surface-palette-0.3.0"
+    assert history["acoustics_file_version"] == "v0.7.0"
+    assert history["acoustics_version"] == "module-acoustics-0.7.0"
+    assert history["metadata_file_version"] == "v4"
+    assert history["metadata_version"] == "module-metadata-1.2.0"
+    assert history["coverage_file_version"] == "v0.6.0"
+    assert history["mapping_file_version"] == "v0.6.0"
+    assert [by_id[f"chain-{number}"]["current"] for number in (1, 2, 3, 4)] == [
         False,
         False,
         False,
-        True,
+        False,
     ]
-    current = rows["chain-4"]
-    assert current["catalog_version"] == vt.current_catalog_version()
-    assert current["profile_file_version"] == "v4"
-    assert current["profile_version"] == "module-profile-0.3.0"
-    assert current["t6_file_version"] == "v4"
-    assert current["t6_version"] == "module-profile-t6-0.3.0"
-    assert current["descriptor_file_version"] == "v4"
-    assert current["descriptor_version"] == "module-surface-palette-0.3.0"
-    assert current["acoustics_file_version"] == "v0.7.0"
-    assert current["acoustics_version"] == "module-acoustics-0.7.0"
-    assert current["metadata_file_version"] == "v4"
-    assert current["metadata_version"] == "module-metadata-1.2.0"
-    assert current["coverage_file_version"] == "v0.6.0"
-    assert current["mapping_file_version"] == "v0.6.0"
-    assert (ROOT / "godot_walk/room_catalog" / "module_acoustics_v0.7.0.json").is_file()
-    assert (ROOT / COVERAGE_PATH).is_file()
-    assert (ROOT / "godot_walk/room_catalog/module_surface_palette_mapping_v0.6.0.md").is_file()
+
+    token = current[0]
+    acoustics = token["acoustics_file_version"].removeprefix("v")
+    coverage = token["coverage_file_version"].removeprefix("v")
+    mapping = token["mapping_file_version"].removeprefix("v")
+    assert (ROOT / "godot_walk/room_catalog" / f"module_acoustics_v{acoustics}.json").is_file()
+    assert (ROOT / "godot_walk/room_catalog" / f"module_surface_palette_coverage_v{coverage}.json").is_file()
+    assert (ROOT / "godot_walk/room_catalog" / f"module_surface_palette_mapping_v{mapping}.md").is_file()
 
 
 def test_the_coverage_entry_records_the_file_and_field_versions() -> None:
@@ -692,7 +720,7 @@ def test_the_coverage_entry_records_the_file_and_field_versions() -> None:
     entry = coverage_entry(table)
     current = next(row for row in table["chain_releases"] if row["current"])
 
-    assert entry["file_version"] == "v0.6.0"
+    assert entry["file_version"] == COVERAGE_FILE_VERSION
     assert current["coverage_file_version"] == entry["file_version"]
     assert entry["version"] == COVERAGE_VERSION
     assert not [
@@ -706,7 +734,8 @@ def test_a_file_version_that_disagrees_with_the_file_name_fails(
     tmp_path: Path,
 ) -> None:
     document = baseline_table()
-    coverage_entry(document)["file_version"] = "v0.5.0"
+    wrong = _next_patch(COVERAGE_FILE_VERSION.removeprefix("v"))
+    coverage_entry(document)["file_version"] = f"v{wrong}"
     target = write_table(tmp_path / "table.json", document)
 
     block = vt.check(table_path=target)
@@ -715,8 +744,8 @@ def test_a_file_version_that_disagrees_with_the_file_name_fails(
     assert any(
         failure["code"] == "file_version_mismatch"
         and failure["path"] == COVERAGE_PATH
-        and failure["expected"] == "v0.5.0"
-        and failure["found"] == "0.6.0"
+        and failure["expected"] == f"v{wrong}"
+        and failure["found"] == COVERAGE_FILE_VERSION.removeprefix("v")
         for failure in block["failures"]
     )
 
@@ -779,9 +808,13 @@ def today() -> str:
     return datetime.datetime.now(tz=datetime.timezone.utc).date().isoformat()
 
 
+LIVE_TABLE_VERSION = vt.load_table()["table_version"]
+NEXT_TABLE_VERSION = LIVE_TABLE_VERSION + 1
+
+
 def bump_receipt(**overrides: object) -> dict:
     receipt = {
-        "table_version": 2,
+        "table_version": NEXT_TABLE_VERSION,
         "state": "pending",
         "date": today(),
         "issue": 327,
@@ -803,9 +836,9 @@ def write_receipts(directory: Path, *receipts: dict) -> Path:
     return directory
 
 
-def bumped_table(version: int = 2) -> dict:
+def bumped_table(version: int | None = None) -> dict:
     document = baseline_table()
-    document["table_version"] = version
+    document["table_version"] = NEXT_TABLE_VERSION if version is None else version
     return document
 
 
@@ -839,7 +872,7 @@ def test_a_pending_bump_reports_its_unfinished_files_with_the_bump_id(
             "code": "pending",
             "path": COVERAGE_PATH,
             "expected": STALE_COVERAGE_VERSION,
-            "found": f"pending bump 2: {COVERAGE_VERSION}",
+            "found": f"pending bump {NEXT_TABLE_VERSION}: {COVERAGE_VERSION}",
         }
     ]
 
@@ -870,11 +903,11 @@ def test_a_second_bump_cannot_start_while_one_is_pending(
         "BUMP_RECEIPT_DIR",
         write_receipts(
             tmp_path,
-            bump_receipt(table_version=2),
-            bump_receipt(table_version=3, state="complete"),
+            bump_receipt(table_version=NEXT_TABLE_VERSION),
+            bump_receipt(table_version=NEXT_TABLE_VERSION + 1, state="complete"),
         ),
     )
-    target = write_table(tmp_path / "table.json", bumped_table(version=3))
+    target = write_table(tmp_path / "table.json", bumped_table(version=NEXT_TABLE_VERSION + 1))
 
     block = vt.check(table_path=target)
 
