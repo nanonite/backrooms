@@ -38,6 +38,7 @@ from deterministic_json import (
     canonical_bytes,
     repo_relative,
     sha256_bytes,
+    sha256_file,
     write_deterministic,
 )
 from library_index import build_index_document, index_file_name
@@ -53,6 +54,7 @@ from version_table import (
     _write_bytes,
     check,
     current_catalog_version,
+    current_index,
     load_table,
     read_json,
     table_sha256,
@@ -64,6 +66,7 @@ LIVE_CATALOG = "live_catalog"
 SNAPSHOT_DIR = "godot_walk/room_catalog/catalog_snapshots"
 INDEX_DIR = "godot_walk/room_catalog/library_index"
 SCHEMA_DIR = "godot_walk/room_catalog/schemas"
+MAP_DIR = "godot_walk/room_catalog/generative_maps"
 VERSION_TOKEN = re.compile(r"\d+(?:\.\d+)+")
 CHAIN_FAILURE_CODES = frozenset(
     {"leftover_chain_file", "missing_chain_file", "chain_drift"}
@@ -430,8 +433,21 @@ def _entry_changes(
     return changes
 
 
-WORKER_CLASSES = frozenset({"source_derived_draft", "kit_derived_draft"})
-OPERATOR_CLASSES = frozenset({"source_accepted_metadata", "kit_accepted_metadata"})
+SOURCE_DRAFT = "source_derived_draft"
+KIT_DRAFT = "kit_derived_draft"
+SOURCE_ACCEPTED = "source_accepted_metadata"
+KIT_ACCEPTED = "kit_accepted_metadata"
+COMMITTED_MAP = "committed_map"
+MAP_FILL = "map_fill"
+MAP_DRAWING = "map_drawing"
+INTEGRATION_PROPOSAL = "integration_proposal"
+
+# Artifacts bound to the live index that a bump makes stale. Each one needs a
+# refresh (draft) or an operator accept (accepted metadata) before completion.
+CURRENT_VIEW_CLASSES = frozenset({SOURCE_DRAFT, KIT_DRAFT, SOURCE_ACCEPTED, KIT_ACCEPTED})
+MAP_CLASSES = frozenset({COMMITTED_MAP, MAP_FILL, MAP_DRAWING})
+WORKER_CLASSES = frozenset({SOURCE_DRAFT, KIT_DRAFT})
+OPERATOR_CLASSES = frozenset({SOURCE_ACCEPTED, KIT_ACCEPTED})
 
 
 def _stage(artifact_class: str) -> str:
@@ -442,22 +458,179 @@ def _stage(artifact_class: str) -> str:
     return "refresh"
 
 
-def _pending_from_preflight(report: dict[str, Any]) -> tuple[list[str], list[dict[str, Any]]]:
+def _source_room_dir(relative: str) -> str | None:
+    """`godot_walk/source_library/sources/<source>/rooms/<room>` for a room file."""
+    parts = Path(relative).parts
+    try:
+        index = parts.index("sources")
+    except ValueError:
+        return None
+    if len(parts) < index + 5 or parts[index + 2] != "rooms":
+        return None
+    return "/".join(parts[: index + 4])
+
+
+def _kit_module_id(relative: str) -> str | None:
+    name = Path(relative).name
+    for suffix in (".accepted.json", ".json"):
+        if name.endswith(suffix):
+            name = name[: -len(suffix)]
+            break
+    if "-v" not in name:
+        return None
+    return name.rsplit("-v", 1)[0]
+
+
+def _module_key(relative: str, artifact_class: str) -> tuple[str, str, str] | None:
+    """(artifact class, kind, module) so each module is planned once per class."""
+    if artifact_class in (SOURCE_DRAFT, SOURCE_ACCEPTED):
+        room_dir = _source_room_dir(relative)
+        return (artifact_class, "source", room_dir) if room_dir else None
+    if artifact_class in (KIT_DRAFT, KIT_ACCEPTED):
+        module_id = _kit_module_id(relative)
+        return (artifact_class, "kit", module_id) if module_id else None
+    return None
+
+
+def _admitted_modules(root: Path) -> tuple[set[str], set[str]]:
+    """Source room dirs and kit module ids the current library index admits."""
+    _path, index, _sha = current_index(root)
+    rooms: set[str] = set()
+    kits: set[str] = set()
+    for entry in index.get("modules", []):
+        room_dir = entry.get("room_dir")
+        module_id = entry.get("module_id")
+        if room_dir:
+            rooms.add(str(room_dir))
+        elif isinstance(module_id, str):
+            kits.add(module_id)
+    return rooms, kits
+
+
+def _is_admitted(
+    key: tuple[str, str, str], source_rooms: set[str], kit_modules: set[str]
+) -> bool:
+    _class, kind, module = key
+    return module in source_rooms if kind == "source" else module in kit_modules
+
+
+def _path_version(relative: str) -> str:
+    matches = VERSION_TOKEN.findall(Path(relative).name)
+    return matches[-1] if matches else "0.0.0"
+
+
+def _index_paths_by_sha(root: Path) -> dict[str, str]:
+    return {
+        sha256_file(path): path.as_posix()
+        for path in sorted((root / INDEX_DIR).glob("*.json"))
+    }
+
+
+def _proposal_is_history(
+    relative: str, root: Path, index_paths: dict[str, str]
+) -> bool:
+    """True while a proposal is immutable history (plan section 9.4, issue #307).
+
+    The cited index must still be present and unchanged and the map it names
+    must stay bound to that same index and snapshot. Such a proposal is
+    `for_older_index`: the bump edits nothing and needs no decision.
+    """
+    try:
+        record = read_json(root / relative)
+    except (OSError, ValueError):
+        return False
+    if not isinstance(record, dict):
+        return False
+    digest = record.get("library_index_sha256")
+    snapshot = record.get("catalog_snapshot_sha256")
+    map_id = record.get("map_id")
+    if (
+        not isinstance(digest, str)
+        or digest not in index_paths
+        or not isinstance(snapshot, str)
+        or not isinstance(map_id, str)
+    ):
+        return False
+    try:
+        map_record = read_json(root / MAP_DIR / f"{map_id}.json")
+    except (OSError, ValueError):
+        return False
+    if not isinstance(map_record, dict):
+        return False
+    return (
+        (map_record.get("library_index") or {}).get("sha256") == digest
+        and (map_record.get("catalog_snapshot") or {}).get("sha256") == snapshot
+    )
+
+
+def _informational(groups: dict[str, Any], root: Path) -> dict[str, Any]:
+    """Counts for the artifacts a bump leaves alone (plan sections 7.4 and 9.4)."""
+    stale = list(groups.get("will_become_stale", [])) + list(
+        groups.get("already_stale", [])
+    )
+    unbound = list(groups.get("unbound", []))
+
+    def count(classes: frozenset[str], items: list[dict[str, Any]]) -> int:
+        return len(
+            {
+                str(item.get("path", ""))
+                for item in items
+                if item.get("artifact_class") in classes and item.get("path")
+            }
+        )
+
+    proposals = sorted(
+        {
+            str(item.get("path", ""))
+            for item in stale
+            if item.get("artifact_class") == INTEGRATION_PROPOSAL and item.get("path")
+        }
+    )
+    index_paths = _index_paths_by_sha(root)
+    history = [path for path in proposals if _proposal_is_history(path, root, index_paths)]
+    attention = [path for path in proposals if path not in history]
+    return {
+        "for_older_index": {
+            "committed_maps": count({COMMITTED_MAP}, stale),
+            "map_fills": count({MAP_FILL}, stale),
+            "proposals": len(history),
+        },
+        "never_edited": {"map_drawings": count({MAP_DRAWING}, unbound)},
+        "needs_attention": {"proposals": attention},
+    }
+
+
+def _pending_from_preflight(
+    report: dict[str, Any], root: Path
+) -> tuple[list[str], list[dict[str, Any]], dict[str, Any]]:
+    """The work a catalog bump really creates.
+
+    Only the current view of an admitted module needs work: the newest draft
+    and the current accepted record bound to the live index. Older records are
+    history (#292, #309). Maps, fills, drawings and integration proposals are
+    never edited by a bump (plan sections 7.4 and 9.4); they are reported as
+    informational counts instead of pending work.
+    """
     pending: list[str] = [TABLE_PATH.as_posix()]
-    work: list[dict[str, Any]] = []
     groups = report.get("groups", {})
-    for group in ("will_become_stale", "already_stale"):
-        for item in groups.get(group, []):
-            path = str(item.get("path", ""))
-            artifact_class = str(item.get("artifact_class", ""))
-            if not path:
-                continue
-            if path not in pending:
-                pending.append(path)
-            work.append(
-                {"path": path, "class": artifact_class, "stage": _stage(artifact_class)}
-            )
-    return pending, work
+    source_rooms, kit_modules = _admitted_modules(root)
+    chosen: dict[tuple[str, str, str], tuple[str, str, str]] = {}
+    for item in groups.get("will_become_stale", []):
+        artifact_class = str(item.get("artifact_class", ""))
+        path = str(item.get("path", ""))
+        if artifact_class not in CURRENT_VIEW_CLASSES or not path:
+            continue
+        key = _module_key(path, artifact_class)
+        if key is None or not _is_admitted(key, source_rooms, kit_modules):
+            continue
+        current = chosen.get(key)
+        if current is None or version_key(_path_version(path)) > version_key(current[0]):
+            chosen[key] = (_path_version(path), path, artifact_class)
+    work: list[dict[str, Any]] = []
+    for _version, path, artifact_class in sorted(chosen.values(), key=lambda item: item[1]):
+        pending.append(path)
+        work.append({"path": path, "class": artifact_class, "stage": _stage(artifact_class)})
+    return pending, work, _informational(groups, root)
 
 
 def build_plan(
@@ -499,6 +672,7 @@ def build_plan(
     files: list[dict[str, Any]] = []
     pending: list[str] = []
     work: list[dict[str, Any]] = []
+    informational: dict[str, Any] = {}
     known = table.get("known_versions", {})
     update_paths: set[str] = set()
     candidate_version: str | None = None
@@ -523,7 +697,7 @@ def build_plan(
         files.extend(_catalog_files(candidate, candidate_document))
         update_paths.add(CATALOG_PATH.as_posix())
         preflight_report = _preflight(candidate, root, issue)
-        pending, work = _pending_from_preflight(preflight_report)
+        pending, work, informational = _pending_from_preflight(preflight_report, root)
 
     new_table = json.loads(json.dumps(table))
     known = new_table.setdefault("known_versions", {})
@@ -601,6 +775,7 @@ def build_plan(
         ],
         "pending": pending,
         "pending_work": work,
+        "informational": informational,
     }
     receipt_data = canonical_bytes(receipt)
     receipt_files = [_file_item(receipt_rel, "create", receipt_data)]
@@ -624,6 +799,7 @@ def build_plan(
         "receipt_path": receipt_rel,
         "pending": pending,
         "pending_work": work,
+        "informational": informational,
         "pending_worker": [item["path"] for item in work if item["stage"] == WORKER],
         "pending_operator": [item["path"] for item in work if item["stage"] == OPERATOR],
         "allowed_paths": allowed,

@@ -148,27 +148,35 @@ def _decided_proposals(root: Path) -> set[str]:
     return decided
 
 
+def _proposal_comment(relative: str, root: Path) -> str:
+    try:
+        record = read_json(root / relative)
+    except (OSError, ValueError, KeyError):
+        record = {}
+    return (
+        f"# {DECISION_MARKER}: {relative} "
+        f"(proposal {record.get('proposal_id', '?')}, map {record.get('map_id', '?')}). "
+        "Run decide-integration per proposal; do not batch."
+    )
+
+
 def _decision_comments(
-    work: list[dict[str, Any]], root: Path
+    work: list[dict[str, Any]], informational: dict[str, Any], root: Path
 ) -> list[str]:
+    """A comment only for a proposal that is not immutable history."""
+    paths = [
+        str(item.get("path", ""))
+        for item in work
+        if item.get("class") == INTEGRATION_PROPOSAL
+    ]
+    attention = (informational.get("needs_attention") or {}).get("proposals") or []
+    paths.extend(str(path) for path in attention)
     decided = _decided_proposals(root)
-    comments: list[str] = []
-    for item in work:
-        if item.get("class") != INTEGRATION_PROPOSAL:
-            continue
-        relative = str(item.get("path", ""))
-        if relative in decided:
-            continue
-        try:
-            record = read_json(root / relative)
-        except (OSError, ValueError, KeyError):
-            record = {}
-        comments.append(
-            f"# {DECISION_MARKER}: {relative} "
-            f"(proposal {record.get('proposal_id', '?')}, map {record.get('map_id', '?')}). "
-            "Run decide-integration per proposal; do not batch."
-        )
-    return comments
+    return [
+        _proposal_comment(relative, root)
+        for relative in paths
+        if relative and relative not in decided
+    ]
 
 
 def generate_accept_script(table_version: int, root: Path = ROOT) -> dict[str, Any]:
@@ -184,7 +192,14 @@ def generate_accept_script(table_version: int, root: Path = ROOT) -> dict[str, A
         )
     version = str((receipt.get("entry") or {}).get("new_version"))
     issue = receipt.get("issue")
-    work = [item for item in receipt.get("pending_work", []) if isinstance(item, dict)]
+    work = [
+        item
+        for item in receipt.get("pending_work", [])
+        if isinstance(item, dict) and item.get("class") in (SOURCE_ACCEPTED, KIT_ACCEPTED)
+    ]
+    informational = receipt.get("informational")
+    if not isinstance(informational, dict):
+        informational = {}
     index_path, _index, _sha = current_index(root)
     index_relative = repo_relative(index_path, root)
     accepted: list[tuple[str, str, dict[str, Any]]] = []
@@ -227,8 +242,11 @@ def generate_accept_script(table_version: int, root: Path = ROOT) -> dict[str, A
             if command is not None:
                 kit_count += 1
                 kit_commands.extend([comment, command])
-    comments = _decision_comments(work, root)
+    comments = _decision_comments(work, informational, root)
     modules = sorted({module_id for module_id, _class, _item in accepted if module_id})
+    history_proposals = int(
+        (informational.get("for_older_index") or {}).get("proposals") or 0
+    )
     lines = [
         "#!/usr/bin/env bash",
         f"# Issue #{issue}: operator accept commands for catalog {version}.",
@@ -241,6 +259,10 @@ def generate_accept_script(table_version: int, root: Path = ROOT) -> dict[str, A
         "# Review the supersession chain in the ledgers before you run this.",
         "# Every poetics value is copied from the stale accepted record named",
         "# beside each command. The only new value is --reason.",
+        "#",
+        f"# {history_proposals} integration proposals stay for_older_index: the",
+        "# index they cite is present and unchanged and their map is intact.",
+        "# They are history; a bump edits nothing and needs no decision for them.",
         "#",
         "# Run from the repository root (or leave the cd below in place).",
         "set -euo pipefail",
