@@ -15,7 +15,7 @@ import version_table as vt
 from deterministic_json import ROOT, sha256_file
 
 CATALOG = Path("godot_walk/room_catalog/catalog.json")
-INDEX = Path("godot_walk/room_catalog/library_index/godot_psx_room_kit-0.15.0.json")
+INDEX = vt.current_index()[0].relative_to(ROOT)
 HISTORY_INDEX = Path(
     "godot_walk/room_catalog/library_index/godot_psx_room_kit-0.14.0.json"
 )
@@ -31,7 +31,7 @@ def current_view() -> dict:
 
 def test_current_pair_exports_one_catalog_and_one_index() -> None:
     view = current_view()
-    assert view["table_version"] == vt.load_table()["table_version"] == 1
+    assert view["table_version"] == vt.load_table()["table_version"]
     assert [record["artifact_id"] for record in view["records"]] == [
         CATALOG.as_posix(),
         INDEX.as_posix(),
@@ -42,7 +42,8 @@ def test_catalog_record_keeps_native_values_and_an_explicit_unknown() -> None:
     catalog = current_view()["records"][0]
     document = json.loads((ROOT / CATALOG).read_text(encoding="utf-8"))
 
-    assert catalog["revision"] == vt.current_catalog_version() == "0.15.0"
+    assert catalog["revision"] == vt.current_catalog_version()
+    assert catalog["revision"] == document["catalog_version"]
     assert catalog["schema_version"] == document["schema_version"] == 1
     assert isinstance(catalog["schema_version"], int)
     assert catalog["producer_version"] == vr.UNKNOWN
@@ -56,7 +57,8 @@ def test_index_record_separates_format_revision_and_producer() -> None:
 
     assert index_record["artifact_id"] == index_path.relative_to(ROOT).as_posix()
     assert index_record["schema_version"] == document["schema_version"] == 1
-    assert index_record["revision"] == document["catalog_version"] == "0.15.0"
+    assert index_record["revision"] == document["catalog_version"]
+    assert index_record["revision"] == vt.current_catalog_version()
     assert index_record["producer_version"] == document["index_generator_version"]
     assert index_record["sha256"] == digest
     assert index_record["inputs"] == [
@@ -74,14 +76,14 @@ def test_current_pair_check_passes_against_the_stored_bytes() -> None:
     assert block["exit_code"] == 0
     assert block["failures"] == []
     assert block["records_checked"] == 2
-    assert block["table_version"] == 1
+    assert block["table_version"] == vt.load_table()["table_version"]
 
 
 def test_pinned_history_pair_reads_through_the_history_reader() -> None:
     view = vr.export(HISTORY_INDEX)
     catalog, index_record = view["records"]
 
-    assert view["table_version"] == 1
+    assert view["table_version"] == vt.load_table()["table_version"]
     assert catalog["artifact_id"] == HISTORY_SNAPSHOT.as_posix()
     assert catalog["revision"] == "0.14.0"
     assert catalog["producer_version"] == vr.UNKNOWN

@@ -144,7 +144,11 @@ def _refuse_frozen(table: dict[str, Any], entry: dict[str, Any]) -> None:
 
 
 def _refuse_pending(root: Path, table: dict[str, Any]) -> None:
-    state = _bump_state(root, table, datetime.date.today())
+    state = _bump_state(
+        root,
+        table,
+        datetime.datetime.now(tz=datetime.timezone.utc).date(),
+    )
     receipts = root / BUMP_RECEIPT_DIR
     if receipts.is_dir():
         for path in sorted(receipts.glob("*.json")):
@@ -301,7 +305,7 @@ def _schema_files(
         raise VersionTableError(f"{entry['id']} canonical file must stay under {SCHEMA_DIR}")
     new_alias_data = new_canonical_data
     if entry["class"] == "receipt_schema":
-        from version_table import receipt_schema_bytes, receipt_issue_ids
+        from version_table import receipt_issue_ids, receipt_schema_bytes
 
         new_alias_data = receipt_schema_bytes(
             new_canonical_data, receipt_issue_ids(root, table)
@@ -362,7 +366,9 @@ def _versioned_entry_files(
             document = _json_document(data, relative)
             _set_dotted(document, entry["version_field"], new_version)
             data = canonical_bytes(document)
-        new_rel = _versioned_name(relative, entry["version"], new_version)
+        path_version = _numeric_token(Path(relative).name)
+        old_version = entry["version"] if path_version is None else path_version
+        new_rel = _versioned_name(relative, old_version, new_version)
         if new_rel == relative:
             raise VersionTableError(f"{entry['id']} did not produce a new file name")
         files.append(
@@ -859,7 +865,6 @@ def apply_bump(
     plan = build_plan(
         entry_id, version, issue, reason, operator_comment, candidate, root, table_path
     )
-    target = _table_target(root, table_path)
     if candidate is not None:
         try:
             plan["allowed_paths"].add(repo_relative(candidate, root))

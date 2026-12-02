@@ -11,11 +11,18 @@ CORRIDOR_KEY = "video_2671b32f256a4ee7_chevron_corridor_v2_north_south_socket_v1
 CROSS_KEY = "video_61b91dbeb9026dc7_chevron_cross_corridor_v2_north_south_socket_v1@1"
 
 
-def test_document_is_clean_and_covers_fifteen_chain_four_modules() -> None:
+def test_document_is_clean_and_covers_fifteen_current_chain_modules() -> None:
     assert acoustics.check(ROOT) == []
-    document = json.loads((ROOT / acoustics.OUTPUT).read_text(encoding="utf-8"))
+    target = acoustics.output_path(ROOT)
+    document = json.loads(target.read_text(encoding="utf-8"))
     assert document["schema_version"] == 7
-    assert document["source_index"]["path"].endswith("godot_psx_room_kit-0.15.0.json")
+    from version_table import current_index
+
+    current_index_path, _, _ = current_index()
+    assert (
+        document["source_index"]["path"]
+        == current_index_path.relative_to(ROOT).as_posix()
+    )
     assert len(document["modules"]) == 15
     assert document["operator_listening"] == "pending"
 
@@ -31,7 +38,7 @@ def test_source_index_is_derived_from_the_current_catalog() -> None:
 def test_thirteen_prior_probe_records_are_carried_forward_unchanged() -> None:
     previous_path = ROOT / acoustics.PREDECESSOR
     previous = json.loads(previous_path.read_text(encoding="utf-8"))
-    current = json.loads((ROOT / acoustics.OUTPUT).read_text(encoding="utf-8"))
+    current = json.loads(acoustics.output_path(ROOT).read_text(encoding="utf-8"))
     for key, prior in previous["modules"].items():
         record = current["modules"][key]
         assert record["probe"] == prior["probe"]
@@ -39,7 +46,7 @@ def test_thirteen_prior_probe_records_are_carried_forward_unchanged() -> None:
 
 
 def test_chevron_probe_results_are_copied_unchanged_and_not_called_listening() -> None:
-    current = json.loads((ROOT / acoustics.OUTPUT).read_text(encoding="utf-8"))
+    current = json.loads(acoustics.output_path(ROOT).read_text(encoding="utf-8"))
     for key, path in zip((CORRIDOR_KEY, CROSS_KEY), acoustics.PROBE_RESULTS):
         source = json.loads((ROOT / path).read_text(encoding="utf-8"))
         raw = source["modules"][key]
@@ -54,6 +61,6 @@ def test_chevron_probe_results_are_copied_unchanged_and_not_called_listening() -
 
 
 def test_document_and_detached_pin_match_their_bytes() -> None:
-    target = ROOT / acoustics.OUTPUT
-    pin = ROOT / f"{acoustics.OUTPUT.as_posix()}.sha256"
+    target = acoustics.output_path(ROOT)
+    pin = ROOT / f"{target.relative_to(ROOT).as_posix()}.sha256"
     assert pin.read_text(encoding="ascii") == f"{sha256_file(target)}  {target.name}\n"

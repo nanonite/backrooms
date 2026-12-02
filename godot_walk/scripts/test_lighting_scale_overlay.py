@@ -9,9 +9,10 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-import pytest
 import lighting_scale_overlay as ls
+import pytest
 import template_validate as tv
+import version_table as vt
 from deterministic_json import ROOT, sha256_file
 
 
@@ -219,9 +220,19 @@ def test_base_anchor_frame_id_must_match(tmp_path, overlay_frame_id: str) -> Non
         assert any("scale anchor conflicts with base record" in error for error in errors)
 
 
+def _copy_live_table(root: Path) -> None:
+    """Copy the table and the files its loader resolves for a partial repo."""
+    index_path = vt.current_index()[0].relative_to(ROOT)
+    for relative in (vt.TABLE_PATH, vt.SCHEMA_PATH, vt.CATALOG_PATH, index_path):
+        target = root / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes((ROOT / relative).read_bytes())
+
+
 def test_overlay_discovery_includes_source_derived_module_profiles(tmp_path) -> None:
+    _copy_live_table(tmp_path)
     schema = tmp_path / ls.SCHEMA_PATH
-    schema.parent.mkdir(parents=True)
+    schema.parent.mkdir(parents=True, exist_ok=True)
     schema.write_bytes((ROOT / ls.SCHEMA_PATH).read_bytes())
     source_dir = tmp_path / "godot_walk/source_library/sources/source-id/rooms/room-id"
     source_dir.mkdir(parents=True)

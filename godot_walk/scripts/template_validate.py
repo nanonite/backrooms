@@ -27,6 +27,7 @@ from jsonschema import Draft202012Validator
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from deterministic_json import ROOT, repository_state, sha256_file
+from version_table import current_chain_file_version
 
 SOURCE_MANIFEST_SCHEMAS = {
     1: Path("godot_walk/source_library/source_manifest.schema.json"),
@@ -67,13 +68,7 @@ GENERATIVE_MAP_SCHEMAS = {
     2: Path("godot_walk/room_catalog/generative_map_v2.schema.json"),
 }
 MODULE_PROFILE_DIR = Path("godot_walk/room_catalog/module_profiles")
-SOURCE_PROFILE_GLOB = (
-    "godot_walk/source_library/sources/*/rooms/*/module_profile_v4.json"
-)
 T6_PROFILE_DIR = Path("godot_walk/room_catalog/module_profiles")
-T6_SOURCE_PROFILE_GLOB = (
-    "godot_walk/source_library/sources/*/rooms/*/module_profile_t6_v4.json"
-)
 CATALOG_SNAPSHOT_DIR = Path("godot_walk/room_catalog/catalog_snapshots")
 
 
@@ -326,7 +321,6 @@ def _t6_metric_provenance_errors(
 ) -> list[str]:
     errors: list[str] = []
     for name, metric in metrics.items():
-        label = f"ceiling_volume.{name}"
         source = metric.get("source", "")
         citations = _metric_citations(source)
         errors += _metric_source_syntax_errors(name, source)
@@ -663,20 +657,36 @@ def source_manifest_paths(root: Path = ROOT) -> list[Path]:
     return sorted(sources.glob("*/source_manifest*.json"))
 
 
+def _chain_token(field: str, root: Path) -> str:
+    """The current chain file token without its leading ``v`` (``5``, ``0.8.0``)."""
+    return current_chain_file_version(field, root=root).removeprefix("v")
+
+
 def module_profile_paths(root: Path = ROOT) -> list[Path]:
+    token = _chain_token("profile_file_version", root)
     paths = {
         path
-        for path in (root / MODULE_PROFILE_DIR).glob("*-v4.json")
-        if not path.name.endswith("-t6-v4.json")
-        and not path.name.endswith("-lighting-scale-v4.json")
+        for path in (root / MODULE_PROFILE_DIR).glob(f"*-v{token}.json")
+        if not path.name.endswith(f"-t6-v{token}.json")
+        and not path.name.endswith(f"-lighting-scale-v{token}.json")
     }
-    paths.update(root.glob(SOURCE_PROFILE_GLOB))
+    paths.update(
+        root.glob(
+            f"godot_walk/source_library/sources/*/rooms/*/module_profile_v{token}.json"
+        )
+    )
     return sorted(paths)
 
 
 def module_profile_t6_paths(root: Path = ROOT) -> list[Path]:
-    paths = set((root / T6_PROFILE_DIR).glob("*-t6-v4.json"))
-    paths.update(root.glob(T6_SOURCE_PROFILE_GLOB))
+    token = _chain_token("t6_file_version", root)
+    paths = set((root / T6_PROFILE_DIR).glob(f"*-t6-v{token}.json"))
+    paths.update(
+        root.glob(
+            "godot_walk/source_library/sources/*/rooms/*/"
+            f"module_profile_t6_v{token}.json"
+        )
+    )
     return sorted(paths)
 
 

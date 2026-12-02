@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import ast
 import json
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -121,7 +122,10 @@ def media(monkeypatch: pytest.MonkeyPatch, repo: Path) -> None:
     )
 
 
-def _candidate(root: Path, version: str = "0.16.0") -> Path:
+def _candidate(root: Path, version: str | None = None) -> Path:
+    version = (
+        _next_catalog_version(root) if version is None else version
+    )
     document = json.loads((root / CATALOG).read_text(encoding="utf-8"))
     document["catalog_version"] = version
     target = root.parent / f"candidate-{version}.json"
@@ -129,16 +133,38 @@ def _candidate(root: Path, version: str = "0.16.0") -> Path:
     return target
 
 
-def _bump(root: Path) -> dict:
-    return vb.apply_bump(
-        "live_catalog", "0.16.0", 331, "fixture catalog bump", 755, _candidate(root), root=root
+def _next_minor(version: str) -> str:
+    match = re.search(r"(\d+)\.(\d+)(?:\.(\d+))?$", version)
+    if match is None:
+        raise AssertionError(f"cannot advance {version!r}")
+    major, minor, _patch = match.groups()
+    return f"{version[: match.start()]}{int(major)}.{int(minor) + 1}.0"
+
+
+def _next_catalog_version(root: Path) -> str:
+    return _next_minor(
+        json.loads((root / CATALOG).read_text(encoding="utf-8"))["catalog_version"]
     )
+
+
+def _poetics_version(catalog_version: str) -> str:
+    return "1.0." + catalog_version.split(".", 1)[1]
+
+
+def _bump(root: Path) -> dict:
+    version = _next_catalog_version(root)
+    return vb.apply_bump(
+        "live_catalog", version, 331, "fixture catalog bump", 755, _candidate(root, version), root=root
+    )
+
+
+def _bump_version(root: Path) -> int:
+    return vt.load_table(root=root)["table_version"]
 
 
 def _module_ids(root: Path) -> tuple[set[str], set[str]]:
-    index = json.loads(
-        (root / "godot_walk/room_catalog/library_index/godot_psx_room_kit-0.16.0.json").read_text()
-    )
+    index_path, _, _ = vt.current_index(root)
+    index = json.loads(index_path.read_text())
     source = {entry["module_id"] for entry in index["modules"] if entry.get("room_dir")}
     kit = {entry["module_id"] for entry in index["modules"] if not entry.get("room_dir")}
     return source, kit
@@ -150,9 +176,10 @@ def simulate_accepts(root: Path) -> int:
     from module_poetics_paths import draft_path as kit_draft_path
     from source_ingestion_runner import accept_module_metadata
 
-    index_path = root / "godot_walk/room_catalog/library_index/godot_psx_room_kit-0.16.0.json"
+    index_path, _, _ = vt.current_index(root)
+    table_version = _bump_version(root)
     receipt = json.loads(
-        (root / "godot_walk/room_catalog/version_table_receipts/2.json").read_text()
+        (root / "godot_walk/room_catalog/version_table_receipts" / f"{table_version}.json").read_text()
     )
     seen: set[tuple[str, str]] = set()
     for item in receipt["pending_work"]:
@@ -201,19 +228,33 @@ def _tree_hashes(root: Path, paths: list[Path]) -> dict[str, str]:
 
 
 def test_refresh_writes_versioned_drafts_and_keeps_the_old_files(repo: Path, media: None) -> None:
+    old_catalog = base.live_version(repo)
+    old_row = vt.current_chain_release(root=repo)
     _bump(repo)
+    bump_version = _bump_version(repo)
+    new_catalog = vt.current_catalog_version(repo)
+    old_poetics = _poetics_version(old_catalog)
+    new_poetics = _poetics_version(new_catalog)
     old_drafts = sorted(
-        list((repo / SOURCE_LIBRARY).rglob("module_poetics_v1.0.15.0.json"))
-        + list((repo / "godot_walk/room_catalog/module_poetics").glob("*-v1.0.15.0.json"))
+        list((repo / SOURCE_LIBRARY).rglob(f"module_poetics_v{old_poetics}.json"))
+        + list((repo / "godot_walk/room_catalog/module_poetics").glob(f"*-v{old_poetics}.json"))
     )
     old_chain = sorted(
-        list((repo / "godot_walk/room_catalog/module_profiles").glob("*-v4.json"))
-        + list((repo / "godot_walk/room_catalog/module_surface_palettes").glob("*-v4*.json"))
+        list(
+            (repo / "godot_walk/room_catalog/module_profiles").glob(
+                f"*-{old_row['profile_file_version']}.json"
+            )
+        )
+        + list(
+            (repo / "godot_walk/room_catalog/module_surface_palettes").glob(
+                f"*-{old_row['descriptor_file_version']}*.json"
+            )
+        )
     )
     before_drafts = _tree_hashes(repo, old_drafts)
     before_chain = _tree_hashes(repo, old_chain)
 
-    result = refresh.refresh_bump(2, root=repo)
+    result = refresh.refresh_bump(bump_version, root=repo)
 
     assert result["exit_code"] == 0
     stages = {stage["name"]: stage for stage in result["stages"]}
@@ -224,15 +265,23 @@ def test_refresh_writes_versioned_drafts_and_keeps_the_old_files(repo: Path, med
     assert stages["chain-rebuild"]["status"] == "deferred"
     assert stages["propose-integrations"]["status"] == "skipped"
     assert "for_older_index" in stages["propose-integrations"]["reason"]
-    new_drafts = list((repo / SOURCE_LIBRARY).rglob("module_poetics_v1.0.16.0.json"))
-    new_kit = list((repo / "godot_walk/room_catalog/module_poetics").glob("*-v1.0.16.0.json"))
+    new_drafts = list((repo / SOURCE_LIBRARY).rglob(f"module_poetics_v{new_poetics}.json"))
+    new_kit = list(
+        (repo / "godot_walk/room_catalog/module_poetics").glob(f"*-v{new_poetics}.json")
+    )
     assert len(new_drafts) == 16
     assert len(new_kit) == 6
     assert _tree_hashes(repo, old_drafts) == before_drafts
     assert _tree_hashes(repo, old_chain) == before_chain
-    assert not list((repo / SOURCE_LIBRARY).rglob("module_poetics_v2.0.16.0.json"))
+    assert not list(
+        (repo / SOURCE_LIBRARY).rglob(f"module_poetics_v2.{new_poetics}.json")
+    )
     receipt = json.loads(
-        (repo / "godot_walk/room_catalog/version_table_receipts/2.json").read_text()
+        (
+            repo
+            / "godot_walk/room_catalog/version_table_receipts"
+            / f"{bump_version}.json"
+        ).read_text()
     )
     assert receipt["state"] == "pending"
     assert receipt["refresh"]["stages"]
@@ -241,8 +290,9 @@ def test_refresh_writes_versioned_drafts_and_keeps_the_old_files(repo: Path, med
 
 def test_a_second_refresh_writes_nothing_new(repo: Path, media: None) -> None:
     _bump(repo)
-    refresh.refresh_bump(2, root=repo)
-    second = refresh.refresh_bump(2, root=repo)
+    bump_version = _bump_version(repo)
+    refresh.refresh_bump(bump_version, root=repo)
+    second = refresh.refresh_bump(bump_version, root=repo)
 
     assert second["written"] == []
     stages = {stage["name"]: stage for stage in second["stages"]}
@@ -265,8 +315,9 @@ def test_accept_script_lists_every_module_and_nothing_else(
     expected_rooms = base.current_accepted_rooms(repo)
     expected_kits = base.current_accepted_kit_modules(repo)
     _bump(repo)
-    refresh.refresh_bump(2, root=repo)
-    result = accept_script.generate_accept_script(2, root=repo)
+    bump_version = _bump_version(repo)
+    refresh.refresh_bump(bump_version, root=repo)
+    result = accept_script.generate_accept_script(bump_version, root=repo)
 
     script = (repo / result["script"]).read_text(encoding="utf-8")
     source_modules, kit_modules = _module_ids(repo)
@@ -296,7 +347,8 @@ def test_accept_script_lists_every_module_and_nothing_else(
     assert script.count("DECISION NEEDED") == 0
     assert "15 integration proposals stay for_older_index" in script
     assert 'cd "$(dirname "$0")/../../.."' in script
-    assert result["script"].startswith("godot_walk/evidence/2026-12-02-bump-2/")
+    assert result["script"].startswith("godot_walk/evidence/")
+    assert f"-bump-{bump_version}/" in result["script"]
     assert result["source_commands"] == len(expected_rooms)
     assert result["kit_commands"] == len(expected_kits)
     assert result["decision_comments"] == 0
@@ -305,8 +357,13 @@ def test_accept_script_lists_every_module_and_nothing_else(
 
 def test_the_bump_pending_set_excludes_maps_and_fills(repo: Path, media: None) -> None:
     _bump(repo)
+    bump_version = _bump_version(repo)
     receipt = json.loads(
-        (repo / "godot_walk/room_catalog/version_table_receipts/2.json").read_text()
+        (
+            repo
+            / "godot_walk/room_catalog/version_table_receipts"
+            / f"{bump_version}.json"
+        ).read_text()
     )
 
     maps = repo / "godot_walk/room_catalog/generative_maps"
@@ -325,50 +382,108 @@ def test_the_bump_pending_set_excludes_maps_and_fills(repo: Path, media: None) -
 def test_the_full_sequence_completes_only_after_the_accepts(
     repo: Path, media: None
 ) -> None:
+    old_row = vt.current_chain_release(root=repo)
     _bump(repo)
-    refresh.refresh_bump(2, root=repo)
+    bump_version = _bump_version(repo)
+    new_catalog = vt.current_catalog_version(repo)
+    expected_row = cr.next_chain_row(old_row, new_catalog)
+    refresh.refresh_bump(bump_version, root=repo)
     with pytest.raises(vt.VersionTableError, match="cannot complete"):
-        vb.complete_bump(2, root=repo)
+        vb.complete_bump(bump_version, root=repo)
 
-    old_acoustics = repo / "godot_walk/room_catalog/module_acoustics_v0.7.0.json"
-    old_coverage = repo / "godot_walk/room_catalog/module_surface_palette_coverage_v0.6.0.json"
+    old_acoustics = (
+        repo
+        / "godot_walk/room_catalog"
+        / f"module_acoustics_v{old_row['acoustics_file_version'].removeprefix('v')}.json"
+    )
+    old_coverage = (
+        repo
+        / "godot_walk/room_catalog"
+        / f"module_surface_palette_coverage_v{old_row['coverage_file_version'].removeprefix('v')}.json"
+    )
     before = _tree_hashes(repo, [old_acoustics, old_coverage])
 
     accepted = simulate_accepts(repo)
     assert accepted == 22
-    second = refresh.refresh_bump(2, root=repo)
+    second = refresh.refresh_bump(bump_version, root=repo)
     stages = {stage["name"]: stage for stage in second["stages"]}
     assert stages["chain-rebuild"]["status"] == "ran"
     assert stages["chain-rebuild"]["written"]
     assert _tree_hashes(repo, [old_acoustics, old_coverage]) == before
-    assert (repo / "godot_walk/room_catalog/module_acoustics_v0.8.0.json").is_file()
-    assert (
-        repo / "godot_walk/room_catalog/module_surface_palette_coverage_v0.7.0.json"
-    ).is_file()
+    new_acoustics = (
+        repo
+        / "godot_walk/room_catalog"
+        / f"module_acoustics_v{expected_row['acoustics_file_version'].removeprefix('v')}.json"
+    )
+    new_coverage = (
+        repo
+        / "godot_walk/room_catalog"
+        / f"module_surface_palette_coverage_v{expected_row['coverage_file_version'].removeprefix('v')}.json"
+    )
+    assert new_acoustics.is_file()
+    assert new_coverage.is_file()
     assert not mcv.check(root=repo)
     block = vt.check(root=repo)
     assert block["exit_code"] == 0, block["failures"]
     assert not [failure for failure in block["failures"] if failure["code"] == "pending"]
     table = vt.load_table(root=repo)
     row = next(row for row in table["chain_releases"] if row["current"])
-    assert row["chain_id"] == "chain-5"
-    assert row["catalog_version"] == "0.16.0"
-    assert row["profile_file_version"] == "v5"
-    third = refresh.refresh_bump(2, root=repo)
+    assert row["chain_id"] == expected_row["chain_id"]
+    assert row["catalog_version"] == new_catalog
+    assert row["profile_file_version"] == expected_row["profile_file_version"]
+    prior = next(
+        item for item in table["chain_releases"] if item["chain_id"] == old_row["chain_id"]
+    )
+    assert prior["current"] is False
+    third = refresh.refresh_bump(bump_version, root=repo)
     assert third["written"] == []
     third_stages = {stage["name"]: stage for stage in third["stages"]}
     assert third_stages["chain-rebuild"]["status"] == "ran"
     assert third_stages["chain-rebuild"]["written"] == []
-    assert vb.complete_bump(2, root=repo)["state"] == "complete"
+    assert vb.complete_bump(bump_version, root=repo)["state"] == "complete"
 
 
 def test_pending_shrinks_as_accepts_are_simulated(repo: Path, media: None) -> None:
     _bump(repo)
-    first = refresh.refresh_bump(2, root=repo)
+    bump_version = _bump_version(repo)
+    first = refresh.refresh_bump(bump_version, root=repo)
     simulate_accepts(repo)
-    second = refresh.refresh_bump(2, root=repo)
+    second = refresh.refresh_bump(bump_version, root=repo)
 
     assert len(first["pending"]) > len(second["pending"])
+
+
+def test_a_rebuild_never_drops_a_prior_chain_row() -> None:
+    row = {
+        "chain_id": "chain-4",
+        "catalog_version": "0.15.0",
+        "profile_file_version": "v4",
+        "t6_file_version": "v4",
+        "descriptor_file_version": "v4",
+        "metadata_file_version": "v4",
+        "acoustics_file_version": "v0.7.0",
+        "coverage_file_version": "v0.6.0",
+        "mapping_file_version": "v0.6.0",
+        "current": True,
+    }
+    table = {"chain_releases": [dict(row)]}
+    advanced = cr.next_chain_row(row, "0.16.0")
+
+    cr._record_chain_release(table, row, advanced)
+
+    assert [item["chain_id"] for item in table["chain_releases"]] == [
+        "chain-4",
+        "chain-5",
+    ]
+    assert [item["current"] for item in table["chain_releases"]] == [False, True]
+    assert table["chain_releases"][0]["catalog_version"] == "0.15.0"
+
+    cr._record_chain_release(table, advanced, advanced)
+
+    assert [item["chain_id"] for item in table["chain_releases"]] == [
+        "chain-4",
+        "chain-5",
+    ]
 
 
 # --- the operator-command guard ----------------------------------------------------
