@@ -6,6 +6,9 @@ import json
 
 import module_acoustics_v4 as overlay
 from deterministic_json import ROOT, sha256_file
+from version_table import history_reader_index
+
+HISTORY_INDEX = history_reader_index("godot_walk/scripts/module_acoustics_v4.py")
 
 
 def _document() -> dict:
@@ -13,7 +16,7 @@ def _document() -> dict:
 
 
 def test_overlay_is_clean_and_covers_only_chevron_v2() -> None:
-    assert overlay.check(ROOT) == []
+    assert overlay.check(HISTORY_INDEX) == []
     document = _document()
     assert document["schema_version"] == 4
     assert set(document["modules"]) == {f"{overlay.MODULE_ID}@1"}

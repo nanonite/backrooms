@@ -54,7 +54,6 @@ WOODEN_PROBE = Path(
 )
 WOODEN_RUNNER = Path("godot_walk/scripts/probe_module_acoustics_v3.gd")
 MEASUREMENT_SOURCES = (PREDECESSOR,)
-INDEX = Path("godot_walk/room_catalog/library_index/godot_psx_room_kit-0.14.0.json")
 GENERATOR_VERSION = "module-acoustics-0.6.0"
 DISTANCE_TOLERANCE_M = 0.001
 REVERB_TOLERANCE = 0.000001
@@ -217,11 +216,15 @@ def _module_record(
     }
 
 
-def mapping_document(root: Path = ROOT) -> dict[str, Any]:
-    """Re-project the frozen measurements onto the chain-3 records."""
+def mapping_document(index_path: Path, root: Path = ROOT) -> dict[str, Any]:
+    """Re-project the frozen measurements onto the chain-3 records.
+
+    ``index_path`` is explicit because the v0.6.0 builder is history-only. There
+    is no live index default; a caller that omits the index fails.
+    """
     measurements = _measurements(root)
     modules = {}
-    for module in expected_profiles(root):
+    for module in expected_profiles(root, index_path):
         key = f"{module.module_id}@{module.version}"
         resolved = measurements.get(key)
         if resolved is None:
@@ -240,7 +243,7 @@ def mapping_document(root: Path = ROOT) -> dict[str, Any]:
             "frozen as the measurement source for its twelve modules"
         ),
         "supersedes": [_reference(root / path, root) for path in MEASUREMENT_SOURCES],
-        "source_index": _reference(root / INDEX, root),
+        "source_index": _reference(root / index_path, root),
         "probe_method": _probe_method(root),
         "reproducibility": {
             "distance_tolerance_m": DISTANCE_TOLERANCE_M,
@@ -265,8 +268,8 @@ def load_v6(root: Path = ROOT) -> dict[str, Any]:
     return document
 
 
-def generate(root: Path = ROOT) -> dict[str, Any]:
-    document = mapping_document(root)
+def generate(index_path: Path, root: Path = ROOT) -> dict[str, Any]:
+    document = mapping_document(index_path, root)
     data = (json.dumps(document, indent=2, sort_keys=True) + "\n").encode()
     output = root / OUTPUT
     status = write_deterministic(output, data)
@@ -282,18 +285,19 @@ def generate(root: Path = ROOT) -> dict[str, Any]:
     }
 
 
-def check(root: Path = ROOT) -> list[str]:
+def check(index_path: Path, root: Path = ROOT) -> list[str]:
     errors: list[str] = []
     try:
         document = load_v6(root)
-        expected = mapping_document(root)
+        expected = mapping_document(index_path, root)
     except (OSError, ValueError, KeyError, TypeError) as error:
         return [str(error)]
     if document != expected:
         errors.append(f"{OUTPUT.as_posix()}: differs from the derived chain-3 projection")
     errors.extend(_check_pin(root, OUTPUT))
     expected_keys = {
-        f"{module.module_id}@{module.version}" for module in expected_profiles(root)
+        f"{module.module_id}@{module.version}"
+        for module in expected_profiles(root, index_path)
     }
     if set(document.get("modules", {})) != expected_keys:
         errors.append(

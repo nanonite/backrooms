@@ -6,6 +6,9 @@ import json
 
 import module_acoustics_v5 as acoustics
 from deterministic_json import ROOT, sha256_file
+from version_table import history_reader_index
+
+HISTORY_INDEX = history_reader_index("godot_walk/scripts/module_acoustics_v5.py")
 
 
 def _document() -> dict:
@@ -13,12 +16,12 @@ def _document() -> dict:
 
 
 def test_document_is_clean_and_covers_all_twelve_modules() -> None:
-    assert acoustics.check(ROOT) == []
+    assert acoustics.check(HISTORY_INDEX) == []
     document = _document()
     assert document["schema_version"] == 5
     expected = {
         f"{module.module_id}@{module.version}"
-        for module in acoustics.chain2_profiles(ROOT)
+        for module in acoustics.chain2_profiles(HISTORY_INDEX)
     }
     assert set(document["modules"]) == expected
     assert len(document["modules"]) == 12
@@ -41,7 +44,7 @@ def test_every_measured_value_is_copied_forward_unchanged() -> None:
 
 
 def test_poetics_and_profile_references_point_at_chain_two() -> None:
-    for module in acoustics.chain2_profiles(ROOT):
+    for module in acoustics.chain2_profiles(HISTORY_INDEX):
         key = f"{module.module_id}@{module.version}"
         record = _document()["modules"][key]
         assert record["poetics"] == module.record["poetics_ref"]

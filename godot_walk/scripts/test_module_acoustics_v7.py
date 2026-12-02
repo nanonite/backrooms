@@ -20,6 +20,14 @@ def test_document_is_clean_and_covers_fifteen_chain_four_modules() -> None:
     assert document["operator_listening"] == "pending"
 
 
+def test_source_index_is_derived_from_the_current_catalog() -> None:
+    from version_table import current_index
+
+    index_path, _, _ = current_index()
+    document = acoustics.build_document()
+    assert document["source_index"]["path"] == index_path.relative_to(ROOT).as_posix()
+
+
 def test_thirteen_prior_probe_records_are_carried_forward_unchanged() -> None:
     previous_path = ROOT / acoustics.PREDECESSOR
     previous = json.loads(previous_path.read_text(encoding="utf-8"))

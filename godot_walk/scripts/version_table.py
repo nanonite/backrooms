@@ -180,6 +180,51 @@ def current_index(root: Path = ROOT) -> tuple[Path, dict[str, Any], str]:
 
 
 INDEX_ENTRY_CLASS = "library_index_generator"
+HISTORY_READERS_KEY = "history_readers"
+
+
+def history_reader_rows(table: dict[str, Any]) -> tuple[dict[str, Any], ...]:
+    """The recorded history readers, empty when the table carries none."""
+    rows = table.get(HISTORY_READERS_KEY, [])
+    if not isinstance(rows, list):
+        raise VersionTableError("The version table history_readers must be an array")
+    return tuple(rows)
+
+
+def history_reader_index(
+    script: str,
+    root: Path = ROOT,
+    table: dict[str, Any] | None = None,
+) -> Path:
+    """The historical index one history-only script reads, from the table.
+
+    The table is the only source for a history builder's index (phase 9). A
+    script must have exactly one row, the artifact must exist and its own
+    ``catalog_version`` must equal the recorded value. A row that names the
+    current index is refused: a history reader never reads the live index.
+    """
+    document = load_table(root=root) if table is None else table
+    rows = [row for row in history_reader_rows(document) if row["path"] == script]
+    if len(rows) != 1:
+        raise VersionTableError(
+            f"History reader {script} needs exactly one table row; found {len(rows)}"
+        )
+    row = rows[0]
+    artifact = root / row["artifact"]
+    if not artifact.is_file():
+        raise VersionTableError(f"History artifact is missing: {row['artifact']}")
+    recorded = read_json(artifact)
+    found = recorded.get("catalog_version") if isinstance(recorded, dict) else None
+    if found != row["catalog_version"]:
+        raise VersionTableError(
+            f"{row['artifact']} names catalog {found}, not the recorded "
+            f"{row['catalog_version']}"
+        )
+    if found == current_catalog_version(root):
+        raise VersionTableError(
+            f"{row['artifact']} is the current index; a history reader must not read it"
+        )
+    return artifact
 
 
 def resolve_entry(entry: dict[str, Any], root: Path = ROOT) -> dict[str, Any]:
@@ -475,6 +520,7 @@ def check(
         failures.extend(_entry_failures(entry, root))
         failures.extend(_schema_alias_failures(entry, root, table))
     failures.extend(_chain_failures(root, table))
+    failures.extend(_history_reader_failures(table, root))
     failures.extend(_frozen_failures(table["frozen"], root))
     exceptions = table["exceptions"]
     exception_failures, active_exceptions = _exception_rows(exceptions, today)
@@ -773,6 +819,90 @@ def _frozen_failures(frozen: list[dict[str, Any]], root: Path) -> list[dict[str,
             continue
         if found != record["sha256"]:
             failures.append(_failure("frozen_changed", relative, record["sha256"], found))
+    return failures
+
+
+def _history_reader_failures(table: dict[str, Any], root: Path) -> list[dict[str, Any]]:
+    """Every history reader names one existing, non-current historical index.
+
+    The rows make the history-only index reads visible in the table (phase 9).
+    A missing script, a missing artifact, a catalog-version disagreement, a
+    current-index artifact and a repeated row all fail.
+    """
+    failures: list[dict[str, Any]] = []
+    seen: set[tuple[str, str]] = set()
+    try:
+        rows = history_reader_rows(table)
+    except VersionTableError as error:
+        return [
+            _failure(
+                "history_reader_invalid",
+                TABLE_PATH.as_posix(),
+                "an array",
+                str(error),
+            )
+        ]
+    current: str | None
+    try:
+        current = current_catalog_version(root)
+    except VersionTableError:
+        current = None
+    for row in rows:
+        script = str(row.get("path", ""))
+        artifact_relative = str(row.get("artifact", ""))
+        key = (script, artifact_relative)
+        if key in seen:
+            failures.append(
+                _failure("history_reader_duplicate", script, "one row", artifact_relative)
+            )
+            continue
+        seen.add(key)
+        if not (root / script).is_file():
+            failures.append(
+                _failure("history_reader_missing", script, "an existing script", "missing")
+            )
+        artifact = root / artifact_relative
+        if not artifact.is_file():
+            failures.append(
+                _failure(
+                    "history_reader_artifact_missing",
+                    artifact_relative,
+                    "an existing history artifact",
+                    "missing",
+                )
+            )
+            continue
+        try:
+            document = read_json(artifact)
+        except VersionTableError as error:
+            failures.append(
+                _failure(
+                    "history_reader_artifact_unreadable",
+                    artifact_relative,
+                    "valid JSON",
+                    str(error),
+                )
+            )
+            continue
+        found = document.get("catalog_version") if isinstance(document, dict) else None
+        if found != row.get("catalog_version"):
+            failures.append(
+                _failure(
+                    "history_reader_version_mismatch",
+                    artifact_relative,
+                    row.get("catalog_version"),
+                    found,
+                )
+            )
+        if found == current:
+            failures.append(
+                _failure(
+                    "history_reader_not_history",
+                    artifact_relative,
+                    "a historical catalog version",
+                    found,
+                )
+            )
     return failures
 
 

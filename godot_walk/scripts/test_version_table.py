@@ -5,6 +5,7 @@ from __future__ import annotations
 import copy
 import datetime
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -50,6 +51,7 @@ def valid_table() -> dict:
         "known_versions": {"live_catalog": ["0.14.0", "0.15.0"]},
         "frozen": [],
         "exceptions": [],
+        "history_readers": [],
         "excluded_classes": [],
         "approval_issues": [295],
     }
@@ -431,6 +433,57 @@ def test_phase_3a_exception_rows_are_gone() -> None:
     assert "CATALOG_VERSION = " not in backfill
 
 
+# --- phase 9 history readers --------------------------------------------------------
+
+INDEX_LITERAL = re.compile(r"godot_psx_room_kit-[0-9]+\.[0-9]+\.[0-9]+\.json")
+
+
+def test_history_readers_name_only_historical_indexes() -> None:
+    table = vt.load_table()
+    rows = table["history_readers"]
+    assert rows
+    current = vt.current_catalog_version()
+    for row in rows:
+        assert row["catalog_version"] != current
+        assert (ROOT / row["path"]).is_file()
+        artifact = ROOT / row["artifact"]
+        assert artifact.is_file()
+        document = json.loads(artifact.read_text(encoding="utf-8"))
+        assert document["catalog_version"] == row["catalog_version"]
+    assert vt.check()["exit_code"] == 0
+
+
+def test_no_live_script_names_a_hardcoded_library_index() -> None:
+    table = vt.load_table()
+    allowed = {row["path"] for row in table["history_readers"]}
+    offenders: dict[str, list[str]] = {}
+    for path in sorted((ROOT / "godot_walk/scripts").glob("*.py")):
+        relative = path.relative_to(ROOT).as_posix()
+        if relative in allowed or path.name.startswith("test_"):
+            continue
+        matches = INDEX_LITERAL.findall(path.read_text(encoding="utf-8"))
+        if matches:
+            offenders[relative] = matches
+    assert offenders == {}
+
+
+def test_v4_to_v6_builders_resolve_their_history_index_from_the_table() -> None:
+    current, _, _ = vt.current_index()
+    for script in (
+        "godot_walk/scripts/module_acoustics_v4.py",
+        "godot_walk/scripts/module_acoustics_v5.py",
+        "godot_walk/scripts/module_acoustics_v6.py",
+    ):
+        index_path = vt.history_reader_index(script)
+        assert index_path.is_file()
+        assert index_path != current
+
+
+def test_history_reader_lookup_refuses_an_unrecorded_script() -> None:
+    with pytest.raises(vt.VersionTableError, match="exactly one table row"):
+        vt.history_reader_index("godot_walk/scripts/module_acoustics_v7.py")
+
+
 # --- canonical schemas and generated aliases ---------------------------------------
 
 
@@ -463,6 +516,7 @@ def schema_test_repository(tmp_path: Path, entry: dict) -> tuple[Path, Path, Pat
         "known_versions": {},
         "frozen": [],
         "exceptions": [],
+        "history_readers": [],
         "excluded_classes": [],
         "approval_issues": [216, 217, 218, 219, 311],
     }

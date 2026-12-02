@@ -11,10 +11,10 @@ from deterministic_json import ROOT, repo_relative, sha256_file, write_determini
 from library_index import load_json
 from module_acoustics import derive_acoustic
 from module_acoustics_v5 import METRIC_FIELDS, PROBE_VERSION, _validate_measurement
+from version_table import current_index
 
 OUTPUT = Path("godot_walk/room_catalog/module_acoustics_v0.7.0.json")
 PREDECESSOR = Path("godot_walk/room_catalog/module_acoustics_v0.6.0.json")
-INDEX = Path("godot_walk/room_catalog/library_index/godot_psx_room_kit-0.15.0.json")
 PROBE_RESULTS = (
     Path("godot_walk/evidence/2026-11-27-issue-317-chevron-pair/module_acoustics_probe_corridor.json"),
     Path("godot_walk/evidence/2026-11-27-issue-317-chevron-pair/module_acoustics_probe_cross.json"),
@@ -114,7 +114,7 @@ def build_document(root: Path = ROOT) -> dict[str, Any]:
         "schema_version": 7,
         "issue": 317,
         "supersedes": [_reference(PREDECESSOR, root)],
-        "source_index": _reference(INDEX, root),
+        "source_index": _reference(current_index(root)[0], root),
         "probe_method": {
             "probe_version": PROBE_VERSION,
             "runner": _reference(PROBE_RUNNER, root),
