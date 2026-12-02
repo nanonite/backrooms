@@ -7,9 +7,11 @@ index. The bump is never applied to the working repository here.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import shutil
 import sys
+from collections import Counter
 from pathlib import Path
 
 import pytest
@@ -75,6 +77,45 @@ def candidate(root: Path, version: str) -> Path:
     target = root.parent / f"candidate-{version}.json"
     target.write_text(json.dumps(document, indent=2) + "\n", encoding="utf-8")
     return target
+
+
+def live_index(root: Path) -> tuple[str, dict]:
+    """The current library index hash and document of a repository copy."""
+    catalog = json.loads((root / CATALOG).read_text(encoding="utf-8"))
+    path = root / "godot_walk/room_catalog/library_index" / (
+        f"{catalog['catalog_id']}-{catalog['catalog_version']}.json"
+    )
+    return hashlib.sha256(path.read_bytes()).hexdigest(), json.loads(
+        path.read_text(encoding="utf-8")
+    )
+
+
+def current_accepted_rooms(root: Path) -> set[tuple[str, str]]:
+    """Source rooms whose accepted metadata is bound to the live index."""
+    digest, _index = live_index(root)
+    rooms: set[tuple[str, str]] = set()
+    for path in (root / "godot_walk/source_library").rglob("module_poetics_v2*.json"):
+        record = json.loads(path.read_text(encoding="utf-8"))
+        if (record.get("library_index") or {}).get("sha256") != digest:
+            continue
+        parts = path.parts
+        index = parts.index("sources")
+        rooms.add((parts[index + 1], parts[index + 3]))
+    return rooms
+
+
+def current_accepted_kit_modules(root: Path) -> set[str]:
+    """Authored kit modules whose accepted metadata is bound to the live index."""
+    digest, _index = live_index(root)
+    modules: set[str] = set()
+    for path in (root / "godot_walk/room_catalog/module_poetics").glob(
+        "*-v*.accepted.json"
+    ):
+        record = json.loads(path.read_text(encoding="utf-8"))
+        if (record.get("library_index") or {}).get("sha256") != digest:
+            continue
+        modules.add(path.name.removesuffix(".accepted.json").rsplit("-v", 1)[0])
+    return modules
 
 
 def tree_state(root: Path) -> dict[str, str]:
@@ -148,6 +189,89 @@ def test_plan_prints_the_pending_worker_and_operator_work(repo: Path) -> None:
     assert stages <= {"worker", "operator", "refresh"}
     assert plan["pending_worker"]
     assert plan["pending_operator"]
+
+
+def test_pending_never_lists_a_map_a_fill_or_a_drawing(repo: Path) -> None:
+    plan = vb.build_plan(
+        "live_catalog",
+        "0.16.0",
+        330,
+        "fixture plan",
+        755,
+        candidate(repo, "0.16.0"),
+        root=repo,
+    )
+
+    classes = {item["class"] for item in plan["pending_work"]}
+    assert not classes & {"committed_map", "map_fill", "map_drawing"}
+
+    maps = repo / "godot_walk/room_catalog/generative_maps"
+    committed = [path for path in maps.glob("*.json") if not path.name.endswith(".fill.json")]
+    fills = list(maps.glob("*.fill.json"))
+    drawings = list(maps.glob("*.svg"))
+    info = plan["informational"]
+    assert committed and fills and drawings
+    assert info["for_older_index"]["committed_maps"] == len(committed)
+    assert info["for_older_index"]["map_fills"] == len(fills)
+    assert info["never_edited"]["map_drawings"] == len(drawings)
+    assert info["for_older_index"]["proposals"] == 15
+    assert info["needs_attention"]["proposals"] == []
+
+
+def test_pending_holds_only_current_admitted_modules(repo: Path) -> None:
+    plan = vb.build_plan(
+        "live_catalog",
+        "0.16.0",
+        330,
+        "fixture plan",
+        755,
+        candidate(repo, "0.16.0"),
+        root=repo,
+    )
+
+    digest, index = live_index(repo)
+    source_rooms = {
+        entry["room_dir"] for entry in index["modules"] if entry.get("room_dir")
+    }
+    kit_modules = {
+        entry["module_id"] for entry in index["modules"] if not entry.get("room_dir")
+    }
+    counts = Counter(item["class"] for item in plan["pending_work"])
+    assert counts["source_derived_draft"] == len(source_rooms) == 16
+    assert counts["source_accepted_metadata"] == len(source_rooms) == 16
+    assert counts["kit_derived_draft"] == len(kit_modules) == 6
+    assert counts["kit_accepted_metadata"] == len(kit_modules) == 6
+    assert len(plan["pending_work"]) == 2 * (len(source_rooms) + len(kit_modules)) == 44
+    for item in plan["pending_work"]:
+        record = json.loads((repo / item["path"]).read_text(encoding="utf-8"))
+        assert record["library_index"]["sha256"] == digest
+
+
+def test_the_source_pending_set_is_the_rooms_with_current_accepted_metadata(
+    repo: Path,
+) -> None:
+    plan = vb.build_plan(
+        "live_catalog",
+        "0.16.0",
+        330,
+        "fixture plan",
+        755,
+        candidate(repo, "0.16.0"),
+        root=repo,
+    )
+
+    expected = current_accepted_rooms(repo)
+    accepted = [
+        item["path"]
+        for item in plan["pending_work"]
+        if item["class"] == "source_accepted_metadata"
+    ]
+    assert len(expected) == 16
+    assert len(accepted) == len(expected)
+    for path in accepted:
+        parts = Path(path).parts
+        index = parts.index("sources")
+        assert (parts[index + 1], parts[index + 3]) in expected
 
 
 # --- the apply ---------------------------------------------------------------------

@@ -46,6 +46,10 @@ INTEGRATION_PROPOSAL = "integration_proposal"
 SOURCE_PREFIX = "godot_walk/source_library/sources"
 GENERATIVE_MAPS = "godot_walk/room_catalog/generative_maps"
 EVIDENCE_ROOT = "godot_walk/evidence"
+# A bump never edits a map, a fill, a drawing or an integration proposal
+# (plan sections 7.4 and 9.4). Even a receipt written by an older planner is
+# filtered here so a refresh can never pick one up.
+PENDING_CLASSES = frozenset({SOURCE_DRAFT, KIT_DRAFT, SOURCE_ACCEPTED, KIT_ACCEPTED})
 
 
 class RefreshError(ValueError):
@@ -66,7 +70,11 @@ def _pending_work(receipt: dict[str, Any]) -> list[dict[str, Any]]:
     work = receipt.get("pending_work")
     if not isinstance(work, list):
         return []
-    return [item for item in work if isinstance(item, dict)]
+    return [
+        item
+        for item in work
+        if isinstance(item, dict) and item.get("class") in PENDING_CLASSES
+    ]
 
 
 def _source_room(relative: str) -> tuple[str, str] | None:
@@ -298,15 +306,17 @@ def _written_paths(stages: list[dict[str, Any]]) -> list[str]:
     return paths
 
 
-def _reconcile_pending(
-    pending: list[str], written: list[str], report: dict[str, Any]
-) -> list[str]:
+def _reconcile_pending(pending: list[str], report: dict[str, Any]) -> list[str]:
+    """The paths a bump still has to finish.
+
+    Every path that the postcheck now reports as current, pinned, frozen,
+    superseded or for_older_index is done and leaves the set. A file a stage
+    wrote is either one of those (a refreshed draft is `current`) or a chain
+    output that no bump pending entry names; the receipt records it under
+    ``refresh.written`` instead of pretending it is unfinished work.
+    """
     resolved = _resolved_paths(report)
-    kept = [path for path in pending if path not in resolved]
-    for path in written:
-        if path not in resolved and path not in kept:
-            kept.append(path)
-    return sorted(set(kept))
+    return sorted({path for path in pending if path not in resolved})
 
 
 def refresh_bump(table_version: int, root: Path = ROOT) -> dict[str, Any]:
@@ -331,7 +341,7 @@ def refresh_bump(table_version: int, root: Path = ROOT) -> dict[str, Any]:
     stages.append(propose_integrations(index_path, index, root))
     written = _written_paths(stages)
     after = _postcheck(root)
-    pending = _reconcile_pending(list(receipt.get("pending", [])), written, after)
+    pending = _reconcile_pending(list(receipt.get("pending", [])), after)
     receipt["pending"] = pending
     receipt["refresh"] = {
         "date": _today(),

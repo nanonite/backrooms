@@ -262,6 +262,8 @@ def test_refresh_refuses_a_completed_or_foreign_bump(repo: Path) -> None:
 def test_accept_script_lists_every_module_and_nothing_else(
     repo: Path, media: None
 ) -> None:
+    expected_rooms = base.current_accepted_rooms(repo)
+    expected_kits = base.current_accepted_kit_modules(repo)
     _bump(repo)
     refresh.refresh_bump(2, root=repo)
     result = accept_script.generate_accept_script(2, root=repo)
@@ -274,8 +276,14 @@ def test_accept_script_lists_every_module_and_nothing_else(
     kit_lines = [
         line for line in script.splitlines() if line.startswith("python3 ") and " accept-kit " in line
     ]
-    assert len(source_lines) == len(source_modules) == 16
-    assert len(kit_lines) == len(kit_modules) == 6
+    assert len(expected_rooms) == 16
+    assert len(expected_kits) == 6
+    assert len(source_lines) == len(source_modules) == len(expected_rooms)
+    assert len(kit_lines) == len(kit_modules) == len(expected_kits)
+    for source_id, room_id in expected_rooms:
+        assert f"accept-module-metadata {source_id} --room-id {room_id}" in script
+    for module_id in expected_kits:
+        assert f"--module-id {module_id}" in script
     for module_id in source_modules | kit_modules:
         assert script.count(module_id) >= 1
     assert not [
@@ -283,12 +291,32 @@ def test_accept_script_lists_every_module_and_nothing_else(
         for line in script.splitlines()
         if line.startswith("python3 ") and "decide-integration" in line
     ]
-    assert script.count("DECISION NEEDED") == 15
+    # The fifteen proposals cite a present older index and an intact map, so
+    # the for_older_index rule leaves them alone and no decision is pending.
+    assert script.count("DECISION NEEDED") == 0
+    assert "15 integration proposals stay for_older_index" in script
     assert 'cd "$(dirname "$0")/../../.."' in script
     assert result["script"].startswith("godot_walk/evidence/2026-12-02-bump-2/")
-    assert result["source_commands"] == 16
-    assert result["kit_commands"] == 6
+    assert result["source_commands"] == len(expected_rooms)
+    assert result["kit_commands"] == len(expected_kits)
+    assert result["decision_comments"] == 0
     assert len(result["modules"]) == 22
+
+
+def test_the_bump_pending_set_excludes_maps_and_fills(repo: Path, media: None) -> None:
+    _bump(repo)
+    receipt = json.loads(
+        (repo / "godot_walk/room_catalog/version_table_receipts/2.json").read_text()
+    )
+
+    maps = repo / "godot_walk/room_catalog/generative_maps"
+    committed = [path for path in maps.glob("*.json") if not path.name.endswith(".fill.json")]
+    fills = list(maps.glob("*.fill.json"))
+    classes = {item["class"] for item in receipt["pending_work"]}
+    assert not classes & {"committed_map", "map_fill", "map_drawing"}
+    assert receipt["informational"]["for_older_index"]["committed_maps"] == len(committed)
+    assert receipt["informational"]["for_older_index"]["map_fills"] == len(fills)
+    assert receipt["informational"]["for_older_index"]["proposals"] == 15
 
 
 # --- the whole sequence ------------------------------------------------------------
