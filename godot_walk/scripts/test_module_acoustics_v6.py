@@ -6,6 +6,9 @@ import json
 
 import module_acoustics_v6 as acoustics
 from deterministic_json import ROOT, sha256_file
+from version_table import history_reader_index
+
+HISTORY_INDEX = history_reader_index("godot_walk/scripts/module_acoustics_v6.py")
 
 
 def _document() -> dict:
@@ -13,7 +16,7 @@ def _document() -> dict:
 
 
 def test_document_is_clean_and_covers_all_thirteen_modules() -> None:
-    assert acoustics.check(ROOT) == []
+    assert acoustics.check(HISTORY_INDEX) == []
     document = _document()
     assert document["schema_version"] == 6
     assert len(document["modules"]) == 13

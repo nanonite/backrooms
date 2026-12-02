@@ -456,6 +456,7 @@ def build_proposed_table(root: Path = ROOT) -> dict[str, Any]:
             "known_versions": _known_versions(root),
             "frozen": _frozen_records(root),
             "exceptions": [],
+            "history_readers": [],
             "excluded_classes": [],
             "approval_issues": _approval_issues(root),
         }

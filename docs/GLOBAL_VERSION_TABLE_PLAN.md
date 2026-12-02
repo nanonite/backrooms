@@ -817,6 +817,11 @@ Phase 1 and phase 2 do not change behavior. Phase 3 changes default reads. Phase
 Phase 7 enforces the check. Phase 8 removes pins. Phase 9 removes the old
 constants.
 
+Status at 2026-12-02 (phase 9, #329): phase 1 (#320), phase 2 (#321), phase 2b
+(#323), phase 3a (#324), phase 3b (#325), phase 4 (#326), phase 5 (#327 and
+#328) and phase 9 (#329) are done. Phase 6, phase 7, phase 8 and phase 10 stay
+deferred (Amendment 1, A1.1). The history text above is kept.
+
 ## 15. Operator-only steps and batchable accepts
 ### 15.1 Steps that stay operator-only
 | Step | Why |
@@ -1085,6 +1090,9 @@ issue is invalid.
 | 6, 7, 8, 10 | deferred (A1.1) |
 | 9 | reduced to constants replaced in 3a, 3b and 5 |
 
+Status update (2026-12-02, phase 9 #329): phases 1, 2, 2b, 3a, 3b, 4, 5 and 9
+are done. The deferred phases stay deferred.
+
 ## Amendment 2 (2026-11-30): rebase on the #321 baseline and #322
 The operator asked for this plan to be updated now that #321 is the baseline for
 version control. #320 (phase 1) and #321 (phase 2) are done (commits 1e764a9 and
@@ -1135,3 +1143,7 @@ shared with Ligature and Failure Atlas.
 | 322 | after 3a: common record pilot |
 | 3b, 4, 5, 9 | unchanged (Amendment 1) |
 | 6, 7, 8, 10 | deferred (Amendment 1) |
+
+Status update (2026-12-02, phase 9 #329): phase 1, phase 2, phase 2b, phase 3a,
+phase 322, phase 3b, phase 4, phase 5 and phase 9 are done. Phase 6, phase 7,
+phase 8 and phase 10 stay deferred.

@@ -41,9 +41,6 @@ PROBE_RESULTS = Path(
 )
 PROBE_RUNNER = Path("godot_walk/scripts/probe_module_acoustics_v2.gd")
 PROBE_SCRIPT = Path("godot_walk/scripts/room_acoustic_probe.gd")
-EXTENSION_INDEX = Path(
-    "godot_walk/room_catalog/library_index/godot_psx_room_kit-0.11.0.json"
-)
 MODULE_ID = "video_102caf53423018b7_chevron_corridor_v2_north_south_socket_v1"
 PROBE_VERSION = "room-acoustic-probe-#205"
 GENERATOR_VERSION = "module-acoustics-0.4.0"
@@ -75,11 +72,12 @@ def _load_json(path: Path) -> dict[str, Any]:
     return document
 
 
-def _index_entry(root: Path) -> tuple[dict[str, Any], dict[str, Any]]:
-    index = load_verified_index(root / EXTENSION_INDEX, root)
+def _index_entry(index_path: Path, root: Path) -> tuple[dict[str, Any], dict[str, Any]]:
+    resolved = index_path if index_path.is_absolute() else root / index_path
+    index = load_verified_index(resolved, root)
     entries = [entry for entry in index["modules"] if entry["module_id"] == MODULE_ID]
     if len(entries) != 1:
-        raise ValueError(f"expected one {MODULE_ID} entry in {EXTENSION_INDEX}")
+        raise ValueError(f"expected one {MODULE_ID} entry in {index_path}")
     return index, entries[0]
 
 
@@ -180,8 +178,14 @@ def _module_record(
     }
 
 
-def mapping_document(root: Path = ROOT) -> dict[str, Any]:
-    index, entry = _index_entry(root)
+def mapping_document(index_path: Path, root: Path = ROOT) -> dict[str, Any]:
+    """Rebuild the v0.4.0 overlay from one explicit history index.
+
+    ``index_path`` is explicit because the v0.4.0 builder is history-only. There
+    is no live index default; a caller that omits the index fails.
+    """
+    resolved = index_path if index_path.is_absolute() else root / index_path
+    index, entry = _index_entry(index_path, root)
     poetics_path = versioned_accepted_path(entry, index["catalog_version"], root)
     poetics = _load_json(poetics_path)
     if poetics.get("metadata_status") != "operator_accepted":
@@ -201,8 +205,8 @@ def mapping_document(root: Path = ROOT) -> dict[str, Any]:
         ),
         "supersedes": None,
         "source_index": {
-            "path": repo_relative(root / EXTENSION_INDEX, root),
-            "sha256": sha256_file(root / EXTENSION_INDEX),
+            "path": repo_relative(resolved, root),
+            "sha256": sha256_file(resolved),
         },
         "probe_method": _probe_method(measurements, PROBE_RESULTS, root),
         "reproducibility": {
@@ -228,8 +232,8 @@ def load_v4(root: Path = ROOT) -> dict[str, Any]:
     return document
 
 
-def generate(root: Path = ROOT) -> dict[str, Any]:
-    document = mapping_document(root)
+def generate(index_path: Path, root: Path = ROOT) -> dict[str, Any]:
+    document = mapping_document(index_path, root)
     data = (json.dumps(document, indent=2, sort_keys=True) + "\n").encode()
     output = root / OUTPUT
     status = write_deterministic(output, data)
@@ -251,11 +255,11 @@ def generate(root: Path = ROOT) -> dict[str, Any]:
     }
 
 
-def check(root: Path = ROOT) -> list[str]:
+def check(index_path: Path, root: Path = ROOT) -> list[str]:
     errors: list[str] = []
     try:
         document = load_v4(root)
-        expected = mapping_document(root)
+        expected = mapping_document(index_path, root)
     except (OSError, ValueError, KeyError, TypeError) as error:
         return [str(error)]
     if document != expected:

@@ -32,8 +32,9 @@ from gmap_library import Library, load_library
 from gmap_palette_registry import ACOUSTIC_TAGS
 
 INDEX_HELP = (
-    "explicit history library index for the legacy v0.1.0 and measured v0.2.0 "
-    "builders; there is no live default"
+    "explicit history library index; the legacy v0.1.0 and v0.2.0 builders "
+    "require it, and the v0.4.0 to v0.6.0 builders fall back to the history "
+    "reader row in the version table"
 )
 OUTPUT = Path("godot_walk/room_catalog/module_acoustics.json")
 SCRIPT_VERSION = "module-acoustics-0.1.0"
@@ -140,46 +141,65 @@ def check_v2(index_path: Path, root: Path = ROOT) -> list[str]:
     return check_document(index_path, root)
 
 
-def generate_v4(root: Path = ROOT) -> dict[str, Any]:
+def _history_index(builder: str, root: Path = ROOT) -> Path:
+    """The history index the table records for one history-only builder."""
+    from version_table import history_reader_index
+
+    return history_reader_index(builder, root)
+
+
+def generate_v4(index_path: Path | None = None, root: Path = ROOT) -> dict[str, Any]:
     """Generate the measured chevron v2 overlay (#308)."""
     from module_acoustics_v4 import generate as generate_document
 
-    return generate_document(root)
+    if index_path is None:
+        index_path = _history_index("godot_walk/scripts/module_acoustics_v4.py", root)
+    return generate_document(index_path, root)
 
 
-def check_v4(root: Path = ROOT) -> list[str]:
+def check_v4(index_path: Path | None = None, root: Path = ROOT) -> list[str]:
     """Validate the measured chevron v2 overlay and its hash pins (#308)."""
     from module_acoustics_v4 import check as check_document
 
-    return check_document(root)
+    if index_path is None:
+        index_path = _history_index("godot_walk/scripts/module_acoustics_v4.py", root)
+    return check_document(index_path, root)
 
 
-def generate_v5(root: Path = ROOT) -> dict[str, Any]:
+def generate_v5(index_path: Path | None = None, root: Path = ROOT) -> dict[str, Any]:
     """Generate the full-set chain-2 acoustic document (#311)."""
     from module_acoustics_v5 import generate as generate_document
 
-    return generate_document(root)
+    if index_path is None:
+        index_path = _history_index("godot_walk/scripts/module_acoustics_v5.py", root)
+    return generate_document(index_path, root)
 
 
-def check_v5(root: Path = ROOT) -> list[str]:
+def check_v5(index_path: Path | None = None, root: Path = ROOT) -> list[str]:
     """Validate the full-set chain-2 acoustic document and its hash pin (#311)."""
     from module_acoustics_v5 import check as check_document
 
-    return check_document(root)
+    if index_path is None:
+        index_path = _history_index("godot_walk/scripts/module_acoustics_v5.py", root)
+    return check_document(index_path, root)
 
 
-def generate_v6(root: Path = ROOT) -> dict[str, Any]:
+def generate_v6(index_path: Path | None = None, root: Path = ROOT) -> dict[str, Any]:
     """Generate the full-set chain-3 acoustic document (#318)."""
     from module_acoustics_v6 import generate as generate_document
 
-    return generate_document(root)
+    if index_path is None:
+        index_path = _history_index("godot_walk/scripts/module_acoustics_v6.py", root)
+    return generate_document(index_path, root)
 
 
-def check_v6(root: Path = ROOT) -> list[str]:
+def check_v6(index_path: Path | None = None, root: Path = ROOT) -> list[str]:
     """Validate the full-set chain-3 acoustic document and its hash pin (#318)."""
     from module_acoustics_v6 import check as check_document
 
-    return check_document(root)
+    if index_path is None:
+        index_path = _history_index("godot_walk/scripts/module_acoustics_v6.py", root)
+    return check_document(index_path, root)
 
 
 def generate_v7(root: Path = ROOT) -> dict[str, Any]:
@@ -243,24 +263,24 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps({"valid": not errors, "errors": errors}, sort_keys=True))
         return 1 if errors else 0
     if arguments.command == "generate-v4":
-        print(json.dumps(generate_v4(), sort_keys=True))
+        print(json.dumps(generate_v4(index_path), sort_keys=True))
         return 0
     if arguments.command == "check-v4":
-        errors = check_v4()
+        errors = check_v4(index_path)
         print(json.dumps({"valid": not errors, "errors": errors}, sort_keys=True))
         return 1 if errors else 0
     if arguments.command == "generate-v5":
-        print(json.dumps(generate_v5(), sort_keys=True))
+        print(json.dumps(generate_v5(index_path), sort_keys=True))
         return 0
     if arguments.command == "check-v5":
-        errors = check_v5()
+        errors = check_v5(index_path)
         print(json.dumps({"valid": not errors, "errors": errors}, sort_keys=True))
         return 1 if errors else 0
     if arguments.command == "generate-v6":
-        print(json.dumps(generate_v6(), sort_keys=True))
+        print(json.dumps(generate_v6(index_path), sort_keys=True))
         return 0
     if arguments.command == "check-v6":
-        errors = check_v6()
+        errors = check_v6(index_path)
         print(json.dumps({"valid": not errors, "errors": errors}, sort_keys=True))
         return 1 if errors else 0
     if arguments.command == "generate-v7":

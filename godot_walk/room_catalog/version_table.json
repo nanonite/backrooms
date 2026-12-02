@@ -705,6 +705,43 @@
       "since_table_version": 1
     }
   ],
+  "history_readers": [
+    {
+      "artifact": "godot_walk/room_catalog/library_index/godot_psx_room_kit-0.14.0.json",
+      "catalog_version": "0.14.0",
+      "issue": 329,
+      "path": "godot_walk/scripts/backfill_module_profiles.py",
+      "reason": "expected_profiles_v3 reproduces the chain-3 projection for the v0.6.0 history builder and its tests; no live caller reaches it."
+    },
+    {
+      "artifact": "godot_walk/room_catalog/library_index/godot_psx_room_kit-0.5.0.json",
+      "catalog_version": "0.5.0",
+      "issue": 329,
+      "path": "godot_walk/scripts/backfill_module_profiles.py",
+      "reason": "frozen_legacy_profiles reproduces the chain-1 profiles for the pinned v0.2.0 history builder through legacy_profiles(); no live caller reaches it."
+    },
+    {
+      "artifact": "godot_walk/room_catalog/library_index/godot_psx_room_kit-0.11.0.json",
+      "catalog_version": "0.11.0",
+      "issue": 329,
+      "path": "godot_walk/scripts/module_acoustics_v4.py",
+      "reason": "the v0.4.0 overlay is a history builder; the caller passes this index explicitly and no live default exists."
+    },
+    {
+      "artifact": "godot_walk/room_catalog/library_index/godot_psx_room_kit-0.12.0.json",
+      "catalog_version": "0.12.0",
+      "issue": 329,
+      "path": "godot_walk/scripts/module_acoustics_v5.py",
+      "reason": "the v0.5.0 chain-2 document is a history builder; the caller passes this index explicitly and no live default exists."
+    },
+    {
+      "artifact": "godot_walk/room_catalog/library_index/godot_psx_room_kit-0.14.0.json",
+      "catalog_version": "0.14.0",
+      "issue": 329,
+      "path": "godot_walk/scripts/module_acoustics_v6.py",
+      "reason": "the v0.6.0 chain-3 document is a history builder; the caller passes this index explicitly and no live default exists."
+    }
+  ],
   "issue": 295,
   "known_versions": {
     "map_generator": [

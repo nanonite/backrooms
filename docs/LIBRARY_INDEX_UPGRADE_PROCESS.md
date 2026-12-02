@@ -13,6 +13,28 @@ Date: 2026-11-23.
 This document is the only deliverable of #291. It changes no code, no schema, no
 catalog, no snapshot, no index, no map, no room and no ledger event.
 
+## 0. Current version owner (2026-12-02, #295 phase 9)
+
+The live version number of every versioned artifact now comes from
+`godot_walk/room_catalog/version_table.json` (plan
+`docs/GLOBAL_VERSION_TABLE_PLAN.md`). The table is the single source for a live
+reader. `catalog.json` still owns `catalog_version`, and
+`version_table.current_index()` derives the live index path from it.
+
+The consistency check is:
+
+```
+python3 godot_walk/scripts/version_table.py check
+```
+
+`library_upgrade.py postcheck` carries the same `version_table` block. A live
+script must not name a `godot_psx_room_kit-<version>.json` index. A history
+builder reads a named historical index from the table `history_readers[]`. The
+test `test_version_table.py` enforces both rules.
+
+Read this document for the refresh and rollback process. Read the version table
+for the current version.
+
 ## 1. Purpose
 
 `godot_walk/room_catalog/catalog.json` has a version number. The live value is

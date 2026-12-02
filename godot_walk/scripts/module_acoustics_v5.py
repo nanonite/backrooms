@@ -48,7 +48,6 @@ OUTPUT = Path("godot_walk/room_catalog/module_acoustics_v0.5.0.json")
 LEGACY = Path("godot_walk/room_catalog/module_acoustics_v0.2.0.json")
 EXTENSION = Path("godot_walk/room_catalog/module_acoustics_v0.4.0.json")
 MEASUREMENT_SOURCES = (LEGACY, EXTENSION)
-INDEX = Path("godot_walk/room_catalog/library_index/godot_psx_room_kit-0.12.0.json")
 PROBE_VERSION = "room-acoustic-probe-#205"
 GENERATOR_VERSION = "module-acoustics-0.5.0"
 DISTANCE_TOLERANCE_M = 0.001
@@ -65,9 +64,11 @@ def _chain2_profile_path(entry: dict[str, Any], root: Path = ROOT) -> Path:
     return root / PROFILE_DIR / f"{entry['module_id']}-v2.json"
 
 
-def chain2_profiles(root: Path = ROOT) -> list[ExpectedProfile]:
-    """Reproduce the twelve chain-2 profiles from their own 0.12.0 index."""
-    return _profiles_from_index(INDEX, CHAIN2_MODULE_IDS, _chain2_profile_path, root)
+def chain2_profiles(index_path: Path, root: Path = ROOT) -> list[ExpectedProfile]:
+    """Reproduce the twelve chain-2 profiles from one explicit history index."""
+    return _profiles_from_index(
+        index_path, CHAIN2_MODULE_IDS, _chain2_profile_path, root
+    )
 METRIC_FIELDS = (
     "mean_distance_m",
     "max_distance_m",
@@ -191,11 +192,15 @@ def _module_record(
     }
 
 
-def mapping_document(root: Path = ROOT) -> dict[str, Any]:
-    """Re-project the frozen measurements onto the chain-2 records."""
+def mapping_document(index_path: Path, root: Path = ROOT) -> dict[str, Any]:
+    """Re-project the frozen measurements onto the chain-2 records.
+
+    ``index_path`` is explicit because the v0.5.0 builder is history-only. There
+    is no live index default; a caller that omits the index fails.
+    """
     measurements = _measurements(root)
     modules = {}
-    for module in chain2_profiles(root):
+    for module in chain2_profiles(index_path, root):
         key = f"{module.module_id}@{module.version}"
         resolved = measurements.get(key)
         if resolved is None:
@@ -218,7 +223,7 @@ def mapping_document(root: Path = ROOT) -> dict[str, Any]:
             "frozen as the measurement source for chevron v2"
         ),
         "supersedes": [_reference(root / path, root) for path in MEASUREMENT_SOURCES],
-        "source_index": _reference(root / INDEX, root),
+        "source_index": _reference(root / index_path, root),
         "probe_method": _probe_method(root),
         "reproducibility": {
             "distance_tolerance_m": DISTANCE_TOLERANCE_M,
@@ -242,8 +247,8 @@ def load_v5(root: Path = ROOT) -> dict[str, Any]:
     return document
 
 
-def generate(root: Path = ROOT) -> dict[str, Any]:
-    document = mapping_document(root)
+def generate(index_path: Path, root: Path = ROOT) -> dict[str, Any]:
+    document = mapping_document(index_path, root)
     data = (json.dumps(document, indent=2, sort_keys=True) + "\n").encode()
     output = root / OUTPUT
     status = write_deterministic(output, data)
@@ -259,17 +264,20 @@ def generate(root: Path = ROOT) -> dict[str, Any]:
     }
 
 
-def check(root: Path = ROOT) -> list[str]:
+def check(index_path: Path, root: Path = ROOT) -> list[str]:
     errors: list[str] = []
     try:
         document = load_v5(root)
-        expected = mapping_document(root)
+        expected = mapping_document(index_path, root)
     except (OSError, ValueError, KeyError, TypeError) as error:
         return [str(error)]
     if document != expected:
         errors.append(f"{OUTPUT.as_posix()}: differs from the derived chain-2 projection")
     errors.extend(_check_pin(root, OUTPUT))
-    expected_keys = {f"{module.module_id}@{module.version}" for module in chain2_profiles(root)}
+    expected_keys = {
+        f"{module.module_id}@{module.version}"
+        for module in chain2_profiles(index_path, root)
+    }
     if set(document.get("modules", {})) != expected_keys:
         errors.append(f"{OUTPUT.as_posix()}: module set is not the twelve admitted modules")
     return errors

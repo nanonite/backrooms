@@ -18,6 +18,7 @@
     "known_versions",
     "frozen",
     "exceptions",
+    "history_readers",
     "excluded_classes",
     "approval_issues"
   ],
@@ -136,6 +137,12 @@
       "type": "array",
       "items": {
         "$ref": "#/$defs/exception"
+      }
+    },
+    "history_readers": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/history_reader"
       }
     },
     "excluded_classes": {
@@ -440,6 +447,36 @@
         "expires": {
           "type": "string",
           "minLength": 1
+        }
+      }
+    },
+    "history_reader": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "artifact",
+        "catalog_version",
+        "reason",
+        "issue"
+      ],
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/path"
+        },
+        "artifact": {
+          "$ref": "#/$defs/path"
+        },
+        "catalog_version": {
+          "$ref": "#/$defs/version"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "issue": {
+          "type": "integer",
+          "minimum": 1
         }
       }
     },
