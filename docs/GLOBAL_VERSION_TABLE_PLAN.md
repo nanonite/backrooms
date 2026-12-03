@@ -218,6 +218,12 @@ The table can hold all of these in one file with a `scope` field. A
 class is not an entry. It is listed in `excluded_classes[]` with a reason, so a
 new class cannot appear without a decision.
 
+D19 decision: include the `runtime_layer` and `process_contract` rows, and
+record `tool_provenance` and `policy` as `excluded_classes[]` rows with a reason.
+The runtime modules keep their literals; the check asserts each literal equals
+its table row. A version const in one of these families that has no row and no
+exclusion fails with `unclassified_version_const`.
+
 ## 5. The global version table
 ### 5.1 Location and owner
 The table is `godot_walk/room_catalog/version_table.json`. It sits beside the
@@ -687,6 +693,7 @@ repository file except an optional report. It prints JSON to standard output.
 | Every receipt `scope[]` hash matches. | `receipt_scope_changed` |
 | Every map's pinned records and cited index and snapshot still match. | `map_seal_changed` |
 | No live code contains a retired literal outside `exceptions[]`. | `retired_literal` |
+| Every runtime-layer, process-contract, tool and policy version const has a table row or a reasoned exclusion. | `unclassified_version_const` |
 | A changed versioned file is accompanied by a `table_version` increase and a matching table row. | `in_place_edit` |
 | No live reader imports a `history_only` module or reads a `history_only` path. | `history_read` |
 
@@ -706,16 +713,20 @@ the library artifacts. It adds a `version_table` block to `POSTCHECK.json`:
 ```json
 {
   "version_table": {
-    "table_version": 1,
-    "entries_checked": 24,
+    "table_version": 3,
+    "entries_checked": 45,
     "failures": [],
-    "exit_code": 0
+    "exit_code": 0,
+    "runtime_layers": [],
+    "process_contracts": []
   }
 }
 ```
 The postcheck returns 1 when the table check returns 1. It returns 2 when the
 table check returns 2. The existing artifact groups stay unchanged. The
 postcheck report is not complete unless the table block is present.
+`runtime_layers` and `process_contracts` list every row of those classes with
+its id, path, version and version field.
 
 The same check runs in two more places:
 1. A pre-commit hook runs `version_table.py check --base HEAD`. It blocks a
@@ -827,8 +838,14 @@ Status at 2026-12-03 (phase 7, #334): phase 7 is done. `library_upgrade.py
 postcheck` exits 1 on any `version_table.py check` failure. `check_versions.sh`
 runs the table check, the module-chain check and the retired-literal scan. The
 installer copies the opt-in pre-commit hook and never writes to `.git/hooks` on
-its own. Phase 8 and phase 10 stay deferred (Amendment 1, A1.1). The history
-text above is kept.
+its own.
+
+Status at 2026-12-03 (phase 10, #335): phase 10 is done. `runtime_layer` and
+`process_contract` rows record every runtime layer and process contract without
+binding them to the catalog. `excluded_classes[]` records tool provenance and
+policy versions with a reason. The check fails a new tracked version const until
+it is classified. Phase 8 stays deferred (Amendment 1, A1.1). The history text
+above is kept.
 
 ## 15. Operator-only steps and batchable accepts
 ### 15.1 Steps that stay operator-only
@@ -1082,7 +1099,7 @@ issue is invalid.
 | D10 | deferred with phase 8 |
 | D12 | changed: expiring exceptions (A1.6) |
 | D16, D17 | withdrawn: any change bumps the whole live set (A1.3) |
-| D19 | deferred with phase 10 |
+| D19 | done in phase 10 (#335): runtime layers and process contracts are rows; tool provenance and policy are excluded classes |
 | D20 (new) | `catalog.json` owns `catalog_version`; the table derives it (A1.4) |
 | D21 (new) | A bump has `pending` and `complete` states (A1.2) |
 
@@ -1095,8 +1112,9 @@ issue is invalid.
 | 3a, 3b | unchanged, table functions derive from `catalog.json` (A1.4) |
 | 4 | unchanged |
 | 5 | unchanged, plus the `pending` state (A1.2) |
-| 6, 7, 8, 10 | deferred (A1.1) |
+| 6, 7, 8 | deferred (A1.1); 6 and 7 are done |
 | 9 | reduced to constants replaced in 3a, 3b and 5 |
+| 10 | done (#335): runtime layers and process contracts recorded |
 
 Status update (2026-12-02, phase 9 #329): phases 1, 2, 2b, 3a, 3b, 4, 5 and 9
 are done.
@@ -1105,7 +1123,12 @@ Status update (2026-12-03, phase 7 #334): phase 7 is done. The postcheck now
 blocks on any `version_table.py check` failure. `check_versions.sh` runs the
 table check, the module-chain check and the retired-literal scan. The opt-in
 pre-commit hook is installed only by `install_version_hook.sh`; nothing writes
-to `.git/hooks` on its own. Phase 8 and phase 10 stay deferred (A1.1).
+to `.git/hooks` on its own.
+
+Status update (2026-12-03, phase 10 #335): phase 10 is done. The table records
+every runtime layer and process contract, `excluded_classes[]` records tool
+provenance and policy versions with a reason, and the check fails a new tracked
+version const until it has a row or an exclusion. Phase 8 stays deferred (A1.1).
 
 ## Amendment 2 (2026-11-30): rebase on the #321 baseline and #322
 The operator asked for this plan to be updated now that #321 is the baseline for
@@ -1164,4 +1187,7 @@ phase 8 and phase 10 stay deferred.
 
 Status update (2026-12-03, phase 7 #334): phase 7 is done. The postcheck blocks,
 `check_versions.sh` runs every version check, and the pre-commit hook is opt-in
-through `install_version_hook.sh`. Phase 8 and phase 10 stay deferred.
+through `install_version_hook.sh`.
+
+Status update (2026-12-03, phase 10 #335): phase 10 is done. Phase 8 stays
+deferred.

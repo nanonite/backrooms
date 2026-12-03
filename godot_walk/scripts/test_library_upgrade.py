@@ -462,7 +462,14 @@ def test_postcheck_carries_a_version_table_block(upgrade: Upgrade) -> None:
     report, code = lu.postcheck(root=upgrade.root)
     assert code == 0, report["failures"]
     block = report["version_table"]
-    assert set(block) == {"table_version", "entries_checked", "failures", "exit_code"}
+    assert set(block) == {
+        "table_version",
+        "entries_checked",
+        "failures",
+        "exit_code",
+        "runtime_layers",
+        "process_contracts",
+    }
     assert block["exit_code"] == 0
     assert block["failures"] == []
 

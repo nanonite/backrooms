@@ -60,7 +60,7 @@
     }
   ],
   "comment_id": 755,
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "entries": [
     {
       "alias_path": "godot_walk/room_catalog/module_surface_palette.schema.json",
@@ -216,6 +216,17 @@
       "version_field": "generator_version"
     },
     {
+      "bump": "new_file_only",
+      "class": "module_acoustics",
+      "history_only": true,
+      "id": "module_acoustics_history",
+      "newest_only": false,
+      "owner": "worker",
+      "path": "godot_walk/scripts/module_acoustics.py",
+      "version": "module-acoustics-0.1.0",
+      "version_field": "SCRIPT_VERSION"
+    },
+    {
       "bump": "worker_write_then_operator_accept",
       "class": "module_descriptor",
       "history_only": false,
@@ -301,6 +312,94 @@
       "version_field": "properties.schema_version.const"
     },
     {
+      "bump": "process_contract_change",
+      "class": "process_contract",
+      "history_only": false,
+      "id": "process_open_scene_coverage",
+      "newest_only": true,
+      "owner": "operator",
+      "path": "godot_walk/scripts/open_scene_contract_v1.py",
+      "version": "1.0.0",
+      "version_field": "CONTRACT_VERSION"
+    },
+    {
+      "bump": "process_contract_change",
+      "class": "process_contract",
+      "history_only": false,
+      "id": "process_operator_label",
+      "newest_only": true,
+      "owner": "operator",
+      "path": "godot_walk/scripts/operator_label_records.py",
+      "version": "operator-label-1.0.0",
+      "version_field": "LABEL_VERSION"
+    },
+    {
+      "bump": "process_contract_change",
+      "class": "process_contract",
+      "history_only": false,
+      "id": "process_operator_label_status",
+      "newest_only": true,
+      "owner": "operator",
+      "path": "godot_walk/scripts/operator_label_status.py",
+      "version": "operator-label-status-1.0.0",
+      "version_field": "REPORT_VERSION"
+    },
+    {
+      "bump": "process_contract_change",
+      "class": "process_contract",
+      "history_only": false,
+      "id": "process_operator_preference",
+      "newest_only": true,
+      "owner": "operator",
+      "path": "godot_walk/scripts/operator_label_records.py",
+      "version": "operator-preference-1.0.0",
+      "version_field": "PREFERENCE_VERSION"
+    },
+    {
+      "bump": "process_contract_change",
+      "class": "process_contract",
+      "history_only": false,
+      "id": "process_picture_seed_review",
+      "newest_only": true,
+      "owner": "operator",
+      "path": "godot_walk/scripts/picture_seed_review_contract_v1.py",
+      "version": "1.0.0",
+      "version_field": "REVIEW_SPEC_VERSION"
+    },
+    {
+      "bump": "process_contract_change",
+      "class": "process_contract",
+      "history_only": false,
+      "id": "process_scene_category",
+      "newest_only": true,
+      "owner": "operator",
+      "path": "godot_walk/scripts/scene_category_v1.py",
+      "version": "1.0.0",
+      "version_field": "CONTRACT_VERSION"
+    },
+    {
+      "bump": "process_contract_change",
+      "class": "process_contract",
+      "history_only": false,
+      "id": "process_seed_review_receipts",
+      "newest_only": true,
+      "owner": "operator",
+      "path": "godot_walk/scripts/seed_review_receipts.py",
+      "version": "1",
+      "version_field": "INDEX_SCHEMA_VERSION"
+    },
+    {
+      "bump": "process_contract_change",
+      "class": "process_contract",
+      "history_only": false,
+      "id": "process_seed_review_workflow",
+      "newest_only": true,
+      "owner": "operator",
+      "path": "godot_walk/scripts/seed_review_workflow.py",
+      "version": "1.0.0",
+      "version_field": "WORKFLOW_SPEC_VERSION"
+    },
+    {
       "bump": "operator",
       "class": "profile_schema",
       "history_only": false,
@@ -338,6 +437,105 @@
       "sha256": "bed7451dba6aa34b90ff60c22f0537eb791ab428c3e474a54cf6396532d682ff",
       "version": "operator-approval-receipt-1.0.0",
       "version_field": "properties.schema_version.const"
+    },
+    {
+      "bump": "runtime_layer_change",
+      "class": "runtime_layer",
+      "history_only": false,
+      "id": "runtime_maze_doors",
+      "newest_only": true,
+      "owner": "worker",
+      "path": "godot_walk/scripts/maze_doors.py",
+      "version": "maze-door-0.1.0",
+      "version_field": "LAYER_VERSION"
+    },
+    {
+      "bump": "runtime_layer_change",
+      "class": "runtime_layer",
+      "history_only": false,
+      "id": "runtime_maze_exit",
+      "newest_only": true,
+      "owner": "worker",
+      "path": "godot_walk/scripts/maze_exit.py",
+      "version": "exit:gmap-0.13.0",
+      "version_field": "EXIT_LAYER_VERSION"
+    },
+    {
+      "bump": "runtime_layer_change",
+      "class": "runtime_layer",
+      "history_only": false,
+      "id": "runtime_maze_follower_light",
+      "newest_only": true,
+      "owner": "worker",
+      "path": "godot_walk/scripts/maze_follower.py",
+      "version": "maze-light-0.1.0",
+      "version_field": "LIGHT_LAYER_VERSION"
+    },
+    {
+      "bump": "runtime_layer_change",
+      "class": "runtime_layer",
+      "history_only": false,
+      "id": "runtime_maze_follower_reverb",
+      "newest_only": true,
+      "owner": "worker",
+      "path": "godot_walk/scripts/maze_follower.py",
+      "version": "maze-reverb-0.1.0",
+      "version_field": "REVERB_LAYER_VERSION"
+    },
+    {
+      "bump": "runtime_layer_change",
+      "class": "runtime_layer",
+      "history_only": false,
+      "id": "runtime_maze_reroll",
+      "newest_only": true,
+      "owner": "worker",
+      "path": "godot_walk/scripts/maze_reroll.py",
+      "version": "rewire-1",
+      "version_field": "ALGORITHM_VERSION"
+    },
+    {
+      "bump": "runtime_layer_change",
+      "class": "runtime_layer",
+      "history_only": false,
+      "id": "runtime_maze_rewire",
+      "newest_only": true,
+      "owner": "worker",
+      "path": "godot_walk/scripts/maze_rewire.py",
+      "version": "maze-rewire-runtime-0.1.0",
+      "version_field": "RUNTIME_LAYER_VERSION"
+    },
+    {
+      "bump": "runtime_layer_change",
+      "class": "runtime_layer",
+      "history_only": false,
+      "id": "runtime_maze_run_save",
+      "newest_only": true,
+      "owner": "worker",
+      "path": "godot_walk/scripts/maze_run_save.py",
+      "version": "maze-run-save-0.1.0",
+      "version_field": "SAVE_VERSION"
+    },
+    {
+      "bump": "runtime_layer_change",
+      "class": "runtime_layer",
+      "history_only": false,
+      "id": "runtime_maze_run_save_cache",
+      "newest_only": true,
+      "owner": "worker",
+      "path": "godot_walk/scripts/maze_run_save.py",
+      "version": "maze-room-cache-0.1.0",
+      "version_field": "CACHE_KEY_VERSION"
+    },
+    {
+      "bump": "runtime_layer_change",
+      "class": "runtime_layer",
+      "history_only": false,
+      "id": "runtime_maze_surface",
+      "newest_only": true,
+      "owner": "worker",
+      "path": "godot_walk/scripts/maze_surface.py",
+      "version": "maze-surface-0.1.0",
+      "version_field": "SURFACE_LAYER_VERSION"
     },
     {
       "bump": "operator",
@@ -419,7 +617,66 @@
     }
   ],
   "exceptions": [],
-  "excluded_classes": [],
+  "excluded_classes": [
+    {
+      "approved_by": "operator",
+      "class": "policy",
+      "date": "2026-12-03",
+      "issue": 335,
+      "members": [
+        {
+          "const": "GPU_GUARD_POLICY_VERSION",
+          "path": "godot_walk/scripts/psx_design_round_resources.py"
+        },
+        {
+          "const": "INGESTION_GUARD_POLICY_VERSION",
+          "path": "godot_walk/scripts/source_ingestion_preflight.py"
+        }
+      ],
+      "reason": "The version describes a local guard policy, not a committed artifact; a policy change is reviewed with its code."
+    },
+    {
+      "approved_by": "operator",
+      "class": "tool_provenance",
+      "date": "2026-12-03",
+      "issue": 335,
+      "members": [
+        {
+          "const": "SCRIPT_VERSION",
+          "path": "godot_walk/scripts/footstep_audit.py"
+        },
+        {
+          "const": "SCRIPT_VERSION",
+          "path": "godot_walk/scripts/generate_footstep_audio.py"
+        },
+        {
+          "const": "SCRIPT_VERSION",
+          "path": "godot_walk/scripts/generate_palette_0_3_0_textures.py"
+        },
+        {
+          "const": "SCRIPT_VERSION",
+          "path": "godot_walk/scripts/generate_surface_variants.py"
+        },
+        {
+          "const": "PREPROCESSING_VERSION",
+          "path": "godot_walk/scripts/freeview_embedding_cache.py"
+        },
+        {
+          "const": "TOOL_VERSION",
+          "path": "godot_walk/scripts/freeview_image_collections.py"
+        },
+        {
+          "const": "TOOL_VERSION",
+          "path": "godot_walk/scripts/run_freeview_consensus.py"
+        },
+        {
+          "const": "TOOL_VERSION",
+          "path": "godot_walk/scripts/run_freeview_picture_consensus.py"
+        }
+      ],
+      "reason": "The version describes a tool run or its report, not a committed artifact; tool outputs carry their own hashes."
+    }
+  ],
   "frozen": [
     {
       "path": "godot_walk/evidence/2026-10-22-issue-149/layout_seed_0_south.json",
@@ -759,7 +1016,7 @@
       "reason": "the v0.6.0 chain-3 document is a history builder; the caller passes this index explicitly and no live default exists."
     }
   ],
-  "issue": 295,
+  "issue": 335,
   "known_versions": {
     "live_catalog": [
       "0.16.0"
@@ -802,5 +1059,5 @@
     ]
   },
   "schema_version": 1,
-  "table_version": 2
+  "table_version": 3
 }

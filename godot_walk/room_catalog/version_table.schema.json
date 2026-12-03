@@ -164,7 +164,7 @@
   "$defs": {
     "version": {
       "type": "string",
-      "pattern": "^[0-9A-Za-z][0-9A-Za-z._-]*$"
+      "pattern": "^[0-9A-Za-z][0-9A-Za-z._:-]*$"
     },
     "sha256": {
       "type": "string",
@@ -511,6 +511,29 @@
         "date": {
           "type": "string",
           "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "members": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/excluded_member"
+          }
+        }
+      }
+    },
+    "excluded_member": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "const"
+      ],
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/path"
+        },
+        "const": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9_]*$"
         }
       }
     }
