@@ -19,6 +19,8 @@ Usage:
     python3 godot_walk/scripts/version_table.py adopt --dry-run
     python3 godot_walk/scripts/version_table.py adopt --apply --comment-id <id>
     python3 godot_walk/scripts/version_table.py check [--report <path>]
+    python3 godot_walk/scripts/version_table.py literals [--report <path>]
+    python3 godot_walk/scripts/version_table.py staged [--report <path>]
     python3 godot_walk/scripts/version_table.py bump --entry <id> ... [--plan|--apply]
     python3 godot_walk/scripts/version_table.py bump --refresh <table_version>
     python3 godot_walk/scripts/version_table.py bump --accept-script <table_version>
@@ -31,6 +33,7 @@ import argparse
 import datetime
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 from typing import Any
@@ -51,7 +54,14 @@ TABLE_PATH = Path("godot_walk/room_catalog/version_table.json")
 SCHEMA_PATH = Path("godot_walk/room_catalog/version_table.schema.json")
 CATALOG_PATH = Path("godot_walk/room_catalog/catalog.json")
 INDEX_DIR = Path("godot_walk/room_catalog/library_index")
+SCRIPT_DIR = Path("godot_walk/scripts")
 PIN_SUFFIX = ".sha256"
+INDEX_LITERAL_PATTERN = re.compile(
+    r"godot_psx_room_kit-[0-9]+\.[0-9]+\.[0-9]+\.json"
+)
+CATALOG_VERSION_LITERAL_PATTERN = re.compile(
+    r"catalog_version[\"']?\s*[:=]\s*[\"']([0-9]+\.[0-9]+\.[0-9]+)[\"']"
+)
 NEVER = "never"
 DATE_PATTERN = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 PHASE_LABEL_PATTERN = re.compile(r"^phase-[0-9]+[a-z]?$")
@@ -1228,6 +1238,223 @@ def _is_excepted(
     return False
 
 
+def _literal_allowlist(table: dict[str, Any]) -> dict[str, set[str]]:
+    """Literals that the table admits for one live script.
+
+    A ``history_readers[]`` row admits the history artifact file name and its
+    catalog version. An ``exceptions[]`` row admits only its named retired
+    literal (Amendment 1, A1.6).
+    """
+    allowed: dict[str, set[str]] = {}
+    for row in table.get("history_readers", []):
+        path = str(row.get("path", ""))
+        artifact = str(row.get("artifact", ""))
+        admitted = allowed.setdefault(path, set())
+        if artifact:
+            admitted.add(artifact.rsplit("/", 1)[-1])
+        version = str(row.get("catalog_version", ""))
+        if version:
+            admitted.add(version)
+    for row in table.get("exceptions", []):
+        path = str(row.get("path", ""))
+        literal = str(row.get("retired_literal", ""))
+        if literal:
+            admitted = allowed.setdefault(path, set())
+            admitted.add(literal)
+            admitted.add(literal.rsplit("/", 1)[-1])
+    return allowed
+
+
+def literal_failures(root: Path = ROOT) -> list[dict[str, Any]]:
+    """Retired index and catalog-version literals in live scripts.
+
+    A live Python script under ``godot_walk/scripts`` must read the current
+    index and catalog version from the table. It may name a history artifact
+    only when a table row admits that exact literal. Test modules are exempt.
+    """
+    failures: list[dict[str, Any]] = []
+    table = load_table(root=root)
+    allowed = _literal_allowlist(table)
+    directory = root / SCRIPT_DIR
+    if not directory.is_dir():
+        return failures
+    seen: set[tuple[str, str, str]] = set()
+    for path in sorted(directory.glob("*.py")):
+        if not path.is_file() or path.is_symlink() or path.name.startswith("test_"):
+            continue
+        relative = _display(path, root)
+        try:
+            text = path.read_text(encoding="utf-8")
+        except OSError as error:
+            failures.append(
+                _failure("literal_unreadable", relative, "a readable script", str(error))
+            )
+            continue
+        admitted = allowed.get(relative, set())
+        matches = (
+            ("retired_literal", match.group(0))
+            for match in INDEX_LITERAL_PATTERN.finditer(text)
+        )
+        version_matches = (
+            ("retired_catalog_version", match.group(1))
+            for match in CATALOG_VERSION_LITERAL_PATTERN.finditer(text)
+        )
+        for code, literal in (*matches, *version_matches):
+            if literal in admitted:
+                continue
+            key = (relative, code, literal)
+            if key in seen:
+                continue
+            seen.add(key)
+            failures.append(
+                _failure(code, relative, "a version table read", literal)
+            )
+    return failures
+
+
+def _receipt_rows(root: Path) -> list[dict[str, Any]]:
+    """Every valid bump receipt. The check reports invalid ones separately."""
+    directory = root / BUMP_RECEIPT_DIR
+    rows: list[dict[str, Any]] = []
+    if not directory.is_dir():
+        return rows
+    for path in sorted(directory.glob("*.json")):
+        try:
+            receipt = _read_bump_receipt(path, root)
+        except VersionTableError:
+            continue
+        if _receipt_problems(receipt):
+            continue
+        rows.append(receipt)
+    return rows
+
+
+def _versioned_paths(table: dict[str, Any], root: Path) -> set[str]:
+    """Every live path the table versions, including glob-entry matches."""
+    paths: set[str] = set()
+    for entry in table.get("entries", []):
+        for key in ("path", "canonical_path", "alias_path"):
+            value = entry.get(key)
+            if isinstance(value, str) and value:
+                paths.add(value)
+        patterns: list[str] = []
+        if isinstance(entry.get("path_glob"), str):
+            patterns.append(entry["path_glob"])
+        globs = entry.get("path_globs")
+        if isinstance(globs, list):
+            patterns.extend(item for item in globs if isinstance(item, str))
+        for pattern in patterns:
+            for match in root.glob(pattern):
+                if match.is_file():
+                    paths.add(_display(match, root))
+    paths.add(TABLE_PATH.as_posix())
+    paths.add(TABLE_PATH.as_posix() + PIN_SUFFIX)
+    return paths
+
+
+STAGED_DELETED = "deleted"
+
+
+def _staged_names(root: Path, diff_filter: str) -> list[str]:
+    completed = subprocess.run(
+        [
+            "git",
+            "-C",
+            str(root),
+            "diff",
+            "--cached",
+            "--name-only",
+            f"--diff-filter={diff_filter}",
+            "-z",
+        ],
+        capture_output=True,
+        check=False,
+    )
+    if completed.returncode != 0:
+        message = completed.stderr.decode("utf-8", "replace").strip()
+        raise VersionTableError(f"Cannot read the staged files: {message}")
+    return [
+        raw.decode("utf-8", "surrogateescape")
+        for raw in completed.stdout.split(b"\0")
+        if raw
+    ]
+
+
+def _staged_blobs(root: Path) -> dict[str, str]:
+    """The staged path and content hash of every added, modified or deleted file."""
+    staged: dict[str, str] = {}
+    for relative in _staged_names(root, "ACMRT"):
+        blob = subprocess.run(
+            ["git", "-C", str(root), "show", f":{relative}"],
+            capture_output=True,
+            check=False,
+        )
+        if blob.returncode != 0:
+            message = blob.stderr.decode("utf-8", "replace").strip()
+            raise VersionTableError(f"Cannot read staged file {relative}: {message}")
+        staged[relative] = sha256_bytes(blob.stdout)
+    for relative in _staged_names(root, "D"):
+        staged[relative] = STAGED_DELETED
+    return staged
+
+
+def _receipt_allowlist(
+    table: dict[str, Any], receipts: list[dict[str, Any]]
+) -> tuple[set[str], dict[str, set[str]]]:
+    """Paths a current bump admits: pending work, or a matching file hash."""
+    pending: set[str] = set()
+    hashed: dict[str, set[str]] = {}
+    for receipt in receipts:
+        if receipt["table_version"] != table["table_version"]:
+            continue
+        is_pending = receipt["state"] == "pending"
+        if is_pending:
+            pending.update(str(item) for item in receipt.get("pending", []))
+            for item in receipt.get("pending_work", []):
+                if isinstance(item, dict) and isinstance(item.get("path"), str):
+                    pending.add(item["path"])
+        for item in receipt.get("files", []):
+            if not isinstance(item, dict):
+                continue
+            path, digest = item.get("path"), item.get("sha256")
+            if isinstance(path, str) and isinstance(digest, str):
+                hashed.setdefault(path, set()).add(digest)
+    return pending, hashed
+
+
+def staged_failures(
+    root: Path = ROOT, staged: dict[str, str] | None = None
+) -> list[dict[str, Any]]:
+    """Staged edits to versioned files that no bump receipt or pending bump admits.
+
+    ``staged`` maps a repository-relative path to its staged content hash. When
+    it is omitted, the guard reads ``git diff --cached``. A complete receipt
+    admits a path only when its recorded hash equals the staged content, so a
+    later in-place edit still fails. A pending receipt admits its declared
+    pending work.
+    """
+    table = load_table(root=root)
+    versioned = _versioned_paths(table, root)
+    changes = _staged_blobs(root) if staged is None else staged
+    pending, hashed = _receipt_allowlist(table, _receipt_rows(root))
+    failures: list[dict[str, Any]] = []
+    for relative in sorted(changes):
+        if relative not in versioned:
+            continue
+        digest = changes[relative]
+        if relative in pending or digest in hashed.get(relative, set()):
+            continue
+        failures.append(
+            _failure(
+                "in_place_edit",
+                relative,
+                "a bump receipt that records this content, or a pending bump",
+                digest,
+            )
+        )
+    return failures
+
+
 def _bump_command(args: Any) -> int:
     """Dispatch ``bump --plan``, ``--apply``, ``--complete``, ``--refresh`` and ``--accept-script``."""
     from version_table_bump import (
@@ -1307,6 +1534,18 @@ def main(argv: list[str] | None = None) -> int:
         default=None,
         help="optional path for the JSON report (standard output still carries it)",
     )
+    literals_command = commands.add_parser(
+        "literals", help="fail on retired version literals in live scripts"
+    )
+    literals_command.add_argument(
+        "--report", type=Path, default=None, help="optional path for the JSON report"
+    )
+    staged_command = commands.add_parser(
+        "staged", help="fail on a staged versioned edit without a bump receipt"
+    )
+    staged_command.add_argument(
+        "--report", type=Path, default=None, help="optional path for the JSON report"
+    )
     sync_command = commands.add_parser(
         "schema-sync", help="print or write canonical schema files and their aliases"
     )
@@ -1363,6 +1602,17 @@ def main(argv: list[str] | None = None) -> int:
                 _write_bytes(args.report, (payload + "\n").encode("utf-8"))
             print(payload)
             return block["exit_code"]
+        if args.command in ("literals", "staged"):
+            failures = (
+                literal_failures() if args.command == "literals" else staged_failures()
+            )
+            payload = json.dumps(
+                {"valid": not failures, "failures": failures}, indent=2, sort_keys=True
+            )
+            if args.report is not None:
+                _write_bytes(args.report, (payload + "\n").encode("utf-8"))
+            print(payload)
+            return 0 if not failures else 1
         if args.command == "schema-sync":
             records = write_schema_aliases(apply=args.apply)
             print(json.dumps({"schemas": records}, indent=2, sort_keys=True))

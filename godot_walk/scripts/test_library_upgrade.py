@@ -110,12 +110,42 @@ class Upgrade:
         self.frame = frame.relative_to(root).as_posix()
         catalog_dir = root / "godot_walk/room_catalog"
         catalog_dir.mkdir(parents=True, exist_ok=True)
-        for name in ("module_poetics", "integration_proposal", "generative_map_v2", "library_index_pins"):
+        for name in (
+            "module_poetics",
+            "integration_proposal",
+            "generative_map_v2",
+            "library_index_pins",
+            "version_table",
+        ):
             shutil.copy(CATALOG_DIR / f"{name}.schema.json", catalog_dir / f"{name}.schema.json")
+        self.write_version_table(catalog_dir)
         self.maps_dir = root / MAP_DIR
         self.maps_dir.mkdir(parents=True, exist_ok=True)
         self.write_catalog(VERSION, pair)
         self.sequences = {"derived": 0, "accepted": 0, "refreshed": 0}
+
+    def write_version_table(self, catalog_dir: Path) -> None:
+        """A minimal valid table, so the blocking postcheck has a clean input."""
+        document = {
+            "schema_version": 1,
+            "table_version": 1,
+            "catalog_id": "test_kit",
+            "approved_by": "operator",
+            "issue": 295,
+            "comment_id": 1,
+            "date": "2026-12-02",
+            "entries": [],
+            "chain_releases": [],
+            "known_versions": {},
+            "frozen": [],
+            "exceptions": [],
+            "history_readers": [],
+            "excluded_classes": [],
+            "approval_issues": [295],
+        }
+        (catalog_dir / "version_table.json").write_text(
+            json.dumps(document), encoding="utf-8"
+        )
 
     def scene(self, room: str) -> str:
         return f"res://source_library/sources/{self.source_id}/rooms/{room}/room.tscn"
@@ -425,7 +455,7 @@ def test_postcheck_fails_on_one_unpinned_stale_draft(upgrade: Upgrade) -> None:
     assert any(failure.get("path") == relative for failure in report["failures"])
 
 
-def test_postcheck_carries_a_report_only_version_table_block(upgrade: Upgrade) -> None:
+def test_postcheck_carries_a_version_table_block(upgrade: Upgrade) -> None:
     upgrade.admit()
     upgrade.derive()
     upgrade.accept()
@@ -433,9 +463,31 @@ def test_postcheck_carries_a_report_only_version_table_block(upgrade: Upgrade) -
     assert code == 0, report["failures"]
     block = report["version_table"]
     assert set(block) == {"table_version", "entries_checked", "failures", "exit_code"}
-    # The tmp tree has no table: the block says so, but phase 2 is report-only.
-    assert block["exit_code"] == 2
-    assert block["failures"][0]["code"] == "table_invalid"
+    assert block["exit_code"] == 0
+    assert block["failures"] == []
+
+
+@pytest.mark.parametrize("table_exit", [1, 2])
+def test_postcheck_fails_on_any_version_table_check_failure(
+    upgrade: Upgrade, monkeypatch: pytest.MonkeyPatch, table_exit: int
+) -> None:
+    upgrade.admit()
+    upgrade.derive()
+    upgrade.accept()
+    block = {
+        "table_version": 1,
+        "entries_checked": 0,
+        "failures": [
+            {"code": "drift", "path": "table.json", "expected": "a", "found": "b"}
+        ],
+        "exit_code": table_exit,
+    }
+    monkeypatch.setattr(lu, "version_table_check", lambda root=None: block)
+    report, code = lu.postcheck(root=upgrade.root)
+    assert code == 1
+    assert any(
+        failure.get("kind") == "version_table" for failure in report["failures"]
+    )
 
 
 def test_postcheck_reports_an_old_map_as_for_older_index(upgrade: Upgrade) -> None:
