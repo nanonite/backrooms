@@ -525,10 +525,11 @@ def postcheck(
     """Prove every artifact is current, pinned, frozen or for an older index.
 
     The report also carries the ``version_table`` block from
-    ``version_table.check()``. In phase 2 that block is report-only (A1.5): its
-    exit code is recorded and does not change the postcheck exit code.
+    ``version_table.check()``. Since phase 7 (#334) the block is blocking: any
+    table check failure makes the postcheck exit 1 (A1.5).
     """
     table_block = version_table_check(root)
+    table_problem = table_block.get("exit_code", 2) != 0
     try:
         current = _current_state(root)
     except (WorkflowGateError, LibraryIndexError, OSError, ValueError, KeyError) as error:
@@ -615,6 +616,15 @@ def postcheck(
     except (SourceLibraryError, OSError, KeyError, ValueError) as error:
         coverage = False
         failures.append({"kind": "decision_event_coverage", "reason": str(error)})
+    if table_problem:
+        failures.append({
+            "kind": "version_table",
+            "path": "godot_walk/room_catalog/version_table.json",
+            "reason": (
+                "version_table check failed with exit "
+                f"{table_block.get('exit_code')}"
+            ),
+        })
     report = {
         "schema_version": 1, "command": "postcheck",
         "current": current,

@@ -467,6 +467,185 @@ def test_no_live_script_names_a_hardcoded_library_index() -> None:
     assert offenders == {}
 
 
+def live_script(root: Path, name: str, text: str) -> str:
+    directory = root / vt.SCRIPT_DIR
+    directory.mkdir(parents=True, exist_ok=True)
+    (directory / name).write_text(text, encoding="utf-8")
+    return (vt.SCRIPT_DIR / name).as_posix()
+
+
+def test_the_live_tree_has_no_retired_literal() -> None:
+    assert vt.literal_failures() == []
+
+
+def test_retired_literal_scan_finds_an_unlisted_index(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(vt, "load_table", lambda root=ROOT: valid_table())
+    relative = live_script(
+        tmp_path, "live_builder.py", "INDEX = 'godot_psx_room_kit-0.5.0.json'\n"
+    )
+
+    failures = vt.literal_failures(root=tmp_path)
+
+    assert failures == [
+        {
+            "code": "retired_literal",
+            "path": relative,
+            "expected": "a version table read",
+            "found": "godot_psx_room_kit-0.5.0.json",
+        }
+    ]
+
+
+def test_retired_literal_scan_finds_a_catalog_version_literal(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(vt, "load_table", lambda root=ROOT: valid_table())
+    relative = live_script(
+        tmp_path, "live_builder.py", 'CATALOG = {"catalog_version": "0.15.0"}\n'
+    )
+
+    failures = vt.literal_failures(root=tmp_path)
+
+    assert [failure["code"] for failure in failures] == ["retired_catalog_version"]
+    assert failures[0]["path"] == relative
+    assert failures[0]["found"] == "0.15.0"
+
+
+def test_retired_literal_scan_admits_a_history_reader(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    table = valid_table()
+    table["history_readers"] = [{
+        "path": "godot_walk/scripts/old_builder.py",
+        "artifact": "godot_walk/room_catalog/library_index/godot_psx_room_kit-0.5.0.json",
+        "catalog_version": "0.5.0",
+        "issue": 329,
+        "reason": "A history builder reads this index explicitly.",
+    }]
+    monkeypatch.setattr(vt, "load_table", lambda root=ROOT: table)
+    live_script(
+        tmp_path,
+        "old_builder.py",
+        "INDEX = 'godot_psx_room_kit-0.5.0.json'\n"
+        'CATALOG = {"catalog_version": "0.5.0"}\n',
+    )
+
+    assert vt.literal_failures(root=tmp_path) == []
+
+
+def test_retired_literal_scan_still_flags_an_unlisted_literal_in_a_history_reader(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    table = valid_table()
+    table["history_readers"] = [{
+        "path": "godot_walk/scripts/old_builder.py",
+        "artifact": "godot_walk/room_catalog/library_index/godot_psx_room_kit-0.5.0.json",
+        "catalog_version": "0.5.0",
+        "issue": 329,
+        "reason": "A history builder reads this index explicitly.",
+    }]
+    monkeypatch.setattr(vt, "load_table", lambda root=ROOT: table)
+    live_script(
+        tmp_path, "old_builder.py", "INDEX = 'godot_psx_room_kit-0.16.0.json'\n"
+    )
+
+    failures = vt.literal_failures(root=tmp_path)
+
+    assert [failure["found"] for failure in failures] == [
+        "godot_psx_room_kit-0.16.0.json"
+    ]
+
+
+def versioned_table() -> dict:
+    document = valid_table()
+    document["table_version"] = 2
+    document["entries"] = [
+        live_entry(path="godot_walk/room_catalog/catalog.json", version="0.16.0")
+    ]
+    return document
+
+
+CATALOG_RELATIVE = "godot_walk/room_catalog/catalog.json"
+
+
+def test_staged_guard_flags_a_versioned_edit_without_a_bump(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(vt, "load_table", lambda root=ROOT: versioned_table())
+    monkeypatch.setattr(vt, "_receipt_rows", lambda root: [])
+
+    failures = vt.staged_failures(root=tmp_path, staged={CATALOG_RELATIVE: ZERO_HASH})
+
+    assert [failure["code"] for failure in failures] == ["in_place_edit"]
+    assert failures[0]["path"] == CATALOG_RELATIVE
+
+
+def test_staged_guard_admits_a_pending_bump(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(vt, "load_table", lambda root=ROOT: versioned_table())
+    receipt = {"state": "pending", "table_version": 2, "pending": [CATALOG_RELATIVE]}
+    monkeypatch.setattr(vt, "_receipt_rows", lambda root: [receipt])
+
+    assert vt.staged_failures(root=tmp_path, staged={CATALOG_RELATIVE: ZERO_HASH}) == []
+
+
+def test_staged_guard_admits_the_recorded_bump_content(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(vt, "load_table", lambda root=ROOT: versioned_table())
+    receipt = {
+        "state": "complete",
+        "table_version": 2,
+        "files": [{"path": CATALOG_RELATIVE, "sha256": ZERO_HASH}],
+    }
+    monkeypatch.setattr(vt, "_receipt_rows", lambda root: [receipt])
+
+    assert vt.staged_failures(root=tmp_path, staged={CATALOG_RELATIVE: ZERO_HASH}) == []
+
+
+def test_staged_guard_rejects_an_edit_after_a_complete_bump(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(vt, "load_table", lambda root=ROOT: versioned_table())
+    receipt = {
+        "state": "complete",
+        "table_version": 2,
+        "files": [{"path": CATALOG_RELATIVE, "sha256": "1" * 64}],
+    }
+    monkeypatch.setattr(vt, "_receipt_rows", lambda root: [receipt])
+
+    failures = vt.staged_failures(root=tmp_path, staged={CATALOG_RELATIVE: ZERO_HASH})
+
+    assert [failure["code"] for failure in failures] == ["in_place_edit"]
+
+
+def test_staged_guard_flags_a_deleted_versioned_file(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(vt, "load_table", lambda root=ROOT: versioned_table())
+    monkeypatch.setattr(vt, "_receipt_rows", lambda root: [])
+
+    failures = vt.staged_failures(
+        root=tmp_path, staged={CATALOG_RELATIVE: vt.STAGED_DELETED}
+    )
+
+    assert failures[0]["found"] == vt.STAGED_DELETED
+
+
+def test_staged_guard_ignores_an_unversioned_file(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(vt, "load_table", lambda root=ROOT: versioned_table())
+    monkeypatch.setattr(vt, "_receipt_rows", lambda root: [])
+
+    assert vt.staged_failures(
+        root=tmp_path, staged={"godot_walk/scripts/notes.py": ZERO_HASH}
+    ) == []
+
+
 def test_v4_to_v6_builders_resolve_their_history_index_from_the_table() -> None:
     current, _, _ = vt.current_index()
     for script in (

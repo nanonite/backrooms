@@ -821,8 +821,14 @@ Status at 2026-12-02 (phase 9, #329): phase 1 (#320), phase 2 (#321), phase 2b
 (#323), phase 3a (#324), phase 3b (#325), phase 4 (#326), phase 5 (#327 and
 #328) and phase 9 (#329) are done. Phase 6a (#330) adds the bump plan, apply and
 complete. Phase 6b (#331) adds the worker refresh and the operator accept
-script. Phase 7, phase 8 and phase 10 stay deferred (Amendment 1, A1.1). The
-history text above is kept.
+script.
+
+Status at 2026-12-03 (phase 7, #334): phase 7 is done. `library_upgrade.py
+postcheck` exits 1 on any `version_table.py check` failure. `check_versions.sh`
+runs the table check, the module-chain check and the retired-literal scan. The
+installer copies the opt-in pre-commit hook and never writes to `.git/hooks` on
+its own. Phase 8 and phase 10 stay deferred (Amendment 1, A1.1). The history
+text above is kept.
 
 ## 15. Operator-only steps and batchable accepts
 ### 15.1 Steps that stay operator-only
@@ -1093,7 +1099,13 @@ issue is invalid.
 | 9 | reduced to constants replaced in 3a, 3b and 5 |
 
 Status update (2026-12-02, phase 9 #329): phases 1, 2, 2b, 3a, 3b, 4, 5 and 9
-are done. The deferred phases stay deferred.
+are done.
+
+Status update (2026-12-03, phase 7 #334): phase 7 is done. The postcheck now
+blocks on any `version_table.py check` failure. `check_versions.sh` runs the
+table check, the module-chain check and the retired-literal scan. The opt-in
+pre-commit hook is installed only by `install_version_hook.sh`; nothing writes
+to `.git/hooks` on its own. Phase 8 and phase 10 stay deferred (A1.1).
 
 ## Amendment 2 (2026-11-30): rebase on the #321 baseline and #322
 The operator asked for this plan to be updated now that #321 is the baseline for
@@ -1149,3 +1161,7 @@ shared with Ligature and Failure Atlas.
 Status update (2026-12-02, phase 9 #329): phase 1, phase 2, phase 2b, phase 3a,
 phase 322, phase 3b, phase 4, phase 5 and phase 9 are done. Phase 6, phase 7,
 phase 8 and phase 10 stay deferred.
+
+Status update (2026-12-03, phase 7 #334): phase 7 is done. The postcheck blocks,
+`check_versions.sh` runs every version check, and the pre-commit hook is opt-in
+through `install_version_hook.sh`. Phase 8 and phase 10 stay deferred.

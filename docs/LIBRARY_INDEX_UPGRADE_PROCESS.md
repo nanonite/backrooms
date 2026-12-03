@@ -27,10 +27,24 @@ The consistency check is:
 python3 godot_walk/scripts/version_table.py check
 ```
 
-`library_upgrade.py postcheck` carries the same `version_table` block. A live
-script must not name a `godot_psx_room_kit-<version>.json` index. A history
-builder reads a named historical index from the table `history_readers[]`. The
-test `test_version_table.py` enforces both rules.
+`library_upgrade.py postcheck` carries the same `version_table` block and exits
+1 on any check failure. A live script must not name a
+`godot_psx_room_kit-<version>.json` index or a hardcoded catalog version. A
+history builder reads a named historical index from the table
+`history_readers[]`. The test `test_version_table.py` enforces these rules.
+
+Phase 7 (#334) adds one wrapper and one opt-in hook:
+
+```
+godot_walk/scripts/check_versions.sh            # table, chain and literal scan
+godot_walk/scripts/check_versions.sh --staged   # also guard staged versioned edits
+godot_walk/scripts/install_version_hook.sh      # copy the opt-in pre-commit hook
+```
+
+The installer never writes to `.git/hooks` on its own and refuses to replace an
+existing `pre-commit` hook unless `--force` is passed. A staged edit to a
+versioned file must be recorded by a bump receipt or a pending bump. The hook
+is local and is not versioned. No `.forgejo` job runs the Python checks.
 
 Read this document for the refresh and rollback process. Read the version table
 for the current version.
