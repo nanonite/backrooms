@@ -25,11 +25,20 @@ from deterministic_json import ROOT, sha256_file
 
 CATALOG = Path("godot_walk/room_catalog/catalog.json")
 TABLE = vt.TABLE_PATH
-SCRIPTS = (
-    "godot_walk/scripts/backfill_module_profiles.py",
-    "godot_walk/scripts/module_acoustics_v4.py",
-    "godot_walk/scripts/module_acoustics_v5.py",
-    "godot_walk/scripts/module_acoustics_v6.py",
+SCRIPTS = tuple(
+    sorted(
+        {
+            "godot_walk/scripts/backfill_module_profiles.py",
+            "godot_walk/scripts/module_acoustics_v4.py",
+            "godot_walk/scripts/module_acoustics_v5.py",
+            "godot_walk/scripts/module_acoustics_v6.py",
+            *(
+                entry["path"]
+                for entry in vt.load_table()["entries"]
+                if isinstance(entry.get("path"), str) and entry["path"].endswith(".py")
+            ),
+        }
+    )
 )
 COPY_SUFFIXES = (".json", ".md", ".toml")
 

@@ -46,6 +46,28 @@ existing `pre-commit` hook unless `--force` is passed. A staged edit to a
 versioned file must be recorded by a bump receipt or a pending bump. The hook
 is local and is not versioned. No `.forgejo` job runs the Python checks.
 
+Phase 10 (#335) adds two classes that do not bind to the catalog:
+
+| Class | Rows | Bump |
+|---|---|---|
+| `runtime_layer` | Maze door, follower light, follower reverb, surface, exit, rewire, reroll, run save and run-save cache | When that runtime layer changes |
+| `process_contract` | Open-scene coverage, scene category, operator label, operator preference, operator label status, seed review receipts, seed review workflow and picture seed review | When that contract changes |
+
+The runtime modules keep their version literal. `version_table.py check` reads
+the literal named by `version_field` and fails with `version_mismatch` when it
+does not equal the table row.
+
+Tools and policies are not entries. They are `excluded_classes[]` rows with a
+reason and a `members[]` list of script and const pairs. A new version const in
+a tracked family fails the check with `unclassified_version_const` until it has
+a table row or a reasoned exclusion. A table-only change still moves
+`table_version` and its pin:
+
+```
+python3 godot_walk/scripts/version_table.py bump --table --apply \
+  --issue 335 --reason "..." --operator-comment 755
+```
+
 Read this document for the refresh and rollback process. Read the version table
 for the current version.
 

@@ -71,6 +71,35 @@ RECEIPT_DIR = Path("godot_walk/room_catalog/operator_approval_receipts")
 BUMP_RECEIPT_DIR = Path("godot_walk/room_catalog/version_table_receipts")
 BUMP_STATES = ("pending", "complete")
 PENDING_MAX_AGE_DAYS = 7
+RUNTIME_LAYER = "runtime_layer"
+PROCESS_CONTRACT = "process_contract"
+# Consts that belong to the runtime-layer and process-contract classes in plan
+# section 4.8. A new const in one of these families must be classified.
+TRACKED_CONST_SUFFIXES = (
+    "LAYER_VERSION",
+    "CONTRACT_VERSION",
+    "LABEL_VERSION",
+    "PREFERENCE_VERSION",
+    "SPEC_VERSION",
+    "SAVE_VERSION",
+    "CACHE_KEY_VERSION",
+    "ALGORITHM_VERSION",
+    "INDEX_SCHEMA_VERSION",
+    "REPORT_VERSION",
+)
+# Consts that describe a tool or a policy, not a committed artifact. They are
+# admitted only through an excluded_classes[] member with a reason.
+EXCLUDED_CONST_SUFFIXES = (
+    "SCRIPT_VERSION",
+    "TOOL_VERSION",
+    "PREPROCESSING_VERSION",
+    "POLICY_VERSION",
+)
+PYTHON_CONST_ASSIGNMENT = re.compile(
+    r"^([A-Z][A-Z0-9_]*VERSION[A-Z0-9_]*)\s*=\s*"
+    r"(?:\"([^\"\n]*)\"|'([^'\n]*)'|([0-9]+))\s*(?:#.*)?$",
+    re.MULTILINE,
+)
 RECEIPT_ENUM_POINTERS = (
     "properties.issue_id.enum",
     "properties.source.properties.issue_id.enum",
@@ -489,6 +518,107 @@ def apply_baseline(
     return document
 
 
+def table_bump(
+    issue: int,
+    reason: str,
+    operator_comment: int,
+    root: Path = ROOT,
+    table_path: Path | None = None,
+    apply: bool = False,
+    document: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Bump ``table_version`` for a table-only classification change.
+
+    A runtime-layer or process-contract row does not change an artifact version,
+    but the table still moves as one reviewed edit. ``apply=False`` returns the
+    plan and writes nothing; ``apply=True`` writes the table, its pin and a
+    complete bump receipt through the same deterministic helpers as ``adopt``
+    and an artifact bump. No catalog file is touched.
+
+    ``document`` is the pre-bump table content when the caller made the row
+    edits in memory. It keeps ``old_table_sha256`` at the committed state
+    instead of an intermediate on-disk copy.
+    """
+    if isinstance(issue, bool) or not isinstance(issue, int) or issue < 1:
+        raise VersionTableError("a table bump needs a positive --issue")
+    approved = isinstance(operator_comment, int) and not isinstance(
+        operator_comment, bool
+    )
+    if not approved or operator_comment < 1:
+        raise VersionTableError(
+            "a table bump needs the operator comment id that approves it; "
+            "0 is a placeholder"
+        )
+    if not reason.strip():
+        raise VersionTableError("a table bump needs a --reason")
+    target = _table_target(table_path, root)
+    table = load_table(target, root)
+    updated = json.loads(json.dumps(table if document is None else document))
+    if updated.get("table_version") != table["table_version"]:
+        raise VersionTableError(
+            "A table bump document must start from the current table_version"
+        )
+    updated["table_version"] = table["table_version"] + 1
+    updated["issue"] = issue
+    updated["comment_id"] = operator_comment
+    updated["date"] = datetime.datetime.now(tz=datetime.timezone.utc).date().isoformat()
+    validate_document(updated, root)
+    data = canonical_bytes(updated)
+    table_rel = _display(target, root)
+    pin_rel = table_rel + PIN_SUFFIX
+    pin_data = f"{sha256_bytes(data)}  {target.name}\n".encode()
+    receipt_rel = (BUMP_RECEIPT_DIR / f"{updated['table_version']}.json").as_posix()
+    receipt_target = root / receipt_rel
+    if receipt_target.exists():
+        raise VersionTableError(
+            f"A bump receipt already exists at {receipt_rel}; a version never has two bumps"
+        )
+    receipt = {
+        "schema_version": 1,
+        "table_version": updated["table_version"],
+        "previous_table_version": table["table_version"],
+        "state": "complete",
+        "date": updated["date"],
+        "completed_date": updated["date"],
+        "issue": issue,
+        "operator_comment": operator_comment,
+        "reason": reason,
+        "entry": {
+            "id": "version_table",
+            "class": "version_table",
+            "old_version": table["table_version"],
+            "new_version": updated["table_version"],
+        },
+        "old_table_sha256": table_sha256(target, root),
+        "new_table_sha256": sha256_bytes(data),
+        "files": [
+            {"path": table_rel, "action": "update", "sha256": sha256_bytes(data)},
+            {"path": pin_rel, "action": "update", "sha256": sha256_bytes(pin_data)},
+        ],
+        "pending": [],
+        "pending_work": [],
+        "informational": {},
+    }
+    result = {
+        "command": "bump --table",
+        "applied": apply,
+        "table_version_before": table["table_version"],
+        "table_version_after": updated["table_version"],
+        "files": [item["path"] for item in receipt["files"]],
+        "receipt": receipt_rel,
+        "receipt_document": receipt,
+    }
+    if not apply:
+        return result
+    _write_bytes(target, data)
+    _write_bytes(_pin_target(target), pin_data)
+    _write_bytes(receipt_target, canonical_bytes(receipt))
+    after = check(root=root, table_path=table_path)
+    result["check"] = after
+    result["exit_code"] = after["exit_code"]
+    return result
+
+
 def _existing_document(target: Path) -> dict[str, Any] | None:
     if not target.is_file() or target.is_symlink():
         return None
@@ -565,6 +695,7 @@ def check(
         failures.extend(_schema_alias_failures(entry, root, table))
     failures.extend(_chain_failures(root, table))
     failures.extend(_history_reader_failures(table, root))
+    failures.extend(unclassified_const_failures(table, root))
     failures.extend(_frozen_failures(table["frozen"], root))
     exceptions = table["exceptions"]
     exception_failures, active_exceptions = _exception_rows(exceptions, today)
@@ -581,6 +712,8 @@ def check(
         len(entries),
         failures,
         1 if blocking else 0,
+        runtime_layers=_class_rows(table, RUNTIME_LAYER),
+        process_contracts=_class_rows(table, PROCESS_CONTRACT),
     )
 
 
@@ -589,12 +722,16 @@ def _block(
     entries_checked: int,
     failures: list[dict[str, Any]],
     exit_code: int,
+    runtime_layers: list[dict[str, Any]] | None = None,
+    process_contracts: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     return {
         "table_version": table_version,
         "entries_checked": entries_checked,
         "failures": failures,
         "exit_code": exit_code,
+        "runtime_layers": runtime_layers or [],
+        "process_contracts": process_contracts or [],
     }
 
 
@@ -612,16 +749,41 @@ def _pin_failures(target: Path, pin_path: Path | None, root: Path) -> list[dict[
     return []
 
 
+def python_const_assignments(text: str) -> dict[str, str]:
+    """Version constants assigned in one Python module, by name.
+
+    The parser accepts a quoted string or an integer literal. It is deliberately
+    narrow so a guard cannot mistake another kind of constant for a version.
+    """
+    values: dict[str, str] = {}
+    for match in PYTHON_CONST_ASSIGNMENT.finditer(text):
+        value = next(part for part in match.groups()[1:] if part is not None)
+        values[match.group(1)] = value
+    return values
+
+
+def _python_const_version(target: Path, name: str) -> str | None:
+    try:
+        text = target.read_text(encoding="utf-8")
+    except OSError as error:
+        raise VersionTableError(f"File is unreadable: {target}") from error
+    return python_const_assignments(text).get(name)
+
+
 def _entry_version(target: Path, entry: dict[str, Any]) -> str | None:
     """The version the entry names, read from the file's version_field.
 
     ``version_field`` is a dotted path inside the JSON document (for example
     ``properties.schema_version.const`` in a schema or ``template_ref.version``
-    in a module profile) or ``file_name`` for a token in the file name.
+    in a module profile), ``file_name`` for a token in the file name, or the
+    name of a version constant when the artifact is a Python module (a runtime
+    layer or process contract that keeps its literal).
     """
     if entry["version_field"] == "file_name":
         match = FILE_NAME_VERSION.search(target.name)
         return match.group(1) if match else None
+    if target.suffix == ".py":
+        return _python_const_version(target, str(entry["version_field"]))
     value: Any = read_json(target)
     for part in str(entry["version_field"]).split("."):
         if not isinstance(value, dict) or part not in value:
@@ -1001,6 +1163,84 @@ def _exception_rows(
         else:
             active.append(row)
     return failures, active
+
+
+def _tracked_const(name: str) -> bool:
+    """True for a runtime-layer, process-contract, tool or policy const."""
+    return name.endswith(TRACKED_CONST_SUFFIXES + EXCLUDED_CONST_SUFFIXES)
+
+
+def _classified_consts(
+    table: dict[str, Any],
+) -> tuple[set[tuple[str, str]], set[tuple[str, str]]]:
+    """The (script, const) pairs the table classifies or excludes."""
+    entries: set[tuple[str, str]] = set()
+    for entry in table.get("entries", []):
+        path = entry.get("path")
+        if isinstance(path, str) and path.endswith(".py"):
+            entries.add((path, str(entry["version_field"])))
+    excluded: set[tuple[str, str]] = set()
+    for row in table.get("excluded_classes", []):
+        for member in row.get("members", []):
+            if isinstance(member, dict):
+                excluded.add((str(member.get("path", "")), str(member.get("const", ""))))
+    return entries, excluded
+
+
+def unclassified_const_failures(
+    table: dict[str, Any], root: Path = ROOT
+) -> list[dict[str, Any]]:
+    """A tracked version const that is neither a table row nor an exclusion.
+
+    Runtime layers and process contracts keep their literal when moving it into
+    the table would change behavior. The table row (or an excluded_classes[]
+    member with a reason) is what makes the literal intentional, so a new const
+    fails until it gets a row.
+    """
+    entries, excluded = _classified_consts(table)
+    directory = root / SCRIPT_DIR
+    if not directory.is_dir():
+        return []
+    failures: list[dict[str, Any]] = []
+    for path in sorted(directory.glob("*.py")):
+        if not path.is_file() or path.is_symlink() or path.name.startswith("test_"):
+            continue
+        relative = _display(path, root)
+        try:
+            text = path.read_text(encoding="utf-8")
+        except OSError as error:
+            failures.append(
+                _failure("const_unreadable", relative, "a readable script", str(error))
+            )
+            continue
+        for name, value in sorted(python_const_assignments(text).items()):
+            if not _tracked_const(name):
+                continue
+            if (relative, name) in entries or (relative, name) in excluded:
+                continue
+            failures.append(
+                _failure(
+                    "unclassified_version_const",
+                    relative,
+                    "a table entry or an excluded_classes member with a reason",
+                    f"{name}={value}",
+                )
+            )
+    return failures
+
+
+def _class_rows(table: dict[str, Any], class_: str) -> list[dict[str, Any]]:
+    """The table rows of one class, in the order the table lists them."""
+    return [
+        {
+            "id": entry["id"],
+            "path": entry.get("path"),
+            "version": entry["version"],
+            "version_field": entry["version_field"],
+        }
+        for entry in table.get("entries", [])
+        if entry.get("class") == class_
+    ]
 
 
 def _chain_failures(root: Path, table: dict[str, Any]) -> list[dict[str, Any]]:
@@ -1480,6 +1720,26 @@ def _bump_command(args: Any) -> int:
         result = generate_accept_script(args.accept_script)
         print(json.dumps(result, indent=2, sort_keys=True))
         return 0
+    if args.table:
+        missing = [
+            name
+            for name in ("issue", "reason", "operator_comment")
+            if getattr(args, name) in (None, "")
+        ]
+        if missing:
+            raise VersionTableError(
+                "bump --table needs "
+                + ", ".join("--" + name.replace("_", "-") for name in missing)
+            )
+        result = table_bump(
+            args.issue,
+            args.reason,
+            args.operator_comment,
+            apply=args.apply,
+        )
+        result.pop("receipt_document", None)
+        print(json.dumps(result, indent=2, sort_keys=True))
+        return int(result.get("exit_code", 0))
     missing = [
         name
         for name in ("entry", "version", "issue", "reason", "operator_comment")
@@ -1571,6 +1831,11 @@ def main(argv: list[str] | None = None) -> int:
     mode = bump_command.add_mutually_exclusive_group()
     mode.add_argument("--plan", action="store_true", help="print the plan and write nothing")
     mode.add_argument("--apply", action="store_true", help="write the bump")
+    bump_command.add_argument(
+        "--table",
+        action="store_true",
+        help="bump table_version for a table-only classification change",
+    )
     mode.add_argument(
         "--refresh",
         type=int,

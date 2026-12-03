@@ -1138,3 +1138,207 @@ def test_a_bumped_table_without_a_receipt_fails(
 
     assert block["exit_code"] == 1
     assert any(failure["code"] == "bump_receipt_missing" for failure in block["failures"])
+
+
+# --- phase 10 runtime layers, process contracts and the const guard -----------------
+
+
+RUNTIME_LAYERS = {
+    "runtime_maze_doors": ("godot_walk/scripts/maze_doors.py", "LAYER_VERSION", "maze-door-0.1.0"),
+    "runtime_maze_exit": ("godot_walk/scripts/maze_exit.py", "EXIT_LAYER_VERSION", "exit:gmap-0.13.0"),
+    "runtime_maze_follower_light": ("godot_walk/scripts/maze_follower.py", "LIGHT_LAYER_VERSION", "maze-light-0.1.0"),
+    "runtime_maze_follower_reverb": ("godot_walk/scripts/maze_follower.py", "REVERB_LAYER_VERSION", "maze-reverb-0.1.0"),
+    "runtime_maze_reroll": ("godot_walk/scripts/maze_reroll.py", "ALGORITHM_VERSION", "rewire-1"),
+    "runtime_maze_rewire": ("godot_walk/scripts/maze_rewire.py", "RUNTIME_LAYER_VERSION", "maze-rewire-runtime-0.1.0"),
+    "runtime_maze_run_save": ("godot_walk/scripts/maze_run_save.py", "SAVE_VERSION", "maze-run-save-0.1.0"),
+    "runtime_maze_run_save_cache": ("godot_walk/scripts/maze_run_save.py", "CACHE_KEY_VERSION", "maze-room-cache-0.1.0"),
+    "runtime_maze_surface": ("godot_walk/scripts/maze_surface.py", "SURFACE_LAYER_VERSION", "maze-surface-0.1.0"),
+}
+
+PROCESS_CONTRACTS = {
+    "process_open_scene_coverage": ("godot_walk/scripts/open_scene_contract_v1.py", "CONTRACT_VERSION", "1.0.0"),
+    "process_operator_label": ("godot_walk/scripts/operator_label_records.py", "LABEL_VERSION", "operator-label-1.0.0"),
+    "process_operator_label_status": ("godot_walk/scripts/operator_label_status.py", "REPORT_VERSION", "operator-label-status-1.0.0"),
+    "process_operator_preference": ("godot_walk/scripts/operator_label_records.py", "PREFERENCE_VERSION", "operator-preference-1.0.0"),
+    "process_picture_seed_review": ("godot_walk/scripts/picture_seed_review_contract_v1.py", "REVIEW_SPEC_VERSION", "1.0.0"),
+    "process_scene_category": ("godot_walk/scripts/scene_category_v1.py", "CONTRACT_VERSION", "1.0.0"),
+    "process_seed_review_receipts": ("godot_walk/scripts/seed_review_receipts.py", "INDEX_SCHEMA_VERSION", "1"),
+    "process_seed_review_workflow": ("godot_walk/scripts/seed_review_workflow.py", "WORKFLOW_SPEC_VERSION", "1.0.0"),
+}
+
+
+def test_live_table_lists_every_runtime_layer_and_process_contract() -> None:
+    table = vt.load_table()
+    runtime = {entry["id"]: entry for entry in table["entries"] if entry["class"] == "runtime_layer"}
+    process = {entry["id"]: entry for entry in table["entries"] if entry["class"] == "process_contract"}
+
+    assert set(runtime) == set(RUNTIME_LAYERS)
+    assert set(process) == set(PROCESS_CONTRACTS)
+    for entry_id, (path, field, version) in RUNTIME_LAYERS.items():
+        entry = runtime[entry_id]
+        assert (entry["path"], entry["version_field"], entry["version"]) == (path, field, version)
+        assert entry["newest_only"] is True
+        assert entry["history_only"] is False
+    for entry_id, (path, field, version) in PROCESS_CONTRACTS.items():
+        entry = process[entry_id]
+        assert (entry["path"], entry["version_field"], entry["version"]) == (path, field, version)
+        assert entry["owner"] == "operator"
+
+    block = vt.check()
+    assert {row["id"] for row in block["runtime_layers"]} == set(RUNTIME_LAYERS)
+    assert {row["id"] for row in block["process_contracts"]} == set(PROCESS_CONTRACTS)
+
+
+def test_runtime_layer_rows_equal_the_module_consts() -> None:
+    table = vt.load_table()
+    for entry in table["entries"]:
+        if entry["class"] not in {"runtime_layer", "process_contract"}:
+            continue
+        text = (ROOT / entry["path"]).read_text(encoding="utf-8")
+        found = vt.python_const_assignments(text).get(entry["version_field"])
+        assert found == entry["version"], entry["id"]
+
+
+def test_live_excluded_classes_have_reasons_and_members() -> None:
+    table = vt.load_table()
+    rows = {row["class"]: row for row in table["excluded_classes"]}
+    assert set(rows) == {"policy", "tool_provenance"}
+    for row in rows.values():
+        assert row["reason"].strip()
+        assert row["members"]
+        for member in row["members"]:
+            text = (ROOT / member["path"]).read_text(encoding="utf-8")
+            assert member["const"] in vt.python_const_assignments(text)
+
+
+def test_runtime_layer_drift_fails(tmp_path: Path) -> None:
+    document = baseline_table()
+    entry = next(item for item in document["entries"] if item["id"] == "runtime_maze_doors")
+    entry["version"] = "maze-door-0.2.0"
+    target = write_table(tmp_path / "table.json", document)
+
+    block = vt.check(table_path=target)
+
+    assert block["exit_code"] == 1
+    assert any(
+        failure["code"] == "version_mismatch"
+        and failure["path"] == entry["path"]
+        and failure["found"] == "maze-door-0.1.0"
+        for failure in block["failures"]
+    )
+
+
+def minimal_check_root(tmp_path: Path) -> Path:
+    schema = tmp_path / vt.SCHEMA_PATH
+    schema.parent.mkdir(parents=True)
+    schema.write_bytes((ROOT / vt.SCHEMA_PATH).read_bytes())
+    document = valid_table()
+    document["entries"] = []
+    write_table(tmp_path / vt.TABLE_PATH, document)
+    return tmp_path
+
+
+def test_check_fails_an_unclassified_version_const(tmp_path: Path) -> None:
+    root = minimal_check_root(tmp_path)
+    live_script(root, "live_builder.py", 'PORTAL_LAYER_VERSION = "maze-portal-0.1.0"\n')
+
+    block = vt.check(table_path=root / vt.TABLE_PATH, root=root)
+
+    assert block["exit_code"] == 1
+    assert [failure["code"] for failure in block["failures"]] == [
+        "unclassified_version_const"
+    ]
+    assert block["failures"][0]["found"] == "PORTAL_LAYER_VERSION=maze-portal-0.1.0"
+
+
+def test_check_admits_an_excluded_version_const_with_a_reason(tmp_path: Path) -> None:
+    root = minimal_check_root(tmp_path)
+    relative = live_script(root, "tool_builder.py", 'TOOL_VERSION = "9.9.9"\n')
+    document = json.loads((root / vt.TABLE_PATH).read_text(encoding="utf-8"))
+    document["excluded_classes"] = [
+        {
+            "class": "tool_provenance",
+            "reason": "The version describes a tool run, not a committed artifact.",
+            "issue": 335,
+            "approved_by": "operator",
+            "date": "2026-12-03",
+            "members": [{"path": relative, "const": "TOOL_VERSION"}],
+        }
+    ]
+    write_table(root / vt.TABLE_PATH, document)
+
+    block = vt.check(table_path=root / vt.TABLE_PATH, root=root)
+
+    assert block["exit_code"] == 0, block["failures"]
+    assert vt.unclassified_const_failures(document, root=root) == []
+
+
+def test_adopt_proposal_agrees_with_the_live_const_rows() -> None:
+    def rows(table: dict) -> dict[str, tuple]:
+        return {
+            entry["id"]: (
+                entry["class"],
+                entry["path"],
+                entry["version_field"],
+                entry["version"],
+                entry["owner"],
+                entry["bump"],
+                entry["newest_only"],
+                entry["history_only"],
+            )
+            for entry in table["entries"]
+            if entry["class"] in {"runtime_layer", "process_contract"}
+            or entry["id"] == "module_acoustics_history"
+        }
+
+    def exclusions(table: dict) -> dict[str, tuple]:
+        return {
+            row["class"]: (
+                row["reason"],
+                tuple(
+                    (member["path"], member["const"]) for member in row["members"]
+                ),
+            )
+            for row in table["excluded_classes"]
+        }
+
+    proposal = vt.proposed_table()
+    live = vt.load_table()
+
+    assert rows(proposal) == rows(live)
+    assert exclusions(proposal) == exclusions(live)
+
+
+def test_table_bump_moves_version_pin_and_receipt(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    schema = tmp_path / vt.SCHEMA_PATH
+    schema.parent.mkdir(parents=True)
+    schema.write_bytes((ROOT / vt.SCHEMA_PATH).read_bytes())
+    document = json.loads((ROOT / vt.TABLE_PATH).read_text(encoding="utf-8"))
+    document["entries"] = [
+        entry for entry in document["entries"] if entry["class"] != "library_index_generator"
+    ]
+    table = tmp_path / vt.TABLE_PATH
+    table.write_bytes(vt.canonical_bytes(document))
+    before = vt.load_table(table, root=tmp_path)["table_version"]
+    monkeypatch.setattr(
+        vt, "check", lambda root=ROOT, table_path=None: {"exit_code": 0, "failures": []}
+    )
+
+    plan = vt.table_bump(335, "phase 10 table rows", 755, root=tmp_path)
+    assert plan["table_version_after"] == before + 1
+    assert not (tmp_path / table.name).with_name(table.name + vt.PIN_SUFFIX).exists()
+
+    result = vt.table_bump(335, "phase 10 table rows", 755, root=tmp_path, apply=True)
+
+    assert result["exit_code"] == 0
+    assert vt.load_table(table, root=tmp_path)["table_version"] == before + 1
+    pin = table.with_name(table.name + vt.PIN_SUFFIX)
+    assert pin.read_text(encoding="utf-8").split()[0] == vt.sha256_file(table)
+    receipt = json.loads(
+        (tmp_path / vt.BUMP_RECEIPT_DIR / f"{before + 1}.json").read_text(encoding="utf-8")
+    )
+    assert receipt["state"] == "complete"
+    assert receipt["entry"]["id"] == "version_table"
+    assert receipt["files"][0]["sha256"] == vt.sha256_file(table)

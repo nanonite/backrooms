@@ -24,6 +24,7 @@ from version_table import (
     TABLE_PATH,
     VersionTableError,
     current_index,
+    python_const_assignments,
     read_json,
     validate_document,
     version_key,
@@ -98,6 +99,56 @@ CHAIN_ENTRIES = (
 SINGLE_CHAIN_ENTRIES = (
     ("module_acoustics", "module_acoustics", "godot_walk/room_catalog/module_acoustics_v0.7.0.json", "generator_version"),
     ("surface_coverage", "surface_coverage", "godot_walk/room_catalog/module_surface_palette_coverage_v0.6.0.json", "report_version"),
+)
+
+# (entry id, class, script, version const, owner, bump). Runtime layers and
+# process contracts keep their literal; the table row proves it is intentional.
+RUNTIME_PROCESS_CONST_ENTRIES = (
+    ("module_acoustics_history", "module_acoustics", "godot_walk/scripts/module_acoustics.py", "SCRIPT_VERSION", "worker", "new_file_only"),
+    ("process_open_scene_coverage", "process_contract", "godot_walk/scripts/open_scene_contract_v1.py", "CONTRACT_VERSION", "operator", "process_contract_change"),
+    ("process_operator_label", "process_contract", "godot_walk/scripts/operator_label_records.py", "LABEL_VERSION", "operator", "process_contract_change"),
+    ("process_operator_label_status", "process_contract", "godot_walk/scripts/operator_label_status.py", "REPORT_VERSION", "operator", "process_contract_change"),
+    ("process_operator_preference", "process_contract", "godot_walk/scripts/operator_label_records.py", "PREFERENCE_VERSION", "operator", "process_contract_change"),
+    ("process_picture_seed_review", "process_contract", "godot_walk/scripts/picture_seed_review_contract_v1.py", "REVIEW_SPEC_VERSION", "operator", "process_contract_change"),
+    ("process_scene_category", "process_contract", "godot_walk/scripts/scene_category_v1.py", "CONTRACT_VERSION", "operator", "process_contract_change"),
+    ("process_seed_review_receipts", "process_contract", "godot_walk/scripts/seed_review_receipts.py", "INDEX_SCHEMA_VERSION", "operator", "process_contract_change"),
+    ("process_seed_review_workflow", "process_contract", "godot_walk/scripts/seed_review_workflow.py", "WORKFLOW_SPEC_VERSION", "operator", "process_contract_change"),
+    ("runtime_maze_doors", "runtime_layer", "godot_walk/scripts/maze_doors.py", "LAYER_VERSION", "worker", "runtime_layer_change"),
+    ("runtime_maze_exit", "runtime_layer", "godot_walk/scripts/maze_exit.py", "EXIT_LAYER_VERSION", "worker", "runtime_layer_change"),
+    ("runtime_maze_follower_light", "runtime_layer", "godot_walk/scripts/maze_follower.py", "LIGHT_LAYER_VERSION", "worker", "runtime_layer_change"),
+    ("runtime_maze_follower_reverb", "runtime_layer", "godot_walk/scripts/maze_follower.py", "REVERB_LAYER_VERSION", "worker", "runtime_layer_change"),
+    ("runtime_maze_reroll", "runtime_layer", "godot_walk/scripts/maze_reroll.py", "ALGORITHM_VERSION", "worker", "runtime_layer_change"),
+    ("runtime_maze_rewire", "runtime_layer", "godot_walk/scripts/maze_rewire.py", "RUNTIME_LAYER_VERSION", "worker", "runtime_layer_change"),
+    ("runtime_maze_run_save", "runtime_layer", "godot_walk/scripts/maze_run_save.py", "SAVE_VERSION", "worker", "runtime_layer_change"),
+    ("runtime_maze_run_save_cache", "runtime_layer", "godot_walk/scripts/maze_run_save.py", "CACHE_KEY_VERSION", "worker", "runtime_layer_change"),
+    ("runtime_maze_surface", "runtime_layer", "godot_walk/scripts/maze_surface.py", "SURFACE_LAYER_VERSION", "worker", "runtime_layer_change"),
+)
+
+# (class, reason, ((script, const), ...)) for versions that describe a tool or
+# a policy instead of a committed artifact.
+EXCLUDED_CONST_GROUPS = (
+    (
+        "policy",
+        "The version describes a local guard policy, not a committed artifact; a policy change is reviewed with its code.",
+        (
+            ("godot_walk/scripts/psx_design_round_resources.py", "GPU_GUARD_POLICY_VERSION"),
+            ("godot_walk/scripts/source_ingestion_preflight.py", "INGESTION_GUARD_POLICY_VERSION"),
+        ),
+    ),
+    (
+        "tool_provenance",
+        "The version describes a tool run or its report, not a committed artifact; tool outputs carry their own hashes.",
+        (
+            ("godot_walk/scripts/footstep_audit.py", "SCRIPT_VERSION"),
+            ("godot_walk/scripts/generate_footstep_audio.py", "SCRIPT_VERSION"),
+            ("godot_walk/scripts/generate_palette_0_3_0_textures.py", "SCRIPT_VERSION"),
+            ("godot_walk/scripts/generate_surface_variants.py", "SCRIPT_VERSION"),
+            ("godot_walk/scripts/freeview_embedding_cache.py", "PREPROCESSING_VERSION"),
+            ("godot_walk/scripts/freeview_image_collections.py", "TOOL_VERSION"),
+            ("godot_walk/scripts/run_freeview_consensus.py", "TOOL_VERSION"),
+            ("godot_walk/scripts/run_freeview_picture_consensus.py", "TOOL_VERSION"),
+        ),
+    ),
 )
 
 # Frozen path patterns and the reason recorded for each match.
@@ -356,6 +407,48 @@ def _generator_entries(root: Path) -> list[dict[str, Any]]:
     return entries
 
 
+def _const_entries(root: Path) -> list[dict[str, Any]]:
+    """Runtime layers, process contracts and the history acoustic const."""
+    entries: list[dict[str, Any]] = []
+    for entry_id, class_, relative, const, owner, bump in RUNTIME_PROCESS_CONST_ENTRIES:
+        text = (root / relative).read_text(encoding="utf-8")
+        value = python_const_assignments(text).get(const)
+        if value is None:
+            raise VersionTableError(f"{relative} has no version const {const}")
+        history_only = entry_id == "module_acoustics_history"
+        entries.append(
+            {
+                "id": entry_id,
+                "class": class_,
+                "path": relative,
+                "version_field": const,
+                "version": value,
+                "owner": owner,
+                "bump": bump,
+                "newest_only": not history_only,
+                "history_only": history_only,
+            }
+        )
+    return entries
+
+
+def _excluded_classes(root: Path) -> list[dict[str, Any]]:
+    """Tool and policy versions, each admitted only with a recorded reason."""
+    del root
+    today = datetime.datetime.now(tz=datetime.timezone.utc).date().isoformat()
+    return [
+        {
+            "class": class_,
+            "reason": reason,
+            "issue": 335,
+            "approved_by": "operator",
+            "date": today,
+            "members": [{"path": path, "const": const} for path, const in members],
+        }
+        for class_, reason, members in EXCLUDED_CONST_GROUPS
+    ]
+
+
 def _known_versions(root: Path) -> dict[str, list[str]]:
     catalog_dir = root / CATALOG_DIR
     known = {
@@ -446,6 +539,7 @@ def build_proposed_table(root: Path = ROOT) -> dict[str, Any]:
         entries.append(templated)
     entries.extend(_chain_entries(root))
     entries.extend(_generator_entries(root))
+    entries.extend(_const_entries(root))
     entries.sort(key=lambda entry: entry["id"])
     document = dict(_header(root))
     document["table_version"] = 1
@@ -457,7 +551,7 @@ def build_proposed_table(root: Path = ROOT) -> dict[str, Any]:
             "frozen": _frozen_records(root),
             "exceptions": [],
             "history_readers": [],
-            "excluded_classes": [],
+            "excluded_classes": _excluded_classes(root),
             "approval_issues": _approval_issues(root),
         }
     )
