@@ -1,0 +1,1064 @@
+{
+  "schema_version": "picture-set-candidate-research/1",
+  "issue": 338,
+  "date_utc": "2026-12-04",
+  "scope": "Internet picture sets and multi-view captures that could feed the picture-set intake (godot_walk/scripts/register_picture_sources.py -> source_ingestion_runner.py import-images). Web research only; no dataset was downloaded.",
+  "licence_classes": {
+    "clear_commercial": "Licence permits commercial use and derivative works, subject to the stated attribution / share-alike obligations.",
+    "non_commercial_only": "Licence permits use only for non-commercial research or education. Internal research use is permitted; any commercial release of a derived asset is forbidden without separate permission.",
+    "unverified": "No licence text located, or two official statements conflict, or the binding text is behind an account / form that this run did not accept. Treat as blocked until a human clears it."
+  },
+  "project_licence_context": {
+    "note": "The repository already records that the generation models carry non-commercial terms, so the project's current posture is internal non-commercial research, not commercial shipping.",
+    "source": "tools/hunyuan_runtime/README.md:178",
+    "quote": "the FLUX.1 [dev] / HunyuanWorld non-commercial terms still apply to any use"
+  },
+  "intake_contract": {
+    "drop_folder": "data/pictures/<set>/ (gitignored local drop folder)",
+    "supported_suffixes": [".jpg", ".jpeg", ".png", ".webp", ".tif", ".tiff"],
+    "registration": "python3 godot_walk/scripts/register_picture_sources.py register data/pictures/<set>",
+    "registration_rules": "Images are hashed and probed in place; registration never copies, resizes or edits. Re-registering a changed set at the same path fails.",
+    "review_chain": "review-source -> prepare-picture-seed-review -> approve-picture-seed -> import-images -> select-image",
+    "import_rules": "import-images copies each image byte-for-byte and records sha256 plus native dimensions; no resize, no re-encode.",
+    "seed_resolution_gate": "Approved seed must be >= 1024 px on the long side (MIN_HUNYUAN_LONG_SIDE in picture_seed_review_contract_v1.py:15).",
+    "review_bound": "Only the top 3 mechanically ranked images per review package are sent to model review (MAX_REVIEW_IMAGES in picture_seed_review_contract_v1.py:14).",
+    "pose_support": "None. A picture-set entry is {image_id, path, sha256, width, height, capture_index, captured_at_utc: null, camera_pose: null}; the manifest's own note says import 'records image identity and dimensions; it never invents a frame timestamp'. Supplied COLMAP poses therefore cannot enter the pipeline today.",
+    "sources": [
+      "godot_walk/source_library/README.md:200-243",
+      "godot_walk/scripts/picture_set_sources.py",
+      "godot_walk/scripts/source_ingestion_runner.py:264-320",
+      "godot_walk/source_library/sources/picture-set-d160eaa3cc847d5c/source_manifest-v3.json"
+    ]
+  },
+  "candidates": [
+    {
+      "id": "mipnerf360",
+      "name": "Mip-NeRF 360 (360_v2)",
+      "bucket": "academic_benchmark",
+      "url": "https://jonbarron.info/mipnerf360/",
+      "space_type": "Real indoor rooms and outdoor scenes; indoor scenes are room, counter, kitchen, bonsai.",
+      "licence": {
+        "label": "Not stated for the data",
+        "url": "https://jonbarron.info/mipnerf360/",
+        "class": "unverified",
+        "commercial_release": "unverified",
+        "derivative_use": "unverified",
+        "attribution": "unverified",
+        "share_alike": "unverified",
+        "quote": "The official project page carries no licence statement, and the 12.5 GB archive itself contains no LICENSE, README or terms file at any path (verified from the zip central directory). The multinerf repository LICENSE is Apache-2.0, which covers the code, not the photographs."
+      },
+      "content": {
+        "image_count": "311 images for the room scene in the local copy; 6,583 files total in 360_v2.zip",
+        "image_count_evidence": "Local copy /home/goya/datasets/mipnerf360/room/images has 311 files; zip central directory has 6,583 entries.",
+        "resolution": "room images: 3114x2075 native, 1557x1038 at images_2, 779x519 at images_4, images_8 also present",
+        "resolution_evidence": "PIL probe of the local room scene.",
+        "poses": "yes",
+        "poses_evidence": "room/sparse/0 contains cameras.bin, images.bin, points3D.bin (COLMAP binary model) plus poses_bounds.npy.",
+        "overlap_parallax": "High. Handheld 360-degree capture around and through a cluttered room; multi-resolution pyramid; designed for view synthesis.",
+        "download_size": "12,535,427,936 bytes (12.5 GB) for 360_v2.zip",
+        "download_size_evidence": "HTTP HEAD content-length.",
+        "delivery": "zip of 7 scene directories (bicycle, bonsai, counter, garden, kitchen, room, stump) plus flowers.txt and treehill.txt scene lists"
+      },
+      "intake": {
+        "route": "Copy room/images_2 or room/images (all >= 1024 px long side) into data/pictures/mipnerf360-room/ and register.",
+        "usable_now": "yes, single-image seeds only",
+        "blockers": [
+          "No licence text for the images; cannot be relied on for anything beyond the already-documented internal research use (#246 treats the dataset as 'license unconfirmed').",
+          "Poses are present but the intake discards them; multi-view use needs #315."
+        ],
+        "steps": "register -> review-source -> prepare-picture-seed-review -> approve-picture-seed -> import-images -> select-image"
+      },
+      "verification": {
+        "verified": [
+          "Scene inventory and file count from the archive central directory (range requests only, no download).",
+          "Absence of any licence file in the archive.",
+          "311 images, resolutions and the COLMAP model in the local copy."
+        ],
+        "unverified": [
+          "Data licence and therefore commercial / derivative rights.",
+          "Whether the two scene-list txt entries (flowers, treehill) point at a second archive."
+        ],
+        "sources": [
+          "https://jonbarron.info/mipnerf360/",
+          "https://raw.githubusercontent.com/google-research/multinerf/main/LICENSE",
+          "https://storage.googleapis.com/gresearch/refraw360/360_v2.zip",
+          "godot_walk/evidence/2026-11-14-issue-246/REPORT.md"
+        ]
+      },
+      "rank": 6,
+      "risk": "Medium-high: technically the best real-room multi-view set we already have on disk, but with no licence to point at."
+    },
+    {
+      "id": "tanks-and-temples",
+      "name": "Tanks and Temples (advanced set: Auditorium, Ballroom, Courtroom, Museum, Palace, Temple)",
+      "bucket": "academic_benchmark",
+      "url": "https://www.tanksandtemples.org/download/",
+      "space_type": "Real large institutional interiors (auditoria, courtrooms, museums, palaces) plus outdoor heritage and industrial scenes in the intermediate set.",
+      "licence": {
+        "label": "Self-contradictory: CC BY 4.0 grant vs non-commercial grant that names video games",
+        "url": "https://www.tanksandtemples.org/license",
+        "class": "unverified",
+        "commercial_release": "unverified",
+        "derivative_use": "unverified",
+        "attribution": "yes, if the CC BY reading applies",
+        "share_alike": "no",
+        "quote": "Copyright section: 'The benchmark data on this site is copyright by us and published under the Creative Commons Attribution 4.0 International (CC BY 4.0) License ... build upon the material for any purpose, even commercially (adapt).' License Grant section on the same page: 'if the use of the Data is for the sole purpose of performing non-commercial scientific research. Any other use, in particular any use for commercial purposes, is prohibited. This includes ... production of other artefacts for commercial purposes including, for example, 3D models, movies, or video games.'"
+      },
+      "content": {
+        "image_count": "Pre-sampled image sets per scene; the tutorial's Ignatius mapping lists 263 input images. Per-scene counts not enumerated on the site.",
+        "image_count_evidence": "Tutorial mapping.txt example (263 poses); download page only offers per-scene image-set downloads.",
+        "resolution": "Image sets are downsampled from 4K video; the tutorial resizes frames with 'mogrify -resize 50%'. Exact pixel size of the supplied image sets not stated.",
+        "resolution_evidence": "Tutorial page step 1.",
+        "poses": "no for the test/advanced scenes; the workflow is 'run COLMAP yourself', which the tutorial walks through",
+        "poses_evidence": "Download page: task is to reconstruct from video/image set; tutorial runs COLMAP and converts its output.",
+        "overlap_parallax": "High for the interiors (walk-through video capture), but no ground-truth geometry outside the training scenes.",
+        "download_size": "Auditorium image set 119,337,528 B (119 MB); Courtroom 168,474,381 B (168 MB); Museum 193,338,872 B (193 MB); Ignatius 456,110,810 B (456 MB)",
+        "download_size_evidence": "HTTP HEAD content-length on storage.googleapis.com/t2-downloads/image_sets/*.zip",
+        "delivery": "per-scene zip image sets or 4K mp4 video"
+      },
+      "intake": {
+        "route": "Unzip one scene's image set into data/pictures/tnt-<scene>/ and register; or run COLMAP first and keep the resulting sparse model outside the intake.",
+        "usable_now": "yes, single-image seeds only",
+        "blockers": [
+          "Licence conflict. The non-commercial grant explicitly names video games, which is exactly our end product.",
+          "COLMAP must be run per scene; the intake cannot consume the result."
+        ],
+        "steps": "register -> review-source -> prepare-picture-seed-review -> approve-picture-seed -> import-images -> select-image"
+      },
+      "verification": {
+        "verified": [
+          "Both licence clauses, quoted verbatim from the same official page.",
+          "Advanced-set scene names.",
+          "Four image-set download sizes."
+        ],
+        "unverified": [
+          "Which clause prevails; needs written clarification from Intel VCL.",
+          "Per-scene image counts and pixel dimensions."
+        ],
+        "sources": [
+          "https://www.tanksandtemples.org/download/",
+          "https://www.tanksandtemples.org/license",
+          "https://www.tanksandtemples.org/tutorial/"
+        ]
+      },
+      "rank": 5,
+      "risk": "High legal risk despite the best space-type fit; do not ingest without written permission."
+    },
+    {
+      "id": "scannetpp",
+      "name": "ScanNet++",
+      "bucket": "academic_benchmark",
+      "url": "https://scannetpp.mlsg.cit.tum.de/scannetpp/",
+      "space_type": "Real indoor scenes: offices, apartments, retail, institutional interiors, captured with laser scans and DSLR rigs.",
+      "licence": {
+        "label": "ScanNet++ Terms of Use (signed agreement required)",
+        "url": "https://scannetpp.mlsg.cit.tum.de/scannetpp/static/scannetpp-terms-of-use.pdf",
+        "class": "non_commercial_only",
+        "commercial_release": "forbidden",
+        "derivative_use": "forbidden for commercial purposes",
+        "attribution": "citation expected",
+        "share_alike": "no",
+        "quote": "'Researcher shall use the Database only for non-commercial research and educational purposes. Commercial use is strictly prohibited.' Also: 'Researcher may only provide research associates and colleagues with the data, after the receiving entity has also agreed to and signed these terms and conditions.'"
+      },
+      "content": {
+        "image_count": "1,006 scenes; DSLR images per scene are not enumerated but are the primary capture of each scene",
+        "image_count_evidence": "Documentation: 'The ScanNet++ dataset currently consists of 1006 scenes.'",
+        "resolution": "DSLR at 2 MP for the default download; a 33 MP high-resolution DSLR variant exists",
+        "resolution_evidence": "Documentation download-size table: 'DSLR (2 MP)', 'DSLR 2MP + 33MP (hi-res)'.",
+        "poses": "yes",
+        "poses_evidence": "Documentation: per-scene colmap/cameras.txt + images.txt + points3D.txt, 'aligned with the 3D scans, which implies the poses are in metric scale'.",
+        "overlap_parallax": "High, multi-view DSLR captured for novel-view synthesis; metric scale available.",
+        "download_size": "default 1.5 TB; DSLR 2 MP only 371 GB; DSLR 2 MP + 33 MP 9 TB",
+        "download_size_evidence": "Documentation download-size table.",
+        "delivery": "per-scene download through the dashboard with a personalised token"
+      },
+      "intake": {
+        "route": "Extract one scene's DSLR images into data/pictures/scannetpp-<scene>/ and register.",
+        "usable_now": "yes for internal non-commercial research only",
+        "blockers": [
+          "Commercial use strictly prohibited; redistribution prohibited.",
+          "Account plus signed ToU plus personalised download token required.",
+          "Poses cannot enter the intake."
+        ],
+        "steps": "register -> review-source -> prepare-picture-seed-review -> approve-picture-seed -> import-images -> select-image"
+      },
+      "verification": {
+        "verified": [
+          "Scene count, download sizes, COLMAP layout and metric alignment from the official documentation.",
+          "Non-commercial clause from the official terms PDF."
+        ],
+        "unverified": [
+          "DSLR images per scene.",
+          "Whether the 2 MP images always exceed 1024 px on the long side (2 MP is typically ~1600x1200, so probably yes, but not stated)."
+        ],
+        "sources": [
+          "https://scannetpp.mlsg.cit.tum.de/scannetpp/",
+          "https://scannetpp.mlsg.cit.tum.de/scannetpp/documentation",
+          "https://scannetpp.mlsg.cit.tum.de/scannetpp/static/scannetpp-terms-of-use.pdf",
+          "https://github.com/scannetpp/scannetpp"
+        ]
+      },
+      "rank": null,
+      "risk": "Best-quality real interiors available, but the licence forbids the product we are building."
+    },
+    {
+      "id": "replica",
+      "name": "Replica",
+      "bucket": "academic_benchmark",
+      "url": "https://github.com/facebookresearch/Replica-Dataset",
+      "space_type": "Real furnished indoor rooms and apartments (18 scenes).",
+      "licence": {
+        "label": "Replica Dataset Research Terms",
+        "url": "https://raw.githubusercontent.com/facebookresearch/Replica-Dataset/main/LICENSE",
+        "class": "non_commercial_only",
+        "commercial_release": "forbidden",
+        "derivative_use": "forbidden outside research",
+        "attribution": "citation expected",
+        "share_alike": "no",
+        "quote": "'Researcher may use, modify, improve and/or publish the Dataset only in connection with a research or educational purpose that is non-commercial or not-for-profit in nature, and not for any other purpose.'"
+      },
+      "content": {
+        "image_count": "0 photos; the release is meshes, textures and Habitat exports for 18 scenes. Images must be rendered with the bundled C++ renderer.",
+        "image_count_evidence": "README data layout lists mesh.ply, textures, habitat/ only.",
+        "resolution": "n/a (renderer output resolution is chosen by the caller)",
+        "resolution_evidence": "README describes ReplicaRenderer for headless rendering.",
+        "poses": "not applicable; arbitrary camera paths can be rendered",
+        "poses_evidence": "ReplicaRenderer / ReplicaViewer.",
+        "overlap_parallax": "Whatever the caller renders; the geometry itself is clean and dense.",
+        "download_size": "not stated on the repository page",
+        "download_size_evidence": "Not listed in README.",
+        "delivery": "git repository plus scene downloads"
+      },
+      "intake": {
+        "route": "Would require rendering images first, which is a GPU job outside this task and outside the intake contract.",
+        "usable_now": "no",
+        "blockers": [
+          "No photo sets at all.",
+          "Non-commercial terms.",
+          "Rendering is a GPU job."
+        ],
+        "steps": "none"
+      },
+      "verification": {
+        "verified": ["Licence text.", "18 scenes.", "Release contains meshes/textures, not photographs."],
+        "unverified": ["Total download size."],
+        "sources": ["https://raw.githubusercontent.com/facebookresearch/Replica-Dataset/main/LICENSE", "https://raw.githubusercontent.com/facebookresearch/Replica-Dataset/main/README.md"]
+      },
+      "rank": null,
+      "risk": "Wrong artefact type (mesh, not photos) plus non-commercial terms."
+    },
+    {
+      "id": "hypersim",
+      "name": "Hypersim",
+      "bucket": "academic_benchmark",
+      "url": "https://github.com/apple/ml-hypersim",
+      "space_type": "Synthetic furnished and unfurnished indoor rooms, corridors and apartments (461 scenes).",
+      "licence": {
+        "label": "CC BY-SA 3.0 Unported",
+        "url": "https://raw.githubusercontent.com/apple/ml-hypersim/main/README.md",
+        "class": "clear_commercial",
+        "commercial_release": "allowed",
+        "derivative_use": "allowed",
+        "attribution": "required",
+        "share_alike": "yes (derived assets must be released under the same licence)",
+        "quote": "'The Hypersim Dataset is licensed under the Creative Commons Attribution-ShareAlike 3.0 Unported License.' (the toolkit code has a separate Apple licence)"
+      },
+      "content": {
+        "image_count": "74,619 released images across 461 scenes (77,400 rendered, people and logos removed)",
+        "image_count_evidence": "README: 'our public release contains 74,619 images, rather than 77,400 images'.",
+        "resolution": "1024x768",
+        "resolution_evidence": "Hypersim paper (arXiv:2011.02523): 'single image in our dataset at 1024x768 resolution'.",
+        "poses": "yes, exact synthetic camera information for every image",
+        "poses_evidence": "README: dataset 'includes ... complete camera information for every image'.",
+        "overlap_parallax": "High; per-scene camera trajectories (cam_00, cam_01 ...) walk through rooms.",
+        "download_size": "roughly 1.9 TB in a few hundred zips of 1-20 GB",
+        "download_size_evidence": "README: 'our dataset is roughly 1.9TB'.",
+        "delivery": "per-scene zip files, with a contributed script for downloading subsets"
+      },
+      "intake": {
+        "route": "Pick one scene, take images/scene_cam_XX_final_preview or the beauty pass, copy into data/pictures/hypersim-<scene>/ and register.",
+        "usable_now": "yes, single-image seeds only",
+        "blockers": [
+          "Synthetic look; renders do not carry the video-capture grain the project's poetics assume.",
+          "Share-alike obligations on any derived splat if it is distributed.",
+          "1024 px long side sits exactly on the Hunyuan gate, so any crop drops below it."
+        ],
+        "steps": "register -> review-source -> prepare-picture-seed-review -> approve-picture-seed -> import-images -> select-image"
+      },
+      "verification": {
+        "verified": ["Licence.", "Image count.", "1024x768 resolution.", "Complete camera information.", "Size."],
+        "unverified": ["Which pass (preview vs beauty) is most suitable as a photographic seed."],
+        "sources": [
+          "https://raw.githubusercontent.com/apple/ml-hypersim/main/README.md",
+          "https://arxiv.org/pdf/2011.02523"
+        ]
+      },
+      "rank": 2,
+      "risk": "Low legal risk; medium visual risk (synthetic)."
+    },
+    {
+      "id": "dl3dv-10k",
+      "name": "DL3DV-10K",
+      "bucket": "academic_benchmark",
+      "url": "https://dl3dv-10k.github.io/DL3DV-10K/",
+      "space_type": "10,510 real scenes from 65 point-of-interest types, both bounded and unbounded; interior and exterior.",
+      "licence": {
+        "label": "DL3DV-10K Terms of Use + CC BY-NC 4.0",
+        "url": "https://github.com/DL3DV-10K/Dataset/blob/main/License.md",
+        "class": "non_commercial_only",
+        "commercial_release": "forbidden",
+        "derivative_use": "forbidden for commercial use",
+        "attribution": "required",
+        "share_alike": "no",
+        "quote": "'The DL3DV-10K dataset is available under the DL3DV-10K Term of use and Creative Commons Attribution-NonCommercial 4.0 International License.' Terms of Use: 'Researcher shall use the Dataset only for non-commercial research and educational purposes.'"
+      },
+      "content": {
+        "image_count": "51.2 million frames from 10,510 videos",
+        "image_count_evidence": "Repository README abstract.",
+        "resolution": "4K source video",
+        "resolution_evidence": "HF sample card: 'Each scene has a raw 4K video and the processed colmap results.'",
+        "poses": "yes, processed COLMAP results per scene",
+        "poses_evidence": "HF sample card text.",
+        "overlap_parallax": "High for the bounded scenes; walk-through video capture.",
+        "download_size": "multi-terabyte for the full set; the gated HF sample is 11 scenes",
+        "download_size_evidence": "Full-set size not stated on the pages read; sample card says 11 scenes.",
+        "delivery": "gated Hugging Face datasets (terms accepted on request)"
+      },
+      "intake": {
+        "route": "Extract one scene's frames into data/pictures/dl3dv-<scene>/ and register.",
+        "usable_now": "yes for internal non-commercial research only",
+        "blockers": [
+          "Non-commercial terms.",
+          "HF access request plus account required.",
+          "Poses cannot enter the intake."
+        ],
+        "steps": "register -> review-source -> prepare-picture-seed-review -> approve-picture-seed -> import-images -> select-image"
+      },
+      "verification": {
+        "verified": ["Non-commercial clauses.", "51.2M frames / 10,510 videos.", "Gated HF sample with 4K video and COLMAP results."],
+        "unverified": ["Full dataset size.", "Interior-scene counts."],
+        "sources": [
+          "https://raw.githubusercontent.com/DL3DV-10K/Dataset/main/README.md",
+          "https://raw.githubusercontent.com/DL3DV-10K/Dataset/main/License.md",
+          "https://github.com/DL3DV-10K/Dataset/blob/main/DL3DV-10K_term_of_use.pdf",
+          "https://huggingface.co/datasets/DL3DV/DL3DV-10K"
+        ]
+      },
+      "rank": null,
+      "risk": "Non-commercial; enormous."
+    },
+    {
+      "id": "matterport3d",
+      "name": "Matterport3D",
+      "bucket": "academic_benchmark",
+      "url": "https://niessner.github.io/Matterport/",
+      "space_type": "90 real building-scale interiors (houses, offices, institutions), captured as panoramas.",
+      "licence": {
+        "label": "Matterport3D Terms of Use (signed form)",
+        "url": "https://niessner.github.io/Matterport/",
+        "class": "unverified",
+        "commercial_release": "unverified",
+        "derivative_use": "unverified",
+        "attribution": "unverified",
+        "share_alike": "unverified",
+        "quote": "'Please fill and sign the Terms of Use agreement form and send it to matterport3d@googlegroups.com to request access to the dataset.' The binding text was not readable without accepting the agreement."
+      },
+      "content": {
+        "image_count": "10,800 panoramic views = 194,400 RGB-D images across 90 scenes",
+        "image_count_evidence": "Project page abstract.",
+        "resolution": "panoramas assembled from RGB-D captures; per-panorama pixel dimensions not stated on the page",
+        "resolution_evidence": "Not stated in the text read.",
+        "poses": "yes, surface reconstructions, camera poses and semantic segmentations",
+        "poses_evidence": "Project page abstract.",
+        "overlap_parallax": "Panoramas are 360-degree but sparsely placed; overlap between panoramas is moderate, not a dense multi-view rig.",
+        "download_size": "not stated on the page",
+        "download_size_evidence": "Not stated.",
+        "delivery": "agreement form, then download"
+      },
+      "intake": {
+        "route": "Equirectangular perspectives would have to be reprojected to pinhole crops before registration; that is an edit, which the intake forbids.",
+        "usable_now": "no",
+        "blockers": [
+          "Binding licence text unread.",
+          "Panorama format needs reprojection, which the byte-for-byte intake does not allow.",
+          "Access requires a signed agreement."
+        ],
+        "steps": "none"
+      },
+      "verification": {
+        "verified": ["Scene, panorama and RGB-D counts.", "Poses included.", "Access procedure."],
+        "unverified": ["Licence terms.", "Download size.", "Panorama resolution."],
+        "sources": ["https://niessner.github.io/Matterport/"]
+      },
+      "rank": null,
+      "risk": "Unread licence plus a format mismatch."
+    },
+    {
+      "id": "arkitscenes",
+      "name": "ARKitScenes",
+      "bucket": "academic_benchmark",
+      "url": "https://github.com/apple/ARKitScenes",
+      "space_type": "Real indoor rooms captured with mobile RGB-D, 1,661 unique scenes.",
+      "licence": {
+        "label": "Apple sample-code licence, personal non-commercial",
+        "url": "https://raw.githubusercontent.com/apple/ARKitScenes/main/LICENSE",
+        "class": "non_commercial_only",
+        "commercial_release": "forbidden",
+        "derivative_use": "forbidden for commercial purposes",
+        "attribution": "notice retention",
+        "share_alike": "no",
+        "quote": "'Apple grants you a personal, non-commercial, non-exclusive license ... to use, reproduce, modify and redistribute the Apple Software ... for non-commercial p[urposes]'"
+      },
+      "content": {
+        "image_count": "5,047 captures across 1,661 unique scenes",
+        "image_count_evidence": "README bullet: 'the largest indoor 3D dataset consisting of 5,047 captures of 1,661 unique scenes'.",
+        "resolution": "RGB-D from mobile devices; per-frame resolution not stated in the README section read",
+        "resolution_evidence": "Not stated.",
+        "poses": "yes, ARKit poses plus laser-scanner depth",
+        "poses_evidence": "README describes processed data and high-resolution laser-scanner depth.",
+        "overlap_parallax": "Moderate; handheld sweep video, dense but narrow baseline per frame pair.",
+        "download_size": "not stated in the README section read",
+        "download_size_evidence": "Not stated.",
+        "delivery": "download script from Apple"
+      },
+      "intake": {
+        "route": "Would need video frames extracted from the provided RGB-D video; the intake accepts images only.",
+        "usable_now": "no without a separate frame-extraction step",
+        "blockers": [
+          "Non-commercial licence.",
+          "RGB-D video must be decoded to images first, outside the picture-set intake."
+        ],
+        "steps": "none"
+      },
+      "verification": {
+        "verified": ["Licence clause.", "Capture and scene counts."],
+        "unverified": ["Download size.", "Frame resolution."],
+        "sources": ["https://raw.githubusercontent.com/apple/ARKitScenes/main/LICENSE", "https://raw.githubusercontent.com/apple/ARKitScenes/main/README.md"]
+      },
+      "rank": null,
+      "risk": "Non-commercial, and a decode step is required."
+    },
+    {
+      "id": "zind",
+      "name": "Zillow Indoor Dataset (ZInD)",
+      "bucket": "academic_benchmark",
+      "url": "https://github.com/zillow/zind",
+      "space_type": "1,575 unfurnished real homes; empty rooms, hallways and openings. Closest space type to Backrooms in the whole survey.",
+      "licence": {
+        "label": "ZInD Terms of Use, academic only",
+        "url": "https://github.com/zillow/zind",
+        "class": "non_commercial_only",
+        "commercial_release": "forbidden",
+        "derivative_use": "forbidden for commercial use",
+        "attribution": "citation expected",
+        "share_alike": "no",
+        "quote": "'Zillow licenses ZInD for academic use only. ZInD is **not** licensed for commercial purposes.'"
+      },
+      "content": {
+        "image_count": "67,448 panoramas in 1,575 homes (33,210 primary, 34,238 secondary)",
+        "image_count_evidence": "README statistics table.",
+        "resolution": "360-degree panoramas from Ricoh Theta V/Z1; per-panorama resolution not stated in the README section read",
+        "resolution_evidence": "Not stated.",
+        "poses": "yes, 3D camera poses plus room layouts and floor plans",
+        "poses_evidence": "README: 'annotated with 3D room layouts ... 3D camera poses, and final 2D floor plans'.",
+        "overlap_parallax": "Sparse panorama capture per room, so parallax is low; good room layout, poor dense multi-view.",
+        "download_size": "not stated in the README section read",
+        "download_size_evidence": "Not stated.",
+        "delivery": "Zillow Bridge API / request"
+      },
+      "intake": {
+        "route": "Panoramas would need reprojection to pinhole crops, which the byte-for-byte intake does not allow.",
+        "usable_now": "no",
+        "blockers": [
+          "Not licensed for commercial purposes.",
+          "Panorama format requires reprojection.",
+          "Access via Zillow Bridge API."
+        ],
+        "steps": "none"
+      },
+      "verification": {
+        "verified": ["Licence statement.", "Panorama and home counts.", "Poses and layouts included."],
+        "unverified": ["Panorama resolution.", "Download size."],
+        "sources": ["https://raw.githubusercontent.com/zillow/zind/main/README.md", "https://bridgedataoutput.com/zillowterms"]
+      },
+      "rank": null,
+      "risk": "Perfect space type, forbidden licence, wrong image format."
+    },
+    {
+      "id": "dtu-mvs",
+      "name": "DTU Robot Image Data Sets (MVS 2014)",
+      "bucket": "academic_benchmark",
+      "url": "https://roboimagedata.compute.dtu.dk/?page_id=36",
+      "space_type": "Tabletop objects photographed by a robot arm in a lab; not rooms.",
+      "licence": {
+        "label": "No licence statement on the page",
+        "url": "https://roboimagedata.compute.dtu.dk/?page_id=36",
+        "class": "unverified",
+        "commercial_release": "unverified",
+        "derivative_use": "unverified",
+        "attribution": "citation requested",
+        "share_alike": "unverified",
+        "quote": "The page describes the data and asks for a citation; it contains no licence, terms-of-use or commercial-use wording."
+      },
+      "content": {
+        "image_count": "124 scenes with 49 or 64 images each, seven lighting conditions",
+        "image_count_evidence": "Page text.",
+        "resolution": "1600x1200",
+        "resolution_evidence": "Page text.",
+        "poses": "yes, robot-calibrated camera positions and intrinsics",
+        "poses_evidence": "Page text: 'camera positions and internal camera parameters have been found with high accuracy'.",
+        "overlap_parallax": "High between the 49/64 robot positions, but of a tabletop object, so the background is a lab wall.",
+        "download_size": "SampleSet 6.3 GB, Points 6.3 GB, Points_MVS 45 GB and more",
+        "download_size_evidence": "Page text.",
+        "delivery": "zip downloads"
+      },
+      "intake": {
+        "route": "Register a scene's 49 images; only useful as a texture/lighting seed, not as a room.",
+        "usable_now": "conditional",
+        "blockers": ["Space type is wrong.", "No licence statement."],
+        "steps": "register -> review-source -> ... -> select-image"
+      },
+      "verification": {
+        "verified": ["Scene counts, image counts, resolution, calibration, sizes."],
+        "unverified": ["Licence terms."],
+        "sources": ["https://roboimagedata.compute.dtu.dk/?page_id=36"]
+      },
+      "rank": null,
+      "risk": "Wrong subject; licence unknown."
+    },
+    {
+      "id": "llff",
+      "name": "LLFF (Local Light Field Fusion) forward-facing scenes",
+      "bucket": "academic_benchmark",
+      "url": "https://github.com/Fyusion/LLFF",
+      "space_type": "Real forward-facing scenes including indoor corners and shelves; handheld grid capture.",
+      "licence": {
+        "label": "Code GPL-3.0; dataset licence not stated",
+        "url": "https://raw.githubusercontent.com/Fyusion/LLFF/master/LICENSE",
+        "class": "unverified",
+        "commercial_release": "unverified",
+        "derivative_use": "unverified",
+        "attribution": "unverified",
+        "share_alike": "GPL-3.0 applies to the code only",
+        "quote": "The repository LICENSE is the GNU GPL v3. The README does not state a licence for the images."
+      },
+      "content": {
+        "image_count": "20-30 images per scene",
+        "image_count_evidence": "README: 'Our datasets usually consist of 20-30 images captured handheld in a rough grid pattern.'",
+        "resolution": "1008x756 for the published scenes (not stated in README)",
+        "resolution_evidence": "Not stated in the README; commonly quoted value, unverified here.",
+        "poses": "yes, via COLMAP (imgs2poses.py) and poses_bounds.npy",
+        "poses_evidence": "README describes imgs2poses.py and the poses_bounds.npy format.",
+        "overlap_parallax": "Low by design ('maximum disparity ... no more than about 64 pixels'); forward-facing only.",
+        "download_size": "not stated",
+        "download_size_evidence": "Not stated.",
+        "delivery": "download_data.sh"
+      },
+      "intake": {
+        "route": "Register the 20-30 images of one scene.",
+        "usable_now": "conditional",
+        "blockers": [
+          "Low parallax and forward-facing only, so weak for a walkable room.",
+          "Image licence unstated."
+        ],
+        "steps": "register -> review-source -> ... -> select-image"
+      },
+      "verification": {
+        "verified": ["GPL-3.0 code licence.", "20-30 images per scene.", "COLMAP pose workflow."],
+        "unverified": ["Image licence.", "Resolution.", "Scene list."],
+        "sources": ["https://github.com/Fyusion/LLFF", "https://raw.githubusercontent.com/Fyusion/LLFF/master/README.md", "https://raw.githubusercontent.com/Fyusion/LLFF/master/LICENSE"]
+      },
+      "rank": null,
+      "risk": "Weak geometry; unclear licence."
+    },
+    {
+      "id": "colmap-demo",
+      "name": "COLMAP demo datasets (South Building, Gerrard Hall, Person Hall, Graham Hall)",
+      "bucket": "academic_benchmark",
+      "url": "https://demuc.de/colmap/datasets/",
+      "space_type": "Real UNC Chapel Hill institutional interiors: halls, corridors, stairwells, auditorium. The best space-type match of any real capture set found.",
+      "licence": {
+        "label": "No licence statement anywhere on the page",
+        "url": "https://demuc.de/colmap/datasets/",
+        "class": "unverified",
+        "commercial_release": "unverified",
+        "derivative_use": "unverified",
+        "attribution": "unverified",
+        "share_alike": "unverified",
+        "quote": "The page contains only download links and archive-extraction instructions; there is no licence, terms-of-use or copyright wording."
+      },
+      "content": {
+        "image_count": "not stated on the page (the archives are the classic COLMAP demo sets, typically ~100-300 images each)",
+        "image_count_evidence": "Not stated; would need the archive central directory.",
+        "resolution": "not stated on the page",
+        "resolution_evidence": "Not stated.",
+        "poses": "likely, unverified (distributed as COLMAP example reconstructions)",
+        "poses_evidence": "Not stated on the page; inferred from their role as COLMAP examples. The archives would need listing to confirm.",
+        "overlap_parallax": "High; dense handheld coverage of building interiors.",
+        "download_size": "South Building 419,421,847 B (419 MB); Gerrard Hall 1,005,335,375 B; Person Hall 1,575,647,258 B; Graham Hall 1,291,413,753 B (multi-part archives)",
+        "download_size_evidence": "HTTP HEAD content-length via the GitHub release redirect.",
+        "delivery": "GitHub release zips"
+      },
+      "intake": {
+        "route": "Unzip one set into data/pictures/colmap-<hall>/ and register; keep the sparse model outside the intake.",
+        "usable_now": "conditional on licence clearance",
+        "blockers": [
+          "No licence at all; the photos are of a real university building and may carry institutional rights.",
+          "Poses cannot enter the intake."
+        ],
+        "steps": "register -> review-source -> prepare-picture-seed-review -> approve-picture-seed -> import-images -> select-image"
+      },
+      "verification": {
+        "verified": ["Four archives exist with the stated sizes.", "No licence text on the page."],
+        "unverified": ["Image counts, resolution, whether a sparse model is inside.", "Any rights to the photographs."],
+        "sources": ["https://demuc.de/colmap/datasets/"]
+      },
+      "rank": 3,
+      "risk": "Technically excellent, legally unknown; needs a human rights check before any use."
+    },
+    {
+      "id": "blendedmvs",
+      "name": "BlendedMVS",
+      "bucket": "academic_benchmark",
+      "url": "https://github.com/YoYo000/BlendedMVS",
+      "space_type": "Architectures, sculptures and small objects; mostly exterior built heritage, not room interiors.",
+      "licence": {
+        "label": "CC BY 4.0",
+        "url": "https://raw.githubusercontent.com/YoYo000/BlendedMVS/master/README.md",
+        "class": "clear_commercial",
+        "commercial_release": "allowed",
+        "derivative_use": "allowed",
+        "attribution": "required",
+        "share_alike": "no",
+        "quote": "'BlendedMVS and BlendedMVG are licensed under a Creative Commons Attribution 4.0 International License'"
+      },
+      "content": {
+        "image_count": "17k images across 113 scenes",
+        "image_count_evidence": "README: 'The dataset contains 17k MVS training samples covering a variety of 113 scenes'.",
+        "resolution": "1536x2048 (high-resolution set); a lower-resolution set also exists",
+        "resolution_evidence": "Paper (arXiv:1911.10127): 'a unified image resolution of H x W = 1536 x 2048'; the paper also mentions 'one low-resolution set and one high-resolution set'.",
+        "poses": "yes, MVS scenes come with camera parameters and rendered depth",
+        "poses_evidence": "Paper describes blended images plus rendered depth maps per view; the repository's per-scene layout was not inspected.",
+        "overlap_parallax": "High; drone/ground multi-view around buildings and objects.",
+        "download_size": "v1.0.3 full-resolution release 167.6 GB in ~80 split volumes; all releases together 388.8 GB",
+        "download_size_evidence": "Sum of GitHub release asset sizes via the releases API.",
+        "delivery": "GitHub release split zips plus OneDrive previews"
+      },
+      "intake": {
+        "route": "Pick one interior-ish scene, copy its images into data/pictures/blendedmvs-<scene>/ and register.",
+        "usable_now": "yes, single-image seeds only",
+        "blockers": [
+          "Space type is mostly exterior; interior rooms are the exception.",
+          "Only split-volume downloads, so a single scene means pulling gigabytes.",
+          "Poses cannot enter the intake."
+        ],
+        "steps": "register -> review-source -> prepare-picture-seed-review -> approve-picture-seed -> import-images -> select-image"
+      },
+      "verification": {
+        "verified": ["CC BY 4.0.", "113 scenes / 17k images.", "1536x2048.", "Release sizes."],
+        "unverified": ["How many scenes are interior rooms.", "Exact pose file layout."],
+        "sources": [
+          "https://raw.githubusercontent.com/YoYo000/BlendedMVS/master/README.md",
+          "https://arxiv.org/pdf/1911.10127",
+          "https://github.com/YoYo000/BlendedMVS/releases"
+        ]
+      },
+      "rank": 4,
+      "risk": "Licence is the cleanest of any multi-view set, but the subject matter is wrong."
+    },
+    {
+      "id": "structured3d",
+      "name": "Structured3D",
+      "bucket": "academic_benchmark",
+      "url": "https://structured3d-dataset.org/",
+      "space_type": "Synthetic professional interior designs; 3.5K house designs with perspective and panoramic renders.",
+      "licence": {
+        "label": "Structured3D Terms of Use (Google Form)",
+        "url": "https://structured3d-dataset.org/",
+        "class": "unverified",
+        "commercial_release": "unverified",
+        "derivative_use": "unverified",
+        "attribution": "unverified",
+        "share_alike": "unverified",
+        "quote": "'The data is released under the Structured3D Terms of Use, and the code is released under the MIT license.' The Terms of Use document itself is a Google Drive file reached only through an agreement form, which this run did not accept."
+      },
+      "content": {
+        "image_count": "1,300+ designs / 3.5K house designs; the perspective image count is not stated on the page read",
+        "image_count_evidence": "Page abstract: '3.5K house designs'.",
+        "resolution": "not stated on the page",
+        "resolution_evidence": "Not stated.",
+        "poses": "yes, synthesised from known 3D structure",
+        "poses_evidence": "Page abstract: ground-truth 3D structure annotations generate the 2D images.",
+        "overlap_parallax": "Controllable (synthetic), so arbitrarily high.",
+        "download_size": "not stated",
+        "download_size_evidence": "Not stated.",
+        "delivery": "agreement form then download link"
+      },
+      "intake": {
+        "route": "Copy one design's perspective renders into data/pictures/structured3d-<id>/ and register.",
+        "usable_now": "no",
+        "blockers": ["Binding terms unread.", "Human must accept the agreement form."],
+        "steps": "none"
+      },
+      "verification": {
+        "verified": ["Licence pointers and the agreement-form gate.", "3.5K designs."],
+        "unverified": ["Terms content.", "Image counts, resolution, size."],
+        "sources": ["https://structured3d-dataset.org/", "https://raw.githubusercontent.com/bertjiazheng/Structured3D/master/README.md"]
+      },
+      "rank": null,
+      "risk": "Unread terms; synthetic; needs a human to accept the form."
+    },
+    {
+      "id": "omnirooms",
+      "name": "OmniRooms (Insta360 Research)",
+      "bucket": "platform_dataset",
+      "url": "https://huggingface.co/datasets/Insta360-Research/OmniRooms",
+      "space_type": "Synthetic indoor scenes and panoramas.",
+      "licence": {
+        "label": "CC BY-NC 4.0",
+        "url": "https://huggingface.co/datasets/Insta360-Research/OmniRooms",
+        "class": "non_commercial_only",
+        "commercial_release": "forbidden",
+        "derivative_use": "forbidden for commercial use",
+        "attribution": "required",
+        "share_alike": "no",
+        "quote": "'You may use the dataset for non-commercial research and education. Commercial use is not permitted without additional permission.' (dataset card licence field: cc-by-nc-4.0)"
+      },
+      "content": {
+        "image_count": "100K-1M images (HF size category), panorama RGB",
+        "image_count_evidence": "HF cardData size_categories: 100K<n<1M.",
+        "resolution": "panorama/fisheye images; per-image size not stated in the API card",
+        "resolution_evidence": "Not stated.",
+        "poses": "panoramas with depth; camera pose support not stated",
+        "poses_evidence": "Card tags: panorama, depth, synthetic, indoor-scene.",
+        "overlap_parallax": "Panoramic rather than multi-view; no overlapping pinhole rig.",
+        "download_size": "not stated in the API card",
+        "download_size_evidence": "Not stated.",
+        "delivery": "Hugging Face, ungated"
+      },
+      "intake": {
+        "route": "Panoramas would need reprojection, which the intake does not allow.",
+        "usable_now": "no for internal research only, and even then the format is wrong",
+        "blockers": ["Non-commercial.", "Panorama format."],
+        "steps": "none"
+      },
+      "verification": {
+        "verified": ["Licence and size category from the HF API."],
+        "unverified": ["Per-image resolution.", "Pose support."],
+        "sources": ["https://huggingface.co/api/datasets/Insta360-Research/OmniRooms", "https://huggingface.co/datasets/Insta360-Research/OmniRooms"]
+      },
+      "rank": null,
+      "risk": "Non-commercial and the wrong image format."
+    },
+    {
+      "id": "funes-architecture",
+      "name": "FUNES Open 3D Architecture Dataset",
+      "bucket": "platform_dataset",
+      "url": "https://huggingface.co/datasets/FUNESWORLD/open-3d-architecture-dataset",
+      "space_type": "Multi-view architectural heritage photographs with COLMAP reconstructions.",
+      "licence": {
+        "label": "CC BY-NC 4.0",
+        "url": "https://huggingface.co/datasets/FUNESWORLD/open-3d-architecture-dataset",
+        "class": "non_commercial_only",
+        "commercial_release": "forbidden",
+        "derivative_use": "forbidden for commercial use",
+        "attribution": "required",
+        "share_alike": "no",
+        "quote": "Dataset card licence field: cc-by-nc-4.0."
+      },
+      "content": {
+        "image_count": "10,594 photographs across 20 scenes",
+        "image_count_evidence": "Search result summary of the dataset card: '10,594 high-resolution photographs across 20' scenes.",
+        "resolution": "high-resolution photographs; exact pixel size not stated in the API card",
+        "resolution_evidence": "Not stated.",
+        "poses": "yes, COLMAP / SfM per scene",
+        "poses_evidence": "Card tags: colmap, structure-from-motion, photogrammetry.",
+        "overlap_parallax": "High for building exteriors.",
+        "download_size": "10K-100K files (HF size category)",
+        "download_size_evidence": "HF cardData size_categories: 10K<n<100K.",
+        "delivery": "Hugging Face, ungated"
+      },
+      "intake": {
+        "route": "Copy one scene's images into data/pictures/funes-<scene>/ and register.",
+        "usable_now": "yes for internal non-commercial research only",
+        "blockers": ["Non-commercial.", "Exteriors, not rooms."],
+        "steps": "register -> review-source -> ... -> select-image"
+      },
+      "verification": {
+        "verified": ["Licence field and size category from the HF API."],
+        "unverified": ["Exact image count and resolution (taken from a search snippet, not the card body)."],
+        "sources": ["https://huggingface.co/api/datasets/FUNESWORLD/open-3d-architecture-dataset", "https://huggingface.co/datasets/FUNESWORLD/open-3d-architecture-dataset"]
+      },
+      "rank": null,
+      "risk": "Non-commercial; exteriors."
+    },
+    {
+      "id": "wikimedia-commons",
+      "name": "Wikimedia Commons: Category:Corridors / Interiors / Abandoned buildings / Empty rooms",
+      "bucket": "cc_photographs",
+      "url": "https://commons.wikimedia.org/wiki/Category:Corridors",
+      "space_type": "Real corridors, empty institutional rooms, abandoned buildings; individual photographs, not rigs.",
+      "licence": {
+        "label": "Per-file CC0 / CC BY / CC BY-SA (Commons accepts only free licences)",
+        "url": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+        "class": "clear_commercial",
+        "commercial_release": "allowed",
+        "derivative_use": "allowed",
+        "attribution": "required except CC0",
+        "share_alike": "yes for CC BY-SA files",
+        "quote": "Commons policy: 'All copyrighted material on Commons ... must be licensed under a free license that specifically and irrevocably allows anyone to use the material for any purpose', and explicitly forbids licences limited to 'Non-commercial, educational, personal, or editorial use only.'"
+      },
+      "content": {
+        "image_count": "Category:Interiors 1,332 files; Category:Corridors 406 files; Category:Abandoned buildings 689 files; Category:Empty rooms 282 files",
+        "image_count_evidence": "MediaWiki categoryinfo API.",
+        "resolution": "Mixed; sample files include 6000x4000, 5472x3648, 4160x1872, 3024x4032, 2100x1500",
+        "resolution_evidence": "MediaWiki imageinfo API on eight files per category.",
+        "poses": "no",
+        "poses_evidence": "Individual photographs from unrelated contributors; no capture rig.",
+        "overlap_parallax": "None. Every image is a separate scene, so the set only supplies independent single-image seeds.",
+        "download_size": "per file, a few MB each; no archive",
+        "download_size_evidence": "imageinfo sizes.",
+        "delivery": "direct file URLs"
+      },
+      "intake": {
+        "route": "Download 20-60 chosen files into data/pictures/commons-corridors/, keep the per-file licence and author list beside the folder (outside the tracked tree), then register.",
+        "usable_now": "yes, single-image seeds only",
+        "blockers": [
+          "No parallax; will not produce a multi-view reconstruction.",
+          "Attribution must be recorded per file; CC BY-SA files force share-alike on derived assets.",
+          "Manual curation needed to keep people, logos and obviously non-Backrooms content out."
+        ],
+        "steps": "register -> review-source -> prepare-picture-seed-review -> approve-picture-seed -> import-images -> select-image"
+      },
+      "verification": {
+        "verified": ["Category file counts via the API.", "Eight sample files per category with resolution and licence via the API.", "Commons free-licence policy text."],
+        "unverified": ["Whether any contributor uploaded a genuine multi-view series of one corridor."],
+        "sources": [
+          "https://commons.wikimedia.org/w/api.php?action=query&prop=categoryinfo&titles=Category:Corridors",
+          "https://commons.wikimedia.org/wiki/Commons:Licensing",
+          "https://commons.wikimedia.org/wiki/Category:Interiors",
+          "https://commons.wikimedia.org/wiki/Category:Empty_rooms"
+        ]
+      },
+      "rank": 1,
+      "risk": "Low legal risk, high manual effort, no multi-view value."
+    },
+    {
+      "id": "flickr-cc",
+      "name": "Flickr Creative Commons photo pool",
+      "bucket": "cc_photographs",
+      "url": "https://www.flickr.com/creativecommons/",
+      "space_type": "Any; searches for corridor, hallway, empty office return usable single frames.",
+      "licence": {
+        "label": "Per-photo CC0 / CC BY / CC BY-SA",
+        "url": "https://www.flickr.com/creativecommons/",
+        "class": "clear_commercial",
+        "commercial_release": "allowed",
+        "derivative_use": "allowed",
+        "attribution": "required except CC0",
+        "share_alike": "yes for CC BY-SA photos",
+        "quote": "Flickr publishes per-licence pools; Commons-style CC BY, CC BY-SA and CC0 pools are listed with photo counts."
+      },
+      "content": {
+        "image_count": "CC BY 2.0 94,175,276 photos; CC BY-SA 2.0 49,628,726; CC0 5,944,356; CC BY 4.0 3,707,508; CC BY-SA 4.0 2,826,676",
+        "image_count_evidence": "Counts printed on the Flickr Creative Commons page.",
+        "resolution": "varies per photo; the original size is available on download",
+        "resolution_evidence": "Flickr exposes original sizes per photo (not enumerated here).",
+        "poses": "no",
+        "poses_evidence": "Independent photographs.",
+        "overlap_parallax": "None.",
+        "download_size": "per file",
+        "download_size_evidence": "n/a",
+        "delivery": "web download; API requires an API key"
+      },
+      "intake": {
+        "route": "Same as Commons: curate a folder of 20-60 files and register.",
+        "usable_now": "yes, single-image seeds only",
+        "blockers": [
+          "No parallax.",
+          "Per-photo attribution and share-alike obligations.",
+          "API access needs a key, which must never be committed."
+        ],
+        "steps": "register -> review-source -> prepare-picture-seed-review -> approve-picture-seed -> import-images -> select-image"
+      },
+      "verification": {
+        "verified": ["Per-licence photo counts from the official page."],
+        "unverified": ["Per-photo resolution and licence for any specific image (must be checked file by file)."],
+        "sources": ["https://www.flickr.com/creativecommons/"]
+      },
+      "rank": 7,
+      "risk": "Low legal risk, same no-parallax limitation as Commons."
+    },
+    {
+      "id": "sketchfab-cc",
+      "name": "Sketchfab downloadable CC models (photogrammetry uploads)",
+      "bucket": "cc_photographs",
+      "url": "https://sketchfab.com/3d-models?features=downloadable&licenses=cc0,cc-by",
+      "space_type": "Photogrammetry uploads of rooms, corridors and buildings, as finished meshes.",
+      "licence": {
+        "label": "Per-model CC0 / CC BY / CC BY-SA / CC BY-NC ...",
+        "url": "https://help.sketchfab.com/en/articles/16152217-downloading-3d-models",
+        "class": "clear_commercial",
+        "commercial_release": "allowed for CC0/CC BY/CC BY-SA models",
+        "derivative_use": "allowed for those models",
+        "attribution": "required except CC0",
+        "share_alike": "yes for CC BY-SA models",
+        "quote": "'With a Creative Commons license, if you download a free 3D model and you want to use it or build upon it, you need to credit the creator (except for CC0).' Sketchfab reports 'More than 700,000 3D models are available for download under Creative Commons licenses. Most models allow commercial use.'"
+      },
+      "content": {
+        "image_count": "0 photo sets; a finished mesh, sometimes with baked textures",
+        "image_count_evidence": "Downloads are glTF/USDZ/OBJ archives.",
+        "resolution": "n/a",
+        "resolution_evidence": "n/a",
+        "poses": "no",
+        "poses_evidence": "Poses are not part of a mesh download.",
+        "overlap_parallax": "n/a; the geometry is already solved.",
+        "download_size": "tens to hundreds of MB per model",
+        "download_size_evidence": "n/a",
+        "delivery": "per-model archive download"
+      },
+      "intake": {
+        "route": "Not a picture-set source. Could only enter as a pre-solved mesh, which bypasses the splat intake entirely.",
+        "usable_now": "no",
+        "blockers": ["No images, so no picture-set registration."],
+        "steps": "none"
+      },
+      "verification": {
+        "verified": ["Licence model and download policy text.", "700k+ downloadable CC models."],
+        "unverified": ["Whether any specific photogrammetry upload ships its source photographs (usually it does not)."],
+        "sources": ["https://help.sketchfab.com/en/articles/16152217-downloading-3d-models", "https://sketchfab.com/developers/download-api/guidelines"]
+      },
+      "rank": null,
+      "risk": "Wrong artefact for this intake."
+    },
+    {
+      "id": "hf-dl3dv-sample",
+      "name": "Hugging Face DL3DV-10K-Sample",
+      "bucket": "platform_dataset",
+      "url": "https://huggingface.co/datasets/DL3DV/DL3DV-10K",
+      "space_type": "11 real scenes, indoor and outdoor, 4K video plus COLMAP.",
+      "licence": {
+        "label": "Gated; inherits DL3DV-10K Terms of Use (non-commercial)",
+        "url": "https://huggingface.co/datasets/DL3DV/DL3DV-10K",
+        "class": "non_commercial_only",
+        "commercial_release": "forbidden",
+        "derivative_use": "forbidden for commercial use",
+        "attribution": "required",
+        "share_alike": "no",
+        "quote": "The dataset card carries no licence field; access is gated ('gated': 'auto') and the DL3DV-10K Terms of Use apply on acceptance."
+      },
+      "content": {
+        "image_count": "11 scenes as raw 4K video",
+        "image_count_evidence": "Card description: 'a sample (11 scenes/videos) of the full DL3DV-10K dataset'.",
+        "resolution": "4K video",
+        "resolution_evidence": "Card description.",
+        "poses": "yes, processed COLMAP results per scene",
+        "poses_evidence": "Card description: 'the processed colmap results'.",
+        "overlap_parallax": "High.",
+        "download_size": "not stated in the API card",
+        "download_size_evidence": "Not stated.",
+        "delivery": "gated Hugging Face repository"
+      },
+      "intake": {
+        "route": "Video, so frames must be extracted; the picture-set intake takes images only.",
+        "usable_now": "no without frame extraction",
+        "blockers": ["Non-commercial terms.", "Video, not images.", "Gated access."],
+        "steps": "none"
+      },
+      "verification": {
+        "verified": ["Gated flag, 11-scene sample, 4K video plus COLMAP text, from the HF API."],
+        "unverified": ["Licence field (absent) and total size."],
+        "sources": ["https://huggingface.co/api/datasets/DL3DV/DL3DV-10K"]
+      },
+      "rank": null,
+      "risk": "Non-commercial mirror of a non-commercial dataset."
+    },
+    {
+      "id": "kaggle-mp360-mirror",
+      "name": "Kaggle third-party mirrors of Mip-NeRF 360",
+      "bucket": "platform_dataset",
+      "url": "https://www.kaggle.com/datasets/thnhdg/testing",
+      "space_type": "Reuploads of the Mip-NeRF 360 scenes.",
+      "licence": {
+        "label": "Unknown / uploader-set",
+        "url": "https://www.kaggle.com/datasets/thnhdg/testing",
+        "class": "unverified",
+        "commercial_release": "unverified",
+        "derivative_use": "unverified",
+        "attribution": "unverified",
+        "share_alike": "unverified",
+        "quote": "Kaggle licences are set per dataset by the uploader; a mirror cannot grant more rights than the original, and the original states no licence."
+      },
+      "content": {
+        "image_count": "card claims 9 scenes",
+        "image_count_evidence": "Search result summary of the dataset page.",
+        "resolution": "unknown; mirrors are often downscaled",
+        "resolution_evidence": "Not stated.",
+        "poses": "unknown; mirrors usually drop the sparse model",
+        "poses_evidence": "Not stated.",
+        "overlap_parallax": "unknown",
+        "download_size": "unknown",
+        "download_size_evidence": "Not stated.",
+        "delivery": "Kaggle API (needs credentials)"
+      },
+      "intake": {
+        "route": "Would inherit the same intake as Mip-NeRF 360 but with no added rights.",
+        "usable_now": "no",
+        "blockers": ["Cannot add rights the original does not grant.", "Kaggle API credentials must never be embedded in a request or committed."],
+        "steps": "none"
+      },
+      "verification": {
+        "verified": ["Mirrors exist (search results)."],
+        "unverified": ["Everything about their contents and licence."],
+        "sources": ["https://www.kaggle.com/datasets/thnhdg/testing"]
+      },
+      "rank": null,
+      "risk": "Mirror cannot launder the licence."
+    }
+  ],
+  "ranking": [
+    {
+      "rank": 1,
+      "id": "wikimedia-commons",
+      "reason": "Only source whose licence is unambiguously clear for a commercial release and whose files drop straight into today's single-image intake. Curating 20-60 corridor/empty-room photographs gives immediate Hunyuan seeds with recorded attribution.",
+      "risks": ["No parallax, so it cannot produce a walkable multi-view reconstruction.", "Per-file attribution and CC BY-SA share-alike must be tracked.", "Manual curation cost."]
+    },
+    {
+      "rank": 2,
+      "id": "hypersim",
+      "reason": "The only multi-view indoor set found whose licence permits commercial use (CC BY-SA 3.0); exact camera information, 1024x768 images that just clear the Hunyuan gate, and a per-scene download that keeps the footprint small.",
+      "risks": ["Synthetic look.", "Share-alike on derived assets.", "1024 px leaves no room for cropping."]
+    },
+    {
+      "rank": 3,
+      "id": "colmap-demo",
+      "reason": "Best real space-type match (institutional halls and corridors) at the smallest size (419 MB-1.6 GB per set), already a solved COLMAP example.",
+      "risks": ["No licence text at all; needs a human rights check.", "Poses unusable by today's intake."]
+    },
+    {
+      "rank": 4,
+      "id": "blendedmvs",
+      "reason": "The cleanest commercial multi-view licence (CC BY 4.0) among real captures; 1536x2048 images with poses and depth.",
+      "risks": ["Mostly exteriors and objects, not rooms.", "167 GB per usable release, split into 2 GB volumes."]
+    },
+    {
+      "rank": 5,
+      "id": "tanks-and-temples",
+      "reason": "Best real institutional interiors with pre-sampled image sets at 119-193 MB per scene.",
+      "risks": ["The official licence page contradicts itself and names video games as prohibited.", "COLMAP must be run per scene."]
+    }
+  ],
+  "blocked": [
+    {"id": "scannetpp", "why": "Commercial use strictly prohibited."},
+    {"id": "dl3dv-10k", "why": "Non-commercial research only."},
+    {"id": "replica", "why": "Non-commercial research only; also mesh-only."},
+    {"id": "arkitscenes", "why": "Personal non-commercial licence."},
+    {"id": "zind", "why": "Explicitly not licensed for commercial purposes."},
+    {"id": "omnirooms", "why": "CC BY-NC 4.0."},
+    {"id": "funes-architecture", "why": "CC BY-NC 4.0."},
+    {"id": "matterport3d", "why": "Terms unread behind a signed agreement; treat as blocked."},
+    {"id": "tanks-and-temples", "why": "Contradictory licence with an explicit video-game prohibition; blocked until Intel VCL clarifies in writing."},
+    {"id": "mipnerf360", "why": "No licence text anywhere in the release; cannot support a commercial release."},
+    {"id": "kaggle-mp360-mirror", "why": "Unknown licence; a mirror cannot add rights."}
+  ]
+}
