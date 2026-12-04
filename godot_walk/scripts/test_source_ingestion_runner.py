@@ -669,6 +669,46 @@ class SourceIngestionRunnerTests(unittest.TestCase):
         self.assertEqual(36.466667, timestamp)
         self.assertIn("frame=best_effort_timestamp_time", run.call_args.args[0])
 
+    def _presentation_timestamp_with_stdout(
+        self, stdout: str, frame_index: int
+    ) -> float:
+        completed = source_ingestion_runner.subprocess.CompletedProcess(
+            args=["ffprobe"],
+            returncode=0,
+            stdout=stdout,
+            stderr="",
+        )
+        with patch.object(
+            source_ingestion_runner.subprocess, "run", return_value=completed
+        ):
+            return source_ingestion_runner._presentation_timestamp_seconds(
+                self.video, frame_index
+            )
+
+    def test_presentation_timestamp_ignores_ffprobe_side_data_suffix(self) -> None:
+        stdout = (
+            "0.000000,H.26[45] User Data Unregistered SEI message\n"
+            "0.041667\n"
+            "0.083333\n"
+        )
+
+        self.assertEqual(0.0, self._presentation_timestamp_with_stdout(stdout, 0))
+        self.assertEqual(
+            0.083333, self._presentation_timestamp_with_stdout(stdout, 2)
+        )
+
+    def test_presentation_timestamp_rejects_invalid_value(self) -> None:
+        with self.assertRaisesRegex(SourceLibraryError, "invalid frame PTS"):
+            self._presentation_timestamp_with_stdout("0.000000\nnot-a-pts\n", 1)
+
+    def test_presentation_timestamp_rejects_negative_value(self) -> None:
+        with self.assertRaisesRegex(SourceLibraryError, "negative frame PTS"):
+            self._presentation_timestamp_with_stdout("-0.041667\n", 0)
+
+    def test_presentation_timestamp_rejects_missing_frame(self) -> None:
+        with self.assertRaisesRegex(SourceLibraryError, "did not return a PTS"):
+            self._presentation_timestamp_with_stdout("0.000000\n0.041667\n", 2)
+
     def test_cpu_stages_are_source_locked(self) -> None:
         with (
             source_ingestion_runner._source_lock(self.source_id, self.root),
