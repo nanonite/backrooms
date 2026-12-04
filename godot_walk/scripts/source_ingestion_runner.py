@@ -756,7 +756,15 @@ def _presentation_timestamp_seconds(video_path: Path, frame_index: int) -> float
         text=True,
         timeout=180,
     )
-    timestamps = [line.strip() for line in result.stdout.splitlines() if line.strip()]
+    # ffprobe appends frame side data to the CSV row after a comma, for example
+    # "0.000000,H.26[45] User Data Unregistered SEI message". The side data stays
+    # on the same line as its frame, so one line still means one frame. Only the
+    # first comma-separated field is the timestamp.
+    timestamps = [
+        line.split(",", 1)[0].strip()
+        for line in result.stdout.splitlines()
+        if line.strip()
+    ]
     if frame_index >= len(timestamps):
         raise SourceLibraryError("ffprobe did not return a PTS for the selected frame")
     try:
