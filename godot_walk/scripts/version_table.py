@@ -4,9 +4,10 @@ The table at ``godot_walk/room_catalog/version_table.json`` is the single source
 for the current version of every versioned artifact. The operator owns it. This
 module reads and validates the table, exposes the adoption command, runs the
 consistency check (phase 2) and dispatches the single bump command (phase 6a)
-and its worker refresh and accept-script modes (phase 6b). It writes no file
-unless ``adopt --apply``, ``bump --apply``, ``bump --refresh``,
-``bump --accept-script`` or ``bump --complete`` is called.
+and its worker refresh, accept-script and operator batch-accept modes (phases
+6b and 8). It writes no file unless ``adopt --apply``, ``bump --apply``,
+``bump --refresh``, ``bump --accept-script``, ``bump --complete`` or
+``accept-pending`` is called.
 
 ``catalog.json`` owns ``catalog_version`` (Amendment 1, A1.4). The table never
 stores a copy: ``current_catalog_version`` reads the catalog and
@@ -25,6 +26,7 @@ Usage:
     python3 godot_walk/scripts/version_table.py bump --refresh <table_version>
     python3 godot_walk/scripts/version_table.py bump --accept-script <table_version>
     python3 godot_walk/scripts/version_table.py bump --complete <table_version>
+    python3 godot_walk/scripts/version_table.py accept-pending --issue <n> --reason "<text>" --operator-comment <id> [--dry-run]
 """
 
 from __future__ import annotations
@@ -652,6 +654,7 @@ def check(
     root: Path = ROOT,
     table_path: Path | None = None,
     pin_path: Path | None = None,
+    pins_path: Path | None = None,
 ) -> dict[str, Any]:
     """Consistency check of the table against the tree.
 
@@ -695,6 +698,7 @@ def check(
         failures.extend(_schema_alias_failures(entry, root, table))
     failures.extend(_chain_failures(root, table))
     failures.extend(_history_reader_failures(table, root))
+    failures.extend(_pin_register_failures(table, root, pins_path))
     failures.extend(unclassified_const_failures(table, root))
     failures.extend(_frozen_failures(table["frozen"], root))
     exceptions = table["exceptions"]
@@ -747,6 +751,15 @@ def _pin_failures(target: Path, pin_path: Path | None, root: Path) -> list[dict[
     if expected != found:
         return [_failure("table_hash_changed", _display(pin, root), expected, found)]
     return []
+
+
+def _pin_register_failures(
+    table: dict[str, Any], root: Path, pins_path: Path | None
+) -> list[dict[str, Any]]:
+    """A pin may only name a frozen artifact (phase 8 retirement)."""
+    from library_index_pins import retirement_failures
+
+    return retirement_failures(table, root, pins_path)
 
 
 def python_const_assignments(text: str) -> dict[str, str]:
@@ -1855,6 +1868,27 @@ def main(argv: list[str] | None = None) -> int:
         default=None,
         help="mark the pending bump receipt for this table_version complete",
     )
+    accept_pending = commands.add_parser(
+        "accept-pending",
+        help="operator: write every pending accepted record in one batch",
+    )
+    accept_pending.add_argument("--issue", type=int, required=True, help="the accepting issue")
+    accept_pending.add_argument("--reason", required=True, help="the one reason for the batch")
+    accept_pending.add_argument(
+        "--operator-comment",
+        type=int,
+        required=True,
+        help="the one operator comment id that approves the batch",
+    )
+    accept_pending.add_argument(
+        "--table-version",
+        type=int,
+        default=None,
+        help="the pending bump table_version (default: the only pending bump)",
+    )
+    accept_pending.add_argument(
+        "--dry-run", action="store_true", help="print the records and write nothing"
+    )
     args = parser.parse_args(argv)
     try:
         if args.command == "show":
@@ -1884,6 +1918,22 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         if args.command == "bump":
             return _bump_command(args)
+        if args.command == "accept-pending":
+            from version_table_batch_accept import BatchAcceptError, accept_pending
+
+            try:
+                result = accept_pending(
+                    args.issue,
+                    args.reason,
+                    args.operator_comment,
+                    dry_run=args.dry_run,
+                    table_version=args.table_version,
+                )
+            except BatchAcceptError as error:
+                print(json.dumps({"valid": False, "error": str(error)}, indent=2))
+                return 2
+            print(json.dumps(result, indent=2, sort_keys=True))
+            return int(result.get("exit_code", 0))
         if args.apply:
             document = apply_baseline(args.comment_id)
             print(json.dumps(document, indent=2, sort_keys=True))

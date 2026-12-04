@@ -79,6 +79,30 @@ def flags_from_args(arguments: argparse.Namespace) -> AcceptFlags:
     )
 
 
+def flags_from_poetics(poetics: dict[str, Any], reason: str) -> AcceptFlags:
+    """Carry an already operator-confirmed poetics block into one batch accept.
+
+    The batch accept (phase 8) copies every poetics value from the stale
+    accepted record named by the bump receipt. The only new value is the one
+    reason the operator supplied for the whole batch.
+    """
+    if not isinstance(poetics, dict) or poetics.get("poetics_status") != "operator_confirmed":
+        raise AcceptError("A batch accept needs an operator_confirmed poetics block")
+    details = poetics.get("unique_details") or []
+    return AcceptFlags(
+        form_role=str(poetics.get("form_role")),
+        rarity_tier=int(poetics.get("rarity_tier")),
+        apollonian=float(poetics.get("apollonian")),
+        dionysian=float(poetics.get("dionysian")),
+        style_tags=tuple(str(tag) for tag in poetics.get("style_tags") or []),
+        unique_details=tuple(
+            f"{detail['source_frame']}::{detail['description']}" for detail in details
+        ),
+        surface_salience=str(poetics.get("surface_salience")),
+        reason=reason.strip(),
+    )
+
+
 def _frame_ok(path: str, prefix: str, root: Path) -> bool:
     if posixpath.normpath(path) != path or path.startswith("/") or not path.startswith(prefix):
         return False
@@ -241,4 +265,4 @@ def source_frame_prefix(source_id: str) -> str:
     return SOURCE_FRAMES.format(source_id=source_id)
 
 
-__all__ = ["AcceptError", "AcceptFlags", "LibraryIndexError", "accept_kit"]
+__all__ = ["AcceptError", "AcceptFlags", "LibraryIndexError", "accept_kit", "flags_from_poetics"]

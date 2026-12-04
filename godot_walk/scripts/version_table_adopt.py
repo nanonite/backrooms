@@ -160,6 +160,7 @@ FROZEN_PATTERNS = (
     ("godot_walk/room_catalog/catalog_*admission_decision.json", "Catalog admission decision. Never edited."),
     ("godot_walk/room_catalog/adaptations/*accepted*.json", "Adaptation admission decision. Never edited."),
     ("godot_walk/evidence/**/layout_*.json", "Evidence layout. Never edited."),
+    ("godot_walk/room_catalog/library_index_pins.json", "Retired pin register. Never edited."),
 )
 
 
@@ -246,13 +247,15 @@ def _entry(
 
 
 def _index_entries(root: Path) -> list[dict[str, Any]]:
-    """The index generator and the pin register, both derived from the catalog.
+    """The index generator entry.
 
-    The generator entry stores the generator version only. Its path is derived
-    from ``current_index`` at load time (Amendment 2, G1).
+    The pin register is retired in phase 8 (#336): it is a frozen historical
+    file in ``frozen[]``, not a live entry. The generator entry stores the
+    generator version only. Its path is derived from ``current_index`` at load
+    time (Amendment 2, G1).
     """
     _, index, _ = current_index(root)
-    entries = [
+    return [
         _entry(
             "library_index_generator",
             "library_index_generator",
@@ -263,22 +266,6 @@ def _index_entries(root: Path) -> list[dict[str, Any]]:
             reader="library_index.load_verified_index",
         )
     ]
-    pins_path = (CATALOG_DIR / "library_index_pins.json").as_posix()
-    pins = read_json(root / pins_path)
-    entries.append(
-        _entry(
-            "library_index_pins",
-            "library_index_pins",
-            "schema_version",
-            str(pins["schema_version"]),
-            path=pins_path,
-            sha256=_relative_digest(root, pins_path),
-            owner="operator",
-            bump="operator",
-            reader="library_index_pins.load_pins",
-        )
-    )
-    return entries
 
 
 def _schema_entries(root: Path) -> list[dict[str, Any]]:

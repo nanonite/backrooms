@@ -1,15 +1,21 @@
-"""Loader for the library-index pin register (#291 plan section 9.3).
+"""Loader and retirement helpers for the library-index pin register.
 
 A pin is an operator decision. It records that one artifact stays bound to an
 older library index on purpose. The register changes no artifact. This module
-only reads and checks the register, and it fails closed on every bad pin.
+reads and checks the register and fails closed on every bad pin.
+
+Phase 8 (#336) retires the register for versioned artifacts: the file is a
+frozen historical record and a pin is valid only as a ``frozen[]`` record.
+``retirement_failures`` fails a pin that still names a live artifact and
+``frozen_records`` is the migration helper that turns a valid pin into the
+frozen record with its reason.
 """
 
 from __future__ import annotations
 
 import json
 import sys
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from typing import Any
 
 from jsonschema import Draft202012Validator
@@ -21,6 +27,7 @@ from library_index import LibraryIndexError, load_json
 
 PINS_PATH = "godot_walk/room_catalog/library_index_pins.json"
 SCHEMA_PATH = "godot_walk/room_catalog/library_index_pins.schema.json"
+LIVE_CATALOG_PATH = "godot_walk/room_catalog/catalog.json"
 APPROVED_BY = "operator"
 PIN_FIELDS = (
     "path", "sha256", "library_index_sha256", "reason", "issue", "approved_by", "date",
@@ -111,12 +118,113 @@ def register_sha256(path: Path | None = None, root: Path = ROOT) -> str | None:
     return sha256_file(target)
 
 
+def _matches_entry(path: str, entry: dict[str, Any]) -> bool:
+    for key in ("path", "canonical_path", "alias_path"):
+        if entry.get(key) == path:
+            return True
+    return any(PurePosixPath(path).match(glob) for glob in entry.get("path_globs") or [])
+
+
+def live_artifact_path(table: dict[str, Any], path: str) -> bool:
+    """True when ``path`` is a live (non-history) versioned table entry."""
+    if path == LIVE_CATALOG_PATH:
+        return True
+    for entry in table.get("entries") or []:
+        if entry.get("history_only") is True:
+            continue
+        if _matches_entry(path, entry):
+            return True
+    return False
+
+
+def _failure(path: str, code: str, found: Any) -> dict[str, Any]:
+    return {
+        "code": code,
+        "path": path,
+        "expected": "a frozen[] record with a reason",
+        "found": found,
+    }
+
+
+def retirement_failures(
+    table: dict[str, Any],
+    root: Path = ROOT,
+    pins_path: Path | None = None,
+) -> list[dict[str, Any]]:
+    """Fail every pin that still names a live versioned artifact (phase 8).
+
+    A pin is a frozen decision, not a version. After retirement the only valid
+    place for it is ``frozen[]``. A pin on a live artifact hides a stale file
+    from the reader, so the check fails it. A pin whose path is already frozen
+    passes: the frozen record carries the reason and the hash.
+    """
+    frozen = {record.get("path") for record in table.get("frozen") or []}
+    try:
+        pins = load_pins(pins_path, root, allow_missing=True)
+    except PinRegisterError as error:
+        target = root / PINS_PATH if pins_path is None else pins_path
+        return [_failure(_display(target, root), "pin_register_invalid", str(error))]
+    failures: list[dict[str, Any]] = []
+    for pin in pins:
+        path = pin["path"]
+        if path in frozen:
+            continue
+        if live_artifact_path(table, path):
+            failures.append(_failure(path, "pin_on_live_artifact", "a pin"))
+        else:
+            failures.append(_failure(path, "pin_not_frozen", "a pin"))
+    return failures
+
+
+def frozen_record(pin: dict[str, Any], since_table_version: int) -> dict[str, Any]:
+    """The ``frozen[]`` record a retired pin becomes."""
+    if isinstance(since_table_version, bool) or since_table_version < 1:
+        raise PinRegisterError("A frozen record needs a positive since_table_version")
+    return {
+        "path": pin["path"],
+        "sha256": pin["sha256"],
+        "reason": pin["reason"],
+        "since_table_version": since_table_version,
+        "issue": pin["issue"],
+        "approved_by": pin["approved_by"],
+    }
+
+
+def frozen_records(
+    table: dict[str, Any],
+    since_table_version: int,
+    root: Path = ROOT,
+    pins_path: Path | None = None,
+) -> list[dict[str, Any]]:
+    """Every valid pin as a frozen record; a live pin refuses the migration."""
+    failures = retirement_failures(table, root, pins_path)
+    if failures:
+        raise PinRegisterError(
+            "Cannot migrate pins: "
+            + "; ".join(f"{failure['code']} {failure['path']}" for failure in failures)
+        )
+    pins = load_pins(pins_path, root, allow_missing=True)
+    return [frozen_record(pin, since_table_version) for pin in pins]
+
+
+def _display(path: Path, root: Path) -> str:
+    try:
+        return repo_relative(path, root)
+    except ValueError:
+        return path.as_posix()
+
+
 __all__ = [
+    "LIVE_CATALOG_PATH",
     "PINS_PATH",
     "SCHEMA_PATH",
     "LibraryIndexError",
     "PinRegisterError",
+    "frozen_record",
+    "frozen_records",
+    "live_artifact_path",
     "load_pins",
     "pin_by_path",
     "register_sha256",
+    "retirement_failures",
 ]
