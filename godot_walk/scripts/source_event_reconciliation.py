@@ -75,6 +75,23 @@ def discover_decision_paths(
     return sorted(found)
 
 
+def historical_adaptation_paths(manifest: dict[str, Any], root: Path) -> list[str]:
+    """Adaptation records named by the current manifest's room entries."""
+    found = set()
+    for room in manifest.get("room_adaptations", []):
+        path = room.get("adaptation_path")
+        if _safe_relative_path(path) and (root / path).is_file():
+            found.add(path)
+    return sorted(found)
+
+
+def _safe_relative_path(path: Any) -> bool:
+    if not isinstance(path, str) or not path or "\\" in path:
+        return False
+    relative = Path(path)
+    return not relative.is_absolute() and ".." not in relative.parts
+
+
 def _string_values(value: Any) -> Iterator[str]:
     if isinstance(value, str):
         yield value
@@ -107,14 +124,17 @@ def stale_reconciliations(events: list[dict[str, Any]], root: Path) -> list[str]
 
 
 def unreferenced_decision_paths(
-    source_id: str, manifest: dict[str, Any], events: list[dict[str, Any]], root: Path
+    source_id: str,
+    manifest: dict[str, Any],
+    events: list[dict[str, Any]],
+    root: Path,
+    include_adaptations: bool = False,
 ) -> list[str]:
     referenced = referenced_paths(events)
-    return [
-        path
-        for path in discover_decision_paths(source_id, manifest, root)
-        if path not in referenced
-    ]
+    paths = discover_decision_paths(source_id, manifest, root)
+    if include_adaptations:
+        paths = sorted(set(paths) | set(historical_adaptation_paths(manifest, root)))
+    return [path for path in paths if path not in referenced]
 
 
 def corresponding_sequence(
@@ -174,14 +194,39 @@ def _sort_key(artifact: DecisionArtifact) -> tuple[int, str, int, str]:
     return (0, parsed.replace(tzinfo=None).isoformat(), role_rank, artifact.path)
 
 
+def _manifest_issues(manifest: dict[str, Any]) -> dict[str, int | None]:
+    issues = {}
+    for room in manifest.get("room_adaptations", []):
+        path = room.get("adaptation_path")
+        if isinstance(path, str):
+            issues[path] = room.get("issue")
+    return issues
+
+
 def plan_reconciliation(
     source_id: str,
     manifest: dict[str, Any],
     events: list[dict[str, Any]],
     root: Path,
+    include_adaptations: bool = False,
 ) -> list[tuple[str, dict[str, Any]]]:
-    paths = unreferenced_decision_paths(source_id, manifest, events, root)
-    artifacts = sorted((describe_artifact(path, root) for path in paths), key=_sort_key)
+    paths = unreferenced_decision_paths(
+        source_id, manifest, events, root, include_adaptations
+    )
+    issues = _manifest_issues(manifest)
+    adaptations = set(historical_adaptation_paths(manifest, root))
+    artifacts = sorted(
+        (
+            describe_artifact(
+                path,
+                root,
+                issues.get(path),
+                "accepted_adaptation" if path in adaptations else None,
+            )
+            for path in paths
+        ),
+        key=_sort_key,
+    )
     return [reconciliation_payload(artifact, events) for artifact in artifacts]
 
 

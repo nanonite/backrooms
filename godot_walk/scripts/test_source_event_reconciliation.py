@@ -20,7 +20,7 @@ from source_event_reconciliation import (
     read_event_records,
     validate_decision_event_coverage,
 )
-from video_source_library import LIBRARY, SourceLibraryError
+from video_source_library import INDEX_PATH, LIBRARY, SourceLibraryError
 
 ORIGINAL_TIMESTAMP = "2026-11-01T21:01:42.037279+00:00"
 
@@ -85,6 +85,57 @@ class SourceEventReconciliationTests(unittest.TestCase):
                 },
             },
         )
+
+    def _manifest_adaptation(self, review: Path) -> Path:
+        adaptation = self.root / "godot_walk/room_catalog/adaptations/test-room-v1.json"
+        adaptation.parent.mkdir(parents=True)
+        adaptation.write_text(
+            json.dumps(
+                {
+                    "adaptation_id": "test-room-v1",
+                    "operator_decision": {
+                        "status": "accepted",
+                        "decision_record_path": self._relative(review),
+                        "decision_sha256": sha256_text(review),
+                    },
+                }
+            ),
+            encoding="utf-8",
+        )
+        intake_path = self.source_dir / "source_manifest.json"
+        manifest = json.loads(intake_path.read_text(encoding="utf-8"))
+        manifest.update(
+            {
+                "schema_version": 2,
+                "manifest_version": 2,
+                "recorded_at_utc": ORIGINAL_TIMESTAMP,
+                "supersedes": {
+                    "path": self._relative(intake_path),
+                    "sha256": sha256_text(intake_path),
+                },
+                "room_adaptations": [
+                    {
+                        "issue": 163,
+                        "adaptation_id": "test-room-v1",
+                        "adaptation_path": self._relative(adaptation),
+                        "adaptation_sha256": sha256_text(adaptation),
+                        "decision_path": self._relative(review),
+                        "decision_sha256": sha256_text(review),
+                        "decision_status": "accepted",
+                    }
+                ],
+            }
+        )
+        manifest_path = self.source_dir / "source_manifest-v2.json"
+        manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+        index_path = self.root / INDEX_PATH
+        index = json.loads(index_path.read_text(encoding="utf-8"))
+        for entry in index["sources"]:
+            if entry["source_id"] == self.source_id:
+                entry["manifest_path"] = self._relative(manifest_path)
+                entry["manifest_sha256"] = sha256_text(manifest_path)
+        index_path.write_text(json.dumps(index), encoding="utf-8")
+        return adaptation
 
     def _undated_admission(self) -> Path:
         return self._write(
@@ -164,6 +215,53 @@ class SourceEventReconciliationTests(unittest.TestCase):
         occurred = datetime.fromisoformat(event["occurred_at_utc"])
         self.assertGreaterEqual(occurred, started)
         self.assertEqual(event["sequence"], 2)
+
+    def test_reconcile_opt_in_links_manifest_adaptation(self) -> None:
+        review = self._operator_review()
+        adaptation = self._manifest_adaptation(review)
+        source_ingestion_runner.reconcile_historical(self.source_id, self.root)
+        sequences = source_ingestion_runner.reconcile_historical(
+            self.source_id, self.root, include_adaptations=True
+        )
+        self.assertEqual(sequences, [3])
+        event = read_event_records(self.source_id, self.root)[-1]
+        self.assertEqual(event["event_type"], EVENT_RECONCILED)
+        cited = event["payload"]["reconciles"]
+        self.assertEqual(cited["artifact_path"], self._relative(adaptation))
+        self.assertEqual(cited["artifact_role"], "accepted_adaptation")
+        self.assertEqual(cited["issue"], 163)
+        self.assertEqual(cited["adaptation_id"], "test-room-v1")
+        self.assertEqual(cited["artifact_sha256"], sha256_text(adaptation))
+        self.assertFalse(event["payload"]["registration_accepted"])
+        self.assertFalse(event["payload"]["scale_calibrated"])
+        validate_decision_event_coverage(self.root)
+
+    def test_manifest_adaptation_is_not_linked_without_opt_in(self) -> None:
+        review = self._operator_review()
+        adaptation = self._manifest_adaptation(review)
+        sequences = source_ingestion_runner.reconcile_historical(
+            self.source_id, self.root
+        )
+        self.assertEqual(sequences, [2])
+        cited = {
+            event["payload"]["reconciles"]["artifact_path"]
+            for event in read_event_records(self.source_id, self.root)[1:]
+        }
+        self.assertNotIn(self._relative(adaptation), cited)
+        validate_decision_event_coverage(self.root)
+
+    def test_reconcile_opt_in_is_idempotent(self) -> None:
+        review = self._operator_review()
+        self._manifest_adaptation(review)
+        source_ingestion_runner.reconcile_historical(
+            self.source_id, self.root, include_adaptations=True
+        )
+        snapshot = (self.source_dir / "events.jsonl").read_bytes()
+        again = source_ingestion_runner.reconcile_historical(
+            self.source_id, self.root, include_adaptations=True
+        )
+        self.assertEqual(again, [])
+        self.assertEqual((self.source_dir / "events.jsonl").read_bytes(), snapshot)
 
     def test_reconcile_twice_does_not_duplicate_events(self) -> None:
         self._accepted_adaptation(self._operator_review())

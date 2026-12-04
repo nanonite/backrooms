@@ -1022,11 +1022,15 @@ def record_manual_fallback(
         )
 
 
-def reconcile_historical(source_id: str, root: Path = ROOT) -> list[int]:
+def reconcile_historical(
+    source_id: str, root: Path = ROOT, include_adaptations: bool = False
+) -> list[int]:
     """Append events for decision files no event references; safe to rerun."""
     with _source_lock(source_id, root):
         manifest, events, _ = load_source(source_id, root)
-        plan = plan_reconciliation(source_id, manifest, events, root)
+        plan = plan_reconciliation(
+            source_id, manifest, events, root, include_adaptations
+        )
         first_sequence = len(events) + 1
         for event_type, payload in plan:
             append_event(source_id, event_type, payload, root)
@@ -1189,6 +1193,11 @@ def main() -> int:
         help="Append never-backdated events for unreferenced decision files",
     )
     reconcile_parser.add_argument("source_id")
+    reconcile_parser.add_argument(
+        "--include-adaptations",
+        action="store_true",
+        help="Also link adaptation records named by the manifest's room entries",
+    )
     derive_parser = commands.add_parser(
         "derive-module-metadata",
         help="Link the mechanical module_poetics draft of an admitted room to the ledger",
@@ -1276,7 +1285,9 @@ def main() -> int:
             operator_authorized=args.operator_directed,
         )
     elif args.action == "reconcile-historical":
-        sequences = reconcile_historical(args.source_id)
+        sequences = reconcile_historical(
+            args.source_id, include_adaptations=args.include_adaptations
+        )
         print(json.dumps({"appended_sequences": sequences}))
     elif args.action == "derive-module-metadata":
         sequence = derive_module_metadata(args.source_id, args.room_id)

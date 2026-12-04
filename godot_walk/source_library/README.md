@@ -118,6 +118,10 @@ without an event, backfill it:
 python3 godot_walk/scripts/source_ingestion_runner.py reconcile-historical <source_id>
 ```
 
+Add `--include-adaptations` to also link each `adaptation_path` named by the
+source manifest's `room_adaptations` entries. This is opt-in because historical
+sources may carry an adaptation record without a later in-folder decision file.
+
 This appends `historical_decision_reconciled` events whose `occurred_at_utc` is
 the reconciliation time (never backdated) and whose `payload.reconciles` cites
 the artifact path, its SHA-256, the original decision timestamp found in the

@@ -89,14 +89,19 @@ def _issue_from_evidence_folder(parts: tuple[str, ...]) -> int | None:
     return None
 
 
-def describe_artifact(path: str, root: Path) -> DecisionArtifact:
+def describe_artifact(
+    path: str,
+    root: Path,
+    issue: int | None = None,
+    role: str | None = None,
+) -> DecisionArtifact:
     record = json.loads((root / path).read_text(encoding="utf-8"))
     timestamp, field = _timestamp_of(record, root)
     return DecisionArtifact(
         path=path,
         sha256=sha256_file(root / path),
-        role=_role(path),
-        issue=_issue_of(path, record),
+        role=_role(path) if role is None else role,
+        issue=_issue_of(path, record) if issue is None else issue,
         decision=_decision_of(record),
         timestamp=timestamp,
         timestamp_field=field,
