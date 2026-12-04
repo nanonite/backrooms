@@ -60,7 +60,7 @@
     }
   ],
   "comment_id": 755,
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "entries": [
     {
       "alias_path": "godot_walk/room_catalog/module_surface_palette.schema.json",
@@ -113,19 +113,6 @@
       "reader": "library_index.load_verified_index",
       "version": "library-index-0.1.0",
       "version_field": "index_generator_version"
-    },
-    {
-      "bump": "operator",
-      "class": "library_index_pins",
-      "history_only": false,
-      "id": "library_index_pins",
-      "newest_only": true,
-      "owner": "operator",
-      "path": "godot_walk/room_catalog/library_index_pins.json",
-      "reader": "library_index_pins.load_pins",
-      "sha256": "124180992ae0a5738da95b0f77e8d4f1c36edd1ad5ced5fd41bc557b8e3a1888",
-      "version": "1",
-      "version_field": "schema_version"
     },
     {
       "bump": "operator",
@@ -769,6 +756,14 @@
       "since_table_version": 1
     },
     {
+      "approved_by": "operator",
+      "issue": 336,
+      "path": "godot_walk/room_catalog/library_index_pins.json",
+      "reason": "Retired pin register. Phase 8 moved the pin decision to frozen[] and no code writes the file.",
+      "sha256": "124180992ae0a5738da95b0f77e8d4f1c36edd1ad5ced5fd41bc557b8e3a1888",
+      "since_table_version": 4
+    },
+    {
       "path": "godot_walk/room_catalog/module_acoustics_v0.2.0.json.sha256",
       "reason": "Hash pin. Never edited.",
       "sha256": "466d77512e82e7293482c291e3d6cb0c42bd0e9651fa2bae32b256c4e3c2e0e0",
@@ -1016,7 +1011,7 @@
       "reason": "the v0.6.0 chain-3 document is a history builder; the caller passes this index explicitly and no live default exists."
     }
   ],
-  "issue": 335,
+  "issue": 336,
   "known_versions": {
     "live_catalog": [
       "0.16.0"
@@ -1059,5 +1054,5 @@
     ]
   },
   "schema_version": 1,
-  "table_version": 3
+  "table_version": 4
 }

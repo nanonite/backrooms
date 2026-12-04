@@ -24,6 +24,7 @@ import module_chain_versions as mcv
 import test_version_table_bump as base
 import version_table as vt
 import version_table_accept_script as accept_script
+import version_table_batch_accept as batch_accept
 import version_table_bump as vb
 import version_table_refresh as refresh
 from deterministic_json import ROOT, sha256_file
@@ -374,6 +375,114 @@ def test_the_bump_pending_set_excludes_maps_and_fills(repo: Path, media: None) -
     assert receipt["informational"]["for_older_index"]["committed_maps"] == len(committed)
     assert receipt["informational"]["for_older_index"]["map_fills"] == len(fills)
     assert receipt["informational"]["for_older_index"]["proposals"] == 15
+
+
+# --- the batch accept -------------------------------------------------------------
+
+
+def _decision_events(root: Path) -> int:
+    total = 0
+    for ledger in (root / SOURCE_LIBRARY).glob("*/events.jsonl"):
+        for line in ledger.read_text(encoding="utf-8").splitlines():
+            if line.strip() and json.loads(line).get("event_type") == "integration_decision_recorded":
+                total += 1
+    return total
+
+
+def _accepted_files(root: Path) -> list[str]:
+    return sorted(
+        path.relative_to(root).as_posix()
+        for path in list((root / SOURCE_LIBRARY).rglob("module_poetics_v2*.json"))
+        + list((root / "godot_walk/room_catalog/module_poetics").glob("*.accepted.json"))
+    )
+
+
+def test_batch_accept_dry_run_writes_nothing(repo: Path, media: None) -> None:
+    _bump(repo)
+    bump_version = _bump_version(repo)
+    refresh.refresh_bump(bump_version, root=repo)
+    receipt = (
+        repo
+        / "godot_walk/room_catalog/version_table_receipts"
+        / f"{bump_version}.json"
+    )
+    receipt_before = receipt.read_bytes()
+    accepted_before = _accepted_files(repo)
+
+    result = batch_accept.accept_pending(
+        336, "fixture batch accept", 755, dry_run=True, root=repo
+    )
+
+    assert result["applied"] is False
+    assert result["records_written"] == 0
+    assert result["source_records"] == 16
+    assert result["kit_records"] == 6
+    assert result["approval_count"] == 1
+    assert result["operator_comment"] == 755
+    assert result["integration_decisions"] == 0
+    assert len(result["records"]) == 22
+    assert _accepted_files(repo) == accepted_before
+    assert receipt.read_bytes() == receipt_before
+
+
+def test_batch_accept_writes_every_record_with_one_approval(
+    repo: Path, media: None
+) -> None:
+    _bump(repo)
+    bump_version = _bump_version(repo)
+    refresh.refresh_bump(bump_version, root=repo)
+    decisions_before = _decision_events(repo)
+
+    result = batch_accept.accept_pending(
+        336, "fixture batch accept", 755, root=repo
+    )
+
+    assert result["applied"] is True
+    assert result["records_written"] == 22
+    assert result["source_records"] == 16
+    assert result["kit_records"] == 6
+    assert result["approval_count"] == 1
+    assert result["operator_comment"] == 755
+    assert result["integration_decisions"] == 0
+    assert _decision_events(repo) == decisions_before
+    assert len(result["written"]) == 22
+    for relative in result["written"]:
+        assert (repo / relative).is_file()
+
+    receipt = json.loads(
+        (
+            repo
+            / "godot_walk/room_catalog/version_table_receipts"
+            / f"{bump_version}.json"
+        ).read_text()
+    )
+    assert receipt["accept"]["operator_comment"] == 755
+    assert receipt["accept"]["approval_count"] == 1
+    assert receipt["accept"]["records_written"] == 22
+    assert receipt["accept"]["integration_decisions"] == 0
+
+    refresh.refresh_bump(bump_version, root=repo)
+    assert vb.complete_bump(bump_version, root=repo)["state"] == "complete"
+
+
+def test_batch_accept_refuses_a_draft_that_does_not_rederive(
+    repo: Path, media: None
+) -> None:
+    _bump(repo)
+    bump_version = _bump_version(repo)
+    refresh.refresh_bump(bump_version, root=repo)
+    planned = batch_accept.accept_pending(
+        336, "fixture batch accept", 755, dry_run=True, root=repo
+    )
+    draft = repo / planned["records"][0]["draft"]
+    record = json.loads(draft.read_text(encoding="utf-8"))
+    record["layers"]["light"]["note"] = "hand edited"
+    draft.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
+
+    with pytest.raises(batch_accept.BatchAcceptError, match="does not re-derive"):
+        batch_accept.accept_pending(
+            336, "fixture batch accept", 755, root=repo
+        )
 
 
 # --- the whole sequence ------------------------------------------------------------

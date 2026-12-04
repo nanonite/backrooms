@@ -172,6 +172,18 @@ def derive_all_records(index_path: Path, root: Path = ROOT) -> list[tuple[Path, 
     return results
 
 
+def derive_records_by_module(index_path: Path, root: Path = ROOT) -> dict[str, dict]:
+    """The mechanical record every admitted module re-derives to, by module id.
+
+    The batch accept (phase 8) compares a pending refreshed draft with this
+    record. A draft that no longer re-derives byte-for-byte is refused before
+    any accepted record is written.
+    """
+    return {
+        record["module_id"]: record for _path, record in derive_all_records(index_path, root)
+    }
+
+
 def derive_all(index_path: Path, root: Path = ROOT) -> list[dict[str, str]]:
     """Write every draft; check all targets first so a refusal writes nothing."""
     planned = [

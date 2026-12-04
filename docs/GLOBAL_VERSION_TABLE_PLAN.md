@@ -847,6 +847,15 @@ policy versions with a reason. The check fails a new tracked version const until
 it is classified. Phase 8 stays deferred (Amendment 1, A1.1). The history text
 above is kept.
 
+Status at 2026-12-04 (phase 8, #336): phase 8 is done. `library_index_pins.json`
+is a frozen historical file and the table no longer has a live pin entry. The
+check fails a pin on a live artifact and passes a pin on a frozen artifact;
+`frozen_records()` is the migration helper. `version_table.py accept-pending`
+writes every pending source and kit accepted record from one operator approval,
+refuses a draft that does not re-derive, and never decides an integration or
+changes `layout_eligible`. The operator runs it; the worker only wrote and
+tested it.
+
 ## 15. Operator-only steps and batchable accepts
 ### 15.1 Steps that stay operator-only
 | Step | Why |

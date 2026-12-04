@@ -13,8 +13,9 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import library_index_pins as pins_module
 import version_table as vt
-from deterministic_json import ROOT
+from deterministic_json import ROOT, sha256_file
 
 ZERO_HASH = "0" * 64
 COMMENT_ID = 755
@@ -71,6 +72,25 @@ def write_pin(table: Path, digest: str) -> Path:
     pin = table.with_name(table.name + vt.PIN_SUFFIX)
     pin.write_text(f"{digest}  {table.name}\n", encoding="utf-8")
     return pin
+
+
+def pin_for(relative: str) -> dict:
+    return {
+        "path": relative,
+        "sha256": sha256_file(ROOT / relative),
+        "library_index_sha256": ZERO_HASH,
+        "reason": "fixture pin",
+        "issue": 336,
+        "approved_by": "operator",
+        "date": "2026-12-03",
+    }
+
+
+def write_pins(path: Path, pins: list[dict]) -> Path:
+    path.write_text(
+        json.dumps({"schema_version": 1, "pins": pins}), encoding="utf-8"
+    )
+    return path
 
 
 # --- loader ------------------------------------------------------------------------
@@ -312,6 +332,80 @@ def test_check_reports_a_placeholder_comment_id(tmp_path: Path) -> None:
 
     assert block["exit_code"] == 1
     assert any(failure["code"] == "comment_missing" for failure in block["failures"])
+
+
+def test_check_fails_a_pin_on_a_live_artifact(tmp_path: Path) -> None:
+    document = baseline_table()
+    target = write_table(tmp_path / "table.json", document)
+    pins = write_pins(
+        tmp_path / "pins.json",
+        [pin_for("godot_walk/room_catalog/catalog.json")],
+    )
+
+    block = vt.check(table_path=target, pins_path=pins)
+
+    assert block["exit_code"] == 1
+    assert any(
+        failure["code"] == "pin_on_live_artifact"
+        and failure["path"] == "godot_walk/room_catalog/catalog.json"
+        for failure in block["failures"]
+    )
+
+
+def test_check_passes_a_pin_on_a_frozen_artifact(tmp_path: Path) -> None:
+    document = baseline_table()
+    frozen = document["frozen"][0]
+    target = write_table(tmp_path / "table.json", document)
+    pin = pin_for(frozen["path"])
+    pin["sha256"] = frozen["sha256"]
+    pins = write_pins(tmp_path / "pins.json", [pin])
+
+    block = vt.check(table_path=target, pins_path=pins)
+
+    assert block["exit_code"] == 0, block["failures"]
+    assert not [failure for failure in block["failures"] if failure["code"].startswith("pin_")]
+
+
+def test_check_fails_a_malformed_pin_register(tmp_path: Path) -> None:
+    document = baseline_table()
+    target = write_table(tmp_path / "table.json", document)
+    pins = tmp_path / "pins.json"
+    pins.write_text("{not json", encoding="utf-8")
+
+    block = vt.check(table_path=target, pins_path=pins)
+
+    assert block["exit_code"] == 1
+    assert [failure["code"] for failure in block["failures"]] == ["pin_register_invalid"]
+
+
+def test_frozen_records_moves_a_valid_pin_to_frozen(tmp_path: Path) -> None:
+    document = baseline_table()
+    frozen = document["frozen"][0]
+    pin = pin_for(frozen["path"])
+    pin["sha256"] = frozen["sha256"]
+    pins = write_pins(tmp_path / "pins.json", [pin])
+
+    records = pins_module.frozen_records(document, 4, ROOT, pins)
+
+    assert records == [{
+        "path": frozen["path"],
+        "sha256": frozen["sha256"],
+        "reason": "fixture pin",
+        "since_table_version": 4,
+        "issue": 336,
+        "approved_by": "operator",
+    }]
+
+
+def test_the_pin_register_is_frozen_and_not_a_live_entry() -> None:
+    table = vt.load_table()
+    assert not [entry for entry in table["entries"] if entry["id"] == "library_index_pins"]
+    frozen = {record["path"]: record for record in table["frozen"]}
+    record = frozen["godot_walk/room_catalog/library_index_pins.json"]
+    assert record["reason"].strip()
+    assert record["sha256"] == sha256_file(ROOT / record["path"])
+    block = vt.check()
+    assert block["exit_code"] == 0, block["failures"]
 
 
 def test_check_fails_closed_on_a_missing_table(tmp_path: Path) -> None:
