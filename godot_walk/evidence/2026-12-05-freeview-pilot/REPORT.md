@@ -218,3 +218,11 @@ new tracked paths are the three scripts and this report.
    VGGT run with bundle adjustment, before any splat-quality claim.
 4. Only after filtering passes on a harder set: export poses/depth and compare splats.
    That remains out of scope here.
+
+## Operator note on the RobustVGGT license (2026-12-05)
+
+The operator consulted counsel for the team: RobustVGGT defaults to the MIT license. The
+repository root (GitHub contents API, 2026-12-05) has no LICENSE file and GitHub reports no
+SPDX license, so MIT is recorded here on the operator's legal advice, not from a file in the
+repository. The repo also vendors a `vggt/` directory, which stays under the VGGT License.
+The pilot copied no RobustVGGT code, so the results are unaffected.
