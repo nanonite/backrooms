@@ -1,0 +1,93 @@
+{
+  "task": 347,
+  "date": "2026-12-05",
+  "pilot": "vggt-gsplat",
+  "inputs": {
+    "clean17": {
+      "source": "video-51abd379f94b8f84 corridor_corner, issue337-quarter-s-a indices 0,6,...,96",
+      "frames": 17,
+      "provenance": "freeview-pilot/inputs/clean_only"
+    },
+    "freeview18": {
+      "source": "clean17 plus the one leaked near-distractor from #346",
+      "frames": 18,
+      "note": "distractor_04_set-3f79_img_0001.jpg rescaled 2525x2527 -> 1920x1080 for Splatfacto's homogeneous-size dataloader"
+    }
+  },
+  "precheck": {
+    "ram_total_available_gib": 48.25,
+    "vram_free_gib": 10.25,
+    "required_ram_gib": 32.0,
+    "required_vram_gib": 8.0,
+    "passed": true
+  },
+  "vggt_dense_export": {
+    "clean17": {
+      "registered_frames": 17,
+      "requested_frames": 17,
+      "points": 150000,
+      "points_per_frame": "8823-8832",
+      "elapsed_seconds": 2.43,
+      "peak_vram_mib_torch": 8619.0,
+      "peak_vram_mib_process_observed": 10520,
+      "reprojection_error_px": {"median": 0.0024, "p95": 0.0193, "max": 0.0247},
+      "confidence": {"min": 1.0, "median": 1.0, "max": 1.519}
+    },
+    "freeview18": {
+      "registered_frames": 18,
+      "requested_frames": 18,
+      "points": 150000,
+      "points_per_frame": "8333-8339",
+      "elapsed_seconds": 2.55,
+      "peak_vram_mib_torch": 8665.0,
+      "peak_vram_mib_process_observed": 10558,
+      "reprojection_error_px": {"median": 0.0044, "p95": 0.1935, "max": 0.3169},
+      "confidence": {"min": 1.0, "median": 1.0, "max": 1.554}
+    }
+  },
+  "colmap": {
+    "exhaustive": {"registered_frames": 2, "requested_frames": 17, "points3D": 92, "seconds": 7.95},
+    "sequential": {"registered_frames": 2, "requested_frames": 17, "points3D": 425, "seconds": 10.42},
+    "note": "both matchers ended with 'No good initial image pair found' after 2 images"
+  },
+  "splat_training": {
+    "steps": 5000,
+    "clean17_vggt": {
+      "gaussians": 163402,
+      "elapsed_seconds": 46.0,
+      "peak_vram_mib_observed": 2164,
+      "held_out": ["clean_00_frame_0001.png", "clean_08_frame_0049.png", "clean_16_frame_0096.png"],
+      "psnr": 21.002,
+      "psnr_std": 3.594,
+      "ssim": 0.6670,
+      "ssim_std": 0.0940,
+      "lpips": 0.4069
+    },
+    "freeview18_vggt": {
+      "gaussians": 212477,
+      "elapsed_seconds": 54.73,
+      "peak_vram_mib_observed": 2258,
+      "held_out": ["clean_00_frame_0001.png", "clean_08_frame_0049.png", "clean_16_frame_0096.png"],
+      "psnr": 20.292,
+      "psnr_std": 3.857,
+      "ssim": 0.6318,
+      "ssim_std": 0.1203,
+      "lpips": 0.4560
+    },
+    "colmap_sequential": {
+      "gaussians": 134248,
+      "elapsed_seconds": 41.04,
+      "peak_vram_mib_observed": 2018,
+      "held_out": [],
+      "train_view_psnr": [13.37, 14.16],
+      "train_view_ssim": [0.3926, 0.4172],
+      "note": "only 2 registered views; no held-out view exists"
+    }
+  },
+  "checks": {
+    "pytest": {"passed": 1935, "skipped": 5, "subtests": 96, "exit": 0},
+    "version_table": {"entries": 44, "exit": 0},
+    "module_chain_versions": {"valid": true, "exit": 0},
+    "library_upgrade_postcheck": {"exit": 0}
+  }
+}
