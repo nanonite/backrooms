@@ -1,0 +1,501 @@
+{
+  "clips": {
+    "corridor_straight": {
+      "colmap": {
+        "exhaustive": {
+          "points3D": 65,
+          "registered_images": 2,
+          "requested_images": 20,
+          "seconds": 9.62
+        },
+        "reason": "no held-out views registered",
+        "sequential": {
+          "points3D": 48,
+          "registered_images": 2,
+          "requested_images": 20,
+          "seconds": 13.52
+        },
+        "trained": false
+      },
+      "far_indices": "85,90,95",
+      "frames": 20,
+      "kind": "synthetic 1920x1080",
+      "near_indices": "75,80",
+      "source": "data/videos/corridor_straight.mp4",
+      "source_id": "video-102caf53423018b7",
+      "split": {
+        "far": 3,
+        "near": 2,
+        "train": 15
+      },
+      "train_indices": "0,5,...,70",
+      "vggt": {
+        "confidence": {
+          "max": 11.4202,
+          "median": 3.0359,
+          "min": 1.0
+        },
+        "eval": {
+          "aggregate_lpips": 0.3383,
+          "aggregate_psnr": 22.657,
+          "aggregate_ssim": 0.5943,
+          "groups": {
+            "far": {
+              "frames": 3,
+              "psnr": 22.172,
+              "psnr_std": 0.245,
+              "ssim": 0.5403,
+              "ssim_std": 0.0328
+            },
+            "near": {
+              "frames": 2,
+              "psnr": 23.38,
+              "psnr_std": 1.37,
+              "ssim": 0.6365,
+              "ssim_std": 0.0445
+            }
+          },
+          "per_frame": [
+            {
+              "frame": "evalfar_00_idx0085.png",
+              "group": "far",
+              "psnr": 22.253,
+              "render": "eval_img_0000.png",
+              "ssim": 0.5793
+            },
+            {
+              "frame": "evalfar_01_idx0090.png",
+              "group": "far",
+              "psnr": 22.424,
+              "render": "eval_img_0001.png",
+              "ssim": 0.5425
+            },
+            {
+              "frame": "evalfar_02_idx0095.png",
+              "group": "far",
+              "psnr": 21.84,
+              "render": "eval_img_0002.png",
+              "ssim": 0.4991
+            },
+            {
+              "frame": "evalnear_00_idx0075.png",
+              "group": "near",
+              "psnr": 24.75,
+              "render": "eval_img_0003.png",
+              "ssim": 0.681
+            },
+            {
+              "frame": "evalnear_01_idx0080.png",
+              "group": "near",
+              "psnr": 22.011,
+              "render": "eval_img_0004.png",
+              "ssim": 0.5921
+            }
+          ]
+        },
+        "export_peak_vram_mib_process": 10676,
+        "export_peak_vram_mib_torch": 8765.2,
+        "export_seconds": 2.95,
+        "gaussians": 158269,
+        "points": 150000,
+        "points_per_frame": "7500-7500",
+        "posed_frames": 20,
+        "reprojection_error_px": {
+          "max": 0.0484,
+          "median": 0.0019,
+          "p95": 0.0193
+        },
+        "requested_frames": 20,
+        "train_peak_vram_mib": 2116,
+        "train_seconds": 60.66
+      },
+      "view_separation": {
+        "far_mean_center": 0.163,
+        "far_mean_rotation_deg": 2.96,
+        "near_mean_center": 0.064,
+        "near_mean_rotation_deg": 1.14,
+        "train_radius": 0.159
+      }
+    },
+    "corridor_x": {
+      "colmap": {
+        "eval": {
+          "aggregate_lpips": 0.3233,
+          "aggregate_psnr": 24.679,
+          "aggregate_ssim": 0.6753,
+          "groups": {
+            "far": {
+              "frames": 3,
+              "psnr": 23.448,
+              "psnr_std": 0.812,
+              "ssim": 0.6211,
+              "ssim_std": 0.0225
+            },
+            "near": {
+              "frames": 2,
+              "psnr": 26.521,
+              "psnr_std": 0.823,
+              "ssim": 0.7196,
+              "ssim_std": 0.0262
+            }
+          },
+          "per_frame": [
+            {
+              "frame": "evalfar_01_idx0090.png",
+              "group": "far",
+              "psnr": 23.444,
+              "render": "eval_img_0000.png",
+              "ssim": 0.6202
+            },
+            {
+              "frame": "evalfar_00_idx0085.png",
+              "group": "far",
+              "psnr": 24.444,
+              "render": "eval_img_0001.png",
+              "ssim": 0.6491
+            },
+            {
+              "frame": "evalnear_00_idx0075.png",
+              "group": "near",
+              "psnr": 27.344,
+              "render": "eval_img_0002.png",
+              "ssim": 0.7458
+            },
+            {
+              "frame": "evalnear_01_idx0080.png",
+              "group": "near",
+              "psnr": 25.698,
+              "render": "eval_img_0003.png",
+              "ssim": 0.6933
+            },
+            {
+              "frame": "evalfar_02_idx0095.png",
+              "group": "far",
+              "psnr": 22.455,
+              "render": "eval_img_0004.png",
+              "ssim": 0.5941
+            }
+          ]
+        },
+        "exhaustive": {
+          "points3D": 2352,
+          "registered_images": 20,
+          "requested_images": 20,
+          "seconds": 16.8
+        },
+        "gaussians": 101879,
+        "sequential": {
+          "points3D": 2177,
+          "registered_images": 20,
+          "requested_images": 20,
+          "seconds": 22.25
+        },
+        "train_peak_vram_mib": 1817,
+        "train_seconds": 44.85,
+        "trained": true
+      },
+      "far_indices": "85,90,95",
+      "frames": 20,
+      "kind": "synthetic 1920x1080",
+      "near_indices": "75,80",
+      "source": "data/videos/corridor_x.mp4",
+      "source_id": "video-61b91dbeb9026dc7",
+      "split": {
+        "far": 3,
+        "near": 2,
+        "train": 15
+      },
+      "train_indices": "0,5,...,70",
+      "vggt": {
+        "confidence": {
+          "max": 3.028,
+          "median": 1.0115,
+          "min": 1.0
+        },
+        "eval": {
+          "aggregate_lpips": 0.5106,
+          "aggregate_psnr": 20.089,
+          "aggregate_ssim": 0.5033,
+          "groups": {
+            "far": {
+              "frames": 3,
+              "psnr": 19.137,
+              "psnr_std": 0.573,
+              "ssim": 0.4615,
+              "ssim_std": 0.0191
+            },
+            "near": {
+              "frames": 2,
+              "psnr": 21.514,
+              "psnr_std": 0.734,
+              "ssim": 0.5222,
+              "ssim_std": 0.0175
+            }
+          },
+          "per_frame": [
+            {
+              "frame": "evalfar_00_idx0085.png",
+              "group": "far",
+              "psnr": 19.855,
+              "render": "eval_img_0000.png",
+              "ssim": 0.4832
+            },
+            {
+              "frame": "evalfar_01_idx0090.png",
+              "group": "far",
+              "psnr": 19.103,
+              "render": "eval_img_0001.png",
+              "ssim": 0.4645
+            },
+            {
+              "frame": "evalfar_02_idx0095.png",
+              "group": "far",
+              "psnr": 18.453,
+              "render": "eval_img_0002.png",
+              "ssim": 0.4368
+            },
+            {
+              "frame": "evalnear_00_idx0075.png",
+              "group": "near",
+              "psnr": 22.249,
+              "render": "eval_img_0003.png",
+              "ssim": 0.5397
+            },
+            {
+              "frame": "evalnear_01_idx0080.png",
+              "group": "near",
+              "psnr": 20.78,
+              "render": "eval_img_0004.png",
+              "ssim": 0.5046
+            }
+          ]
+        },
+        "export_peak_vram_mib_process": 10589,
+        "export_peak_vram_mib_torch": 8765.2,
+        "export_seconds": 2.85,
+        "gaussians": 156585,
+        "points": 150000,
+        "points_per_frame": "7500-7500",
+        "posed_frames": 20,
+        "reprojection_error_px": {
+          "max": 0.1567,
+          "median": 0.0037,
+          "p95": 0.0948
+        },
+        "requested_frames": 20,
+        "train_peak_vram_mib": 2069,
+        "train_seconds": 64.08
+      },
+      "view_separation": {
+        "far_mean_center": 0.178,
+        "far_mean_rotation_deg": 3.11,
+        "near_mean_center": 0.078,
+        "near_mean_rotation_deg": 1.29,
+        "train_radius": 0.173
+      }
+    },
+    "gopro_fpv": {
+      "colmap": {
+        "eval": {
+          "aggregate_lpips": 0.5798,
+          "aggregate_psnr": 12.266,
+          "aggregate_ssim": 0.5509,
+          "groups": {
+            "far": {
+              "frames": 2,
+              "psnr": 10.106,
+              "psnr_std": 0.616,
+              "ssim": 0.4663,
+              "ssim_std": 0.0304
+            },
+            "near": {
+              "frames": 2,
+              "psnr": 14.426,
+              "psnr_std": 0.485,
+              "ssim": 0.6182,
+              "ssim_std": 0.0413
+            }
+          },
+          "per_frame": [
+            {
+              "frame": "evalnear_00_idx4785.png",
+              "group": "near",
+              "psnr": 14.911,
+              "render": "eval_img_0000.png",
+              "ssim": 0.6595
+            },
+            {
+              "frame": "evalfar_00_idx4875.png",
+              "group": "far",
+              "psnr": 10.722,
+              "render": "eval_img_0001.png",
+              "ssim": 0.4967
+            },
+            {
+              "frame": "evalfar_01_idx4905.png",
+              "group": "far",
+              "psnr": 9.49,
+              "render": "eval_img_0002.png",
+              "ssim": 0.4359
+            },
+            {
+              "frame": "evalnear_01_idx4815.png",
+              "group": "near",
+              "psnr": 13.941,
+              "render": "eval_img_0003.png",
+              "ssim": 0.577
+            }
+          ]
+        },
+        "exhaustive": {
+          "points3D": 1707,
+          "registered_images": 19,
+          "requested_images": 20,
+          "seconds": 6.02
+        },
+        "gaussians": 317876,
+        "sequential": {
+          "points3D": 1649,
+          "registered_images": 19,
+          "requested_images": 20,
+          "seconds": 9.99
+        },
+        "train_peak_vram_mib": 2241,
+        "train_seconds": 55.67,
+        "trained": true
+      },
+      "far_indices": "162.5,163.5,164.5 s",
+      "frames": 20,
+      "kind": "real 1280x720",
+      "near_indices": "159.5,160.5 s",
+      "source": "data/videos/GoPro Awards_ Haunting FPV Drone Flight Through Abandoned Building.mp4",
+      "source_id": "video-ccf9722164a0bdc8",
+      "split": {
+        "far": 3,
+        "near": 2,
+        "train": 15
+      },
+      "train_indices": "144.5..158.5 s at 1 s",
+      "vggt": {
+        "confidence": {
+          "max": 5.0174,
+          "median": 1.0026,
+          "min": 1.0
+        },
+        "eval": {
+          "aggregate_lpips": 0.648,
+          "aggregate_psnr": 11.916,
+          "aggregate_ssim": 0.5018,
+          "groups": {
+            "far": {
+              "frames": 3,
+              "psnr": 10.055,
+              "psnr_std": 2.584,
+              "ssim": 0.4015,
+              "ssim_std": 0.1176
+            },
+            "near": {
+              "frames": 2,
+              "psnr": 14.707,
+              "psnr_std": 1.646,
+              "ssim": 0.6347,
+              "ssim_std": 0.0147
+            }
+          },
+          "per_frame": [
+            {
+              "frame": "evalfar_00_idx4875.png",
+              "group": "far",
+              "psnr": 13.028,
+              "render": "eval_img_0000.png",
+              "ssim": 0.4874
+            },
+            {
+              "frame": "evalfar_01_idx4905.png",
+              "group": "far",
+              "psnr": 10.409,
+              "render": "eval_img_0001.png",
+              "ssim": 0.4819
+            },
+            {
+              "frame": "evalfar_02_idx4935.png",
+              "group": "far",
+              "psnr": 6.728,
+              "render": "eval_img_0002.png",
+              "ssim": 0.2353
+            },
+            {
+              "frame": "evalnear_00_idx4785.png",
+              "group": "near",
+              "psnr": 16.354,
+              "render": "eval_img_0003.png",
+              "ssim": 0.6494
+            },
+            {
+              "frame": "evalnear_01_idx4815.png",
+              "group": "near",
+              "psnr": 13.061,
+              "render": "eval_img_0004.png",
+              "ssim": 0.62
+            }
+          ]
+        },
+        "export_peak_vram_mib_process": 10525,
+        "export_peak_vram_mib_torch": 8765.2,
+        "export_seconds": 2.85,
+        "gaussians": 359129,
+        "points": 150000,
+        "points_per_frame": "7500-7500",
+        "posed_frames": 20,
+        "reprojection_error_px": {
+          "max": 12.6687,
+          "median": 1.3177,
+          "p95": 6.1725
+        },
+        "requested_frames": 20,
+        "train_peak_vram_mib": 2397,
+        "train_seconds": 69.97
+      },
+      "view_separation": {
+        "far_mean_center": 0.532,
+        "far_mean_rotation_deg": 97.71,
+        "near_mean_center": 0.194,
+        "near_mean_rotation_deg": 19.93,
+        "train_radius": 0.806
+      }
+    }
+  },
+  "date": "2026-12-05",
+  "pilot": "vggt-gsplat-multiclip",
+  "precheck": {
+    "corridor_straight": {
+      "mem_available_gib": 20.17,
+      "passed": true,
+      "ram_total_available_gib": 45.25,
+      "vram_free_gib": 10.26,
+      "zfs_arc_reclaimable_gib": 25.09
+    },
+    "corridor_x": {
+      "mem_available_gib": 21.66,
+      "passed": true,
+      "ram_total_available_gib": 46.54,
+      "vram_free_gib": 10.34,
+      "zfs_arc_reclaimable_gib": 24.88
+    },
+    "gopro_fpv": {
+      "mem_available_gib": 21.58,
+      "passed": true,
+      "ram_total_available_gib": 46.9,
+      "vram_free_gib": 10.4,
+      "zfs_arc_reclaimable_gib": 25.32
+    }
+  },
+  "protocol": {
+    "export": "run_vggt_gsplat_pilot.py export with bf16 and --depth-chunk 4",
+    "held_out_split": "train / near-adjacent / far contiguous block; explicit train_*, evalnear_*, evalfar_* filenames",
+    "metrics": "ns-eval aggregate; near/far computed from saved GT|pred montages with pytorch_msssim",
+    "train_steps": 5000,
+    "training": "scripts/splat_pipeline/train_splatfacto.sh --eval-mode filename"
+  },
+  "task": 348
+}
