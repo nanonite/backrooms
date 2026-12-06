@@ -1,0 +1,743 @@
+{
+  "scene_id": "splat_route_corridor_x_colmap_exhaustive",
+  "contract_scene_id": "splat_route_corridor_x_colmap_exhaustive",
+  "tool": {
+    "package": "@playcanvas/splat-transform",
+    "pinned_version": "3.9.0",
+    "installed_version": "3.9.0",
+    "gpu_adapters": [
+      "NVIDIA GeForce RTX 4070 Ti",
+      "llvmpipe (LLVM 20.1.2, 256 bits)"
+    ],
+    "cli": "/mnt/sharedOs/backrooms-track-a-runtime/splat-godot/npm/node_modules/@playcanvas/splat-transform/bin/cli.mjs"
+  },
+  "inputs": {
+    "manifest": "/mnt/sharedOs/backrooms-track-a-runtime/splat-godot/work/splat_route_corridor_x_colmap_exhaustive/alignment_manifest.json",
+    "ply": "/mnt/sharedOs/backrooms-track-a-runtime/splat-route-stage/2026-12-06-dual-route/corridor_x/run/scenes/colmap_exhaustive/scene.ply",
+    "ply_md5": "025f76c2ca540647a8dc0926bf234f7e",
+    "footage_kind": "synthetic",
+    "contract_splat_count": 99299
+  },
+  "settings": {
+    "voxel_size_m": 0.05,
+    "voxel_opacity": 0.1,
+    "cluster_resolution_m": 0.25,
+    "cluster_opacity": 0.999,
+    "cluster_min_contribution": 0.1,
+    "exterior_fill_radius_m": 1.2,
+    "capsule_height_m": 1.25,
+    "capsule_radius_m": 0.35,
+    "clearance_margin_m": 0.05,
+    "seed_engine_frame_m": [
+      -0.072,
+      -1.384,
+      -0.488
+    ],
+    "mesh_shape": "smooth",
+    "max_triangles": 200000,
+    "max_peak_cpu_bytes": 4294967296,
+    "max_peak_gpu_bytes": 2147483648,
+    "voxel_size_ply_units": 0.022435872055204586
+  },
+  "godot_transform": {
+    "collision_node_3x4": [
+      [
+        -1.0,
+        0.0,
+        0.0,
+        0.22342
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        -0.281882
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        6.190846
+      ]
+    ],
+    "note": "basis = the splat node basis composed with the 180-degree z engine-frame rotation; translation is non-zero because Godot's glTF importer applies no centroid subtraction"
+  },
+  "tool_run": {
+    "argv": [
+      "/home/goya/.nvm/versions/node/v24.18.0/bin/node",
+      "/mnt/sharedOs/backrooms-track-a-runtime/splat-godot/npm/node_modules/@playcanvas/splat-transform/bin/cli.mjs",
+      "--memory",
+      "-w",
+      "/mnt/sharedOs/backrooms-track-a-runtime/splat-route-stage/2026-12-06-dual-route/corridor_x/run/scenes/colmap_exhaustive/scene.ply",
+      "-s",
+      "2.2285739496540407",
+      "--filter-cluster",
+      "0.25,0.999,0.1",
+      "--seed-pos",
+      "-0.072,-1.384,-0.488",
+      "/mnt/sharedOs/backrooms-track-a-runtime/splat-godot/work/splat_route_corridor_x_colmap_exhaustive/collision.voxel.json",
+      "--voxel-size",
+      "0.05",
+      "--voxel-opacity",
+      "0.1",
+      "--voxel-external-fill",
+      "1.2",
+      "--voxel-carve",
+      "1.25,0.35",
+      "--collision-mesh",
+      "smooth"
+    ],
+    "version": "3.9.0",
+    "elapsed_s": 0.778,
+    "peak_cpu_bytes": 465777459,
+    "peak_gpu_bytes": 19293798,
+    "gaussians_in": 99300,
+    "gaussians_out": 40200,
+    "gaussians_removed": 59100,
+    "cluster_blocks": [
+      110,
+      218
+    ],
+    "collision_mesh": {
+      "pre_merge_triangles": 1820,
+      "pre_merge_vertices": 915,
+      "triangles": 1030,
+      "vertices": 518
+    },
+    "octree_depth": 5,
+    "mixed_leaves": 918,
+    "seed_was_unoccupied": true,
+    "exterior_fill_skipped": false,
+    "carve_skipped": false,
+    "warnings": [
+      "seed (-0.07, -1.38, -0.49) unoccupied; resolved to nearest at (-0.88, -2.13, -1.13)"
+    ],
+    "files": {
+      "collision.voxel.json": 663,
+      "collision.voxel.bin": 17036,
+      "collision.collision.glb": 19204
+    }
+  },
+  "voxel": {
+    "format_version": "1.1",
+    "generator": "splat-transform v3.9.0",
+    "voxel_resolution_m": 0.05,
+    "grid_min_m": [
+      -1.8,
+      -4.0,
+      -1.4
+    ],
+    "grid_max_m": [
+      2.6,
+      -0.8,
+      1.4
+    ],
+    "grid_shape": [
+      88,
+      64,
+      56
+    ],
+    "tree_depth": 5,
+    "node_count": 2423,
+    "mixed_leaves": 918
+  },
+  "collision_mesh": {
+    "triangles": 1028,
+    "vertices": 518,
+    "bounds_min_m": [
+      -1.825,
+      -4.025,
+      -1.425
+    ],
+    "bounds_max_m": [
+      2.575,
+      -0.825,
+      1.375
+    ],
+    "edges": {
+      "boundary": 0,
+      "manifold": 1542,
+      "non_manifold": 0
+    },
+    "signed_volume_m3": 22.4465,
+    "carries_vertex_normals": false
+  },
+  "splat_columns": {
+    "column_size_m": 0.25,
+    "cells": 238,
+    "floor_supported_cells": 167,
+    "obstructed_supported_cells": 17,
+    "open_supported_cells": 150
+  },
+  "determinism": {
+    "tested": true,
+    "runs": 2,
+    "byte_identical": true,
+    "files": {
+      "voxel.json": {
+        "matched": true,
+        "md5": "bb81e26759f5eb2834c845d8939afb75"
+      },
+      "voxel.bin": {
+        "matched": true,
+        "md5": "53744cb966abb26a08538d746e5176dc"
+      },
+      "collision.glb": {
+        "matched": true,
+        "md5": "a3262ba6e5a1dd52c17823d3d4a55d63"
+      }
+    },
+    "note": "splat-transform has no seedable sampling in these stages, so identical settings must give byte-identical output; a mismatch means the stages are order- or floating-point-dependent and the numbers are only reproducible within tolerance"
+  },
+  "expected_geometry": {
+    "columns_are_measured_planes": false,
+    "why": "the alignment manifest records walls_measured: false for this capture, so no wall offset can be quoted; what is reported is which observed columns the collision blocks",
+    "test_height_m": 1.0,
+    "column_size_m": 0.25,
+    "column_origin_world_m": [
+      -3.865787168044556,
+      4.01117722054241
+    ],
+    "blocked_column_runs": [
+      {
+        "row": 0,
+        "spans": [
+          [
+            0,
+            2
+          ]
+        ]
+      },
+      {
+        "row": 1,
+        "spans": [
+          [
+            0,
+            6
+          ]
+        ]
+      },
+      {
+        "row": 2,
+        "spans": [
+          [
+            0,
+            6
+          ]
+        ]
+      },
+      {
+        "row": 3,
+        "spans": [
+          [
+            0,
+            6
+          ]
+        ]
+      },
+      {
+        "row": 4,
+        "spans": [
+          [
+            0,
+            6
+          ]
+        ]
+      },
+      {
+        "row": 5,
+        "spans": [
+          [
+            0,
+            5
+          ]
+        ]
+      },
+      {
+        "row": 6,
+        "spans": [
+          [
+            0,
+            5
+          ]
+        ]
+      },
+      {
+        "row": 7,
+        "spans": [
+          [
+            4,
+            5
+          ]
+        ]
+      },
+      {
+        "row": 8,
+        "spans": [
+          [
+            4,
+            5
+          ]
+        ]
+      },
+      {
+        "row": 9,
+        "spans": [
+          [
+            4,
+            5
+          ]
+        ]
+      },
+      {
+        "row": 10,
+        "spans": [
+          [
+            4,
+            5
+          ]
+        ]
+      },
+      {
+        "row": 17,
+        "spans": [
+          [
+            4,
+            6
+          ]
+        ]
+      },
+      {
+        "row": 18,
+        "spans": [
+          [
+            4,
+            6
+          ]
+        ]
+      },
+      {
+        "row": 19,
+        "spans": [
+          [
+            4,
+            6
+          ]
+        ]
+      },
+      {
+        "row": 20,
+        "spans": [
+          [
+            4,
+            5
+          ]
+        ]
+      },
+      {
+        "row": 21,
+        "spans": [
+          [
+            4,
+            5
+          ]
+        ]
+      },
+      {
+        "row": 22,
+        "spans": [
+          [
+            4,
+            6
+          ]
+        ]
+      },
+      {
+        "row": 23,
+        "spans": [
+          [
+            0,
+            6
+          ]
+        ]
+      },
+      {
+        "row": 24,
+        "spans": [
+          [
+            0,
+            6
+          ]
+        ]
+      },
+      {
+        "row": 25,
+        "spans": [
+          [
+            0,
+            7
+          ]
+        ]
+      },
+      {
+        "row": 26,
+        "spans": [
+          [
+            0,
+            7
+          ]
+        ]
+      },
+      {
+        "row": 27,
+        "spans": [
+          [
+            0,
+            7
+          ]
+        ]
+      },
+      {
+        "row": 28,
+        "spans": [
+          [
+            0,
+            4
+          ],
+          [
+            5,
+            6
+          ]
+        ]
+      },
+      {
+        "row": 29,
+        "spans": [
+          [
+            0,
+            5
+          ]
+        ]
+      },
+      {
+        "row": 30,
+        "spans": [
+          [
+            0,
+            5
+          ]
+        ]
+      },
+      {
+        "row": 31,
+        "spans": [
+          [
+            0,
+            5
+          ]
+        ]
+      },
+      {
+        "row": 32,
+        "spans": [
+          [
+            0,
+            4
+          ]
+        ]
+      }
+    ],
+    "open_column_runs": [
+      {
+        "row": 7,
+        "spans": [
+          [
+            0,
+            4
+          ]
+        ]
+      },
+      {
+        "row": 8,
+        "spans": [
+          [
+            0,
+            4
+          ]
+        ]
+      },
+      {
+        "row": 9,
+        "spans": [
+          [
+            0,
+            4
+          ]
+        ]
+      },
+      {
+        "row": 10,
+        "spans": [
+          [
+            0,
+            4
+          ]
+        ]
+      },
+      {
+        "row": 11,
+        "spans": [
+          [
+            0,
+            4
+          ]
+        ]
+      },
+      {
+        "row": 12,
+        "spans": [
+          [
+            0,
+            4
+          ]
+        ]
+      },
+      {
+        "row": 13,
+        "spans": [
+          [
+            0,
+            3
+          ]
+        ]
+      },
+      {
+        "row": 14,
+        "spans": [
+          [
+            0,
+            3
+          ]
+        ]
+      },
+      {
+        "row": 15,
+        "spans": [
+          [
+            0,
+            3
+          ]
+        ]
+      },
+      {
+        "row": 16,
+        "spans": [
+          [
+            0,
+            3
+          ]
+        ]
+      },
+      {
+        "row": 17,
+        "spans": [
+          [
+            0,
+            4
+          ]
+        ]
+      },
+      {
+        "row": 18,
+        "spans": [
+          [
+            0,
+            4
+          ]
+        ]
+      },
+      {
+        "row": 19,
+        "spans": [
+          [
+            0,
+            4
+          ]
+        ]
+      },
+      {
+        "row": 20,
+        "spans": [
+          [
+            0,
+            4
+          ]
+        ]
+      },
+      {
+        "row": 21,
+        "spans": [
+          [
+            0,
+            4
+          ]
+        ]
+      },
+      {
+        "row": 22,
+        "spans": [
+          [
+            0,
+            4
+          ]
+        ]
+      }
+    ],
+    "navigable_bounds_engine_frame_m": [
+      [
+        -1.8,
+        -4.0,
+        -1.4
+      ],
+      [
+        2.6,
+        -0.8,
+        1.4
+      ]
+    ],
+    "floor_height_m": -1.3952689853265607,
+    "ceiling_height_m": 1.004731014673439,
+    "spawn_m": [
+      0.295172,
+      -0.895269,
+      4.806549
+    ],
+    "player_capsule_m": {
+      "radius": 0.3,
+      "height": 1.2
+    },
+    "carve_capsule_m": {
+      "radius": 0.35,
+      "height": 1.25
+    }
+  },
+  "verdict": {
+    "scene_id": "splat_route_corridor_x_colmap_exhaustive",
+    "passed": false,
+    "checks": [
+      {
+        "name": "stages_applied",
+        "passed": true,
+        "detail": "exterior fill and carve both ran",
+        "metrics": {
+          "exterior_fill_skipped": false,
+          "carve_skipped": false,
+          "seed_was_unoccupied": true
+        }
+      },
+      {
+        "name": "room_not_filled",
+        "passed": true,
+        "detail": "navigable volume is 53.4% of the observed room",
+        "metrics": {
+          "navigable_m3": 16.975,
+          "room_m3": 31.771,
+          "navigable_fraction": 0.5343,
+          "navigable_clear_height_m": 2.15,
+          "contract_clear_height_m": 2.4
+        }
+      },
+      {
+        "name": "floor_supported",
+        "passed": true,
+        "detail": "collision floor is present under all 20 camera positions",
+        "metrics": {
+          "cameras": 20,
+          "floor_supported": 20,
+          "floor_support_fraction": 1.0
+        }
+      },
+      {
+        "name": "walkway_covers_camera_path",
+        "passed": false,
+        "detail": "20 of 20 camera positions are inside solid collision at 1.00 m above the floor (0.0% traversable, need 90%): the generated walls block the route that was actually walked",
+        "metrics": {
+          "cameras": 20,
+          "navigable": 0,
+          "traversable_fraction": 0.0,
+          "test_height_m": 1.0
+        }
+      },
+      {
+        "name": "walls_block",
+        "passed": true,
+        "detail": "17 of 17 splat-obstructed columns are solid in the collision (100.0%, need 80%)",
+        "metrics": {
+          "obstructed_columns": 17,
+          "solid": 17,
+          "recall": 1.0
+        }
+      },
+      {
+        "name": "openings_preserved",
+        "passed": true,
+        "detail": "60 of 64 navigable columns are columns the splat saw as open (93.8% precision, need 60%); 40.0% of splat-open columns survived",
+        "metrics": {
+          "open_columns": 150,
+          "navigable_columns": 64,
+          "both": 60,
+          "precision": 0.9375,
+          "recall": 0.4
+        }
+      },
+      {
+        "name": "capsule_clearance",
+        "passed": false,
+        "detail": "6 of 48 capsule surface samples are solid at the spawn",
+        "metrics": {
+          "capsule_radius_m": 0.35,
+          "capsule_height_m": 1.25,
+          "samples": 48,
+          "blocked": 6,
+          "clear_height_above_spawn_m": 1.6,
+          "clear_height_limit_m": 2.2
+        }
+      },
+      {
+        "name": "mesh_watertight",
+        "passed": true,
+        "detail": "0 boundary edges, 0 edges shared by three or more faces, 1 degenerate triangles",
+        "metrics": {
+          "boundary": 0,
+          "manifold": 1542,
+          "non_manifold": 0,
+          "degenerate_triangles": 1,
+          "triangles": 1028
+        }
+      },
+      {
+        "name": "mesh_normals_face_walkable",
+        "passed": false,
+        "detail": "782 of 1028 triangles face out of the solid into navigable space (76.1%, need 80%); the mesh carries no vertex normals, so this is a winding check",
+        "metrics": {
+          "triangles": 1028,
+          "facing_navigable": 782,
+          "fraction": 0.7607,
+          "signed_volume_m3": 22.4465
+        }
+      },
+      {
+        "name": "within_budget",
+        "passed": true,
+        "detail": "triangle, CPU-memory and GPU-memory budgets all met",
+        "metrics": {
+          "triangles": 1028,
+          "max_triangles": 200000,
+          "peak_cpu_bytes": 465777459,
+          "peak_gpu_bytes": 19293798,
+          "elapsed_s": 0.778
+        }
+      }
+    ]
+  }
+}

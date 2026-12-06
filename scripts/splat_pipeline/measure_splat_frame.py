@@ -112,6 +112,20 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         default=None,
         help="real-world floor-to-ceiling distance observed in real footage, in metres",
     )
+    parser.add_argument(
+        "--core-margin",
+        type=float,
+        nargs=3,
+        metavar=("X", "Y", "Z"),
+        default=None,
+        help=(
+            "half-extent of the analysis window around the camera path, in "
+            "reconstruction units (default: %s). Raise it for a capture whose "
+            "camera translates little relative to the scene, such as a rotating "
+            "shot: the default assumes a walking capture whose path spans many "
+            "scene units" % (list(CORE_MARGIN),)
+        ),
+    )
     parser.add_argument("--out", required=True, help="manifest path to write")
     return parser.parse_args(argv)
 
@@ -159,9 +173,28 @@ def measure_up_axis(images, dataparser: dict) -> tuple[int, int, dict]:
     }
 
 
-def core_window(cameras: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+def core_window(cameras: np.ndarray, margin: np.ndarray = CORE_MARGIN) -> tuple[np.ndarray, np.ndarray]:
     """Return the ``(low, high)`` analysis window hugging the camera path."""
-    return cameras.min(axis=0) - CORE_MARGIN, cameras.max(axis=0) + CORE_MARGIN
+    return cameras.min(axis=0) - margin, cameras.max(axis=0) + margin
+
+
+def margin_for(core_margin: np.ndarray | None) -> np.ndarray:
+    """Return the validated analysis-window margin, defaulting to :data:`CORE_MARGIN`.
+
+    A caller may widen the window for a capture whose camera translates little
+    relative to the scene; the value is in reconstruction units, the same units
+    the PLY stores its centres in.  A non-positive or non-finite component is a
+    caller error rather than something to silently clamp: a zero margin would
+    collapse the window onto the camera path and measure the path, not the room.
+    """
+    if core_margin is None:
+        return CORE_MARGIN
+    margin = np.asarray(core_margin, dtype=np.float64)
+    if margin.shape != (3,) or not np.isfinite(margin).all() or (margin <= 0.0).any():
+        raise SystemExit(
+            "ERROR: core margin must be three positive finite numbers, got %s" % margin.tolist()
+        )
+    return margin
 
 
 def camera_path(
@@ -219,6 +252,7 @@ def measure(
     model_dir: str,
     dataparser_path: str,
     target_clear_height_m: float,
+    core_margin: np.ndarray | None = None,
 ) -> Measurement:
     """Take every raw measurement the contract needs."""
     images = colmap_model.read_images(model_dir)
@@ -238,7 +272,7 @@ def measure(
     # map it through the same ply_to_world as every other record, which is what
     # makes "the cameras agree with the room" a check rather than an assertion.
     camera_centres = cameras_in_ply_frame(images, dataparser)
-    low, high = core_window(camera_centres)
+    low, high = core_window(camera_centres, margin_for(core_margin))
     inside = ((points >= low) & (points <= high)).all(axis=1)
     keep = finite & inside & (alphas > 0.5)
     if int(keep.sum()) < MIN_CORE_SPLATS:
@@ -638,6 +672,9 @@ def _capture_record(args: argparse.Namespace, measurement: Measurement) -> dict:
         "colmap_model": args.colmap_model,
         "nerfstudio_dataparser_transforms": args.dataparser_transforms,
         "core_window_splats": measurement.core_count,
+        "core_margin_units": (
+            list(args.core_margin) if getattr(args, "core_margin", None) else list(CORE_MARGIN)
+        ),
         "core_bounds_ply_units": [measurement.core_min.tolist(), measurement.core_max.tolist()],
         "walls_measured": measurement.width_axis >= 0,
         "width_note": (
@@ -698,6 +735,7 @@ def main(argv: list[str] | None = None) -> int:
         args.colmap_model,
         args.dataparser_transforms,
         target_metres(args),
+        args.core_margin,
     )
     contract = build_contract(measurement, args)
     written = contract.save(args.out)
