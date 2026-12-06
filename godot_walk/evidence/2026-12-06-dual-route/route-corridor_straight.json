@@ -1,0 +1,394 @@
+{
+  "clip": "corridor_straight",
+  "comparison": {
+    "best_by_aggregate_psnr": "vggt",
+    "best_by_far_psnr": "vggt",
+    "guard_preferred_route": "vggt",
+    "inconclusive": false
+  },
+  "created_at_utc": "2026-12-06T05:14:24.899047+00:00",
+  "frame_set": {
+    "count": 20,
+    "frame_set_sha256": "d989ad21841a2dbbd22500fe144a68114d6194aa5a694d95a31817556196695b",
+    "frames": [
+      {
+        "filename": "train_00_idx0000.png",
+        "group": "train",
+        "order": 0,
+        "source_index": 0
+      },
+      {
+        "filename": "train_01_idx0005.png",
+        "group": "train",
+        "order": 1,
+        "source_index": 5
+      },
+      {
+        "filename": "train_02_idx0010.png",
+        "group": "train",
+        "order": 2,
+        "source_index": 10
+      },
+      {
+        "filename": "train_03_idx0015.png",
+        "group": "train",
+        "order": 3,
+        "source_index": 15
+      },
+      {
+        "filename": "train_04_idx0020.png",
+        "group": "train",
+        "order": 4,
+        "source_index": 20
+      },
+      {
+        "filename": "train_05_idx0025.png",
+        "group": "train",
+        "order": 5,
+        "source_index": 25
+      },
+      {
+        "filename": "train_06_idx0030.png",
+        "group": "train",
+        "order": 6,
+        "source_index": 30
+      },
+      {
+        "filename": "train_07_idx0035.png",
+        "group": "train",
+        "order": 7,
+        "source_index": 35
+      },
+      {
+        "filename": "train_08_idx0040.png",
+        "group": "train",
+        "order": 8,
+        "source_index": 40
+      },
+      {
+        "filename": "train_09_idx0045.png",
+        "group": "train",
+        "order": 9,
+        "source_index": 45
+      },
+      {
+        "filename": "train_10_idx0050.png",
+        "group": "train",
+        "order": 10,
+        "source_index": 50
+      },
+      {
+        "filename": "train_11_idx0055.png",
+        "group": "train",
+        "order": 11,
+        "source_index": 55
+      },
+      {
+        "filename": "train_12_idx0060.png",
+        "group": "train",
+        "order": 12,
+        "source_index": 60
+      },
+      {
+        "filename": "train_13_idx0065.png",
+        "group": "train",
+        "order": 13,
+        "source_index": 65
+      },
+      {
+        "filename": "train_14_idx0070.png",
+        "group": "train",
+        "order": 14,
+        "source_index": 70
+      },
+      {
+        "filename": "evalnear_00_idx0075.png",
+        "group": "near",
+        "order": 0,
+        "source_index": 75
+      },
+      {
+        "filename": "evalnear_01_idx0080.png",
+        "group": "near",
+        "order": 1,
+        "source_index": 80
+      },
+      {
+        "filename": "evalfar_00_idx0085.png",
+        "group": "far",
+        "order": 0,
+        "source_index": 85
+      },
+      {
+        "filename": "evalfar_01_idx0090.png",
+        "group": "far",
+        "order": 1,
+        "source_index": 90
+      },
+      {
+        "filename": "evalfar_02_idx0095.png",
+        "group": "far",
+        "order": 2,
+        "source_index": 95
+      }
+    ]
+  },
+  "guard": {
+    "checked_at_utc": "2026-12-06T05:12:27.427007+00:00",
+    "gpu": {
+      "free_gib": 10.34,
+      "name": "NVIDIA GeForce RTX 4070 Ti",
+      "total_gib": 11.99
+    },
+    "ok": true,
+    "ram": {
+      "mem_available_gib": 21.86,
+      "total_available_gib": 49.16,
+      "zfs_arc_min_gib": 1.95,
+      "zfs_arc_reclaimable_gib": 27.29,
+      "zfs_arc_size_gib": 29.25
+    },
+    "required_ram_gib": 32.0,
+    "required_vram_gib": 8.0
+  },
+  "min_coverage": 0.8,
+  "routes": [
+    {
+      "dataparser_transforms": "2026-12-06-dual-route/corridor_straight/run/train/corridor_straight_vggt/.splatfacto_dataset/splatfacto/2026-12-06_001256/dataparser_transforms.json",
+      "elapsed_seconds": 57.0,
+      "eval": {
+        "aggregate": {
+          "frames": 5,
+          "psnr": 23.1175,
+          "ssim": 0.5883
+        },
+        "groups": {
+          "far": {
+            "frames": 3,
+            "psnr": 22.5661,
+            "psnr_std": 0.3275,
+            "ssim": 0.5517,
+            "ssim_std": 0.0328
+          },
+          "near": {
+            "frames": 2,
+            "psnr": 23.9446,
+            "psnr_std": 1.3145,
+            "ssim": 0.6433,
+            "ssim_std": 0.0451
+          }
+        },
+        "per_frame": [
+          {
+            "frame": "evalfar_00_idx0085.png",
+            "group": "far",
+            "psnr": 22.817,
+            "ssim": 0.5904
+          },
+          {
+            "frame": "evalfar_01_idx0090.png",
+            "group": "far",
+            "psnr": 22.7777,
+            "ssim": 0.5545
+          },
+          {
+            "frame": "evalfar_02_idx0095.png",
+            "group": "far",
+            "psnr": 22.1036,
+            "ssim": 0.5102
+          },
+          {
+            "frame": "evalnear_00_idx0075.png",
+            "group": "near",
+            "psnr": 25.2591,
+            "ssim": 0.6883
+          },
+          {
+            "frame": "evalnear_01_idx0080.png",
+            "group": "near",
+            "psnr": 22.6301,
+            "ssim": 0.5982
+          }
+        ]
+      },
+      "excluded_names": [],
+      "export": {
+        "depth_chunk": 4,
+        "dtype": "bf16",
+        "elapsed_seconds": 2.8,
+        "peak_vram_mib": 8765.2,
+        "points": 150000
+      },
+      "extracted_frames": 20,
+      "gaussian_count": 162871,
+      "ns_eval": {
+        "fps": 3.2423548698425293,
+        "fps_std": 1.5091170072555542,
+        "lpips": 0.3392516076564789,
+        "lpips_std": 0.0558772087097168,
+        "num_rays_per_sec": 1680836.75,
+        "num_rays_per_sec_std": 782326.25,
+        "psnr": 23.11876106262207,
+        "psnr_std": 1.2311166524887085,
+        "ssim": 0.6036362051963806,
+        "ssim_std": 0.06481251120567322
+      },
+      "points3d": 150000,
+      "pose_source": "vggt_dense_depth_head",
+      "registered_frames": 20,
+      "registered_names": [
+        "train_00_idx0000.png",
+        "train_01_idx0005.png",
+        "train_02_idx0010.png",
+        "train_03_idx0015.png",
+        "train_04_idx0020.png",
+        "train_05_idx0025.png",
+        "train_06_idx0030.png",
+        "train_07_idx0035.png",
+        "train_08_idx0040.png",
+        "train_09_idx0045.png",
+        "train_10_idx0050.png",
+        "train_11_idx0055.png",
+        "train_12_idx0060.png",
+        "train_13_idx0065.png",
+        "train_14_idx0070.png",
+        "evalnear_00_idx0075.png",
+        "evalnear_01_idx0080.png",
+        "evalfar_00_idx0085.png",
+        "evalfar_01_idx0090.png",
+        "evalfar_02_idx0095.png"
+      ],
+      "registration_fraction": 1.0,
+      "reprojection_error_px": {
+        "max": 0.0484,
+        "median": 0.0019,
+        "p95": 0.0193
+      },
+      "route": "vggt",
+      "scene_ply": "2026-12-06-dual-route/corridor_straight/run/scenes/vggt/scene.ply",
+      "sparse_model": "2026-12-06-dual-route/corridor_straight/run/datasets/vggt/sparse/0",
+      "status": "trained",
+      "train": {
+        "eval_mode": "filename",
+        "peak_vram_mib": 2039,
+        "seconds": 54.2,
+        "steps": 5000
+      }
+    },
+    {
+      "colmap": {
+        "feature_seconds": 3.95,
+        "match_seconds": 8.15,
+        "mode": "sequential",
+        "reconstructions": 1,
+        "total_seconds": 16.13
+      },
+      "elapsed_seconds": 16.13,
+      "excluded_names": [
+        "train_00_idx0000.png",
+        "train_01_idx0005.png",
+        "train_08_idx0040.png",
+        "train_09_idx0045.png",
+        "train_10_idx0050.png",
+        "train_11_idx0055.png",
+        "train_12_idx0060.png"
+      ],
+      "extracted_frames": 20,
+      "points3d": 668,
+      "pose_source": "colmap_sift_incremental",
+      "registered_frames": 13,
+      "registered_names": [
+        "train_02_idx0010.png",
+        "train_03_idx0015.png",
+        "train_04_idx0020.png",
+        "train_05_idx0025.png",
+        "train_06_idx0030.png",
+        "train_07_idx0035.png",
+        "train_13_idx0065.png",
+        "train_14_idx0070.png",
+        "evalnear_00_idx0075.png",
+        "evalnear_01_idx0080.png",
+        "evalfar_00_idx0085.png",
+        "evalfar_01_idx0090.png",
+        "evalfar_02_idx0095.png"
+      ],
+      "registration_fraction": 0.65,
+      "reprojection_error_px": {
+        "max": 3.6937,
+        "mean": 0.8759,
+        "median": 0.6721,
+        "p95": 2.1461
+      },
+      "route": "colmap_sequential",
+      "skip_reason": "registration fraction 0.650 is below 0.80",
+      "sparse_model": "2026-12-06-dual-route/corridor_straight/run/colmap/sequential/best",
+      "status": "skipped"
+    },
+    {
+      "colmap": {
+        "feature_seconds": 3.24,
+        "match_seconds": 4.65,
+        "mode": "exhaustive",
+        "reconstructions": 1,
+        "total_seconds": 9.73
+      },
+      "elapsed_seconds": 9.73,
+      "excluded_names": [
+        "train_00_idx0000.png",
+        "train_01_idx0005.png",
+        "train_02_idx0010.png",
+        "train_04_idx0020.png",
+        "train_05_idx0025.png",
+        "train_06_idx0030.png",
+        "train_07_idx0035.png",
+        "train_08_idx0040.png",
+        "train_09_idx0045.png",
+        "train_10_idx0050.png",
+        "train_11_idx0055.png",
+        "train_12_idx0060.png",
+        "train_13_idx0065.png",
+        "train_14_idx0070.png",
+        "evalnear_00_idx0075.png",
+        "evalnear_01_idx0080.png",
+        "evalfar_00_idx0085.png",
+        "evalfar_02_idx0095.png"
+      ],
+      "extracted_frames": 20,
+      "points3d": 43,
+      "pose_source": "colmap_sift_incremental",
+      "registered_frames": 2,
+      "registered_names": [
+        "train_03_idx0015.png",
+        "evalfar_01_idx0090.png"
+      ],
+      "registration_fraction": 0.1,
+      "reprojection_error_px": {
+        "max": 3.0485,
+        "mean": 0.6016,
+        "median": 0.4568,
+        "p95": 1.6529
+      },
+      "route": "colmap_exhaustive",
+      "skip_reason": "registration fraction 0.100 is below 0.80",
+      "sparse_model": "2026-12-06-dual-route/corridor_straight/run/colmap/exhaustive/best",
+      "status": "skipped"
+    }
+  ],
+  "run_id": "2026-12-06-dual-route",
+  "schema_version": 1,
+  "source": {
+    "extraction_manifest_sha256": "99b64a9393b2e76793f3561b603f387f4d1da334e7c75f20aa18379d7287f408",
+    "source_id": "video-102caf53423018b7",
+    "source_manifest_sha256": "a6f5201c4733ea71351859eb7bd61bc815ba7f598e9bdca51fc80609a1b7ecce",
+    "source_path": "data/videos/corridor_straight.mp4",
+    "source_sha256": "102caf53423018b75dfd1976b5a2346b0576bdd316429f246aee87a884ba3d4b"
+  },
+  "source_metadata": {
+    "duration_seconds": 4.0,
+    "fps": 24.0,
+    "frame_count": 96,
+    "height": 1080,
+    "width": 1920
+  },
+  "task": "#351"
+}
