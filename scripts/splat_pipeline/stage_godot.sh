@@ -42,11 +42,14 @@ GODOT_SCENE_TEMPLATE="${GODOT_SCENE_TEMPLATE:-$SCRIPT_DIR/scene_template.tscn}"
 
 usage() {
     cat <<'EOF'
-Usage: stage_godot.sh <scene_dir>
+Usage: stage_godot.sh <scene_dir> [--allow-missing-traversal]
 
   scene_dir    Path to the per-scene working directory.
                Must contain scene.ply, collision.collision.glb,
                alignment_manifest.json, and traversal_manifest.json.
+
+  --allow-missing-traversal  Stage a visual-only scene when the collision has no
+               derivable route (#352). scene_manifest.json records the gap.
 
 Copies final assets into godot_walk/assets/<scene_name>/, generates the .tscn
 scene file, writes scene_manifest.json, and updates current_scene.txt.
@@ -64,7 +67,27 @@ if [[ $# -lt 1 ]]; then
     exit 1
 fi
 
-SCENE_DIR="$(realpath "$1")"
+# A route whose collision fails #84's walkway check has no derivable traversal
+# plan (`traversal_plan.py` refuses to invent a route through solid collision).
+# Its visual scene can still be staged and loaded for render evidence, so the
+# requirement is relaxed only when the caller says so, and the gap is recorded
+# in `scene_manifest.json` instead of being papered over.
+ALLOW_MISSING_TRAVERSAL=0
+SCENE_DIR_ARG=""
+for argument in "$@"; do
+    case "$argument" in
+        --allow-missing-traversal) ALLOW_MISSING_TRAVERSAL=1 ;;
+        --*) echo "ERROR: unknown option '$argument'." >&2; exit 1 ;;
+        *) SCENE_DIR_ARG="$argument" ;;
+    esac
+done
+if [[ -z "$SCENE_DIR_ARG" ]]; then
+    echo "ERROR: scene_dir argument required." >&2
+    echo "Use --help for usage." >&2
+    exit 1
+fi
+
+SCENE_DIR="$(realpath "$SCENE_DIR_ARG")"
 SCENE_NAME="$(basename "$SCENE_DIR")"
 
 DEST_DIR="$GODOT_ASSETS_ROOT/$SCENE_NAME"
@@ -100,9 +123,13 @@ if [[ ! -f "$SCENE_DIR/collision.collision.glb" ]]; then
 fi
 
 if [[ ! -f "$SCENE_DIR/traversal_manifest.json" ]]; then
-    echo "FAIL: traversal_manifest.json not found at '$SCENE_DIR/traversal_manifest.json'." >&2
-    echo "Run Stage E first (run_pipeline.sh)." >&2
-    exit 1
+    if [[ "$ALLOW_MISSING_TRAVERSAL" -eq 0 ]]; then
+        echo "FAIL: traversal_manifest.json not found at '$SCENE_DIR/traversal_manifest.json'." >&2
+        echo "Run Stage E first (run_pipeline.sh), or pass --allow-missing-traversal" >&2
+        echo "when the collision has no derivable route and only render evidence is wanted." >&2
+        exit 1
+    fi
+    echo "WARN: no traversal_manifest.json; staging a visual-only scene (--allow-missing-traversal)." >&2
 fi
 
 if [[ ! -f "$GODOT_SCENE_TEMPLATE" ]]; then
@@ -125,8 +152,13 @@ echo "Copied collision.glb -> $COLLISION_DIR/$SCENE_NAME.collision.glb"
 cp "$SCENE_DIR/alignment_manifest.json" "$DEST_DIR/alignment_manifest.json"
 echo "Copied alignment_manifest.json -> $DEST_DIR/alignment_manifest.json"
 
-cp "$SCENE_DIR/traversal_manifest.json" "$DEST_DIR/traversal_manifest.json"
-echo "Copied traversal_manifest.json -> $DEST_DIR/traversal_manifest.json"
+if [[ -f "$SCENE_DIR/traversal_manifest.json" ]]; then
+    cp "$SCENE_DIR/traversal_manifest.json" "$DEST_DIR/traversal_manifest.json"
+    echo "Copied traversal_manifest.json -> $DEST_DIR/traversal_manifest.json"
+else
+    rm -f "$DEST_DIR/traversal_manifest.json"
+    echo "No traversal_manifest.json copied (visual-only stage)."
+fi
 
 if [[ -f "$SCENE_DIR/collision_benchmark.json" ]]; then
     cp "$SCENE_DIR/collision_benchmark.json" "$DEST_DIR/collision_benchmark.json"
@@ -141,7 +173,9 @@ fi
 
 # Read the contract values from the manifest using Python (the manifest is JSON,
 # and the values we need are nested — doing this in bash would be fragile).
-read -r SPLAT_TRANSFORM COLLISION_TRANSFORM SAFETY_NET_TRANSFORM PLAYER_SPAWN_TRANSFORM PLAYER_TRANSFORM PLY_PATH COLLISION_GLB_PATH < <(python3 - "$SCENE_DIR/alignment_manifest.json" "$SCENE_NAME" <<'PYEOF'
+# One value per line: a Transform3D() argument list contains spaces, so `read`
+# with the default IFS would split a single transform across several variables.
+mapfile -t CONTRACT < <(python3 - "$SCENE_DIR/alignment_manifest.json" "$SCENE_NAME" <<'PYEOF'
 import json
 import sys
 
@@ -213,6 +247,18 @@ print(ply_path)
 print(collision_glb_path)
 PYEOF
 )
+
+if [[ "${#CONTRACT[@]}" -ne 7 ]]; then
+    echo "FAIL: expected 7 contract values, got ${#CONTRACT[@]}." >&2
+    exit 1
+fi
+SPLAT_TRANSFORM="${CONTRACT[0]}"
+COLLISION_TRANSFORM="${CONTRACT[1]}"
+SAFETY_NET_TRANSFORM="${CONTRACT[2]}"
+PLAYER_SPAWN_TRANSFORM="${CONTRACT[3]}"
+PLAYER_TRANSFORM="${CONTRACT[4]}"
+PLY_PATH="${CONTRACT[5]}"
+COLLISION_GLB_PATH="${CONTRACT[6]}"
 
 # Generate the .tscn from the template.
 SCENE_FILE="$DEST_DIR/$SCENE_NAME.tscn"
@@ -351,6 +397,7 @@ scene_manifest = {
         "traversal_manifest": {
             "path": "res://assets/%s/traversal_manifest.json" % scene_name,
             "sha256": sha256(dest_dir / "traversal_manifest.json"),
+            "present": (dest_dir / "traversal_manifest.json").is_file(),
         },
         "collision_benchmark": {
             "path": "res://assets/%s/collision_benchmark.json" % scene_name,

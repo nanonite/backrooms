@@ -37,6 +37,12 @@ const SCENE_PATH := "res://scenes/corridor.tscn"
 const SCENE_ARG_PREFIX := "--scene="
 var _scene_path := SCENE_PATH
 
+## Optional plan/log overrides for a scene staged from another reconstruction
+## (#352). The defaults keep the accepted corridor run byte-identical.
+const PLAN_ARG_PREFIX := "--plan="
+const LOG_ARG_PREFIX := "--log="
+var _plan_path := PLAN_PATH
+
 ## Where this run's log is written. The accepted scene keeps the committed
 ## `traversal_run.log`; an overridden scene writes a sibling file so a
 ## presentation-scene run can never overwrite #85's evidence.
@@ -95,8 +101,11 @@ var _speed_mps := 4.0
 
 func _initialize() -> void:
 	_scene_path = _scene_argument()
-	_log_path = _log_path_for(_scene_path)
-	_plan = TRAVERSAL_PLAN.new(PLAN_PATH)
+	_plan_path = _plan_argument()
+	_log_path = _log_argument()
+	if _log_path.is_empty():
+		_log_path = _log_path_for(_scene_path)
+	_plan = TRAVERSAL_PLAN.new(_plan_path)
 	if not _plan.is_valid():
 		printerr("FAIL: %s" % _plan.load_error())
 		quit(1)
@@ -165,7 +174,7 @@ func _report_settings() -> void:
 	## Print the settings, tolerances and the benchmark verdict every assertion
 	## below is measured against, so a reviewer never has to reconstruct them.
 	_emit("scene: %s" % _scene_path)
-	_emit("traversal plan: %s" % PLAN_PATH)
+	_emit("traversal plan: %s" % _plan_path)
 	_emit("  collision %s" % _plan.collision_glb_path())
 	_emit("    %d triangles, md5 %s" % [_plan.collision_triangles(), _plan.collision_md5()])
 	_emit("  player capsule radius %.2f m height %.2f m, controller speed %.1f m/s"
@@ -246,12 +255,27 @@ func _instantiate() -> Node:
 
 func _scene_argument() -> String:
 	## Read `--scene=res://...` from the command line, defaulting to corridor.tscn.
+	var value := _path_argument(SCENE_ARG_PREFIX)
+	return value if not value.is_empty() else SCENE_PATH
+
+
+func _plan_argument() -> String:
+	## Read `--plan=res://...`; empty means "use the accepted corridor plan".
+	return _path_argument(PLAN_ARG_PREFIX)
+
+
+func _log_argument() -> String:
+	## Read `--log=res://...` or an absolute path; empty means "derive the default".
+	return _path_argument(LOG_ARG_PREFIX)
+
+
+func _path_argument(prefix: String) -> String:
 	for argument in OS.get_cmdline_user_args() + OS.get_cmdline_args():
-		if argument.begins_with(SCENE_ARG_PREFIX):
-			var value := argument.trim_prefix(SCENE_ARG_PREFIX).strip_edges()
+		if argument.begins_with(prefix):
+			var value := argument.trim_prefix(prefix).strip_edges()
 			if value != "":
 				return value
-	return SCENE_PATH
+	return ""
 
 
 func _log_path_for(scene_path: String) -> String:

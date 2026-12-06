@@ -1,0 +1,126 @@
+{
+  "schema": "splat_route_candidate_v1",
+  "issue": "352",
+  "candidate_id": "splat_route_corridor_x_colmap_exhaustive",
+  "candidate_identity": "e39c74c7e72a2e31906d50f5d3958f18ace3fd864700f982e86112718029dce6",
+  "source_id": "video-61b91dbeb9026dc7",
+  "clip": "corridor_x",
+  "route": "colmap_exhaustive",
+  "run_id": "2026-12-06-splat-godot",
+  "source_sha256": "61b91dbeb9026dc7b404657f7ba7e081b5588a7e7a4a2abfa553be765d1a7f04",
+  "catalog_admission": "candidate_not_admitted",
+  "catalog_entry_written": false,
+  "layout_eligible_changed": false,
+  "registration_accepted": false,
+  "scale_calibrated": false,
+  "scene_ply_sha256": "45e7349daf680a54555d28be90530e03a66eb28b21813463e3da15c3ab9e174b",
+  "gaussian_count": 99299,
+  "validation": {
+    "mechanical_status": "failed",
+    "loads": false,
+    "collision_passed": false,
+    "traversal_passed": false,
+    "stages": [
+      {
+        "stage_id": "alignment",
+        "status": "ok",
+        "detail": "",
+        "log": "/mnt/sharedOs/backrooms-track-a-runtime/splat-godot/work/splat_route_corridor_x_colmap_exhaustive/logs/alignment.log"
+      },
+      {
+        "stage_id": "collision",
+        "status": "checks_failed",
+        "detail": "  [PASS] openings_preserved               60 of 64 navigable columns are columns the splat saw as open (93.8% precision, need 60%); 40.0% of splat-open columns survived\n  [FAIL] capsule_clearance                6 of 48 capsule surface samples are solid at the spawn\n  [PASS] mesh_watertight                  0 boundary edges, 0 edges shared by three or more faces, 1 degenerate triangles\n  [FAIL] mesh_normals_face_walkable       782 of 1028 triangles face out of the solid into navigable space (76.1%, need 80%); the mesh carries no vertex normals, so this is a winding check\n  [PASS] within_budget                    triangle, CPU-memory and GPU-memory budgets all met\nverdict: FAIL",
+        "log": "/mnt/sharedOs/backrooms-track-a-runtime/splat-godot/work/splat_route_corridor_x_colmap_exhaustive/logs/collision.log"
+      },
+      {
+        "stage_id": "traversal_plan",
+        "status": "failed",
+        "detail": "  File \"/mnt/sharedOs/backrooms-workspace/scripts/splat_pipeline/traversal_plan.py\", line 1037, in main\n    plan = build_plan(contract, mesh, transform, report, args.manifest, args.glb)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/sharedOs/backrooms-workspace/scripts/splat_pipeline/traversal_plan.py\", line 718, in build_plan\n    reachable = _reachable(grid, spawn_cell)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/sharedOs/backrooms-workspace/scripts/splat_pipeline/traversal_plan.py\", line 425, in _reachable\n    distance = _bfs_distances(grid, start)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/sharedOs/backrooms-workspace/scripts/splat_pipeline/traversal_plan.py\", line 399, in _bfs_distances\n    raise TraversalPlanError(\"spawn cell %r is not walkable\" % (start,))\nTraversalPlanError: spawn cell (16, 3) is not walkable",
+        "log": "/mnt/sharedOs/backrooms-track-a-runtime/splat-godot/work/splat_route_corridor_x_colmap_exhaustive/logs/traversal_plan.log"
+      },
+      {
+        "stage_id": "staging",
+        "status": "ok",
+        "detail": "",
+        "log": "/mnt/sharedOs/backrooms-track-a-runtime/splat-godot/work/splat_route_corridor_x_colmap_exhaustive/logs/staging.log"
+      },
+      {
+        "stage_id": "godot_import",
+        "status": "ok",
+        "detail": "",
+        "log": "/mnt/sharedOs/backrooms-track-a-runtime/splat-godot/work/splat_route_corridor_x_colmap_exhaustive/logs/godot_import.log"
+      },
+      {
+        "stage_id": "godot_load",
+        "status": "checks_failed",
+        "detail": "     at: push_warning (core/variant/variant_utility.cpp:1034)\n     GDScript backtrace (most recent call first):\n         [0] _ready (res://scripts/generated_collision.gd:62)\n         [1] _run (res://scripts/verify_staged_scene.gd:87)",
+        "log": "/mnt/sharedOs/backrooms-track-a-runtime/splat-godot/work/splat_route_corridor_x_colmap_exhaustive/logs/godot_load.log"
+      },
+      {
+        "stage_id": "render_capture",
+        "status": "ok",
+        "detail": "",
+        "log": "/mnt/sharedOs/backrooms-track-a-runtime/splat-godot/work/splat_route_corridor_x_colmap_exhaustive/logs/render_capture.log"
+      }
+    ]
+  },
+  "operator_decision": {
+    "status": "pending",
+    "scope": "Headless load, collision acceptance, traversal and render captures are recorded. Walking the scene and any catalogue admission are operator steps.",
+    "decision_record_path": null,
+    "candidate_fingerprint": null
+  },
+  "source_provenance": [
+    {
+      "role": "alignment contract (#83 schema v2)",
+      "path": "godot_walk/evidence/2026-12-06-splat-godot/routes/splat_route_corridor_x_colmap_exhaustive/alignment_manifest.json",
+      "sha256": "1d73e1326036c9ce42770a57b067078d2dcca0b8fb05f5c6ac9d53e208554fca"
+    },
+    {
+      "role": "alignment stage log (present when the route stopped there)",
+      "path": "godot_walk/evidence/2026-12-06-splat-godot/routes/splat_route_corridor_x_colmap_exhaustive/alignment.log",
+      "sha256": "80afcaaf9857b20db6d2f1616bca2c70111cf14a2d76c5fadb8ee4f10ee38325"
+    },
+    {
+      "role": "collision acceptance report (#84)",
+      "path": "godot_walk/evidence/2026-12-06-splat-godot/routes/splat_route_corridor_x_colmap_exhaustive/collision_benchmark.json",
+      "sha256": "c66efc2e4e86525ac548db0fbc8d9e47b60bb6221229137fb2bfa992cd748103"
+    },
+    {
+      "role": "staged scene provenance",
+      "path": "godot_walk/evidence/2026-12-06-splat-godot/routes/splat_route_corridor_x_colmap_exhaustive/scene_manifest.json",
+      "sha256": "965a329ad9b3280dc302f6404436b6f5532e7aa901e106a8ceea47c5667eb3ed"
+    },
+    {
+      "role": "headless load and alignment receipt",
+      "path": "godot_walk/evidence/2026-12-06-splat-godot/routes/splat_route_corridor_x_colmap_exhaustive/godot_load.json",
+      "sha256": "dfcb61a24825414e6b76851f1a04ee220024075af41458ff1206089b0b7ee6d0"
+    },
+    {
+      "role": "render capture receipt",
+      "path": "godot_walk/evidence/2026-12-06-splat-godot/routes/splat_route_corridor_x_colmap_exhaustive/renders/capture_manifest.json",
+      "sha256": "b518919a3db94fdb5b96421592c7631a846be525d7502050b9048eba38421d02"
+    },
+    {
+      "role": "render capture",
+      "path": "godot_walk/evidence/2026-12-06-splat-godot/routes/splat_route_corridor_x_colmap_exhaustive/renders/overview.png",
+      "sha256": "eff580d8ac4d55dd2b57fb7712dbcf6deb40855c7e24d776fb7fdb27e7cbd3c5"
+    },
+    {
+      "role": "render capture",
+      "path": "godot_walk/evidence/2026-12-06-splat-godot/routes/splat_route_corridor_x_colmap_exhaustive/renders/path_centre.png",
+      "sha256": "858d0eb0d733a630612f21b35bdcdaf97335635349d16bab7e7ff8abc76670a8"
+    },
+    {
+      "role": "render capture",
+      "path": "godot_walk/evidence/2026-12-06-splat-godot/routes/splat_route_corridor_x_colmap_exhaustive/renders/path_end.png",
+      "sha256": "173df1c0a269726957a501b077b790b402ad3ace085e3eb45df6ca39477c73ca"
+    },
+    {
+      "role": "render capture",
+      "path": "godot_walk/evidence/2026-12-06-splat-godot/routes/splat_route_corridor_x_colmap_exhaustive/renders/path_start.png",
+      "sha256": "e263eff16b84deb340064065706a64f51d4245f7f6de6b2339ab93cec48fcb8a"
+    }
+  ]
+}
