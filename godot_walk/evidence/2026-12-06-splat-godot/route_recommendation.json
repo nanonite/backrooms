@@ -1,0 +1,280 @@
+{
+  "schema": "splat_route_recommendation_v1",
+  "issue": "353",
+  "run_id": "2026-12-06-splat-godot",
+  "rule": {
+    "version": "splat-route-selection-v1",
+    "gate_order": [
+      "loads",
+      "walkable",
+      "traversal"
+    ],
+    "gate_meaning": {
+      "loads": "scene loads, instantiates and imports the splat",
+      "walkable": "collision benchmark passed and the spawn floor probe hit a collision surface",
+      "traversal": "the traversal battery passed against a plan"
+    },
+    "quality_metric": "aggregate_psnr",
+    "tie_breakers": [
+      "aggregate_ssim",
+      "far_psnr",
+      "near_psnr"
+    ],
+    "inconclusive_psnr_db": 15.0,
+    "inconclusive_rule": "no route passes the gate and every measured route is below the threshold"
+  },
+  "clips": [
+    {
+      "clip": "corridor_corner",
+      "status": "blocked",
+      "status_reason": "no route passes the Godot gate; the first blocker is alignment",
+      "recommended_scene": null,
+      "route_worth_tuning": "splat_route_corridor_corner_vggt",
+      "tuning_rationale": "reached no stage with 20.80 dB aggregate PSNR; the gate blocker is alignment",
+      "blocker": "alignment",
+      "quality_poor": false,
+      "routes": [
+        {
+          "scene": "splat_route_corridor_corner_vggt",
+          "clip": "corridor_corner",
+          "route": "vggt",
+          "source_id": "video-51abd379f94b8f84",
+          "route_record": "/mnt/sharedOs/backrooms-track-a-runtime/splat-route-stage/2026-12-06-dual-route/corridor_corner/route.json",
+          "outcome": "stopped_at_alignment",
+          "failed_checks": [],
+          "gate": {
+            "alignment_ok": false,
+            "loads": false,
+            "walkable": false,
+            "traversal": false,
+            "spawn_floor_hit": null,
+            "structural": {
+              "scene_loads": false,
+              "scene_instantiates": false,
+              "splat_count_positive": false,
+              "alignment_transform_matches_manifest": false
+            },
+            "passed": false
+          },
+          "gate_passed": false,
+          "blocker": "alignment",
+          "reached_stage": null,
+          "quality": {
+            "aggregate_psnr": 20.7952,
+            "aggregate_ssim": 0.6679,
+            "far_psnr": 19.576,
+            "near_psnr": 22.6241,
+            "measured": true,
+            "poor": false
+          }
+        }
+      ]
+    },
+    {
+      "clip": "corridor_straight",
+      "status": "blocked",
+      "status_reason": "no route passes the Godot gate; the first blocker is alignment",
+      "recommended_scene": null,
+      "route_worth_tuning": "splat_route_corridor_straight_vggt",
+      "tuning_rationale": "reached no stage with 23.12 dB aggregate PSNR; the gate blocker is alignment",
+      "blocker": "alignment",
+      "quality_poor": false,
+      "routes": [
+        {
+          "scene": "splat_route_corridor_straight_vggt",
+          "clip": "corridor_straight",
+          "route": "vggt",
+          "source_id": "video-102caf53423018b7",
+          "route_record": "/mnt/sharedOs/backrooms-track-a-runtime/splat-route-stage/2026-12-06-dual-route/corridor_straight/route.json",
+          "outcome": "stopped_at_alignment",
+          "failed_checks": [],
+          "gate": {
+            "alignment_ok": false,
+            "loads": false,
+            "walkable": false,
+            "traversal": false,
+            "spawn_floor_hit": null,
+            "structural": {
+              "scene_loads": false,
+              "scene_instantiates": false,
+              "splat_count_positive": false,
+              "alignment_transform_matches_manifest": false
+            },
+            "passed": false
+          },
+          "gate_passed": false,
+          "blocker": "alignment",
+          "reached_stage": null,
+          "quality": {
+            "aggregate_psnr": 23.1175,
+            "aggregate_ssim": 0.5883,
+            "far_psnr": 22.5661,
+            "near_psnr": 23.9446,
+            "measured": true,
+            "poor": false
+          }
+        }
+      ]
+    },
+    {
+      "clip": "corridor_x",
+      "status": "blocked",
+      "status_reason": "no route passes the Godot gate; the first blocker is collision",
+      "recommended_scene": null,
+      "route_worth_tuning": "splat_route_corridor_x_colmap_sequential",
+      "tuning_rationale": "reached render_capture with 24.45 dB aggregate PSNR; the gate blocker is collision",
+      "blocker": "collision",
+      "quality_poor": false,
+      "routes": [
+        {
+          "scene": "splat_route_corridor_x_vggt",
+          "clip": "corridor_x",
+          "route": "vggt",
+          "source_id": "video-61b91dbeb9026dc7",
+          "route_record": "/mnt/sharedOs/backrooms-track-a-runtime/splat-route-stage/2026-12-06-dual-route/corridor_x/route.json",
+          "outcome": "stopped_at_alignment",
+          "failed_checks": [],
+          "gate": {
+            "alignment_ok": false,
+            "loads": false,
+            "walkable": false,
+            "traversal": false,
+            "spawn_floor_hit": null,
+            "structural": {
+              "scene_loads": false,
+              "scene_instantiates": false,
+              "splat_count_positive": false,
+              "alignment_transform_matches_manifest": false
+            },
+            "passed": false
+          },
+          "gate_passed": false,
+          "blocker": "alignment",
+          "reached_stage": null,
+          "quality": {
+            "aggregate_psnr": 19.8239,
+            "aggregate_ssim": 0.4768,
+            "far_psnr": 18.8424,
+            "near_psnr": 21.2961,
+            "measured": true,
+            "poor": false
+          }
+        },
+        {
+          "scene": "splat_route_corridor_x_colmap_sequential",
+          "clip": "corridor_x",
+          "route": "colmap_sequential",
+          "source_id": "video-61b91dbeb9026dc7",
+          "route_record": "/mnt/sharedOs/backrooms-track-a-runtime/splat-route-stage/2026-12-06-dual-route/corridor_x/route.json",
+          "outcome": "loads_with_errors",
+          "failed_checks": [
+            "spawn_floor_hit"
+          ],
+          "gate": {
+            "alignment_ok": true,
+            "loads": true,
+            "walkable": false,
+            "traversal": false,
+            "spawn_floor_hit": false,
+            "structural": {
+              "scene_loads": true,
+              "scene_instantiates": true,
+              "splat_count_positive": true,
+              "alignment_transform_matches_manifest": true
+            },
+            "passed": false
+          },
+          "gate_passed": false,
+          "blocker": "collision",
+          "reached_stage": "render_capture",
+          "quality": {
+            "aggregate_psnr": 24.4538,
+            "aggregate_ssim": 0.6619,
+            "far_psnr": 23.0842,
+            "near_psnr": 26.5083,
+            "measured": true,
+            "poor": false
+          }
+        },
+        {
+          "scene": "splat_route_corridor_x_colmap_exhaustive",
+          "clip": "corridor_x",
+          "route": "colmap_exhaustive",
+          "source_id": "video-61b91dbeb9026dc7",
+          "route_record": "/mnt/sharedOs/backrooms-track-a-runtime/splat-route-stage/2026-12-06-dual-route/corridor_x/route.json",
+          "outcome": "loads_with_errors",
+          "failed_checks": [
+            "spawn_floor_hit"
+          ],
+          "gate": {
+            "alignment_ok": true,
+            "loads": true,
+            "walkable": false,
+            "traversal": false,
+            "spawn_floor_hit": false,
+            "structural": {
+              "scene_loads": true,
+              "scene_instantiates": true,
+              "splat_count_positive": true,
+              "alignment_transform_matches_manifest": true
+            },
+            "passed": false
+          },
+          "gate_passed": false,
+          "blocker": "collision",
+          "reached_stage": "render_capture",
+          "quality": {
+            "aggregate_psnr": 24.3522,
+            "aggregate_ssim": 0.6599,
+            "far_psnr": 22.8282,
+            "near_psnr": 26.6382,
+            "measured": true,
+            "poor": false
+          }
+        }
+      ]
+    }
+  ],
+  "recommendation": {
+    "status": "blocked",
+    "recommended_scenes": [],
+    "route_worth_tuning": {
+      "scene": "splat_route_corridor_x_colmap_sequential",
+      "clip": "corridor_x",
+      "route": "colmap_sequential",
+      "reached_stage": "render_capture",
+      "aggregate_psnr": 24.4538
+    },
+    "blocker": "collision",
+    "options": [
+      {
+        "rank": 1,
+        "id": "authored_collision",
+        "summary": "Author collision for the splat room the way Hunyuan rooms are authored: keep the splat as the visual surface and build the walkable shell separately."
+      },
+      {
+        "rank": 2,
+        "id": "carve_walkway_from_voxel_mesh",
+        "summary": "Carve the walkway out of the generated voxel mesh using the camera path, then re-run the collision benchmark; the camera path is the one surface the capture proves was traversable."
+      },
+      {
+        "rank": 3,
+        "id": "walking_baseline_capture",
+        "summary": "Capture a walking baseline for the VGGT clips so they reach alignment and can be judged at all; this does not fix the voxel walkway defect, it removes the second blocker."
+      }
+    ],
+    "summary": "No route is walkable. The first blocker for the route worth tuning is collision; nothing is recommended for admission."
+  },
+  "operator_decision": {
+    "status": "pending",
+    "accepted": false,
+    "walked": false,
+    "catalog_entry_written": false,
+    "layout_eligible_changed": false,
+    "scope": "The operator walks each result and approves it. This record recommends a route for tuning; it never accepts a room, writes a catalogue entry or changes layout_eligible."
+  },
+  "source_verification": {
+    "path": "godot_walk/evidence/2026-12-06-splat-godot/godot_verification.json",
+    "sha256": "cdeb6b210456ed20fc7a5025631155913c02a92901d9300d9508f5159cee0d41"
+  }
+}
