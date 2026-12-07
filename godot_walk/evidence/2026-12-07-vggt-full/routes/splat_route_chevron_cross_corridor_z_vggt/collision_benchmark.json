@@ -1,0 +1,1474 @@
+{
+  "scene_id": "splat_route_chevron_cross_corridor_z_vggt",
+  "contract_scene_id": "splat_route_chevron_cross_corridor_z_vggt",
+  "tool": {
+    "package": "@playcanvas/splat-transform",
+    "pinned_version": "3.9.0",
+    "installed_version": "3.9.0",
+    "gpu_adapters": [
+      "NVIDIA GeForce RTX 4070 Ti",
+      "llvmpipe (LLVM 20.1.2, 256 bits)"
+    ],
+    "cli": "/mnt/sharedOs/backrooms-track-a-runtime/splat-godot/npm/node_modules/@playcanvas/splat-transform/bin/cli.mjs"
+  },
+  "inputs": {
+    "manifest": "/mnt/sharedOs/backrooms-track-a-runtime/splat-godot-full/work/splat_route_chevron_cross_corridor_z_vggt/alignment_manifest.json",
+    "ply": "/mnt/sharedOs/backrooms-track-a-runtime/splat-full-extent/2026-12-07-vggt-full/chevron_cross_corridor_z/run/scenes/chevron_cross_corridor_z_vggt/scene.ply",
+    "ply_md5": "2b3bcbbb75fd298cd610753a3b962061",
+    "footage_kind": "synthetic",
+    "contract_splat_count": 277511
+  },
+  "settings": {
+    "voxel_size_m": 0.05,
+    "voxel_opacity": 0.1,
+    "cluster_resolution_m": 0.25,
+    "cluster_opacity": 0.999,
+    "cluster_min_contribution": 0.1,
+    "exterior_fill_radius_m": 1.2,
+    "capsule_height_m": 1.25,
+    "capsule_radius_m": 0.35,
+    "clearance_margin_m": 0.05,
+    "seed_engine_frame_m": [
+      -0.035,
+      -2.333,
+      -0.26
+    ],
+    "mesh_shape": "smooth",
+    "max_triangles": 200000,
+    "max_peak_cpu_bytes": 4294967296,
+    "max_peak_gpu_bytes": 2147483648,
+    "voxel_size_ply_units": 0.009916529617779536
+  },
+  "godot_transform": {
+    "collision_node_3x4": [
+      [
+        0.0,
+        -1.0,
+        0.0,
+        -4.174209
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        -0.074775
+      ],
+      [
+        -1.0,
+        0.0,
+        0.0,
+        0.50048
+      ]
+    ],
+    "note": "basis = the splat node basis composed with the 180-degree z engine-frame rotation; translation is non-zero because Godot's glTF importer applies no centroid subtraction"
+  },
+  "tool_run": {
+    "argv": [
+      "/home/goya/.nvm/versions/node/v24.18.0/bin/node",
+      "/mnt/sharedOs/backrooms-track-a-runtime/splat-godot/npm/node_modules/@playcanvas/splat-transform/bin/cli.mjs",
+      "--memory",
+      "-w",
+      "/mnt/sharedOs/backrooms-track-a-runtime/splat-full-extent/2026-12-07-vggt-full/chevron_cross_corridor_z/run/scenes/chevron_cross_corridor_z_vggt/scene.ply",
+      "-s",
+      "5.042086488639538",
+      "--filter-cluster",
+      "0.25,0.999,0.1",
+      "--seed-pos",
+      "-0.035,-2.333,-0.26",
+      "/mnt/sharedOs/backrooms-track-a-runtime/splat-godot-full/work/splat_route_chevron_cross_corridor_z_vggt/collision.voxel.json",
+      "--voxel-size",
+      "0.05",
+      "--voxel-opacity",
+      "0.1",
+      "--voxel-external-fill",
+      "1.2",
+      "--voxel-carve",
+      "1.25,0.35",
+      "--collision-mesh",
+      "smooth"
+    ],
+    "version": "3.9.0",
+    "elapsed_s": 1.579,
+    "peak_cpu_bytes": 679057817,
+    "peak_gpu_bytes": 30513561,
+    "gaussians_in": 277000,
+    "gaussians_out": 176000,
+    "gaussians_removed": 101000,
+    "cluster_blocks": [
+      309,
+      443
+    ],
+    "collision_mesh": {
+      "pre_merge_triangles": 15500,
+      "pre_merge_vertices": 7740,
+      "triangles": 9080,
+      "vertices": 4550
+    },
+    "octree_depth": 6,
+    "mixed_leaves": 3,
+    "seed_was_unoccupied": true,
+    "exterior_fill_skipped": false,
+    "carve_skipped": false,
+    "warnings": [
+      "seed (-0.04, -2.33, -0.26) unoccupied; resolved to nearest at (0.13, -2.38, -0.63)"
+    ],
+    "files": {
+      "collision.voxel.json": 678,
+      "collision.voxel.bin": 73664,
+      "collision.collision.glb": 164216
+    }
+  },
+  "voxel": {
+    "format_version": "1.1",
+    "generator": "splat-transform v3.9.0",
+    "voxel_resolution_m": 0.05,
+    "grid_min_m": [
+      -3.8,
+      -7.8,
+      -1.6
+    ],
+    "grid_max_m": [
+      2.8,
+      3.6,
+      1.8
+    ],
+    "grid_shape": [
+      132,
+      228,
+      68
+    ],
+    "tree_depth": 6,
+    "node_count": 11774,
+    "mixed_leaves": 3321
+  },
+  "collision_mesh": {
+    "triangles": 9084,
+    "vertices": 4546,
+    "bounds_min_m": [
+      -3.825,
+      -7.825,
+      -1.625
+    ],
+    "bounds_max_m": [
+      2.775,
+      3.575,
+      1.775
+    ],
+    "edges": {
+      "boundary": 0,
+      "manifold": 13626,
+      "non_manifold": 0
+    },
+    "signed_volume_m3": 170.0329,
+    "carries_vertex_normals": false
+  },
+  "splat_columns": {
+    "column_size_m": 0.25,
+    "cells": 1786,
+    "floor_supported_cells": 1024,
+    "obstructed_supported_cells": 103,
+    "open_supported_cells": 921
+  },
+  "determinism": {
+    "tested": true,
+    "runs": 2,
+    "byte_identical": true,
+    "files": {
+      "voxel.json": {
+        "matched": true,
+        "md5": "f8ad26fb2f15e34bc5e21d0276f08639"
+      },
+      "voxel.bin": {
+        "matched": true,
+        "md5": "e01400db9db49477b5b3e439aad69dd6"
+      },
+      "collision.glb": {
+        "matched": true,
+        "md5": "9d5ae066ca5b4e52b474c46d1fe07ffb"
+      }
+    },
+    "note": "splat-transform has no seedable sampling in these stages, so identical settings must give byte-identical output; a mismatch means the stages are order- or floating-point-dependent and the numbers are only reproducible within tolerance"
+  },
+  "expected_geometry": {
+    "columns_are_measured_planes": false,
+    "why": "the alignment manifest records walls_measured: false for this capture, so no wall offset can be quoted; what is reported is which observed columns the collision blocks",
+    "test_height_m": 1.0,
+    "column_size_m": 0.25,
+    "column_origin_world_m": [
+      -7.711576014956291,
+      -4.13441409572535
+    ],
+    "blocked_column_runs": [
+      {
+        "row": 0,
+        "spans": [
+          [
+            11,
+            27
+          ]
+        ]
+      },
+      {
+        "row": 1,
+        "spans": [
+          [
+            9,
+            11
+          ],
+          [
+            24,
+            29
+          ]
+        ]
+      },
+      {
+        "row": 2,
+        "spans": [
+          [
+            8,
+            11
+          ],
+          [
+            25,
+            31
+          ]
+        ]
+      },
+      {
+        "row": 3,
+        "spans": [
+          [
+            6,
+            11
+          ],
+          [
+            25,
+            32
+          ]
+        ]
+      },
+      {
+        "row": 4,
+        "spans": [
+          [
+            6,
+            11
+          ],
+          [
+            25,
+            33
+          ]
+        ]
+      },
+      {
+        "row": 5,
+        "spans": [
+          [
+            5,
+            11
+          ],
+          [
+            25,
+            33
+          ]
+        ]
+      },
+      {
+        "row": 6,
+        "spans": [
+          [
+            4,
+            11
+          ],
+          [
+            25,
+            33
+          ],
+          [
+            34,
+            35
+          ]
+        ]
+      },
+      {
+        "row": 7,
+        "spans": [
+          [
+            5,
+            11
+          ],
+          [
+            23,
+            30
+          ],
+          [
+            33,
+            37
+          ]
+        ]
+      },
+      {
+        "row": 8,
+        "spans": [
+          [
+            4,
+            11
+          ],
+          [
+            23,
+            30
+          ],
+          [
+            32,
+            37
+          ]
+        ]
+      },
+      {
+        "row": 9,
+        "spans": [
+          [
+            4,
+            11
+          ],
+          [
+            23,
+            34
+          ]
+        ]
+      },
+      {
+        "row": 10,
+        "spans": [
+          [
+            5,
+            11
+          ],
+          [
+            23,
+            29
+          ],
+          [
+            30,
+            32
+          ]
+        ]
+      },
+      {
+        "row": 11,
+        "spans": [
+          [
+            7,
+            11
+          ],
+          [
+            23,
+            25
+          ],
+          [
+            27,
+            29
+          ],
+          [
+            30,
+            32
+          ]
+        ]
+      },
+      {
+        "row": 12,
+        "spans": [
+          [
+            8,
+            11
+          ],
+          [
+            23,
+            26
+          ],
+          [
+            28,
+            32
+          ]
+        ]
+      },
+      {
+        "row": 13,
+        "spans": [
+          [
+            23,
+            31
+          ]
+        ]
+      },
+      {
+        "row": 14,
+        "spans": [
+          [
+            8,
+            9
+          ],
+          [
+            23,
+            28
+          ]
+        ]
+      },
+      {
+        "row": 15,
+        "spans": [
+          [
+            2,
+            5
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            24,
+            28
+          ],
+          [
+            29,
+            30
+          ]
+        ]
+      },
+      {
+        "row": 16,
+        "spans": [
+          [
+            3,
+            7
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            24,
+            30
+          ],
+          [
+            31,
+            34
+          ]
+        ]
+      },
+      {
+        "row": 17,
+        "spans": [
+          [
+            3,
+            9
+          ],
+          [
+            26,
+            33
+          ]
+        ]
+      },
+      {
+        "row": 18,
+        "spans": [
+          [
+            4,
+            9
+          ],
+          [
+            27,
+            32
+          ]
+        ]
+      },
+      {
+        "row": 19,
+        "spans": [
+          [
+            4,
+            9
+          ],
+          [
+            27,
+            34
+          ]
+        ]
+      },
+      {
+        "row": 20,
+        "spans": [
+          [
+            5,
+            9
+          ],
+          [
+            32,
+            34
+          ]
+        ]
+      },
+      {
+        "row": 21,
+        "spans": [
+          [
+            6,
+            9
+          ],
+          [
+            33,
+            34
+          ]
+        ]
+      },
+      {
+        "row": 22,
+        "spans": [
+          [
+            7,
+            9
+          ]
+        ]
+      },
+      {
+        "row": 23,
+        "spans": [
+          [
+            7,
+            9
+          ],
+          [
+            36,
+            37
+          ]
+        ]
+      },
+      {
+        "row": 24,
+        "spans": [
+          [
+            7,
+            9
+          ],
+          [
+            36,
+            38
+          ]
+        ]
+      },
+      {
+        "row": 25,
+        "spans": [
+          [
+            6,
+            9
+          ],
+          [
+            35,
+            38
+          ]
+        ]
+      },
+      {
+        "row": 26,
+        "spans": [
+          [
+            5,
+            9
+          ],
+          [
+            33,
+            38
+          ]
+        ]
+      },
+      {
+        "row": 27,
+        "spans": [
+          [
+            5,
+            10
+          ],
+          [
+            33,
+            38
+          ]
+        ]
+      },
+      {
+        "row": 28,
+        "spans": [
+          [
+            5,
+            10
+          ],
+          [
+            27,
+            30
+          ],
+          [
+            33,
+            38
+          ]
+        ]
+      },
+      {
+        "row": 29,
+        "spans": [
+          [
+            5,
+            10
+          ],
+          [
+            27,
+            30
+          ],
+          [
+            31,
+            38
+          ]
+        ]
+      },
+      {
+        "row": 30,
+        "spans": [
+          [
+            5,
+            10
+          ],
+          [
+            27,
+            38
+          ]
+        ]
+      },
+      {
+        "row": 31,
+        "spans": [
+          [
+            9,
+            10
+          ],
+          [
+            27,
+            38
+          ]
+        ]
+      },
+      {
+        "row": 32,
+        "spans": [
+          [
+            9,
+            10
+          ],
+          [
+            27,
+            37
+          ]
+        ]
+      },
+      {
+        "row": 33,
+        "spans": [
+          [
+            8,
+            9
+          ],
+          [
+            27,
+            37
+          ]
+        ]
+      },
+      {
+        "row": 34,
+        "spans": [
+          [
+            8,
+            12
+          ],
+          [
+            27,
+            29
+          ],
+          [
+            30,
+            34
+          ]
+        ]
+      },
+      {
+        "row": 35,
+        "spans": [
+          [
+            9,
+            12
+          ],
+          [
+            25,
+            28
+          ],
+          [
+            29,
+            34
+          ]
+        ]
+      },
+      {
+        "row": 36,
+        "spans": [
+          [
+            10,
+            12
+          ],
+          [
+            23,
+            26
+          ],
+          [
+            28,
+            33
+          ]
+        ]
+      },
+      {
+        "row": 37,
+        "spans": [
+          [
+            11,
+            12
+          ],
+          [
+            19,
+            23
+          ],
+          [
+            27,
+            33
+          ]
+        ]
+      },
+      {
+        "row": 38,
+        "spans": [
+          [
+            25,
+            30
+          ]
+        ]
+      },
+      {
+        "row": 39,
+        "spans": [
+          [
+            0,
+            2
+          ],
+          [
+            24,
+            30
+          ]
+        ]
+      },
+      {
+        "row": 40,
+        "spans": [
+          [
+            0,
+            2
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            24,
+            31
+          ]
+        ]
+      },
+      {
+        "row": 41,
+        "spans": [
+          [
+            0,
+            9
+          ],
+          [
+            24,
+            31
+          ]
+        ]
+      },
+      {
+        "row": 42,
+        "spans": [
+          [
+            0,
+            12
+          ],
+          [
+            24,
+            30
+          ]
+        ]
+      },
+      {
+        "row": 43,
+        "spans": [
+          [
+            0,
+            12
+          ],
+          [
+            31,
+            35
+          ]
+        ]
+      },
+      {
+        "row": 44,
+        "spans": [
+          [
+            0,
+            19
+          ],
+          [
+            20,
+            26
+          ],
+          [
+            28,
+            29
+          ],
+          [
+            30,
+            37
+          ]
+        ]
+      },
+      {
+        "row": 45,
+        "spans": [
+          [
+            0,
+            38
+          ]
+        ]
+      },
+      {
+        "row": 46,
+        "spans": [
+          [
+            0,
+            33
+          ],
+          [
+            34,
+            38
+          ]
+        ]
+      }
+    ],
+    "open_column_runs": [
+      {
+        "row": 1,
+        "spans": [
+          [
+            11,
+            24
+          ]
+        ]
+      },
+      {
+        "row": 2,
+        "spans": [
+          [
+            11,
+            25
+          ]
+        ]
+      },
+      {
+        "row": 3,
+        "spans": [
+          [
+            11,
+            25
+          ]
+        ]
+      },
+      {
+        "row": 4,
+        "spans": [
+          [
+            11,
+            25
+          ]
+        ]
+      },
+      {
+        "row": 5,
+        "spans": [
+          [
+            11,
+            25
+          ]
+        ]
+      },
+      {
+        "row": 6,
+        "spans": [
+          [
+            11,
+            25
+          ]
+        ]
+      },
+      {
+        "row": 7,
+        "spans": [
+          [
+            11,
+            23
+          ]
+        ]
+      },
+      {
+        "row": 8,
+        "spans": [
+          [
+            11,
+            23
+          ]
+        ]
+      },
+      {
+        "row": 9,
+        "spans": [
+          [
+            11,
+            23
+          ]
+        ]
+      },
+      {
+        "row": 10,
+        "spans": [
+          [
+            11,
+            23
+          ]
+        ]
+      },
+      {
+        "row": 11,
+        "spans": [
+          [
+            11,
+            23
+          ]
+        ]
+      },
+      {
+        "row": 12,
+        "spans": [
+          [
+            11,
+            23
+          ]
+        ]
+      },
+      {
+        "row": 13,
+        "spans": [
+          [
+            9,
+            23
+          ]
+        ]
+      },
+      {
+        "row": 14,
+        "spans": [
+          [
+            9,
+            23
+          ]
+        ]
+      },
+      {
+        "row": 15,
+        "spans": [
+          [
+            9,
+            24
+          ]
+        ]
+      },
+      {
+        "row": 16,
+        "spans": [
+          [
+            9,
+            24
+          ]
+        ]
+      },
+      {
+        "row": 17,
+        "spans": [
+          [
+            9,
+            26
+          ]
+        ]
+      },
+      {
+        "row": 18,
+        "spans": [
+          [
+            9,
+            15
+          ],
+          [
+            18,
+            19
+          ],
+          [
+            20,
+            25
+          ]
+        ]
+      },
+      {
+        "row": 19,
+        "spans": [
+          [
+            9,
+            17
+          ],
+          [
+            18,
+            19
+          ]
+        ]
+      },
+      {
+        "row": 20,
+        "spans": [
+          [
+            9,
+            18
+          ],
+          [
+            26,
+            32
+          ]
+        ]
+      },
+      {
+        "row": 21,
+        "spans": [
+          [
+            9,
+            10
+          ],
+          [
+            12,
+            19
+          ],
+          [
+            26,
+            28
+          ],
+          [
+            29,
+            33
+          ]
+        ]
+      },
+      {
+        "row": 22,
+        "spans": [
+          [
+            9,
+            10
+          ],
+          [
+            13,
+            20
+          ],
+          [
+            29,
+            32
+          ]
+        ]
+      },
+      {
+        "row": 23,
+        "spans": [
+          [
+            9,
+            10
+          ],
+          [
+            13,
+            20
+          ],
+          [
+            25,
+            26
+          ]
+        ]
+      },
+      {
+        "row": 24,
+        "spans": [
+          [
+            9,
+            10
+          ],
+          [
+            13,
+            14
+          ],
+          [
+            31,
+            33
+          ]
+        ]
+      },
+      {
+        "row": 25,
+        "spans": [
+          [
+            9,
+            11
+          ],
+          [
+            29,
+            33
+          ]
+        ]
+      },
+      {
+        "row": 26,
+        "spans": [
+          [
+            9,
+            11
+          ],
+          [
+            28,
+            32
+          ]
+        ]
+      },
+      {
+        "row": 27,
+        "spans": [
+          [
+            10,
+            13
+          ],
+          [
+            27,
+            31
+          ],
+          [
+            32,
+            33
+          ]
+        ]
+      },
+      {
+        "row": 28,
+        "spans": [
+          [
+            10,
+            14
+          ],
+          [
+            26,
+            27
+          ],
+          [
+            31,
+            33
+          ]
+        ]
+      },
+      {
+        "row": 29,
+        "spans": [
+          [
+            10,
+            15
+          ],
+          [
+            25,
+            27
+          ]
+        ]
+      },
+      {
+        "row": 30,
+        "spans": [
+          [
+            10,
+            17
+          ],
+          [
+            23,
+            27
+          ]
+        ]
+      },
+      {
+        "row": 31,
+        "spans": [
+          [
+            10,
+            16
+          ],
+          [
+            19,
+            27
+          ]
+        ]
+      },
+      {
+        "row": 32,
+        "spans": [
+          [
+            13,
+            16
+          ],
+          [
+            19,
+            27
+          ]
+        ]
+      },
+      {
+        "row": 33,
+        "spans": [
+          [
+            14,
+            27
+          ]
+        ]
+      },
+      {
+        "row": 34,
+        "spans": [
+          [
+            15,
+            27
+          ]
+        ]
+      },
+      {
+        "row": 35,
+        "spans": [
+          [
+            12,
+            13
+          ],
+          [
+            14,
+            25
+          ]
+        ]
+      },
+      {
+        "row": 36,
+        "spans": [
+          [
+            12,
+            17
+          ],
+          [
+            18,
+            23
+          ]
+        ]
+      },
+      {
+        "row": 37,
+        "spans": [
+          [
+            12,
+            15
+          ]
+        ]
+      },
+      {
+        "row": 42,
+        "spans": [
+          [
+            12,
+            15
+          ]
+        ]
+      },
+      {
+        "row": 43,
+        "spans": [
+          [
+            12,
+            17
+          ]
+        ]
+      }
+    ],
+    "navigable_bounds_engine_frame_m": [
+      [
+        -3.8,
+        -7.8,
+        -1.6
+      ],
+      [
+        2.8,
+        3.6,
+        1.8
+      ]
+    ],
+    "floor_height_m": -0.9602611287246815,
+    "ceiling_height_m": 1.4397388712753183,
+    "spawn_m": [
+      -1.840794,
+      -0.460261,
+      0.535226
+    ],
+    "player_capsule_m": {
+      "radius": 0.3,
+      "height": 1.2
+    },
+    "carve_capsule_m": {
+      "radius": 0.35,
+      "height": 1.25
+    }
+  },
+  "verdict": {
+    "scene_id": "splat_route_chevron_cross_corridor_z_vggt",
+    "passed": false,
+    "checks": [
+      {
+        "name": "stages_applied",
+        "passed": true,
+        "detail": "exterior fill and carve both ran",
+        "metrics": {
+          "exterior_fill_skipped": false,
+          "carve_skipped": false,
+          "seed_was_unoccupied": true
+        }
+      },
+      {
+        "name": "room_not_filled",
+        "passed": true,
+        "detail": "navigable volume is 32.6% of the observed room",
+        "metrics": {
+          "navigable_m3": 85.78,
+          "room_m3": 263.179,
+          "navigable_fraction": 0.3259,
+          "navigable_clear_height_m": 2.9,
+          "contract_clear_height_m": 2.4
+        }
+      },
+      {
+        "name": "floor_supported",
+        "passed": false,
+        "detail": "collision floor is present under 15 of 20 camera positions (75.0%, need 98%)",
+        "metrics": {
+          "cameras": 20,
+          "floor_supported": 15,
+          "floor_support_fraction": 0.75
+        }
+      },
+      {
+        "name": "walkway_covers_camera_path",
+        "passed": false,
+        "detail": "4 of 20 camera positions are inside solid collision at 1.00 m above the floor (80.0% traversable, need 90%): the generated walls block the route that was actually walked",
+        "metrics": {
+          "cameras": 20,
+          "navigable": 16,
+          "traversable_fraction": 0.8,
+          "test_height_m": 1.0
+        }
+      },
+      {
+        "name": "walls_block",
+        "passed": true,
+        "detail": "95 of 103 splat-obstructed columns are solid in the collision (92.2%, need 80%)",
+        "metrics": {
+          "obstructed_columns": 103,
+          "solid": 95,
+          "recall": 0.9223
+        }
+      },
+      {
+        "name": "openings_preserved",
+        "passed": true,
+        "detail": "424 of 645 navigable columns are columns the splat saw as open (65.7% precision, need 60%); 46.0% of splat-open columns survived",
+        "metrics": {
+          "open_columns": 921,
+          "navigable_columns": 645,
+          "both": 424,
+          "precision": 0.6574,
+          "recall": 0.4604
+        }
+      },
+      {
+        "name": "capsule_clearance",
+        "passed": false,
+        "detail": "5 of 48 capsule surface samples are solid at the spawn; only 0.000 m of clear height, need 1.250 m",
+        "metrics": {
+          "capsule_radius_m": 0.35,
+          "capsule_height_m": 1.25,
+          "samples": 48,
+          "blocked": 5,
+          "clear_height_above_spawn_m": 0.0,
+          "clear_height_limit_m": 2.2
+        }
+      },
+      {
+        "name": "mesh_watertight",
+        "passed": true,
+        "detail": "0 boundary edges, 0 edges shared by three or more faces, 6 degenerate triangles",
+        "metrics": {
+          "boundary": 0,
+          "manifold": 13626,
+          "non_manifold": 0,
+          "degenerate_triangles": 6,
+          "triangles": 9084
+        }
+      },
+      {
+        "name": "mesh_normals_face_walkable",
+        "passed": false,
+        "detail": "7119 of 9084 triangles face out of the solid into navigable space (78.4%, need 80%); the mesh carries no vertex normals, so this is a winding check",
+        "metrics": {
+          "triangles": 9084,
+          "facing_navigable": 7119,
+          "fraction": 0.7837,
+          "signed_volume_m3": 170.0329
+        }
+      },
+      {
+        "name": "within_budget",
+        "passed": true,
+        "detail": "triangle, CPU-memory and GPU-memory budgets all met",
+        "metrics": {
+          "triangles": 9084,
+          "max_triangles": 200000,
+          "peak_cpu_bytes": 679057817,
+          "peak_gpu_bytes": 30513561,
+          "elapsed_s": 1.579
+        }
+      }
+    ]
+  }
+}

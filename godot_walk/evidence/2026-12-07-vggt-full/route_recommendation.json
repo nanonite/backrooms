@@ -1,0 +1,302 @@
+{
+  "schema": "splat_route_recommendation_v1",
+  "issue": "353",
+  "run_id": "2026-12-07-vggt-full",
+  "rule": {
+    "version": "splat-route-selection-v1",
+    "gate_order": [
+      "loads",
+      "walkable",
+      "traversal"
+    ],
+    "gate_meaning": {
+      "loads": "scene loads, instantiates and imports the splat",
+      "walkable": "collision benchmark passed and the spawn floor probe hit a collision surface",
+      "traversal": "the traversal battery passed against a plan"
+    },
+    "quality_metric": "aggregate_psnr",
+    "tie_breakers": [
+      "aggregate_ssim",
+      "far_psnr",
+      "near_psnr"
+    ],
+    "inconclusive_psnr_db": 15.0,
+    "inconclusive_rule": "no route passes the gate and every measured route is below the threshold"
+  },
+  "clips": [
+    {
+      "clip": "chevron_corridor_z",
+      "status": "blocked",
+      "status_reason": "no route passes the Godot gate; the first blocker is alignment",
+      "recommended_scene": null,
+      "route_worth_tuning": "splat_route_chevron_corridor_z_vggt_freeview",
+      "tuning_rationale": "reached no stage with 20.09 dB aggregate PSNR; the gate blocker is alignment",
+      "blocker": "alignment",
+      "quality_poor": false,
+      "routes": [
+        {
+          "scene": "splat_route_chevron_corridor_z_vggt",
+          "clip": "chevron_corridor_z",
+          "route": "vggt",
+          "source_id": "render-capture-chevron_corridor_z",
+          "route_record": "/mnt/sharedOs/backrooms-track-a-runtime/splat-full-extent/2026-12-07-vggt-full/chevron_corridor_z/route.json",
+          "outcome": "stopped_at_alignment",
+          "failed_checks": [],
+          "gate": {
+            "alignment_ok": false,
+            "loads": false,
+            "walkable": false,
+            "traversal": false,
+            "spawn_floor_hit": null,
+            "structural": {
+              "scene_loads": false,
+              "scene_instantiates": false,
+              "splat_count_positive": false,
+              "alignment_transform_matches_manifest": false
+            },
+            "passed": false
+          },
+          "gate_passed": false,
+          "blocker": "alignment",
+          "reached_stage": null,
+          "quality": {
+            "aggregate_psnr": 20.052,
+            "aggregate_ssim": 0.4861,
+            "far_psnr": 19.395,
+            "near_psnr": 21.0376,
+            "measured": true,
+            "poor": false
+          }
+        },
+        {
+          "scene": "splat_route_chevron_corridor_z_vggt_freeview",
+          "clip": "chevron_corridor_z",
+          "route": "vggt_freeview",
+          "source_id": "render-capture-chevron_corridor_z",
+          "route_record": "/mnt/sharedOs/backrooms-track-a-runtime/splat-full-extent/2026-12-07-vggt-full/chevron_corridor_z/route.json",
+          "outcome": "stopped_at_alignment",
+          "failed_checks": [],
+          "gate": {
+            "alignment_ok": false,
+            "loads": false,
+            "walkable": false,
+            "traversal": false,
+            "spawn_floor_hit": null,
+            "structural": {
+              "scene_loads": false,
+              "scene_instantiates": false,
+              "splat_count_positive": false,
+              "alignment_transform_matches_manifest": false
+            },
+            "passed": false
+          },
+          "gate_passed": false,
+          "blocker": "alignment",
+          "reached_stage": null,
+          "quality": {
+            "aggregate_psnr": 20.0934,
+            "aggregate_ssim": 0.485,
+            "far_psnr": 19.414,
+            "near_psnr": 21.1124,
+            "measured": true,
+            "poor": false
+          }
+        },
+        {
+          "scene": "splat_route_chevron_corridor_z_robustvggt",
+          "clip": "chevron_corridor_z",
+          "route": "robustvggt",
+          "source_id": "render-capture-chevron_corridor_z",
+          "route_record": "/mnt/sharedOs/backrooms-track-a-runtime/splat-full-extent/2026-12-07-vggt-full/chevron_corridor_z/route.json",
+          "outcome": "stopped_at_alignment",
+          "failed_checks": [],
+          "gate": {
+            "alignment_ok": false,
+            "loads": false,
+            "walkable": false,
+            "traversal": false,
+            "spawn_floor_hit": null,
+            "structural": {
+              "scene_loads": false,
+              "scene_instantiates": false,
+              "splat_count_positive": false,
+              "alignment_transform_matches_manifest": false
+            },
+            "passed": false
+          },
+          "gate_passed": false,
+          "blocker": "alignment",
+          "reached_stage": null,
+          "quality": {
+            "aggregate_psnr": 19.6089,
+            "aggregate_ssim": 0.4444,
+            "far_psnr": 18.9325,
+            "near_psnr": 20.6234,
+            "measured": true,
+            "poor": false
+          }
+        }
+      ]
+    },
+    {
+      "clip": "chevron_cross_corridor_z",
+      "status": "blocked",
+      "status_reason": "no route passes the Godot gate; the first blocker is collision",
+      "recommended_scene": null,
+      "route_worth_tuning": "splat_route_chevron_cross_corridor_z_vggt",
+      "tuning_rationale": "reached render_capture with 18.61 dB aggregate PSNR; the gate blocker is collision",
+      "blocker": "collision",
+      "quality_poor": false,
+      "routes": [
+        {
+          "scene": "splat_route_chevron_cross_corridor_z_vggt",
+          "clip": "chevron_cross_corridor_z",
+          "route": "vggt",
+          "source_id": "render-capture-chevron_cross_corridor_z",
+          "route_record": "/mnt/sharedOs/backrooms-track-a-runtime/splat-full-extent/2026-12-07-vggt-full/chevron_cross_corridor_z/route.json",
+          "outcome": "loads_with_errors",
+          "failed_checks": [
+            "spawn_floor_hit"
+          ],
+          "gate": {
+            "alignment_ok": true,
+            "loads": true,
+            "walkable": false,
+            "traversal": false,
+            "spawn_floor_hit": false,
+            "structural": {
+              "scene_loads": true,
+              "scene_instantiates": true,
+              "splat_count_positive": true,
+              "alignment_transform_matches_manifest": true
+            },
+            "passed": false
+          },
+          "gate_passed": false,
+          "blocker": "collision",
+          "reached_stage": "render_capture",
+          "quality": {
+            "aggregate_psnr": 18.6117,
+            "aggregate_ssim": 0.4079,
+            "far_psnr": 16.95,
+            "near_psnr": 21.1041,
+            "measured": true,
+            "poor": false
+          }
+        },
+        {
+          "scene": "splat_route_chevron_cross_corridor_z_vggt_freeview",
+          "clip": "chevron_cross_corridor_z",
+          "route": "vggt_freeview",
+          "source_id": "render-capture-chevron_cross_corridor_z",
+          "route_record": "/mnt/sharedOs/backrooms-track-a-runtime/splat-full-extent/2026-12-07-vggt-full/chevron_cross_corridor_z/route.json",
+          "outcome": "loads_with_errors",
+          "failed_checks": [
+            "spawn_floor_matches_contract"
+          ],
+          "gate": {
+            "alignment_ok": true,
+            "loads": true,
+            "walkable": false,
+            "traversal": false,
+            "spawn_floor_hit": true,
+            "structural": {
+              "scene_loads": true,
+              "scene_instantiates": true,
+              "splat_count_positive": true,
+              "alignment_transform_matches_manifest": true
+            },
+            "passed": false
+          },
+          "gate_passed": false,
+          "blocker": "collision",
+          "reached_stage": "render_capture",
+          "quality": {
+            "aggregate_psnr": 18.5708,
+            "aggregate_ssim": 0.4078,
+            "far_psnr": 17.0615,
+            "near_psnr": 20.8346,
+            "measured": true,
+            "poor": false
+          }
+        },
+        {
+          "scene": "splat_route_chevron_cross_corridor_z_robustvggt",
+          "clip": "chevron_cross_corridor_z",
+          "route": "robustvggt",
+          "source_id": "render-capture-chevron_cross_corridor_z",
+          "route_record": "/mnt/sharedOs/backrooms-track-a-runtime/splat-full-extent/2026-12-07-vggt-full/chevron_cross_corridor_z/route.json",
+          "outcome": "stopped_at_alignment",
+          "failed_checks": [],
+          "gate": {
+            "alignment_ok": false,
+            "loads": false,
+            "walkable": false,
+            "traversal": false,
+            "spawn_floor_hit": null,
+            "structural": {
+              "scene_loads": false,
+              "scene_instantiates": false,
+              "splat_count_positive": false,
+              "alignment_transform_matches_manifest": false
+            },
+            "passed": false
+          },
+          "gate_passed": false,
+          "blocker": "alignment",
+          "reached_stage": null,
+          "quality": {
+            "aggregate_psnr": 18.4579,
+            "aggregate_ssim": 0.402,
+            "far_psnr": 16.9799,
+            "near_psnr": 20.6749,
+            "measured": true,
+            "poor": false
+          }
+        }
+      ]
+    }
+  ],
+  "recommendation": {
+    "status": "blocked",
+    "recommended_scenes": [],
+    "route_worth_tuning": {
+      "scene": "splat_route_chevron_cross_corridor_z_vggt",
+      "clip": "chevron_cross_corridor_z",
+      "route": "vggt",
+      "reached_stage": "render_capture",
+      "aggregate_psnr": 18.6117
+    },
+    "blocker": "collision",
+    "options": [
+      {
+        "rank": 1,
+        "id": "authored_collision",
+        "summary": "Author collision for the splat room the way Hunyuan rooms are authored: keep the splat as the visual surface and build the walkable shell separately."
+      },
+      {
+        "rank": 2,
+        "id": "carve_walkway_from_voxel_mesh",
+        "summary": "Carve the walkway out of the generated voxel mesh using the camera path, then re-run the collision benchmark; the camera path is the one surface the capture proves was traversable."
+      },
+      {
+        "rank": 3,
+        "id": "walking_baseline_capture",
+        "summary": "Capture a walking baseline for the VGGT clips so they reach alignment and can be judged at all; this does not fix the voxel walkway defect, it removes the second blocker."
+      }
+    ],
+    "summary": "No route is walkable. The first blocker for the route worth tuning is collision; nothing is recommended for admission."
+  },
+  "operator_decision": {
+    "status": "pending",
+    "accepted": false,
+    "walked": false,
+    "catalog_entry_written": false,
+    "layout_eligible_changed": false,
+    "scope": "The operator walks each result and approves it. This record recommends a route for tuning; it never accepts a room, writes a catalogue entry or changes layout_eligible."
+  },
+  "source_verification": {
+    "path": "godot_walk/evidence/2026-12-07-vggt-full/godot_verification.json",
+    "sha256": "cf48b89f870c427c47c346c1edfb9b82486cc1d1e6826ed87cdc8a78a1423a63"
+  }
+}

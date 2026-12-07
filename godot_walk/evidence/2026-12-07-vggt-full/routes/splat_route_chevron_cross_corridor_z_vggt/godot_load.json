@@ -1,0 +1,76 @@
+{
+  "checks": [
+    {
+      "check": "manifest_read",
+      "detail": "res://assets/splat_route_chevron_cross_corridor_z_vggt/alignment_manifest.json",
+      "passed": true
+    },
+    {
+      "check": "scene_loads",
+      "detail": "res://assets/splat_route_chevron_cross_corridor_z_vggt/splat_route_chevron_cross_corridor_z_vggt.tscn",
+      "passed": true
+    },
+    {
+      "check": "scene_instantiates",
+      "detail": "res://assets/splat_route_chevron_cross_corridor_z_vggt/splat_route_chevron_cross_corridor_z_vggt.tscn",
+      "passed": true
+    },
+    {
+      "check": "body_GeneratedCollision",
+      "detail": "present=true static=true",
+      "passed": true
+    },
+    {
+      "check": "body_SafetyNet",
+      "detail": "present=true static=true",
+      "passed": true
+    },
+    {
+      "check": "splat_node_present",
+      "detail": "CorridorSplatNode",
+      "passed": true
+    },
+    {
+      "check": "splat_resource_present",
+      "detail": "res:// resource on the node",
+      "passed": true
+    },
+    {
+      "check": "splat_count_positive",
+      "detail": "277511 splats",
+      "passed": true
+    },
+    {
+      "check": "alignment_transform_matches_manifest",
+      "detail": "metres_per_unit=5.042086 splat_count=277511 basis_delta=0.000000",
+      "passed": true
+    },
+    {
+      "check": "collision_triangles",
+      "detail": "9084 triangles load_error=",
+      "passed": true
+    },
+    {
+      "check": "collision_shape",
+      "detail": "shape=ConcavePolygonShape3D face_vertices=27252",
+      "passed": true
+    },
+    {
+      "check": "player_capsule_present",
+      "detail": "r=0.300 h=1.200",
+      "passed": true
+    },
+    {
+      "check": "spawn_floor_hit",
+      "detail": "no collision surface under PlayerSpawn",
+      "passed": false
+    }
+  ],
+  "engine_version": "4.6.3-stable (official)",
+  "failed_checks": [
+    "spawn_floor_hit"
+  ],
+  "manifest": "res://assets/splat_route_chevron_cross_corridor_z_vggt/alignment_manifest.json",
+  "passed": false,
+  "scene": "res://assets/splat_route_chevron_cross_corridor_z_vggt/splat_route_chevron_cross_corridor_z_vggt.tscn"
+}
