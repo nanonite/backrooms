@@ -67,6 +67,26 @@ TEST_HEIGHT_M = 1.0
 #: and room to spare, and rejects a gap the voxel grid only resolved diagonally.
 MIN_FREE_RUN_CELLS = 4
 
+#: How many of a pinch cell's eight neighbours may also fit the capsule for the
+#: cell to still count as a passage.  A cell in the middle of open floor has all
+#: eight; a doorway has at most four.  The threshold exists because the tightest
+#: cell on a route through an open room is not a doorway, and dropping a box
+#: across it would test a wall the geometry never had.
+MAX_PINCH_OPENNESS = 4
+
+#: Recorded with every plan that carries an opening, so a reader knows what the
+#: three opening cells mean and why no blocking probe is aimed at them.
+OPENING_NOTE = (
+    "the tightest point on the route the capsule can actually walk, measured as width: how many "
+    "of a cell's eight neighbours the capsule also fits into. Headroom was tried first and is the "
+    "wrong measure -- the least headroom on a splat route is often in open floor, which is not a "
+    "passage and cannot be blocked. These three cells are on the route and are walked in both "
+    "directions, and the engine test's blocked-opening case fills them, so the passage is "
+    "load-bearing rather than decorative. No separate blocking probe is aimed at it: a probe needs "
+    "a dead-end face to push into, and beside a pinch the mesh is usually open again within a "
+    "capsule radius, which is exactly the lip the capsule walks through."
+)
+
 #: Height left below the capsule's crown when probing it against a ceiling, in
 #: metres.  A tenth of the voxel size: enough that a ceiling a few centimetres
 #: lower than the plan's figure is still a pass, because that is within the mesh's
@@ -109,6 +129,14 @@ MAX_PROBE_RUN_CELLS = 8
 #: much ground along its own aim direction before "it stopped" means anything.
 MIN_PROBE_DISPLACEMENT_M = 0.75
 
+#: Smallest displacement a probe is ever required to make, in metres.  The
+#: battery stops within :data:`POSITION_TOLERANCE_M` of the approach cell, so a
+#: probe whose run-up is one cell starts up to that much closer to the face.  The
+#: requirement is reduced by the same amount rather than by a hand-picked figure;
+#: this floor keeps it above zero so a walker released against the wall still
+#: fails.
+MIN_PROBE_DISPLACEMENT_FLOOR_M = 0.05
+
 #: How far a probe's face search will march before declaring there is nothing to
 #: stop against, in metres.  Two metres is more than the longest approach run
 #: plus the capsule, so a miss means the geometry really is absent.
@@ -150,6 +178,16 @@ MAX_SPAWN_DROP_M = 1.0
 
 class TraversalPlanError(ValueError):
     """Raised when the collision cannot support a traversal plan."""
+
+
+class NoOpeningError(TraversalPlanError):
+    """Raised when the route threads no passage narrow enough to call an opening.
+
+    Kept distinct from a generic plan failure: the route is still walkable, it
+    simply has no doorway for the battery's blocked-opening control.  A caller
+    may accept that explicitly (``--allow-no-opening``); the plan then records
+    the control as unavailable rather than the tool inventing a passage.
+    """
 
 
 @dataclass(frozen=True)
@@ -457,7 +495,17 @@ def _narrowest_run(grid: FreeGrid, path: list[tuple[int, int]]) -> list[tuple[in
 
     Its neighbours are returned too, so the walk has to enter *and* leave the
     pinch: passing it in one direction would only prove half of it.
+
+    Endpoints are excluded from the search.  A route's first and last cells are
+    where the walk starts and stops, and the farthest reachable cell is often a
+    pocket narrower than anything the route crosses -- on the FreeView route its
+    openness is 3 while every passage the route threads is wider.  Counting an
+    endpoint made the plan refuse routes that do thread a real opening.  The
+    pinch still has to be a passage (:data:`MAX_PINCH_OPENNESS`), so a route
+    through open floor is refused rather than tested against an invented wall.
     """
+    if len(path) < 3:
+        raise NoOpeningError("the route has no interior cell; the route proves nothing")
     openness = [
         sum(
             1
@@ -466,12 +514,14 @@ def _narrowest_run(grid: FreeGrid, path: list[tuple[int, int]]) -> list[tuple[in
             and 0 <= cell[1] + d[1] < grid.cols
             and grid.capsule_fits[cell[0] + d[0], cell[1] + d[1]]
         )
-        for cell in path
+        for cell in path[1:-1]
     ]
-    index = int(np.argmin(openness))
-    if index == 0 or index == len(path) - 1:
-        raise TraversalPlanError(
-            "the tightest cell on the route is an endpoint; the route proves nothing"
+    index = int(np.argmin(openness)) + 1
+    if openness[index - 1] > MAX_PINCH_OPENNESS:
+        raise NoOpeningError(
+            "the tightest interior cell on the route has %d of 8 neighbours walkable, above the %d "
+            "a passage may have; the route crosses open floor, so there is no opening to block"
+            % (openness[index - 1], MAX_PINCH_OPENNESS)
         )
     return [path[index - 1], path[index], path[index + 1]]
 
@@ -523,7 +573,8 @@ def _walkable_both_sides(grid: FreeGrid, row: int, col: int, axis: int) -> bool:
 
 
 def _probe_into(mesh: WorldCollisionMesh, grid: FreeGrid, name: str, start: tuple[int, int],
-                blocked: tuple[int, int], direction: tuple[int, int], run_cells: int) -> dict:
+                blocked: tuple[int, int], direction: tuple[int, int], run_cells: int,
+                stop_tolerance_m: float) -> dict:
     """Describe a walk that must be stopped by solid geometry.
 
     The expected stop is **measured**, not assumed.  The blocked cell's plan
@@ -566,6 +617,10 @@ def _probe_into(mesh: WorldCollisionMesh, grid: FreeGrid, name: str, start: tupl
     resting = (face[0] - unit[0] * PLAYER_CAPSULE_RADIUS_M,
                face[1] - unit[1] * PLAYER_CAPSULE_RADIUS_M)
     run_m = run_cells * grid.size_m
+    # The battery stops within POSITION_TOLERANCE_M of the approach cell, so the
+    # travel actually available can be that much shorter than the run-up implies.
+    baseline = min(run_m, max(MIN_PROBE_DISPLACEMENT_M, run_m * 0.5))
+    min_displacement = max(MIN_PROBE_DISPLACEMENT_FLOOR_M, baseline - POSITION_TOLERANCE_M)
     return {
         "name": name,
         "approach_cell": [int(value) for value in start],
@@ -577,8 +632,8 @@ def _probe_into(mesh: WorldCollisionMesh, grid: FreeGrid, name: str, start: tupl
         "blocked_at_y_m": round(float(blocked_at), 4),
         "blocked_face_m": [round(float(face[0]), 6), round(float(face[1]), 6)],
         "expected_stop_m": [round(float(resting[0]), 6), round(float(resting[1]), 6)],
-        "stop_tolerance_m": BLOCK_STOP_TOLERANCE_M,
-        "min_displacement_m": round(min(run_m, max(MIN_PROBE_DISPLACEMENT_M, run_m * 0.5)), 4),
+        "stop_tolerance_m": round(float(stop_tolerance_m), 4),
+        "min_displacement_m": round(float(min_displacement), 4),
         "derivation": (
             "marched along the aim direction asking whether any of the capsule's cross-sections is "
             "inside solid, then one capsule radius back from that surface: where move_and_slide "
@@ -634,7 +689,8 @@ def _approach_run(grid: FreeGrid, approach: tuple[int, int],
 
 
 def _best_probe(mesh: WorldCollisionMesh, grid: FreeGrid, name: str,
-                blocked_cells: set[tuple[int, int]], distance: np.ndarray) -> dict | None:
+                blocked_cells: set[tuple[int, int]], distance: np.ndarray,
+                stop_tolerance_m: float) -> dict | None:
     """Probe the blocked cell whose approach has the most room to build up speed.
 
     The approach is the nearest **walkable** cell along one of the four cell axes,
@@ -665,7 +721,7 @@ def _best_probe(mesh: WorldCollisionMesh, grid: FreeGrid, name: str,
             # along the capsule's height.  A probe whose ray never meets anything
             # would ask the walk to be stopped by nothing, so it is skipped for
             # the next candidate rather than failing the whole plan.
-            return _probe_into(mesh, grid, name, start, blocked, direction, run)
+            return _probe_into(mesh, grid, name, start, blocked, direction, run, stop_tolerance_m)
         except TraversalPlanError:
             continue
     return None
@@ -702,8 +758,15 @@ def _axis_direction(origin: tuple[int, int], target: tuple[int, int]) -> tuple[i
 
 
 def build_plan(contract: FrameContract, mesh: WorldCollisionMesh, transform: np.ndarray,
-               report: dict, manifest_path: str, glb_path: str) -> dict:
-    """Return the traversal manifest: waypoints, probes, spawn and tolerances."""
+               report: dict, manifest_path: str, glb_path: str,
+               allow_no_opening: bool = False) -> dict:
+    """Return the traversal manifest: waypoints, probes, spawn and tolerances.
+
+    ``allow_no_opening`` accepts a route through a room that has no passage
+    narrow enough to be a doorway (see :class:`NoOpeningError`).  The plan then
+    carries ``opening_cells: []`` and a note saying the battery's blocked-opening
+    control is unavailable, rather than the tool fabricating a pinch.
+    """
     grid = build_free_grid(mesh, contract, report)
     spawn_marker = np.asarray(contract.spawn, dtype=np.float64)
     spawn_cell = grid.cell_at(float(spawn_marker[0]), float(spawn_marker[2]))
@@ -719,11 +782,25 @@ def build_plan(contract: FrameContract, mesh: WorldCollisionMesh, transform: np.
     far = _farthest_cell(grid, spawn_cell)
     route = shortest_path(grid, spawn_cell, far)
     corners = _corners(route)
-    pinch = _narrowest_run(grid, route)
+    try:
+        pinch = _narrowest_run(grid, route)
+        opening_note = OPENING_NOTE
+    except NoOpeningError as error:
+        if not allow_no_opening:
+            raise
+        pinch = None
+        opening_note = (
+            "%s. The plan and the walk still run, but the battery's blocked-opening case is "
+            "unavailable: a box dropped in open floor can be walked around, so testing it would "
+            "prove nothing. --allow-no-opening was given." % error
+        )
 
     waypoints: list[dict] = []
-    roles = [(spawn_cell, "spawn"), (pinch[0], "opening_approach"), (pinch[1], "opening_pinch"),
-             (pinch[2], "opening_exit"), (far, "route_far")]
+    roles = [(spawn_cell, "spawn")]
+    if pinch is not None:
+        roles += [(pinch[0], "opening_approach"), (pinch[1], "opening_pinch"),
+                  (pinch[2], "opening_exit")]
+    roles += [(far, "route_far")]
     roles += [(cell, "corner") for cell in corners[1:-1]]
     seen: set[tuple[int, int]] = set()
     for cell, role in roles:
@@ -741,7 +818,7 @@ def build_plan(contract: FrameContract, mesh: WorldCollisionMesh, transform: np.
     if access[-1] != low:
         access.append(low)
 
-    probes = _probes(mesh, grid, spawn_cell, far)
+    probes = _probes(mesh, grid, spawn_cell, far, pinch, _stop_tolerance(report))
     low_band = mesh.band(*grid.cell_centre(*low), reference)
     net_top = float(mesh.bounds()[0][1]) - SAFETY_NET_DROP_M
     return {
@@ -822,20 +899,8 @@ def build_plan(contract: FrameContract, mesh: WorldCollisionMesh, transform: np.
         "waypoints": waypoints,
         "route_cells": [list(cell) for cell in corners],
         "access_cells": [list(cell) for cell in access],
-        "opening_cells": [list(cell) for cell in pinch],
-        "opening_note": (
-            "the tightest point on the route the capsule can actually walk, measured as width: how "
-            "many of a cell's eight neighbours the capsule also fits into. Headroom was tried first "
-            "and is the wrong measure -- the least headroom on this route is 2.0 m in open floor, "
-            "which is not a passage and cannot be blocked. Probing this capture with the real "
-            "capsule finds no through-opening at all: the 1.0 m gap the voxel grid resolves at "
-            "cells 24-25 leads to a pocket the route cannot enter. These three cells are on the "
-            "route and are walked in both directions, and the engine test's blocked-opening case "
-            "fills them, so the passage is load-bearing rather than decorative. No separate "
-            "blocking probe is aimed at it: a probe needs a dead-end face to push into, and beside "
-            "this pinch the mesh is open again 0.35 m past the first solid cross-section, which is "
-            "exactly the lip the capsule walks through."
-        ),
+        "opening_cells": [] if pinch is None else [list(cell) for cell in pinch],
+        "opening_note": opening_note,
         "low_clearance_cell": list(low),
         "low_clearance_m": round(float(grid.clear_m[low]), 6),
         "low_clearance_band_m": [round(float(value), 6) for value in low_band] if low_band else [],
@@ -920,32 +985,46 @@ def _lowest_clearance_cell(grid: FreeGrid, reachable: set[tuple[int, int]]) -> t
     return best[1], best[2]
 
 
+def _stop_tolerance(report: dict) -> float:
+    """How far from the predicted stop a probe may rest, derived from the mesh.
+
+    The predicted stop is one capsule radius back from the voxel surface the ray
+    finds, and the capsule rests against that quantised surface.  A mesh whose
+    voxels are 10 cm can therefore legitimately stop the body a centimetre or two
+    further out than a 5 cm mesh does, so the tolerance is at least one and a half
+    voxels rather than the fixed 0.12 m that was tuned on the 5 cm corridor.
+    """
+    voxel = (report.get("voxel") or {}).get("voxel_resolution_m")
+    resolution = float(voxel) if voxel else DEFAULT_VOXEL_SIZE_M
+    return max(BLOCK_STOP_TOLERANCE_M, 1.5 * resolution)
+
+
 def _probes(mesh: WorldCollisionMesh, grid: FreeGrid, spawn_cell: tuple[int, int],
-            far_cell: tuple[int, int]) -> list[dict]:
+            far_cell: tuple[int, int], pinch: list[tuple[int, int]] | None,
+            stop_tolerance: float) -> list[dict]:
     """Return the blocking probes: the wall, the column, and the blocked opening.
 
     The blocked-opening probe is what stops a scene that deleted the opening from
     passing: without it, "no progress" at a probe would be indistinguishable from
-    "the whole route is unwalkable".
+    "the whole route is unwalkable".  It is omitted when the plan records no
+    opening, because there is then no face beside a passage to aim at.
     """
     distance = _bfs_distances(grid, spawn_cell)
-    pinch = _narrowest_run(grid, shortest_path(grid, spawn_cell, far_cell))[1]
     island = set(_interior_solid(grid))
-    beside_pinch = _blocked_neighbours(grid, pinch)
+    beside_pinch = _blocked_neighbours(grid, pinch[1]) if pinch is not None else set()
     wall = {
         tuple(int(v) for v in cell)
         for cell in zip(*np.nonzero(_impassable(grid)))
         if cell not in island
     } - beside_pinch
     probes: list[dict] = []
-    for name, candidates in (
-        ("column", island),
-        ("wall", wall),
+    candidates_by_name = [("column", island), ("wall", wall)]
+    if pinch is not None:
         # The face beside the pinch: aiming at it proves the opening is passable
         # on the way in, and a scene with the opening walled off fails here.
-        ("opening", beside_pinch),
-    ):
-        probe = _best_probe(mesh, grid, name, candidates, distance)
+        candidates_by_name.append(("opening", beside_pinch))
+    for name, candidates in candidates_by_name:
+        probe = _best_probe(mesh, grid, name, candidates, distance, stop_tolerance)
         if probe is None:
             continue
         walk = shortest_path(grid, spawn_cell, tuple(probe["approach_cell"]))
@@ -1025,6 +1104,12 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--report", required=True, help="#84 collision benchmark JSON")
     parser.add_argument("--glb", required=True, help="collision GLB #84 generated")
     parser.add_argument("--out", required=True, help="where to write the traversal manifest")
+    parser.add_argument(
+        "--allow-no-opening",
+        action="store_true",
+        help="accept a route through a room with no passage narrow enough to be a doorway; the "
+        "plan then records opening_cells: [] and the battery's blocked-opening case is unavailable",
+    )
     return parser.parse_args(argv)
 
 
@@ -1034,7 +1119,8 @@ def main(argv: list[str] | None = None) -> int:
     report = json.loads(Path(args.report).read_text())
     report["__path__"] = args.report
     contract, mesh, transform = load_contract_and_mesh(args.manifest, args.glb)
-    plan = build_plan(contract, mesh, transform, report, args.manifest, args.glb)
+    plan = build_plan(contract, mesh, transform, report, args.manifest, args.glb,
+                      allow_no_opening=args.allow_no_opening)
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     Path(args.out).write_text(json.dumps(plan, indent=2) + "\n")
     _print_summary(plan)
@@ -1062,8 +1148,11 @@ def _print_summary(plan: dict) -> None:
     print("  safety net top %.4f m, %s m below the collision's lowest surface"
           % (plan["safety_net"]["top_m"], plan["safety_net"]["drop_below_collision_m"]))
     print("  route cells %s" % (plan["route_cells"],))
-    print("  opening cells %s, pinch clear %.3f m"
-          % (plan["opening_cells"], _cell_clear(plan, plan["opening_cells"][1])))
+    if plan["opening_cells"]:
+        print("  opening cells %s, pinch clear %.3f m"
+              % (plan["opening_cells"], _cell_clear(plan, plan["opening_cells"][1])))
+    else:
+        print("  opening: none on this route (%s)" % plan["opening_note"].splitlines()[0])
     print("  low-clearance cell %s at %.3f m" % (plan["low_clearance_cell"], plan["low_clearance_m"]))
     verdict = plan["collision_report"]
     print("  #84 benchmark passed=%s" % (verdict["passed"],))

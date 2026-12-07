@@ -142,6 +142,82 @@ def read_glb(path: str | Path) -> TriangleMesh:
     )
 
 
+def write_glb(
+    path: str | Path,
+    positions: np.ndarray,
+    indices: np.ndarray,
+    generator: str = "authored-collision-shell",
+) -> Path:
+    """Write a single-primitive triangle mesh as a GLB.
+
+    The companion to :func:`read_glb`: positions are float32 metres and indices
+    uint32, the layout the reader accepts and the one Godot's glTF importer
+    builds a ``ConcavePolygonShape3D`` from.  No node transform is written -- the
+    frame is carried by the scene's collision node transform, exactly as for the
+    tool's own output.
+    """
+    corners = np.asarray(positions, dtype=np.float64)
+    triangles = np.asarray(indices, dtype=np.int64)
+    if corners.ndim != 2 or corners.shape[1] != 3 or len(corners) == 0:
+        raise GlbFormatError("positions must be a non-empty (N, 3) array, got %r" % (corners.shape,))
+    if triangles.ndim != 1 or triangles.size % 3 or triangles.size == 0:
+        raise GlbFormatError("indices must be a non-empty multiple of 3, got %r" % (triangles.shape,))
+    if triangles.min() < 0 or triangles.max() >= len(corners):
+        raise GlbFormatError("an index names a vertex outside the position array")
+    if len(corners) > np.iinfo(np.uint32).max:
+        raise GlbFormatError("the mesh has more vertices than a uint32 index can name")
+
+    buffer = bytearray()
+    views = []
+    stored = np.ascontiguousarray(corners, dtype="<f4")
+    buffer.extend(stored.tobytes())
+    views.append({"buffer": 0, "byteOffset": 0, "byteLength": int(stored.size) * 4, "target": 34962})
+    indices_offset = len(buffer)
+    buffer.extend(np.asarray(triangles, dtype="<u4").tobytes())
+    views.append(
+        {
+            "buffer": 0,
+            "byteOffset": indices_offset,
+            "byteLength": int(triangles.size) * 4,
+            "target": 34963,
+        }
+    )
+    document = {
+        "asset": {"version": "2.0", "generator": generator},
+        "scene": 0,
+        "scenes": [{"nodes": [0]}],
+        "nodes": [{"mesh": 0}],
+        "meshes": [{"primitives": [{"attributes": {"POSITION": 0}, "indices": 1}]}],
+        "accessors": [
+            {
+                "bufferView": 0,
+                "componentType": 5126,
+                "count": int(len(corners)),
+                "type": "VEC3",
+                "min": [float(value) for value in stored.min(axis=0)],
+                "max": [float(value) for value in stored.max(axis=0)],
+            },
+            {"bufferView": 1, "componentType": 5125, "count": int(triangles.size), "type": "SCALAR"},
+        ],
+        "bufferViews": views,
+        "buffers": [{"byteLength": len(buffer)}],
+    }
+    payload = json.dumps(document).encode("utf-8")
+    payload += b" " * ((4 - len(payload) % 4) % 4)
+    body = bytes(buffer)
+    body += b"\x00" * ((4 - len(body) % 4) % 4)
+    total = 12 + 8 + len(payload) + 8 + len(body)
+    target = Path(path)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with target.open("wb") as handle:
+        handle.write(struct.pack("<III", GLB_MAGIC, 2, total))
+        handle.write(struct.pack("<II", len(payload), JSON_CHUNK))
+        handle.write(payload)
+        handle.write(struct.pack("<II", len(body), BIN_CHUNK))
+        handle.write(body)
+    return target
+
+
 def _read_container(path: Path) -> tuple[dict, bytes]:
     """Split a GLB into its JSON document and binary chunk."""
     raw = path.read_bytes()

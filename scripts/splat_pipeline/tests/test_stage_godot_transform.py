@@ -23,6 +23,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from collider_parity import read_scene_collider
+from collision_mesh_world import load_world_mesh
 from collision_params import collision_node_transform, contract_from_path
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -94,3 +95,27 @@ class TestStagedCollisionTransform:
         values = [float(value) for value in literal.split(",")]
         staged = np.asarray(values[:9], dtype=np.float64).reshape(3, 3)
         assert np.allclose(staged, expected, atol=1e-4)
+
+    def test_player_stands_on_the_collision_floor(self, tmp_path):
+        """The capsule follows the mesh the backend wrote, not the contract sheet.
+
+        The staged player used to be placed at ``contract floor + 0.6``, which
+        starts it inside a floor whose surface is above the contract plane --
+        exactly the authored shell's case.  It also left it hovering above
+        splat-transform's mesh here, 0.128 m below the contract floor.
+        """
+        scene_dir = _scene_dir(tmp_path)
+        scene, glb = _run_stage(scene_dir, tmp_path / "assets")
+        text = scene.read_text(encoding="utf-8")
+        player_block = text.split('[node name="Player"', 1)[1].split("[node ", 1)[0]
+        literal = player_block.split("Transform3D(", 1)[1].split(")", 1)[0]
+        values = [float(value) for value in literal.split(",")]
+        player_y = values[10]
+        contract = contract_from_path(MANIFEST)
+        mesh = load_world_mesh(glb, contract)
+        surfaces = mesh.surfaces_under(contract.spawn[0], contract.spawn[2])
+        floor = float(contract.collider.floor_height)
+        near = surfaces[(surfaces >= floor - 0.5) & (surfaces <= floor + 0.5)]
+        expected = float(near[np.argmin(np.abs(near - floor))])
+        assert abs(player_y - 0.6 - expected) < 1e-4
+        assert abs(expected - floor) > 0.01, "the mesh must differ from the contract sheet here"

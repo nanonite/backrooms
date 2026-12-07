@@ -96,6 +96,9 @@ def run_route(
     node_modules: Path | None,
     display: str,
     force: bool,
+    shell_spec: Path | None = None,
+    author_shell: bool = False,
+    allow_no_opening: bool = False,
 ) -> dict[str, Any]:
     name = scene_name(clip, route["route"])
     work = runtime_root / "work" / name
@@ -150,6 +153,8 @@ def run_route(
         report=work / "collision_benchmark.json",
         work=work,
         node_modules=node_modules,
+        shell_spec=shell_spec,
+        author_shell=author_shell,
     )
     entry["steps"].append(collision.to_json())
     if "collision_glb" not in collision.artifacts:
@@ -163,6 +168,7 @@ def run_route(
         glb=work / "collision.collision.glb",
         out=work / "traversal_manifest.json",
         work=work,
+        allow_no_opening=allow_no_opening,
     )
     entry["steps"].append(traversal.to_json())
     has_plan = traversal.status == "ok"
@@ -243,7 +249,11 @@ def run_route(
 def _benchmark_passed(report: Path) -> bool:
     if not report.is_file():
         return False
-    return bool(json.loads(report.read_text()).get("passed", False))
+    payload = json.loads(report.read_text())
+    verdict = payload.get("verdict")
+    if isinstance(verdict, dict) and "passed" in verdict:
+        return bool(verdict["passed"])
+    return bool(payload.get("passed", False))
 
 
 def _sha256(path: Path) -> str:
@@ -322,6 +332,8 @@ def write_route_evidence(entry: dict[str, Any], evidence_dir: Path) -> Path:
         "collision_benchmark.json",
         "traversal_manifest.json",
         "collision.collision.glb",
+        "collision.shell.json",
+        "collision.shell_geometry.json",
     ):
         source = work / name
         if source.is_file():
@@ -356,6 +368,23 @@ def build_parser() -> argparse.ArgumentParser:
         default=REPO_ROOT / "godot_walk" / "evidence" / "2026-12-06-splat-godot",
     )
     run.add_argument("--node-modules", type=Path, default=None)
+    run.add_argument(
+        "--shell-spec",
+        type=Path,
+        default=None,
+        help="build collision from this authored shell spec instead of splat-transform",
+    )
+    run.add_argument(
+        "--author-shell",
+        action="store_true",
+        help="derive an authored shell spec from the splat's floor evidence, then build it",
+    )
+    run.add_argument(
+        "--allow-no-opening",
+        action="store_true",
+        help="plan a traversal route through a room with no doorway; the battery's blocked-opening "
+        "case is then recorded as not exercised",
+    )
     run.add_argument("--display", default=DEFAULT_DISPLAY)
     run.add_argument(
         "--only-scene",
@@ -411,6 +440,9 @@ def main(argv: list[str] | None = None) -> int:
                 node_modules=args.node_modules,
                 display=args.display,
                 force=args.force,
+                shell_spec=args.shell_spec,
+                author_shell=args.author_shell,
+                allow_no_opening=args.allow_no_opening,
             )
             entry["run_id"] = args.run_id
             write_route_evidence(entry, args.evidence_dir)

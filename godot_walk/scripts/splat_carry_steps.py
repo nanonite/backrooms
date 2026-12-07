@@ -161,27 +161,40 @@ def collision(
     report: Path,
     work: Path,
     node_modules: Path | None,
+    shell_spec: Path | None = None,
+    author_shell: bool = False,
 ) -> StageResult:
-    """Generate the collision mesh; a failed check still writes the benchmark."""
+    """Generate the collision mesh; a failed check still writes the benchmark.
+
+    ``shell_spec`` builds the collision from an authored shell instead of the
+    pinned splat-transform run, and ``author_shell`` derives that spec from the
+    splat's floor evidence first.  Both are CPU-only, which is why the shell
+    backend can be used on a host where the tool has no WebGPU adapter.
+    """
     result = StageResult(name="collision", status="pending")
     env = None
     if node_modules is not None:
         env = os.environ.copy()
         env["SPLAT_TRANSFORM_NODE_MODULES"] = str(node_modules)
+    command = [
+        "python3",
+        str(COLLISION_SCRIPT),
+        "--manifest",
+        str(manifest),
+        "--ply",
+        str(ply),
+        "--out",
+        str(out_stem),
+        "--report",
+        str(report),
+    ]
+    if shell_spec is not None:
+        command += ["--shell-spec", str(shell_spec)]
+    if author_shell:
+        command.append("--author-shell")
     run_stage(
         result,
-        [
-            "python3",
-            str(COLLISION_SCRIPT),
-            "--manifest",
-            str(manifest),
-            "--ply",
-            str(ply),
-            "--out",
-            str(out_stem),
-            "--report",
-            str(report),
-        ],
+        command,
         log_dir=work / "logs",
         env=env,
         ok_codes=(0, 1),
@@ -193,27 +206,35 @@ def collision(
         result.artifacts["collision_glb"] = str(out_stem) + ".collision.glb"
     if report.is_file():
         result.artifacts["collision_benchmark"] = str(report)
+    for suffix in (".shell.json", ".shell_geometry.json"):
+        candidate = Path(str(out_stem) + suffix)
+        if candidate.is_file():
+            result.artifacts["collision" + suffix.replace(".", "_")] = str(candidate)
     return result
 
 
 def traversal(
-    *, manifest: Path, report: Path, glb: Path, out: Path, work: Path
+    *, manifest: Path, report: Path, glb: Path, out: Path, work: Path,
+    allow_no_opening: bool = False,
 ) -> StageResult:
     result = StageResult(name="traversal_plan", status="pending")
+    command = [
+        "python3",
+        str(TRAVERSAL_SCRIPT),
+        "--manifest",
+        str(manifest),
+        "--report",
+        str(report),
+        "--glb",
+        str(glb),
+        "--out",
+        str(out),
+    ]
+    if allow_no_opening:
+        command.append("--allow-no-opening")
     run_stage(
         result,
-        [
-            "python3",
-            str(TRAVERSAL_SCRIPT),
-            "--manifest",
-            str(manifest),
-            "--report",
-            str(report),
-            "--glb",
-            str(glb),
-            "--out",
-            str(out),
-        ],
+        command,
         log_dir=work / "logs",
     )
     if result.status == "ok":

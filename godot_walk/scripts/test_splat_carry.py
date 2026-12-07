@@ -62,6 +62,22 @@ def test_resolve_is_relative_to_the_stage_runtime_root(tmp_path: Path) -> None:
     )
 
 
+def test_benchmark_passed_reads_the_verdict_block(tmp_path: Path) -> None:
+    """The collision report nests its verdict; a top-level read is always false.
+
+    #355's routes were all recorded as `collision_passed: false` because the
+    benchmark's `passed` lives under `verdict`, so a route that failed one check
+    and a route that passed every check looked identical to the orchestrator.
+    """
+    report = tmp_path / "benchmark.json"
+    report.write_text(json.dumps({"verdict": {"passed": True, "checks": []}}))
+    assert carry_splat_to_godot._benchmark_passed(report) is True
+    report.write_text(json.dumps({"verdict": {"passed": False, "checks": []}}))
+    assert carry_splat_to_godot._benchmark_passed(report) is False
+    report.write_text(json.dumps({"passed": True}))
+    assert carry_splat_to_godot._benchmark_passed(report) is True
+
+
 def test_outcome_names_the_first_failing_gate() -> None:
     assert carry_splat_to_godot._outcome({"loads": False}) == "loads_with_errors"
     assert (
