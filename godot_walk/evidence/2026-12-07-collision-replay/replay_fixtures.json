@@ -1,0 +1,303 @@
+{
+  "index": "/mnt/sharedOs/backrooms-workspace/scripts/splat_pipeline/fixtures/collision_replay/index.json",
+  "routes": [
+    {
+      "id": "352-colmap-sequential",
+      "issue": "352",
+      "label": "COLMAP sequential, corridor_x",
+      "replay": {
+        "scene_id": "splat_route_corridor_x_colmap_sequential",
+        "camera_count": 20,
+        "floor_height_m": -1.4235780741531276,
+        "chest": {
+          "height_m": 1.0,
+          "free": 0,
+          "solid": 0,
+          "outside": 20,
+          "total": 20,
+          "reported_support": 20,
+          "reported_fraction": 1.0
+        },
+        "floor": {
+          "height_m": 0.05,
+          "free": 0,
+          "solid": 0,
+          "outside": 20,
+          "total": 20,
+          "reported_support": 20,
+          "reported_fraction": 1.0
+        }
+      },
+      "expected": {
+        "chest": {
+          "free": 0,
+          "solid": 0,
+          "outside": 20,
+          "total": 20,
+          "reported_support": 20
+        },
+        "floor": {
+          "free": 0,
+          "solid": 0,
+          "outside": 20,
+          "total": 20,
+          "reported_support": 20
+        }
+      },
+      "matches": true,
+      "differences": []
+    },
+    {
+      "id": "352-colmap-exhaustive",
+      "issue": "352",
+      "label": "COLMAP exhaustive, corridor_x",
+      "replay": {
+        "scene_id": "splat_route_corridor_x_colmap_exhaustive",
+        "camera_count": 20,
+        "floor_height_m": -1.3952689853265607,
+        "chest": {
+          "height_m": 1.0,
+          "free": 0,
+          "solid": 0,
+          "outside": 20,
+          "total": 20,
+          "reported_support": 20,
+          "reported_fraction": 1.0
+        },
+        "floor": {
+          "height_m": 0.05,
+          "free": 0,
+          "solid": 0,
+          "outside": 20,
+          "total": 20,
+          "reported_support": 20,
+          "reported_fraction": 1.0
+        }
+      },
+      "expected": {
+        "chest": {
+          "free": 0,
+          "solid": 0,
+          "outside": 20,
+          "total": 20,
+          "reported_support": 20
+        },
+        "floor": {
+          "free": 0,
+          "solid": 0,
+          "outside": 20,
+          "total": 20,
+          "reported_support": 20
+        }
+      },
+      "matches": true,
+      "differences": []
+    },
+    {
+      "id": "91-corridor-splat",
+      "issue": "91",
+      "label": "corridor_splat (admitted production route)",
+      "replay": {
+        "scene_id": "corridor_splat",
+        "camera_count": 192,
+        "floor_height_m": -1.2709904916293824,
+        "chest": {
+          "height_m": 1.0,
+          "free": 39,
+          "solid": 107,
+          "outside": 46,
+          "total": 192,
+          "reported_support": 153,
+          "reported_fraction": 0.7969
+        },
+        "floor": {
+          "height_m": 0.05,
+          "free": 0,
+          "solid": 146,
+          "outside": 46,
+          "total": 192,
+          "reported_support": 192,
+          "reported_fraction": 1.0
+        }
+      },
+      "expected": {
+        "chest": {
+          "free": 39,
+          "solid": 107,
+          "outside": 46,
+          "total": 192,
+          "reported_support": 153
+        },
+        "floor": {
+          "free": 0,
+          "solid": 146,
+          "outside": 46,
+          "total": 192,
+          "reported_support": 192
+        }
+      },
+      "matches": true,
+      "differences": []
+    },
+    {
+      "id": "355-vggt-cross",
+      "issue": "355",
+      "label": "plain VGGT, chevron cross corridor",
+      "replay": {
+        "scene_id": "splat_route_chevron_cross_corridor_z_vggt",
+        "camera_count": 20,
+        "floor_height_m": -0.9602611287246815,
+        "chest": {
+          "height_m": 1.0,
+          "free": 16,
+          "solid": 1,
+          "outside": 3,
+          "total": 20,
+          "reported_support": 4,
+          "reported_fraction": 0.2
+        },
+        "floor": {
+          "height_m": 0.05,
+          "free": 5,
+          "solid": 12,
+          "outside": 3,
+          "total": 20,
+          "reported_support": 15,
+          "reported_fraction": 0.75
+        }
+      },
+      "expected": {
+        "chest": {
+          "free": 16,
+          "solid": 1,
+          "outside": 3,
+          "total": 20,
+          "reported_support": 4
+        },
+        "floor": {
+          "free": 5,
+          "solid": 12,
+          "outside": 3,
+          "total": 20,
+          "reported_support": 15
+        }
+      },
+      "matches": true,
+      "differences": []
+    },
+    {
+      "id": "355-freeview-cross",
+      "issue": "355",
+      "label": "FreeView VGGT, chevron cross corridor",
+      "replay": {
+        "scene_id": "splat_route_chevron_cross_corridor_z_vggt_freeview",
+        "camera_count": 20,
+        "floor_height_m": -0.8404732630799607,
+        "chest": {
+          "height_m": 1.0,
+          "free": 17,
+          "solid": 0,
+          "outside": 3,
+          "total": 20,
+          "reported_support": 3,
+          "reported_fraction": 0.15
+        },
+        "floor": {
+          "height_m": 0.05,
+          "free": 9,
+          "solid": 8,
+          "outside": 3,
+          "total": 20,
+          "reported_support": 11,
+          "reported_fraction": 0.55
+        }
+      },
+      "expected": {
+        "chest": {
+          "free": 17,
+          "solid": 0,
+          "outside": 3,
+          "total": 20,
+          "reported_support": 3
+        },
+        "floor": {
+          "free": 9,
+          "solid": 8,
+          "outside": 3,
+          "total": 20,
+          "reported_support": 11
+        }
+      },
+      "matches": true,
+      "differences": []
+    }
+  ],
+  "parity": [
+    {
+      "scene": "/mnt/sharedOs/backrooms-workspace/godot_walk/scenes/corridor.tscn",
+      "glb": "/mnt/sharedOs/backrooms-workspace/godot_walk/assets/corridor_splat/collision/corridor_splat.collision.glb",
+      "expected_node_3x4": [
+        [
+          0.0,
+          -1.0,
+          0.0,
+          -0.977009
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -0.117991
+        ],
+        [
+          -1.0,
+          0.0,
+          0.0,
+          3.591775
+        ]
+      ],
+      "body": "GeneratedCollision",
+      "staged_node_3x4": [
+        [
+          0.0,
+          -1.0,
+          0.0,
+          -0.977009
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -0.117991
+        ],
+        [
+          -1.0,
+          0.0,
+          0.0,
+          3.591774
+        ]
+      ],
+      "basis_delta": 0.0,
+      "origin_delta_m": 0.0,
+      "world_bounds_min_m": [
+        -4.552,
+        -1.543,
+        -3.3832
+      ],
+      "world_bounds_max_m": [
+        5.048,
+        1.457,
+        5.8168
+      ],
+      "floor_hit_m": -1.143,
+      "contract_floor_m": -1.2709904916293824,
+      "floor_delta_m": 0.128,
+      "hit_body": true,
+      "passed": true,
+      "detail": "staged transform, body and floor height all agree with the contract",
+      "id": "91-known-good-asymmetric"
+    }
+  ],
+  "matches": true,
+  "differences": []
+}
