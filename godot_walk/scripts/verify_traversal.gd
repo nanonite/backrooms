@@ -111,7 +111,9 @@ var _speed_mps := 4.0
 
 func _initialize() -> void:
 	_scene_path = _scene_argument()
-	_plan_path = _plan_argument()
+	var plan_override := _plan_argument()
+	if not plan_override.is_empty():
+		_plan_path = plan_override
 	_log_path = _log_argument()
 	if _log_path.is_empty():
 		_log_path = _log_path_for(_scene_path)
