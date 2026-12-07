@@ -1,0 +1,45 @@
+{
+  "schema": "splat_route_candidate_v1",
+  "issue": "352",
+  "candidate_id": "splat_route_corridor_straight_vggt",
+  "candidate_identity": "6a96479ebcc17a46bd7c8e821f81bd1b8de8b2dd26287b30b3952748078b8935",
+  "source_id": "video-102caf53423018b7",
+  "clip": "corridor_straight",
+  "route": "vggt",
+  "run_id": "2026-12-07-shell-generality",
+  "source_sha256": "102caf53423018b75dfd1976b5a2346b0576bdd316429f246aee87a884ba3d4b",
+  "catalog_admission": "candidate_not_admitted",
+  "catalog_entry_written": false,
+  "layout_eligible_changed": false,
+  "registration_accepted": false,
+  "scale_calibrated": false,
+  "scene_ply_sha256": "2cce5816f3e02613d162d7e62f25fc2de221295101447f895931f9a7c7e10294",
+  "gaussian_count": 162871,
+  "validation": {
+    "mechanical_status": "failed",
+    "loads": false,
+    "collision_passed": false,
+    "traversal_passed": false,
+    "stages": [
+      {
+        "stage_id": "alignment",
+        "status": "failed",
+        "detail": "ERROR: only 221 opaque splats inside the camera-path window (need 5000)",
+        "log": "/mnt/sharedOs/backrooms-track-a-runtime/splat-godot-shell-generality/work/splat_route_corridor_straight_vggt/logs/alignment.log"
+      }
+    ]
+  },
+  "operator_decision": {
+    "status": "pending",
+    "scope": "Headless load, collision acceptance, traversal and render captures are recorded. Walking the scene and any catalogue admission are operator steps.",
+    "decision_record_path": null,
+    "candidate_fingerprint": null
+  },
+  "source_provenance": [
+    {
+      "role": "alignment stage log (present when the route stopped there)",
+      "path": "godot_walk/evidence/2026-12-07-shell-generality/routes/splat_route_corridor_straight_vggt/alignment.log",
+      "sha256": "0ad8b445e64da8d090f6d9113428f3742d880d74a48eea61f8a4627c4d33b871"
+    }
+  ]
+}

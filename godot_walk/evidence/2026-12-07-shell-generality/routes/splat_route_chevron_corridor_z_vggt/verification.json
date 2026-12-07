@@ -1,0 +1,81 @@
+{
+  "scene": "splat_route_chevron_corridor_z_vggt",
+  "clip": "chevron_corridor_z",
+  "route": "vggt",
+  "source_id": "render-capture-chevron_corridor_z",
+  "run_id": "2026-12-07-shell-generality",
+  "route_record": "/mnt/sharedOs/backrooms-track-a-runtime/splat-full-extent/2026-12-07-vggt-full/chevron_corridor_z/route.json",
+  "work_dir": "/mnt/sharedOs/backrooms-track-a-runtime/splat-godot-shell-generality/work/splat_route_chevron_corridor_z_vggt",
+  "source_sha256": "fd46a82784caeabd5968c481f01c934f7f597f0145d2dc4cd93950b29cca7bc3",
+  "scene_ply_sha256": "9156ba9d7535f9576c27348d4bf8bcb2125b37d3514d071ac43676e22af9b07d",
+  "gaussian_count": 304830,
+  "eval": {
+    "aggregate": {
+      "frames": 5,
+      "psnr": 20.052,
+      "ssim": 0.4861
+    },
+    "groups": {
+      "far": {
+        "frames": 3,
+        "psnr": 19.395,
+        "psnr_std": 0.2573,
+        "ssim": 0.4824,
+        "ssim_std": 0.0177
+      },
+      "near": {
+        "frames": 2,
+        "psnr": 21.0376,
+        "psnr_std": 0.323,
+        "ssim": 0.4915,
+        "ssim_std": 0.0236
+      }
+    },
+    "per_frame": [
+      {
+        "frame": "evalfar_00_idx0085.png",
+        "group": "far",
+        "psnr": 19.7343,
+        "ssim": 0.4648
+      },
+      {
+        "frame": "evalfar_01_idx0090.png",
+        "group": "far",
+        "psnr": 19.3388,
+        "ssim": 0.4759
+      },
+      {
+        "frame": "evalfar_02_idx0095.png",
+        "group": "far",
+        "psnr": 19.1117,
+        "ssim": 0.5066
+      },
+      {
+        "frame": "evalnear_00_idx0075.png",
+        "group": "near",
+        "psnr": 21.3607,
+        "ssim": 0.5151
+      },
+      {
+        "frame": "evalnear_01_idx0080.png",
+        "group": "near",
+        "psnr": 20.7146,
+        "ssim": 0.4679
+      }
+    ]
+  },
+  "scene_ply": "/mnt/sharedOs/backrooms-track-a-runtime/splat-full-extent/2026-12-07-vggt-full/chevron_corridor_z/run/scenes/chevron_corridor_z_vggt/scene.ply",
+  "sparse_model": "/mnt/sharedOs/backrooms-track-a-runtime/splat-full-extent/2026-12-07-vggt-full/chevron_corridor_z/run/datasets/vggt/sparse/0",
+  "dataparser_transforms": "/mnt/sharedOs/backrooms-track-a-runtime/splat-full-extent/2026-12-07-vggt-full/chevron_corridor_z/run/train/chevron_corridor_z_vggt/.splatfacto_dataset/splatfacto/2026-12-06_204724/dataparser_transforms.json",
+  "steps": [
+    {
+      "stage": "alignment",
+      "status": "failed",
+      "exit_code": 1,
+      "seconds": 1.03,
+      "log": "/mnt/sharedOs/backrooms-track-a-runtime/splat-godot-shell-generality/work/splat_route_chevron_corridor_z_vggt/logs/alignment.log",
+      "detail": "    raise SystemExit(main())\n  File \"/mnt/sharedOs/backrooms-workspace/scripts/splat_pipeline/measure_splat_frame.py\", line 740, in main\n    contract = build_contract(measurement, args)\n  File \"/mnt/sharedOs/backrooms-workspace/scripts/splat_pipeline/measure_splat_frame.py\", line 525, in build_contract\n    contract.validate()\n  File \"/mnt/sharedOs/backrooms-workspace/scripts/splat_pipeline/splat_frame.py\", line 440, in validate\n    self._check_camera_path()\n  File \"/mnt/sharedOs/backrooms-workspace/scripts/splat_pipeline/splat_frame.py\", line 450, in _check_camera_path\n    self.cameras.validate(self.collider)\n  File \"/mnt/sharedOs/backrooms-workspace/scripts/splat_pipeline/splat_frame.py\", line 328, in validate\n    raise ContractError(\nsplat_frame.ContractError: camera heights -1.4486..-0.1175 m do not sit between the floor (5.2204 m) and the ceiling (7.6204 m); the mapped up axis cannot be right"
+    }
+  ],
+  "outcome": "stopped_at_alignment"
+}

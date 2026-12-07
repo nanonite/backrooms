@@ -257,10 +257,47 @@ def test_authoring_covers_the_walked_route_and_bridges_floor_dropout():
     authored = author_shell(contract, columns, cameras)
     coverage = authored.evidence.details["station_coverage"]
     assert all(entry["state"] != "missing" for entry in coverage)
+    hole_station = next(
+        entry
+        for entry in coverage
+        if entry["x_m"] == round(float(stations[2][0]), 4)
+        and entry["z_m"] == round(float(stations[2][1]), 4)
+    )
+    assert hole_station["inside_observed_bounds"]
+    assert not hole_station["splat_floor_evidence"], (
+        "the camera band bridged the hole, but the splat shows no floor there"
+    )
+    assert (
+        authored.evidence.details["stations_covered_by_route_band_only"] >= 1
+    )
     plan = _plan_mask(authored.spec, columns)
     assert plan[hole], "the camera-path band must bridge the floor evidence's hole"
     assert authored.evidence.details["route_band_columns_added"] > 0
     authored.spec.validate()
+
+
+def test_authoring_flags_stations_outside_the_observed_bounds():
+    spec = fixtures.load_spec("straight")
+    contract = fixtures.fixture_contract(spec)
+    columns = fixtures.fixture_columns(spec, contract)
+    # A reconstruction that measured no floor here at all: every footprint cell
+    # then comes from the camera band.  This is the #352 COLMAP case in the
+    # extreme -- the cameras are outside the voxel grid, so the shell can only
+    # follow the path it is later scored against.
+    columns.has_floor[:] = False
+    columns.obstructed[:] = False
+    columns.floor_splats[:] = 0
+    stations, cameras = _authoring_cameras(contract, [(6.0, 0.0), (9.0, 0.0)])
+    authored = author_shell(contract, columns, cameras)
+    coverage = authored.evidence.details["station_coverage"]
+    outside = [entry for entry in coverage if not entry["inside_observed_bounds"]]
+    assert outside, "a station past the column grid must be recorded as outside it"
+    assert all(not entry["splat_floor_evidence"] for entry in outside)
+    assert all(entry["state"] == "covered" for entry in outside)
+    details = authored.evidence.details
+    assert details["stations_outside_observed_bounds"] == len(outside)
+    assert details["stations_without_floor_evidence"] >= len(outside)
+    assert details["stations_covered_by_route_band_only"] >= len(outside)
 
 
 def test_authoring_keeps_splat_obstructed_columns_solid():

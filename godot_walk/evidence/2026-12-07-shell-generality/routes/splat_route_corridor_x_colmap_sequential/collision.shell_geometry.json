@@ -1,0 +1,477 @@
+{
+  "schema_version": 1,
+  "scene_id": "splat_route_corridor_x_colmap_sequential",
+  "generated_by": "scripts/splat_pipeline/build_collision_shell.py",
+  "backend": "authored-shell/1",
+  "spec_path": "/mnt/sharedOs/backrooms-track-a-runtime/splat-godot-shell-generality/work/splat_route_corridor_x_colmap_sequential/collision.shell.json",
+  "spec_sha256": "ecbea033ab6d83929e7a72370016d9e53b07fcb9182e33858d1750e6070d989c",
+  "spec": {
+    "schema_version": 1,
+    "scene_id": "splat_route_corridor_x_colmap_sequential",
+    "floor": {
+      "surface_m": -1.363578,
+      "thickness_m": 0.3
+    },
+    "ceiling": {
+      "surface_m": 0.976422,
+      "thickness_m": 0.3
+    },
+    "wall_thickness_m": 0.3,
+    "footprint": [
+      {
+        "x": [
+          -3.097643,
+          -2.847643
+        ],
+        "z": [
+          3.210129,
+          3.960129
+        ],
+        "source": "observed open floor column run"
+      },
+      {
+        "x": [
+          -3.097643,
+          -2.847643
+        ],
+        "z": [
+          4.210129,
+          4.710129
+        ],
+        "source": "observed open floor column run"
+      },
+      {
+        "x": [
+          -2.847643,
+          -2.347643
+        ],
+        "z": [
+          3.210129,
+          4.710129
+        ],
+        "source": "observed open floor column run"
+      },
+      {
+        "x": [
+          -2.347643,
+          -2.097643
+        ],
+        "z": [
+          3.460129,
+          4.710129
+        ],
+        "source": "observed open floor column run"
+      },
+      {
+        "x": [
+          -2.097643,
+          -1.597643
+        ],
+        "z": [
+          3.710129,
+          6.710129
+        ],
+        "source": "observed open floor column run"
+      },
+      {
+        "x": [
+          -1.597643,
+          -1.347643
+        ],
+        "z": [
+          3.460129,
+          6.710129
+        ],
+        "source": "observed open floor column run"
+      },
+      {
+        "x": [
+          -1.347643,
+          2.902357
+        ],
+        "z": [
+          3.210129,
+          6.710129
+        ],
+        "source": "observed open floor column run"
+      },
+      {
+        "x": [
+          2.902357,
+          3.402357
+        ],
+        "z": [
+          3.460129,
+          6.710129
+        ],
+        "source": "observed open floor column run"
+      },
+      {
+        "x": [
+          3.402357,
+          3.902357
+        ],
+        "z": [
+          3.710129,
+          6.710129
+        ],
+        "source": "observed open floor column run"
+      },
+      {
+        "x": [
+          3.902357,
+          4.402357
+        ],
+        "z": [
+          3.960129,
+          6.710129
+        ],
+        "source": "observed open floor column run"
+      },
+      {
+        "x": [
+          4.402357,
+          4.902357
+        ],
+        "z": [
+          3.210129,
+          4.210129
+        ],
+        "source": "observed open floor column run"
+      },
+      {
+        "x": [
+          4.902357,
+          5.402357
+        ],
+        "z": [
+          3.210129,
+          3.710129
+        ],
+        "source": "observed open floor column run"
+      }
+    ],
+    "obstacles": [],
+    "openings": [],
+    "origin": "derived from splat floor/obstruction columns and the walked camera path",
+    "notes": "Footprint = floor-supported, splat-open columns united with a 1.00 m half-width band along the camera path; single-cell holes filled (0 cells); 7 splat-obstructed columns kept solid; 0 diagonal contacts removed. No interior wall segments exist in the observed plan, so no opening is declared: the plan's gaps are reconstruction dropout, not doorways. Half-width and margins are named constants in shell_author.py."
+  },
+  "evidence": {
+    "method": "splat columns + camera-path band",
+    "details": {
+      "column_size_m": 0.25,
+      "lattice_origin_world_m": [
+        -3.0976,
+        3.2101
+      ],
+      "lattice_shape": [
+        35,
+        18
+      ],
+      "splat_open_columns": 168,
+      "route_band_columns_added": 202,
+      "hole_fill_cells": 0,
+      "snap_block_cells": 2,
+      "snap_cells_added": 18,
+      "snap_cells_removed": 0,
+      "obstructed_columns_kept_solid": 7,
+      "diagonal_contacts_removed": 0,
+      "cells_dropped_as_islands": 0,
+      "footprint_cells": 381,
+      "footprint_area_m2": 23.8125,
+      "corridor_half_width_m": 1.0,
+      "domain_margin_m": 2.0,
+      "station_coverage": [
+        {
+          "station": 0,
+          "label": "station 0 at (2.73, 5.31)",
+          "x_m": 2.7342,
+          "z_m": 5.3129,
+          "inside_observed_bounds": false,
+          "splat_floor_evidence": false,
+          "splat_obstructed": false,
+          "state": "covered"
+        },
+        {
+          "station": 1,
+          "label": "station 1 at (2.27, 5.40)",
+          "x_m": 2.2688,
+          "z_m": 5.4047,
+          "inside_observed_bounds": false,
+          "splat_floor_evidence": false,
+          "splat_obstructed": false,
+          "state": "covered"
+        },
+        {
+          "station": 2,
+          "label": "station 2 at (2.50, 5.36)",
+          "x_m": 2.5026,
+          "z_m": 5.3598,
+          "inside_observed_bounds": false,
+          "splat_floor_evidence": false,
+          "splat_obstructed": false,
+          "state": "covered"
+        },
+        {
+          "station": 3,
+          "label": "station 3 at (2.97, 5.26)",
+          "x_m": 2.968,
+          "z_m": 5.2642,
+          "inside_observed_bounds": false,
+          "splat_floor_evidence": false,
+          "splat_obstructed": false,
+          "state": "covered"
+        },
+        {
+          "station": 4,
+          "label": "station 4 at (-1.10, 5.57)",
+          "x_m": -1.0976,
+          "z_m": 5.5693,
+          "inside_observed_bounds": false,
+          "splat_floor_evidence": false,
+          "splat_obstructed": false,
+          "state": "covered"
+        },
+        {
+          "station": 5,
+          "label": "station 5 at (-0.51, 5.60)",
+          "x_m": -0.5068,
+          "z_m": 5.5975,
+          "inside_observed_bounds": false,
+          "splat_floor_evidence": false,
+          "splat_obstructed": false,
+          "state": "covered"
+        },
+        {
+          "station": 6,
+          "label": "station 6 at (3.20, 5.21)",
+          "x_m": 3.1983,
+          "z_m": 5.2101,
+          "inside_observed_bounds": true,
+          "splat_floor_evidence": false,
+          "splat_obstructed": false,
+          "state": "covered"
+        },
+        {
+          "station": 7,
+          "label": "station 7 at (-0.91, 5.58)",
+          "x_m": -0.9109,
+          "z_m": 5.5773,
+          "inside_observed_bounds": false,
+          "splat_floor_evidence": false,
+          "splat_obstructed": false,
+          "state": "covered"
+        },
+        {
+          "station": 8,
+          "label": "station 8 at (0.60, 5.59)",
+          "x_m": 0.602,
+          "z_m": 5.5919,
+          "inside_observed_bounds": false,
+          "splat_floor_evidence": false,
+          "splat_obstructed": false,
+          "state": "covered"
+        },
+        {
+          "station": 9,
+          "label": "station 9 at (-0.71, 5.59)",
+          "x_m": -0.7139,
+          "z_m": 5.5888,
+          "inside_observed_bounds": false,
+          "splat_floor_evidence": false,
+          "splat_obstructed": false,
+          "state": "covered"
+        },
+        {
+          "station": 10,
+          "label": "station 10 at (-0.08, 5.60)",
+          "x_m": -0.0801,
+          "z_m": 5.6039,
+          "inside_observed_bounds": false,
+          "splat_floor_evidence": false,
+          "splat_obstructed": false,
+          "state": "covered"
+        },
+        {
+          "station": 11,
+          "label": "station 11 at (0.84, 5.58)",
+          "x_m": 0.8373,
+          "z_m": 5.579,
+          "inside_observed_bounds": false,
+          "splat_floor_evidence": false,
+          "splat_obstructed": false,
+          "state": "covered"
+        },
+        {
+          "station": 12,
+          "label": "station 12 at (-0.30, 5.60)",
+          "x_m": -0.2969,
+          "z_m": 5.6026,
+          "inside_observed_bounds": false,
+          "splat_floor_evidence": false,
+          "splat_obstructed": false,
+          "state": "covered"
+        },
+        {
+          "station": 13,
+          "label": "station 13 at (0.14, 5.60)",
+          "x_m": 0.1429,
+          "z_m": 5.6022,
+          "inside_observed_bounds": false,
+          "splat_floor_evidence": false,
+          "splat_obstructed": false,
+          "state": "covered"
+        },
+        {
+          "station": 14,
+          "label": "station 14 at (1.31, 5.54)",
+          "x_m": 1.3132,
+          "z_m": 5.5429,
+          "inside_observed_bounds": false,
+          "splat_floor_evidence": false,
+          "splat_obstructed": false,
+          "state": "covered"
+        },
+        {
+          "station": 15,
+          "label": "station 15 at (0.37, 5.60)",
+          "x_m": 0.3678,
+          "z_m": 5.5979,
+          "inside_observed_bounds": false,
+          "splat_floor_evidence": false,
+          "splat_obstructed": false,
+          "state": "covered"
+        },
+        {
+          "station": 16,
+          "label": "station 16 at (1.07, 5.56)",
+          "x_m": 1.0718,
+          "z_m": 5.5635,
+          "inside_observed_bounds": false,
+          "splat_floor_evidence": false,
+          "splat_obstructed": false,
+          "state": "covered"
+        },
+        {
+          "station": 17,
+          "label": "station 17 at (1.55, 5.52)",
+          "x_m": 1.5545,
+          "z_m": 5.5159,
+          "inside_observed_bounds": false,
+          "splat_floor_evidence": false,
+          "splat_obstructed": false,
+          "state": "covered"
+        },
+        {
+          "station": 18,
+          "label": "station 18 at (1.80, 5.49)",
+          "x_m": 1.7959,
+          "z_m": 5.4853,
+          "inside_observed_bounds": false,
+          "splat_floor_evidence": false,
+          "splat_obstructed": false,
+          "state": "covered"
+        },
+        {
+          "station": 19,
+          "label": "station 19 at (2.03, 5.45)",
+          "x_m": 2.0342,
+          "z_m": 5.4482,
+          "inside_observed_bounds": false,
+          "splat_floor_evidence": false,
+          "splat_obstructed": false,
+          "state": "covered"
+        }
+      ],
+      "stations_without_floor_evidence": 20,
+      "stations_outside_observed_bounds": 19,
+      "stations_covered_by_route_band_only": 20,
+      "floor_surface_offset_m": 0.06,
+      "why_no_openings": "no interior wall segment is present in the observed plan; declaring an opening would label reconstruction dropout as architecture"
+    }
+  },
+  "voxel": {
+    "format_version": "1.1",
+    "resolution_m": 0.1,
+    "grid_min_engine_m": [
+      -4.8107,
+      -2.6009,
+      -1.3521
+    ],
+    "grid_max_engine_m": [
+      4.3893,
+      1.7991,
+      1.8479
+    ],
+    "grid_shape": [
+      92,
+      44,
+      32
+    ]
+  },
+  "mesh": {
+    "triangles": 22020,
+    "vertices": 11030
+  },
+  "stages": {
+    "exterior_fill_equivalent": {
+      "ran": true,
+      "reason": "the plan is surrounded by solid at every edge, so the cavity cannot leak into unobserved space"
+    },
+    "carve_equivalent": {
+      "ran": true,
+      "reason": "the cavity is exactly the plan between the two authored planes; there is no flood fill whose seed could be buried",
+      "seed_m": [
+        1.047224,
+        -0.863578,
+        4.111852
+      ],
+      "seed_in_cavity": true
+    },
+    "cavity_volume_m3": 54.602,
+    "ground_area_m2": 23.74,
+    "quantised_area_delta_m2": -0.0725,
+    "floor_probe_clearance_m": 0.06,
+    "declared_openings": [],
+    "splat_floor_columns_inside_plan": 168,
+    "note": "no GPU ran: the shell is CPU geometry, so the GPU budget below is zero and the CPU figure is the build's peak traced allocation, not the whole process's resident size"
+  },
+  "run": {
+    "argv": [
+      "build_collision_shell",
+      "--manifest",
+      "/mnt/sharedOs/backrooms-track-a-runtime/splat-godot-shell-generality/work/splat_route_corridor_x_colmap_sequential/alignment_manifest.json",
+      "--spec",
+      "/mnt/sharedOs/backrooms-track-a-runtime/splat-godot-shell-generality/work/splat_route_corridor_x_colmap_sequential/collision.shell.json",
+      "--out",
+      "/mnt/sharedOs/backrooms-track-a-runtime/splat-godot-shell-generality/work/splat_route_corridor_x_colmap_sequential/collision"
+    ],
+    "version": "authored-shell/1",
+    "elapsed_s": 0.196,
+    "peak_cpu_bytes": 15622589,
+    "peak_gpu_bytes": 0,
+    "gaussians_in": 0,
+    "gaussians_out": 0,
+    "gaussians_removed": 0,
+    "cluster_blocks": [
+      0,
+      0
+    ],
+    "collision_mesh": {
+      "pre_merge_triangles": 22020,
+      "pre_merge_vertices": 11030,
+      "triangles": 22020,
+      "vertices": 11030
+    },
+    "octree_depth": 0,
+    "mixed_leaves": 0,
+    "seed_was_unoccupied": false,
+    "exterior_fill_skipped": false,
+    "carve_skipped": false,
+    "files": {
+      "collision.voxel.json": 678,
+      "collision.voxel.bin": 12364,
+      "collision.collision.glb": 397344
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "schema": "splat_route_candidate_v1",
+  "issue": "352",
+  "candidate_id": "splat_route_chevron_corridor_z_vggt",
+  "candidate_identity": "6be03b1a344d2510641e8a3f086e2538edad8b16bd960f43ec698991cc2d85f7",
+  "source_id": "render-capture-chevron_corridor_z",
+  "clip": "chevron_corridor_z",
+  "route": "vggt",
+  "run_id": "2026-12-07-shell-generality",
+  "source_sha256": "fd46a82784caeabd5968c481f01c934f7f597f0145d2dc4cd93950b29cca7bc3",
+  "catalog_admission": "candidate_not_admitted",
+  "catalog_entry_written": false,
+  "layout_eligible_changed": false,
+  "registration_accepted": false,
+  "scale_calibrated": false,
+  "scene_ply_sha256": "9156ba9d7535f9576c27348d4bf8bcb2125b37d3514d071ac43676e22af9b07d",
+  "gaussian_count": 304830,
+  "validation": {
+    "mechanical_status": "failed",
+    "loads": false,
+    "collision_passed": false,
+    "traversal_passed": false,
+    "stages": [
+      {
+        "stage_id": "alignment",
+        "status": "failed",
+        "detail": "    raise SystemExit(main())\n  File \"/mnt/sharedOs/backrooms-workspace/scripts/splat_pipeline/measure_splat_frame.py\", line 740, in main\n    contract = build_contract(measurement, args)\n  File \"/mnt/sharedOs/backrooms-workspace/scripts/splat_pipeline/measure_splat_frame.py\", line 525, in build_contract\n    contract.validate()\n  File \"/mnt/sharedOs/backrooms-workspace/scripts/splat_pipeline/splat_frame.py\", line 440, in validate\n    self._check_camera_path()\n  File \"/mnt/sharedOs/backrooms-workspace/scripts/splat_pipeline/splat_frame.py\", line 450, in _check_camera_path\n    self.cameras.validate(self.collider)\n  File \"/mnt/sharedOs/backrooms-workspace/scripts/splat_pipeline/splat_frame.py\", line 328, in validate\n    raise ContractError(\nsplat_frame.ContractError: camera heights -1.4486..-0.1175 m do not sit between the floor (5.2204 m) and the ceiling (7.6204 m); the mapped up axis cannot be right",
+        "log": "/mnt/sharedOs/backrooms-track-a-runtime/splat-godot-shell-generality/work/splat_route_chevron_corridor_z_vggt/logs/alignment.log"
+      }
+    ]
+  },
+  "operator_decision": {
+    "status": "pending",
+    "scope": "Headless load, collision acceptance, traversal and render captures are recorded. Walking the scene and any catalogue admission are operator steps.",
+    "decision_record_path": null,
+    "candidate_fingerprint": null
+  },
+  "source_provenance": [
+    {
+      "role": "alignment stage log (present when the route stopped there)",
+      "path": "godot_walk/evidence/2026-12-07-shell-generality/routes/splat_route_chevron_corridor_z_vggt/alignment.log",
+      "sha256": "7ad6b1bef530fb1966952ee83acfbbf6fd47acb380508f76fb23864a017cd093"
+    }
+  ]
+}
