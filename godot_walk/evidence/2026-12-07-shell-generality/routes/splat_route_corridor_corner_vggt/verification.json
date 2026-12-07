@@ -1,0 +1,81 @@
+{
+  "scene": "splat_route_corridor_corner_vggt",
+  "clip": "corridor_corner",
+  "route": "vggt",
+  "source_id": "video-51abd379f94b8f84",
+  "run_id": "2026-12-07-shell-generality",
+  "route_record": "/mnt/sharedOs/backrooms-track-a-runtime/splat-route-stage/2026-12-06-dual-route/corridor_corner/route.json",
+  "work_dir": "/mnt/sharedOs/backrooms-track-a-runtime/splat-godot-shell-generality/work/splat_route_corridor_corner_vggt",
+  "source_sha256": "51abd379f94b8f84799c79927113f37c03014b41b0d5f0d4c23095d3d67587e0",
+  "scene_ply_sha256": "648bc0a3f7fae2c1f1ff72365aba80c719297f36cb158c780a10db5648db08ea",
+  "gaussian_count": 121410,
+  "eval": {
+    "aggregate": {
+      "frames": 5,
+      "psnr": 20.7952,
+      "ssim": 0.6679
+    },
+    "groups": {
+      "far": {
+        "frames": 3,
+        "psnr": 19.576,
+        "psnr_std": 1.0573,
+        "ssim": 0.6515,
+        "ssim_std": 0.0148
+      },
+      "near": {
+        "frames": 2,
+        "psnr": 22.6241,
+        "psnr_std": 0.5851,
+        "ssim": 0.6924,
+        "ssim_std": 0.0173
+      }
+    },
+    "per_frame": [
+      {
+        "frame": "evalfar_00_idx0085.png",
+        "group": "far",
+        "psnr": 20.957,
+        "ssim": 0.6686
+      },
+      {
+        "frame": "evalfar_01_idx0090.png",
+        "group": "far",
+        "psnr": 19.3821,
+        "ssim": 0.6535
+      },
+      {
+        "frame": "evalfar_02_idx0095.png",
+        "group": "far",
+        "psnr": 18.3889,
+        "ssim": 0.6324
+      },
+      {
+        "frame": "evalnear_00_idx0075.png",
+        "group": "near",
+        "psnr": 23.2092,
+        "ssim": 0.7097
+      },
+      {
+        "frame": "evalnear_01_idx0080.png",
+        "group": "near",
+        "psnr": 22.039,
+        "ssim": 0.6751
+      }
+    ]
+  },
+  "scene_ply": "/mnt/sharedOs/backrooms-track-a-runtime/splat-route-stage/2026-12-06-dual-route/corridor_corner/run/scenes/vggt/scene.ply",
+  "sparse_model": "/mnt/sharedOs/backrooms-track-a-runtime/splat-route-stage/2026-12-06-dual-route/corridor_corner/run/datasets/vggt/sparse/0",
+  "dataparser_transforms": "/mnt/sharedOs/backrooms-track-a-runtime/splat-route-stage/2026-12-06-dual-route/corridor_corner/run/train/corridor_corner_vggt/.splatfacto_dataset/splatfacto/2026-12-06_000634/dataparser_transforms.json",
+  "steps": [
+    {
+      "stage": "alignment",
+      "status": "failed",
+      "exit_code": 1,
+      "seconds": 0.29,
+      "log": "/mnt/sharedOs/backrooms-track-a-runtime/splat-godot-shell-generality/work/splat_route_corridor_corner_vggt/logs/alignment.log",
+      "detail": "ERROR: only 1055 opaque splats inside the camera-path window (need 5000)"
+    }
+  ],
+  "outcome": "stopped_at_alignment"
+}

@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "scene_id": "splat_route_corridor_x_colmap_exhaustive",
+  "floor": {
+    "surface_m": -1.335269,
+    "thickness_m": 0.3
+  },
+  "ceiling": {
+    "surface_m": 1.004731,
+    "thickness_m": 0.3
+  },
+  "wall_thickness_m": 0.3,
+  "footprint": [
+    {
+      "x": [
+        -3.865787,
+        -3.365787
+      ],
+      "z": [
+        4.011177,
+        5.511177
+      ],
+      "source": "observed open floor column run"
+    },
+    {
+      "x": [
+        -3.365787,
+        -3.115787
+      ],
+      "z": [
+        4.011177,
+        4.511177
+      ],
+      "source": "observed open floor column run"
+    },
+    {
+      "x": [
+        -3.365787,
+        -3.115787
+      ],
+      "z": [
+        5.011177,
+        5.511177
+      ],
+      "source": "observed open floor column run"
+    },
+    {
+      "x": [
+        -3.115787,
+        -2.865787
+      ],
+      "z": [
+        4.011177,
+        5.511177
+      ],
+      "source": "observed open floor column run"
+    },
+    {
+      "x": [
+        -2.865787,
+        -2.615787
+      ],
+      "z": [
+        4.011177,
+        7.511177
+      ],
+      "source": "observed open floor column run"
+    },
+    {
+      "x": [
+        -2.615787,
+        -2.115787
+      ],
+      "z": [
+        4.261177,
+        7.511177
+      ],
+      "source": "observed open floor column run"
+    },
+    {
+      "x": [
+        -2.115787,
+        2.384213
+      ],
+      "z": [
+        4.011177,
+        7.511177
+      ],
+      "source": "observed open floor column run"
+    },
+    {
+      "x": [
+        2.384213,
+        2.634213
+      ],
+      "z": [
+        4.261177,
+        7.511177
+      ],
+      "source": "observed open floor column run"
+    },
+    {
+      "x": [
+        2.634213,
+        3.134213
+      ],
+      "z": [
+        4.511177,
+        7.511177
+      ],
+      "source": "observed open floor column run"
+    },
+    {
+      "x": [
+        3.134213,
+        3.634213
+      ],
+      "z": [
+        4.761177,
+        7.511177
+      ],
+      "source": "observed open floor column run"
+    },
+    {
+      "x": [
+        3.634213,
+        3.884213
+      ],
+      "z": [
+        4.511177,
+        5.511177
+      ],
+      "source": "observed open floor column run"
+    },
+    {
+      "x": [
+        3.884213,
+        4.134213
+      ],
+      "z": [
+        4.011177,
+        5.511177
+      ],
+      "source": "observed open floor column run"
+    },
+    {
+      "x": [
+        4.134213,
+        4.634213
+      ],
+      "z": [
+        4.011177,
+        5.011177
+      ],
+      "source": "observed open floor column run"
+    }
+  ],
+  "obstacles": [],
+  "openings": [],
+  "origin": "derived from splat floor/obstruction columns and the walked camera path",
+  "notes": "Footprint = floor-supported, splat-open columns united with a 1.00 m half-width band along the camera path; single-cell holes filled (0 cells); 9 splat-obstructed columns kept solid; 0 diagonal contacts removed. No interior wall segments exist in the observed plan, so no opening is declared: the plan's gaps are reconstruction dropout, not doorways. Half-width and margins are named constants in shell_author.py."
+}

@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/mnt/sharedOs/backrooms-workspace/scripts/splat_pipeline/measure_splat_frame.py", line 762, in <module>
+    raise SystemExit(main())
+  File "/mnt/sharedOs/backrooms-workspace/scripts/splat_pipeline/measure_splat_frame.py", line 740, in main
+    contract = build_contract(measurement, args)
+  File "/mnt/sharedOs/backrooms-workspace/scripts/splat_pipeline/measure_splat_frame.py", line 525, in build_contract
+    contract.validate()
+  File "/mnt/sharedOs/backrooms-workspace/scripts/splat_pipeline/splat_frame.py", line 440, in validate
+    self._check_camera_path()
+  File "/mnt/sharedOs/backrooms-workspace/scripts/splat_pipeline/splat_frame.py", line 450, in _check_camera_path
+    self.cameras.validate(self.collider)
+  File "/mnt/sharedOs/backrooms-workspace/scripts/splat_pipeline/splat_frame.py", line 328, in validate
+    raise ContractError(
+splat_frame.ContractError: camera heights -0.7916..0.5488 m do not sit between the floor (5.9811 m) and the ceiling (8.3811 m); the mapped up axis cannot be right

@@ -110,6 +110,7 @@ def author_shell(
         raise ShellAuthorError("corridor_half_width_m must be positive")
 
     plan, obstructed, lattice = _domain(columns, stations)
+    observed = plan.copy()
     splat_open = int(plan.sum())
 
     corridor = _camera_corridor(lattice, stations, corridor_half_width_m)
@@ -127,7 +128,9 @@ def author_shell(
     plan, dropped_after = _largest_component(plan)
     dropped += dropped_after
 
-    coverage = _station_coverage(plan, stations, lattice, obstructed)
+    coverage = _station_coverage(
+        plan, stations, lattice, obstructed, observed, _observed_extent(columns)
+    )
     missing = [entry for entry in coverage if entry["state"] == "missing"]
     if missing:
         raise ShellAuthorError(
@@ -175,6 +178,17 @@ def author_shell(
                 "corridor_half_width_m": corridor_half_width_m,
                 "domain_margin_m": DOMAIN_MARGIN_M,
                 "station_coverage": coverage,
+                "stations_without_floor_evidence": sum(
+                    1 for entry in coverage if not entry["splat_floor_evidence"]
+                ),
+                "stations_outside_observed_bounds": sum(
+                    1 for entry in coverage if not entry["inside_observed_bounds"]
+                ),
+                "stations_covered_by_route_band_only": sum(
+                    1
+                    for entry in coverage
+                    if entry["state"] == "covered" and not entry["splat_floor_evidence"]
+                ),
                 "floor_surface_offset_m": FLOOR_SURFACE_OFFSET_M,
                 "why_no_openings": (
                     "no interior wall segment is present in the observed plan; declaring an opening "
@@ -315,20 +329,48 @@ def _remove_diagonal_pinches(plan: np.ndarray) -> int:
     return removed
 
 
-def _station_coverage(plan, stations, lattice: _Lattice, obstructed) -> list[dict]:
-    """Record whether each station is on the plan, blocked, or left out."""
+def _observed_extent(columns: ColumnGrid) -> tuple[np.ndarray, np.ndarray]:
+    """Return the horizontal ``(low, high)`` corner of the splat's column grid."""
+    low = np.array(columns.origin, dtype=np.float64)
+    high = low + np.asarray(columns.shape, dtype=np.float64) * float(columns.size_m)
+    return low, high
+
+
+def _station_coverage(
+    plan: np.ndarray,
+    stations,
+    lattice: _Lattice,
+    obstructed: np.ndarray,
+    observed: np.ndarray,
+    observed_extent: tuple[np.ndarray, np.ndarray],
+) -> list[dict]:
+    """Record whether each station is on the plan, blocked, or left out.
+
+    ``observed`` is the splat-open floor mask before the camera band is added,
+    and ``observed_extent`` is the column grid's horizontal bounds.  Together
+    they separate the two cases that look identical in a walkway score: a
+    station the splat shows floor under, and one the plan only reaches because
+    the camera band put it there.  A station outside the observed bounds is the
+    strongest form of the second case -- the reconstruction measured nothing at
+    that point -- so the route cannot claim it as observed floor.
+    """
+    low, high = observed_extent
     coverage = []
     for index, station in enumerate(stations):
-        cell = lattice.cell(station[[0, 2]])
+        position = station[[0, 2]]
+        cell = lattice.cell(position)
         inside = lattice.inside(cell)
         blocked = bool(inside and obstructed[cell])
         covered = bool(inside and plan[cell])
+        inside_observed = bool(np.all(position >= low) and np.all(position < high))
         coverage.append(
             {
                 "station": index,
                 "label": "station %d at (%.2f, %.2f)" % (index, station[0], station[2]),
                 "x_m": round(float(station[0]), 4),
                 "z_m": round(float(station[2]), 4),
+                "inside_observed_bounds": inside_observed,
+                "splat_floor_evidence": bool(inside and observed[cell]),
                 "splat_obstructed": blocked,
                 "state": "covered" if covered else ("blocked" if blocked else "missing"),
             }

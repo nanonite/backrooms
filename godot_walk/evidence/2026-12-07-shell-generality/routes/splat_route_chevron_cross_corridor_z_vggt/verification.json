@@ -1,0 +1,220 @@
+{
+  "scene": "splat_route_chevron_cross_corridor_z_vggt",
+  "clip": "chevron_cross_corridor_z",
+  "route": "vggt",
+  "source_id": "render-capture-chevron_cross_corridor_z",
+  "run_id": "2026-12-07-shell-generality",
+  "route_record": "/mnt/sharedOs/backrooms-track-a-runtime/splat-full-extent/2026-12-07-vggt-full/chevron_cross_corridor_z/route.json",
+  "work_dir": "/mnt/sharedOs/backrooms-track-a-runtime/splat-godot-shell-generality/work/splat_route_chevron_cross_corridor_z_vggt",
+  "source_sha256": "4c9ced2bfd03a1e74243133b8b98d634abdd82f4eef4f527fa541e2e4a6b7528",
+  "scene_ply_sha256": "4fc13da827aef3147bbc746ced728233f2df509ea55a09a6be0184abbffb6777",
+  "gaussian_count": 277511,
+  "eval": {
+    "aggregate": {
+      "frames": 5,
+      "psnr": 18.6117,
+      "ssim": 0.4079
+    },
+    "groups": {
+      "far": {
+        "frames": 3,
+        "psnr": 16.95,
+        "psnr_std": 1.0683,
+        "ssim": 0.38,
+        "ssim_std": 0.0036
+      },
+      "near": {
+        "frames": 2,
+        "psnr": 21.1041,
+        "psnr_std": 0.5892,
+        "ssim": 0.4497,
+        "ssim_std": 0.013
+      }
+    },
+    "per_frame": [
+      {
+        "frame": "evalfar_00_idx0085.png",
+        "group": "far",
+        "psnr": 18.4453,
+        "ssim": 0.3851
+      },
+      {
+        "frame": "evalfar_01_idx0090.png",
+        "group": "far",
+        "psnr": 16.3893,
+        "ssim": 0.3778
+      },
+      {
+        "frame": "evalfar_02_idx0095.png",
+        "group": "far",
+        "psnr": 16.0155,
+        "ssim": 0.3772
+      },
+      {
+        "frame": "evalnear_00_idx0075.png",
+        "group": "near",
+        "psnr": 21.6933,
+        "ssim": 0.4627
+      },
+      {
+        "frame": "evalnear_01_idx0080.png",
+        "group": "near",
+        "psnr": 20.5149,
+        "ssim": 0.4367
+      }
+    ]
+  },
+  "scene_ply": "/mnt/sharedOs/backrooms-track-a-runtime/splat-full-extent/2026-12-07-vggt-full/chevron_cross_corridor_z/run/scenes/chevron_cross_corridor_z_vggt/scene.ply",
+  "sparse_model": "/mnt/sharedOs/backrooms-track-a-runtime/splat-full-extent/2026-12-07-vggt-full/chevron_cross_corridor_z/run/datasets/vggt/sparse/0",
+  "dataparser_transforms": "/mnt/sharedOs/backrooms-track-a-runtime/splat-full-extent/2026-12-07-vggt-full/chevron_cross_corridor_z/run/train/chevron_cross_corridor_z_vggt/.splatfacto_dataset/splatfacto/2026-12-06_205523/dataparser_transforms.json",
+  "steps": [
+    {
+      "stage": "alignment",
+      "status": "ok",
+      "exit_code": 0,
+      "seconds": 0.43,
+      "log": "/mnt/sharedOs/backrooms-track-a-runtime/splat-godot-shell-generality/work/splat_route_chevron_cross_corridor_z_vggt/logs/alignment.log",
+      "detail": "",
+      "artifacts": {
+        "alignment_manifest": "/mnt/sharedOs/backrooms-track-a-runtime/splat-godot-shell-generality/work/splat_route_chevron_cross_corridor_z_vggt/alignment_manifest.json"
+      }
+    },
+    {
+      "stage": "collision",
+      "status": "ok",
+      "exit_code": 0,
+      "seconds": 11.06,
+      "log": "/mnt/sharedOs/backrooms-track-a-runtime/splat-godot-shell-generality/work/splat_route_chevron_cross_corridor_z_vggt/logs/collision.log",
+      "detail": "",
+      "artifacts": {
+        "collision_glb": "/mnt/sharedOs/backrooms-track-a-runtime/splat-godot-shell-generality/work/splat_route_chevron_cross_corridor_z_vggt/collision.collision.glb",
+        "collision_benchmark": "/mnt/sharedOs/backrooms-track-a-runtime/splat-godot-shell-generality/work/splat_route_chevron_cross_corridor_z_vggt/collision_benchmark.json",
+        "collision_shell_json": "/mnt/sharedOs/backrooms-track-a-runtime/splat-godot-shell-generality/work/splat_route_chevron_cross_corridor_z_vggt/collision.shell.json",
+        "collision_shell_geometry_json": "/mnt/sharedOs/backrooms-track-a-runtime/splat-godot-shell-generality/work/splat_route_chevron_cross_corridor_z_vggt/collision.shell_geometry.json"
+      }
+    },
+    {
+      "stage": "traversal_plan",
+      "status": "ok",
+      "exit_code": 0,
+      "seconds": 8.12,
+      "log": "/mnt/sharedOs/backrooms-track-a-runtime/splat-godot-shell-generality/work/splat_route_chevron_cross_corridor_z_vggt/logs/traversal_plan.log",
+      "detail": "",
+      "artifacts": {
+        "traversal_manifest": "/mnt/sharedOs/backrooms-track-a-runtime/splat-godot-shell-generality/work/splat_route_chevron_cross_corridor_z_vggt/traversal_manifest.json"
+      }
+    },
+    {
+      "stage": "staging",
+      "status": "ok",
+      "exit_code": 0,
+      "seconds": 0.53,
+      "log": "/mnt/sharedOs/backrooms-track-a-runtime/splat-godot-shell-generality/work/splat_route_chevron_cross_corridor_z_vggt/logs/staging.log",
+      "detail": "",
+      "artifacts": {
+        "scene_dir": "/mnt/sharedOs/backrooms-workspace/godot_walk/assets/splat_route_chevron_cross_corridor_z_vggt"
+      }
+    },
+    {
+      "stage": "godot_import",
+      "status": "ok",
+      "exit_code": 0,
+      "seconds": 23.49,
+      "log": "/mnt/sharedOs/backrooms-track-a-runtime/splat-godot-shell-generality/work/splat_route_chevron_cross_corridor_z_vggt/logs/godot_import.log",
+      "detail": ""
+    },
+    {
+      "stage": "godot_load",
+      "status": "ok",
+      "exit_code": 0,
+      "seconds": 0.62,
+      "log": "/mnt/sharedOs/backrooms-track-a-runtime/splat-godot-shell-generality/work/splat_route_chevron_cross_corridor_z_vggt/logs/godot_load.log",
+      "detail": "",
+      "artifacts": {
+        "receipt": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-07-shell-generality/routes/splat_route_chevron_cross_corridor_z_vggt/godot_load.json"
+      }
+    },
+    {
+      "stage": "traversal_battery",
+      "status": "checks_failed",
+      "exit_code": 1,
+      "seconds": 235.12,
+      "log": "/mnt/sharedOs/backrooms-track-a-runtime/splat-godot-shell-generality/work/splat_route_chevron_cross_corridor_z_vggt/logs/traversal_battery.log",
+      "detail": "         [2] _run_negative (res://scripts/verify_traversal.gd:175)\n         [3] _initialize (res://scripts/verify_traversal.gd:132)\n         [4] _run_negative (res://scripts/verify_traversal.gd:187)\n         [5] _run_case (res://scripts/verify_traversal.gd:273)",
+      "artifacts": {
+        "battery_log": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-07-shell-generality/routes/splat_route_chevron_cross_corridor_z_vggt/traversal_run.log"
+      }
+    },
+    {
+      "stage": "render_capture",
+      "status": "ok",
+      "exit_code": 0,
+      "seconds": 3.98,
+      "log": "/mnt/sharedOs/backrooms-track-a-runtime/splat-godot-shell-generality/work/splat_route_chevron_cross_corridor_z_vggt/logs/render_capture.log",
+      "detail": "",
+      "artifacts": {
+        "capture_manifest": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-07-shell-generality/routes/splat_route_chevron_cross_corridor_z_vggt/renders/capture_manifest.json"
+      }
+    }
+  ],
+  "collision_passed": true,
+  "scene_path": "res://assets/splat_route_chevron_cross_corridor_z_vggt/splat_route_chevron_cross_corridor_z_vggt.tscn",
+  "loads": true,
+  "load_detail": "",
+  "traversal_passed": false,
+  "capture": {
+    "captures": [
+      {
+        "bytes": 767719,
+        "description": "eye height, looking from the first contract camera toward the path centre",
+        "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-07-shell-generality/routes/splat_route_chevron_cross_corridor_z_vggt/renders/path_start.png",
+        "save_error": 0,
+        "sha256": "fb55a1f83a38914a499de7ef388ad9f5646b15b634033a176a7161180c9d4211",
+        "view": "path_start"
+      },
+      {
+        "bytes": 806625,
+        "description": "eye height, looking from the last contract camera back toward the path centre",
+        "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-07-shell-generality/routes/splat_route_chevron_cross_corridor_z_vggt/renders/path_end.png",
+        "save_error": 0,
+        "sha256": "0b9b54bdb588aec3e01a03e5f077d4fa9739fbe8b19998a08228abff41e52ccb",
+        "view": "path_end"
+      },
+      {
+        "bytes": 747800,
+        "description": "the contract's camera-path centre at eye height, looking along +x",
+        "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-07-shell-generality/routes/splat_route_chevron_cross_corridor_z_vggt/renders/path_centre.png",
+        "save_error": 0,
+        "sha256": "85d4fc1a231fa63bb7a56ad40a241d389914bcd60b67111a25f9ad73c308fa36",
+        "view": "path_centre"
+      },
+      {
+        "bytes": 843228,
+        "description": "4 m above the path centre, looking down at the room",
+        "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-07-shell-generality/routes/splat_route_chevron_cross_corridor_z_vggt/renders/overview.png",
+        "save_error": 0,
+        "sha256": "7ab6757cd4c97ca14a0c0a1d5cc3d94cb34d11c24e32d2bf48deac0e86af9f36",
+        "view": "overview"
+      }
+    ],
+    "engine_version": "4.6.3-stable (official)",
+    "frames_per_second": 240.0,
+    "manifest": "res://assets/splat_route_chevron_cross_corridor_z_vggt/alignment_manifest.json",
+    "rendering_api": "1.4.329",
+    "rendering_driver": "NVIDIA GeForce RTX 4070 Ti",
+    "resolution": [
+      960.0,
+      540.0
+    ],
+    "scene": "res://assets/splat_route_chevron_cross_corridor_z_vggt/splat_route_chevron_cross_corridor_z_vggt.tscn",
+    "splat_count": 277511,
+    "video_memory_bytes": 304110064
+  },
+  "splat_count": 277511,
+  "frames_per_second": 240.0,
+  "video_memory_bytes": 304110064,
+  "render_capture_sha256": "6ee701e5ae34ff377af2739656b906c3338abfd8195d80f092ac4abb95502bf7",
+  "engine_version": "4.6.3-stable (official)",
+  "failed_checks": [],
+  "outcome": "loaded_but_traversal_failed"
+}
