@@ -139,8 +139,14 @@ func route_cells() -> Array:
 
 
 func opening_cells() -> Array:
-	## The three cells around the tightest point on the route.
+	## The three cells around the tightest point on the route, empty when the
+	## room has no passage narrow enough to be a doorway.
 	return _data.get("opening_cells", [])
+
+
+func opening_note() -> String:
+	## What the opening cells mean, or why the plan records none.
+	return str(_data.get("opening_note", ""))
 
 
 func probes() -> Array:

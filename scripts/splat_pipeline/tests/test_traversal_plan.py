@@ -280,10 +280,11 @@ def test_an_isolated_cell_is_not_in_a_long_run():
 
 
 class _Grid:
-    """The smallest object `shortest_path` needs."""
+    """The smallest object ``shortest_path`` and ``_narrowest_run`` need."""
 
     def __init__(self, walkable: np.ndarray) -> None:
         self.walkable = walkable
+        self.capsule_fits = walkable
         self.rows, self.cols = walkable.shape
 
 
@@ -316,6 +317,36 @@ def test_corners_keeps_the_turns_and_both_endpoints():
     assert _corners([(0, 0), (0, 1), (0, 2), (1, 2), (2, 2), (2, 3)]) == [
         (0, 0), (0, 2), (2, 2), (2, 3),
     ]
+
+
+def test_a_route_across_open_floor_has_no_opening_to_block():
+    """An open room must not be reported as having a doorway.
+
+    ``_narrowest_run`` used to return the tightest interior cell of any route,
+    which in an open room is open floor.  The battery then dropped a box there and
+    called it the blocked-opening control.  It now refuses, and the refusal is a
+    distinct error so the caller can record the gap instead of inventing a pinch.
+    """
+    from traversal_plan import NoOpeningError, _narrowest_run
+
+    open_room = np.ones((12, 12), dtype=bool)
+    route = [(0, 6)] + [(row, 6) for row in range(1, 11)] + [(11, 6)]
+    with pytest.raises(NoOpeningError, match="no opening to block"):
+        _narrowest_run(_Grid(open_room), route)
+
+
+def test_a_route_through_a_narrow_neck_is_reported_as_the_opening():
+    from traversal_plan import _narrowest_run
+
+    room = np.ones((12, 12), dtype=bool)
+    room[5, 4:9] = False
+    room[6, 4:9] = False
+    room[5, 6] = True
+    room[6, 6] = True
+    route = [(2, 6), (4, 6), (5, 6), (6, 6), (7, 6), (9, 6)]
+    before, pinch, after = _narrowest_run(_Grid(room), route)
+    assert pinch in {(5, 6), (6, 6)}
+    assert before != pinch != after
 
 
 # --------------------------------------------------------------------------

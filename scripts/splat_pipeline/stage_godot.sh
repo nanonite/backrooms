@@ -175,11 +175,11 @@ fi
 # and the values we need are nested — doing this in bash would be fragile).
 # One value per line: a Transform3D() argument list contains spaces, so `read`
 # with the default IFS would split a single transform across several variables.
-mapfile -t CONTRACT < <(python3 - "$SCENE_DIR/alignment_manifest.json" "$SCENE_NAME" <<'PYEOF'
+mapfile -t CONTRACT < <(python3 - "$SCENE_DIR/alignment_manifest.json" "$SCENE_NAME" "$SCENE_DIR/collision.collision.glb" "$SCRIPT_DIR" <<'PYEOF'
 import json
 import sys
 
-manifest_path, scene_name = sys.argv[1], sys.argv[2]
+manifest_path, scene_name, glb_path, pipeline_dir = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]
 with open(manifest_path) as f:
     m = json.load(f)
 
@@ -237,10 +237,29 @@ safety_tf = "Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, %.7g, %.7g, %.7g)" % (centre
 spawn = m["spawn"]
 spawn_tf = "Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, %.7g, %.7g, %.7g)" % (spawn[0], spawn[1], spawn[2])
 
-# Player: on the generated collision's floor surface under the marker.
-# The floor surface is the contract's floor_height; the capsule is 1.2 m tall,
-# so the centre is floor_height + 0.6.
-player_y = floor_y + 0.6
+# Player: on the generated collision's floor surface under the marker.  The
+# backend decides where that surface is -- splat-transform's mesh sits a few
+# centimetres from the contract's sheet, the authored shell one voxel above it --
+# so the capsule's feet follow the collision rather than the contract.  Placing
+# them on the contract plane instead starts the capsule inside an authored floor,
+# which the Godot verifier reports as `spawn_capsule_clear` failing by exactly the
+# authored offset.  The capsule is 1.2 m tall, so its centre is 0.6 m above the
+# floor.  When the GLB cannot be read the contract floor is used and the raycast
+# in `verify_staged_scene.gd` is left to report the truth.
+player_floor = floor_y
+try:
+    sys.path.insert(0, pipeline_dir)
+    from collision_mesh_world import load_world_mesh
+    from splat_frame import FrameContract
+
+    mesh = load_world_mesh(glb_path, FrameContract.load(manifest_path))
+    surfaces = mesh.surfaces_under(spawn[0], spawn[2])
+    near = surfaces[(surfaces >= floor_y - 0.5) & (surfaces <= floor_y + 0.5)]
+    if len(near):
+        player_floor = float(near[np.argmin(np.abs(near - floor_y))])
+except Exception as error:  # noqa: BLE001 - an optional measurement must not stop staging
+    print("WARN: could not measure the collision floor (%s); using the contract floor" % error, file=sys.stderr)
+player_y = player_floor + 0.6
 player_tf = "Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, %.7g, %.7g, %.7g)" % (spawn[0], player_y, spawn[2])
 
 ply_path = "res://assets/%s/scene.ply" % scene_name

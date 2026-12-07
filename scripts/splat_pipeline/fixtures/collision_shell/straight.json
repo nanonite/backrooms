@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "scene_id": "fixture-straight",
+  "floor": {
+    "surface_m": -0.780473,
+    "thickness_m": 0.3
+  },
+  "ceiling": {
+    "surface_m": 1.559527,
+    "thickness_m": 0.3
+  },
+  "wall_thickness_m": 0.3,
+  "footprint": [
+    {
+      "x": [-3.4, 2.9],
+      "z": [-1.1, 1.1],
+      "source": "corridor, 6.3 m of walked line"
+    },
+    {
+      "x": [3.3, 3.9],
+      "z": [-1.1, -0.1],
+      "source": "vestibule beyond the end wall"
+    },
+    {
+      "x": [2.9, 3.3],
+      "z": [-0.9, -0.2],
+      "source": "doorway throat through the 0.4 m end wall"
+    }
+  ],
+  "obstacles": [],
+  "openings": [
+    {
+      "name": "end-doorway",
+      "x": [2.9, 3.3],
+      "z": [-0.9, -0.2],
+      "note": "0.7 m gap in the end wall, the only connection to the vestibule"
+    }
+  ],
+  "origin": "authored fixture: straight corridor with an end doorway",
+  "notes": "Straight fixture: a corridor and a vestibule reached only through a declared doorway. The 0.4 m band between them is solid except for the throat, so the doorway is the only route."
+}

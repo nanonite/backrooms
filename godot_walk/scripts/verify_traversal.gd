@@ -84,9 +84,19 @@ const WRONG_SCALE := 5.1283836
 ## to detect.
 const NET_INTRUSION_M := 0.10
 
+## How far past the capsule's crown the ceiling probe reaches.  The authored
+## shell's ceiling sits on a voxel plane, and a ray that ends exactly on that
+## plane misses it by float rounding -- a 2.30 m clear height put the ceiling at
+## the old reach of capsule height + 0.5 m and the check reported "no ceiling".
+const CEILING_PROBE_SLACK_M := 0.05
+
 var _plan = null
 var _lines: Array[String] = []
 var _failed := false
+
+## Negative cases this scene cannot provide evidence for.  Recorded by name so a
+## reader sees the gap instead of inferring a pass from its absence.
+var _skipped: Array[String] = []
 
 ## Tolerances, read once from the plan. Every one has a fallback so a malformed
 ## manifest produces a loud wrong number rather than a silent zero.
@@ -124,8 +134,13 @@ func _initialize() -> void:
 		_finish(false)
 		quit(1)
 		return
-	_emit("OK: traversal verified -- route both directions, blocking, openings, corners, "
-		+ "clearance, spawn and safety net all hold")
+	if _skipped.is_empty():
+		_emit("OK: traversal verified -- route both directions, blocking, openings, corners, "
+			+ "clearance, spawn and safety net all hold")
+	else:
+		_emit("OK: traversal verified -- route both directions, blocking, corners, clearance, "
+			+ "spawn and safety net all hold; not exercised: %s (no opening in this plan)"
+			% ", ".join(_skipped))
 	_finish(true)
 	quit(0)
 
@@ -145,6 +160,16 @@ func _run_negative(entry: Array) -> void:
 	var label: String = entry[0]
 	var description: String = entry[1]
 	var reason: String = entry[2]
+	if label == "blocked_opening" and _plan.opening_cells().is_empty():
+		# The plan records no passage: this room is one open region, so a box
+		# dropped in open floor can be walked around and the case would prove
+		# nothing either way.  The gap is printed and carried by the plan's
+		# `opening_note`; it is not silently treated as a pass.
+		_skipped.append(label)
+		_emit("  SKIP [negative %s]: the plan records no opening, so there is no passage to block"
+			% label)
+		_emit("       (%s)" % _plan.opening_note())
+		return
 	var failures: Array = await _run_case(label, description, description)
 	if failures.is_empty():
 		_failed = true
@@ -423,7 +448,7 @@ func _check_spawn(instance: Node, player: CharacterBody3D) -> Array:
 			% [measured, bottom, drop])
 	var ceiling: Variant = _ray_height(
 		player.global_position,
-		player.global_position + Vector3.UP * (_plan.capsule_height() + 0.5)
+		player.global_position + Vector3.UP * (_plan.capsule_height() + 0.5 + CEILING_PROBE_SLACK_M)
 	)
 	if ceiling == null:
 		failures.append("no ceiling above the spawn")

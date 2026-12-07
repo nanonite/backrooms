@@ -47,6 +47,10 @@ from collision_params import (  # noqa: E402
     voxel_size_in_raw_units,
 )
 from glb_mesh import read_glb  # noqa: E402
+from shell_author import ShellAuthorError  # noqa: E402
+from shell_geometry import ShellGeometryError  # noqa: E402
+from shell_spec import ShellSpecError  # noqa: E402
+from splat_cameras import camera_positions  # noqa: E402
 from splat_columns import classify_columns  # noqa: E402
 from splat_transform_cli import (  # noqa: E402
     CollisionStageFailed,
@@ -59,6 +63,12 @@ from voxel_octree import VoxelFormatError, VoxelOctree  # noqa: E402
 #: metre resolves a doorway reveal while still averaging over the handful of
 #: splats a reconstructed wall is made of.
 COLUMN_SIZE_M = 0.25
+
+#: Half-width of the free band an authored shell claims around the camera path,
+#: in metres.  Re-exported from the author so the collision stage and the
+#: standalone ``author`` command cannot disagree about it.
+CAMERA_CORRIDOR_HALF_WIDTH_M = 1.0
+
 
 EXIT_OK = 0
 EXIT_CHECKS_FAILED = 1
@@ -94,6 +104,17 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--cluster-resolution-m", type=float, help="override the cluster-filter grid in metres")
     parser.add_argument("--repeat", type=int, default=2, help="runs used for the determinism check")
     parser.add_argument(
+        "--shell-spec",
+        help="build the collision from an authored shell spec instead of splat-transform; the "
+        "occupancy and mesh then come from one CPU solid and no GPU is needed",
+    )
+    parser.add_argument(
+        "--author-shell",
+        action="store_true",
+        help="derive the shell spec from the splat's floor/obstruction columns and the walked "
+        "camera path, write it beside the outputs, then build from it",
+    )
+    parser.add_argument(
         "--without-contract",
         action="store_true",
         help="measure the tool only; skip scoring, because there is no alignment contract to "
@@ -109,6 +130,15 @@ def run(args: argparse.Namespace) -> tuple[int, dict]:
     ply_path = Path(args.ply)
     if not ply_path.exists():
         raise MissingInput("no splat at %s" % ply_path)
+    if args.shell_spec and args.author_shell:
+        raise CollisionError("--shell-spec and --author-shell are alternatives; pass one")
+    if args.without_contract and (args.shell_spec or args.author_shell):
+        raise CollisionError(
+            "an authored shell needs the calibrated contract: its floor and ceiling planes, spawn "
+            "and collision frame all come from it"
+        )
+    if args.shell_spec or args.author_shell:
+        return _run_shell(args, contract, ply_path)
     settings = settings_from_contract(
         contract,
         voxel_size_m=args.voxel_size_m or DEFAULT_VOXEL_SIZE_M,
@@ -183,6 +213,163 @@ def run(args: argparse.Namespace) -> tuple[int, dict]:
     if args.report:
         _write_report(Path(args.report), report)
     return (EXIT_OK if verdict.passed else EXIT_CHECKS_FAILED), report
+
+
+def _run_shell(args: argparse.Namespace, contract, ply_path: Path) -> tuple[int, dict]:
+    """Build and score an authored shell instead of running splat-transform."""
+    from build_collision_shell import (
+        BACKEND,
+        build,
+        geometry_record,
+        write_record,
+    )
+    from shell_author import author_shell
+    from shell_geometry import SHELL_VOXEL_SIZE_M
+    from shell_spec import ShellSpec
+
+    stem = Path(args.out)
+    resolution = args.voxel_size_m or SHELL_VOXEL_SIZE_M
+    settings = settings_from_contract(contract, voxel_size_m=resolution)
+    report: dict = {
+        "scene_id": contract.scene_id,
+        "contract_scene_id": contract.scene_id,
+        "tool": {
+            "package": "authored-collision-shell",
+            "pinned_version": BACKEND,
+            "installed_version": BACKEND,
+            "gpu_adapters": [],
+            "cli": "scripts/splat_pipeline/build_collision_shell.py",
+            "note": "CPU geometry: no GPU adapter is probed or used",
+        },
+        "inputs": {
+            "manifest": str(args.manifest),
+            "ply": str(ply_path),
+            "ply_md5": _md5(ply_path),
+            "footage_kind": contract.capture.get("footage_kind", "unknown"),
+            "contract_splat_count": contract.splat_bounds.splat_count,
+            "shell_spec": args.shell_spec or "",
+        },
+        "settings": dict(
+            settings.to_json(),
+            voxel_size_ply_units=voxel_size_in_raw_units(settings.voxel_size_m, contract),
+            backend="authored-shell",
+            unused_options=[
+                "exterior_fill_radius_m",
+                "cluster_resolution_m",
+                "cluster_opacity",
+                "cluster_min_contribution",
+                "mesh_shape",
+                "seed_engine_frame_m",
+            ],
+            why_unused="the shell is built from the authored plan, not by voxelising and flooding a "
+            "splat, so the tool-specific options are recorded for comparison only",
+        ),
+        "godot_transform": {
+            "collision_node_3x4": np.round(collision_node_transform(contract), 6).tolist(),
+            "note": "basis = the splat node basis composed with the 180-degree z engine-frame "
+            "rotation; translation is non-zero because Godot's glTF importer applies no centroid "
+            "subtraction",
+        },
+    }
+    if args.shell_spec:
+        if not Path(args.shell_spec).exists():
+            raise MissingInput("no shell spec at %s" % args.shell_spec)
+        spec = ShellSpec.load(args.shell_spec)
+        spec_path = str(args.shell_spec)
+    else:
+        spec = None
+        spec_path = ""
+    columns = classify_columns(ply_path, contract, COLUMN_SIZE_M)
+    cameras = camera_positions(contract)
+    evidence: dict | None = None
+    if args.author_shell:
+        if cameras is None:
+            raise CollisionError(
+                "the contract's capture block does not resolve to the camera path, so the shell "
+                "cannot be authored from the walked route"
+            )
+        authored = author_shell(contract, columns, cameras, CAMERA_CORRIDOR_HALF_WIDTH_M)
+        spec = authored.spec
+        spec_path = "%s.shell.json" % stem
+        evidence = authored.evidence.to_json()
+        report["shell_authoring"] = evidence
+    if args.dry_run:
+        report["dry_run"] = True
+        report["shell_spec"] = spec.to_json()
+        report["shell_plan"] = {
+            "resolution_m": resolution,
+            "triangle_budget": settings.max_triangles,
+            "why": "the build is CPU-only; the dry run reports the authored plan it would build",
+        }
+        return EXIT_OK, report
+    if args.author_shell:
+        spec.save(spec_path)
+    build_result = build(
+        contract,
+        spec,
+        stem,
+        spec_path=spec_path,
+        resolution=resolution,
+        argv=("build_collision_shell", "--manifest", str(args.manifest), "--spec", spec_path,
+              "--out", str(stem)),
+    )
+    voxel = VoxelOctree.load(build_result.voxel_path())
+    mesh = read_glb("%s.collision.glb" % stem)
+    record = geometry_record(
+        contract=contract,
+        spec=spec,
+        spec_path=spec_path,
+        build_result=build_result,
+        columns=columns,
+        evidence=evidence,
+    )
+    write_record("%s.shell_geometry.json" % stem, record)
+    run_record = build_result.run_record()
+    report["tool_run"] = run_record.to_json()
+    report["voxel"] = _voxel_record(voxel)
+    report["collision_mesh"] = _mesh_record(mesh)
+    report["shell"] = record
+    report["splat_columns"] = columns.summary()
+    verdict = validate(contract, settings, voxel, mesh, run_record, columns, cameras)
+    report["determinism"] = shell_determinism(spec, contract, stem, resolution, args.repeat)
+    report["expected_geometry"] = expected_geometry(contract, settings, voxel, columns, verdict)
+    report["verdict"] = verdict.to_json()
+    if args.report:
+        _write_report(Path(args.report), report)
+    return (EXIT_OK if verdict.passed else EXIT_CHECKS_FAILED), report
+
+
+def shell_determinism(spec, contract, stem: Path, resolution: float, repeats: int) -> dict:
+    """Build the same spec twice and compare the written files byte for byte.
+
+    The authored shell has no sampling, so identical input must give identical
+    bytes; a mismatch means a traversal order or a floating-point reduction that
+    is not stable, and the numbers are then only reproducible within tolerance.
+    """
+    if repeats < 2:
+        return {"tested": False, "reason": "fewer than two runs requested"}
+    from build_collision_shell import build
+
+    scratch = Path(str(stem) + ".repeat")
+    build(contract, spec, scratch, resolution=resolution)
+    files = ("voxel.json", "voxel.bin", "collision.glb")
+    hashes = {}
+    for suffix in files:
+        first = Path("%s.%s" % (stem, suffix))
+        second = Path("%s.%s" % (scratch, suffix))
+        if not (first.exists() and second.exists()):
+            hashes[suffix] = {"matched": False, "reason": "a run did not produce this file"}
+            continue
+        hashes[suffix] = {"matched": _md5(first) == _md5(second), "md5": _md5(first)}
+    return {
+        "tested": True,
+        "runs": repeats,
+        "byte_identical": all(entry.get("matched") for entry in hashes.values()),
+        "files": hashes,
+        "note": "the authored shell is deterministic by construction: the same spec and resolution "
+        "must give byte-identical occupancy and mesh",
+    }
+
 
 
 def determinism(cli, ply_path, stem, settings, metres_per_unit, repeats: int) -> dict:
@@ -287,35 +474,14 @@ def _blocking_stage(run_record) -> dict:
 def camera_positions(contract):
     """Return the reconstruction cameras in world metres, or ``None`` if unreachable.
 
-    The paths come from the contract's own ``cameras.source``, which #83 records
-    as prose ("192 registered cameras mapped through ... (data/scenes/.../sparse/0)
-    then through ... (outputs/.../dataparser_transforms.json)").  Parsing prose for
-    paths is fragile, so the contract's ``capture`` block -- which holds those same
-    two paths as structured fields -- is used instead, and the prose is only
-    checked for agreement.
-
-    Returning ``None`` makes the camera-path checks fail with "unmeasured" rather
-    than pass silently, which is the difference between "the route is covered"
-    and "nobody looked".
+    Kept as a module-level name for the callers that already import it from here;
+    the implementation lives in :mod:`splat_cameras` because the shell author
+    needs it too and neither module should import the other.
     """
-    capture = contract.capture
-    model = str(capture.get("colmap_model", ""))
-    dataparser = str(capture.get("nerfstudio_dataparser_transforms", ""))
-    if not (model and dataparser):
-        return None
-    try:
-        from colmap_model import read_images
-        from measure_splat_frame import cameras_in_ply_frame, load_dataparser
-    except ImportError:
-        return None
-    try:
-        images = read_images(model)
-        centres = cameras_in_ply_frame(images, load_dataparser(dataparser))
-    except (OSError, ValueError, KeyError):
-        return None
-    if len(centres) != contract.cameras.count:
-        return None
-    return np.stack([contract.ply_to_world.world_point(row) for row in centres])
+    from splat_cameras import camera_positions as _positions
+
+    return _positions(contract)
+
 
 
 def _voxel_record(voxel: VoxelOctree) -> dict:
@@ -375,7 +541,14 @@ def main(argv: list[str] | None = None) -> int:
     except MissingInput as error:
         print("MISSING INPUT: %s" % error, file=sys.stderr)
         return EXIT_INPUT_MISSING
-    except (CollisionError, VoxelFormatError, CollisionStageFailed) as error:
+    except (
+        CollisionError,
+        VoxelFormatError,
+        CollisionStageFailed,
+        ShellSpecError,
+        ShellGeometryError,
+        ShellAuthorError,
+    ) as error:
         print("ERROR: %s" % error, file=sys.stderr)
         return EXIT_CHECKS_FAILED
     _print_summary(report)
@@ -388,7 +561,9 @@ def _print_summary(report: dict) -> None:
         print("dry run: %s" % " ".join(report["argv"]))
         return
     run_record = report.get("tool_run", {})
-    print("splat-transform %s on %s" % (run_record.get("version", "?"), report["scene_id"]))
+    backend = run_record.get("version", "?")
+    label = "splat-transform" if backend and backend[0].isdigit() else "authored shell"
+    print("%s %s on %s" % (label, backend, report["scene_id"]))
     print(
         "  %.2f s, %s -> %s gaussians, %d triangles, peak %.0f MiB CPU / %.0f MiB GPU"
         % (

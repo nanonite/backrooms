@@ -274,3 +274,80 @@ route can show 100 % floor support while every probe is outside; the replay
 keeps both numbers beside each other. The `parity` subcommand compares a
 staged scene's collision basis, origin, carrying body and spawn floor against
 the contract's `collision_node_transform` and a known-good asymmetric GLB.
+
+## Authored shell backend (CPU)
+
+The voxel pipeline leaves 55–85 % of the walked route navigable on the splat
+routes, seals parts of the route in its exterior fill, and its floor support
+depends on where the splat's floor band landed. `generate_collision.py
+--author-shell` replaces that stage with an **authored** shell: a reviewable
+floor plan between the contract's measured planes, exported as one boolean
+solid whose occupancy and mesh cannot disagree.
+
+```bash
+# derive a candidate-local spec from the splat's floor evidence and camera path
+python3 scripts/splat_pipeline/build_collision_shell.py author \
+  --manifest <alignment_manifest.json> --ply <splat.ply> --out <candidate>.shell.json
+
+# build the collision files from a spec (a person can edit the JSON first)
+python3 scripts/splat_pipeline/build_collision_shell.py build \
+  --manifest <alignment_manifest.json> --spec <candidate>.shell.json \
+  --out <stem> --record <stem>.shell_geometry.json
+
+# or do both inside the scored stage
+python3 scripts/splat_pipeline/generate_collision.py \
+  --manifest <alignment_manifest.json> --ply <splat.ply> \
+  --out <stem> --report <benchmark>.json --author-shell
+```
+
+`build` writes `<stem>.voxel.json` / `.bin`, `<stem>.collision.glb` and, with
+`--record`, `<stem>.shell_geometry.json`. `--shell-spec` builds from an existing
+spec; `--author-shell` derives one, writes it beside the outputs and records the
+derivation counts. Neither needs a GPU, node, or the pinned tool.
+
+### Geometry
+
+| Constant | Value | Why |
+|---|---:|---|
+| voxel edge | 0.10 m | two triangles per exposed face; a 5 cm grid over the FreeView plan would emit roughly four times the 200 000-triangle budget |
+| floor surface | contract floor + 0.06 m | `floor_supported` probes at +0.05 m and must read the slab, not the first cavity voxel |
+| cavity top | contract ceiling, quantised down one voxel | 2.30 m clear in the FreeView run |
+| wall/slab thickness | 0.30 m | at least one voxel of solid between the cavity and the grid box |
+
+The mesh is the boundary of the **solid**: unit faces between solid and empty
+voxels (no T-junctions, so closed and two-manifold by construction) plus the six
+quads of the grid box. The box is not decoration — `collision_mesh_world.open_at`
+reads closed-shell parity, and a room-only surface inverts every "is this height
+solid" answer. Signed volume is positive, boundary and non-manifold edges zero.
+
+`voxel_writer.py` writes the occupancy from the same array. Like the reader, it
+implements format 1.1 in the engine frame, and a test round-trips an asymmetric
+solid because a leaf-bit permutation round-trips through the reader while
+describing a different room.
+
+### Deriving a plan from evidence
+
+`shell_author.py` builds the footprint from the reconstruction rather than from
+guesswork: floor-supported, splat-open columns (`splat_columns`, the same
+measurement the acceptance checks use) united with a camera-path band (a camera
+station cannot be inside a wall, and on the FreeView route nine stations have no
+floor column at all), single-cell holes filled, aggregated to 0.5 m blocks kept
+when at least half their cells are open, splat-obstructed columns left solid,
+largest component kept, diagonal-only contacts removed. Every step's count is in
+the geometry record.
+
+### Fixtures and the FreeView result
+
+`fixtures/collision_shell/` holds three authored specs — a straight corridor
+with an end doorway, crossed corridors, and an L with a post and a side-room
+doorway — and `tests/test_collision_shell.py` carries each through the real
+voxelisation, writers and acceptance checks, asserting that the doorway walks,
+the post blocks at chest height and occupancy and mesh agree.
+
+On #355's FreeView route the shell scores **19/20 walkway (95 %)** and
+**20/20 genuine floor**, all ten Python checks and the Godot `spawn_floor_hit`
+pass, and the headless traversal battery walks the route both ways with both
+blocking probes stopped. The plan records **no opening**: the observed region is
+one open plan with a >4 m free span at its tightest route cell, so the battery's
+blocked-opening case is skipped by name rather than tested against invented
+geometry. See `godot_walk/evidence/2026-12-07-collision-shell/REPORT.md`.
