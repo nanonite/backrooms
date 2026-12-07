@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "issue": "357",
+  "source": "godot_walk/evidence/2026-12-07-collision-proposals/PROPOSALS.md",
+  "probe_heights_m": {
+    "chest": 1.0,
+    "floor": 0.05
+  },
+  "counts_note": "free / in-grid solid / outside-grid; reported_support is the historic solid+outside count the #84 benchmark prints",
+  "routes": [
+    {
+      "id": "352-colmap-sequential",
+      "issue": "352",
+      "label": "COLMAP sequential, corridor_x",
+      "manifest": "godot_walk/evidence/2026-12-06-splat-godot/routes/splat_route_corridor_x_colmap_sequential/alignment_manifest.json",
+      "manifest_sha256": "d40417a42569ebc9830a2e8df1191d223c432a65631aba4e6f09138cd2887a77",
+      "voxel": "scripts/splat_pipeline/fixtures/collision_replay/voxels/352-colmap-sequential.voxel.json",
+      "voxel_sha256": "0a38eb4c42e8a15394d0b5141e713f730fb3bf8c1092fc6f8ea9ef979abebc25",
+      "cameras": "scripts/splat_pipeline/fixtures/collision_replay/cameras/352-colmap-sequential.json",
+      "expected": {
+        "chest": {
+          "free": 0,
+          "solid": 0,
+          "outside": 20,
+          "total": 20,
+          "reported_support": 20
+        },
+        "floor": {
+          "free": 0,
+          "solid": 0,
+          "outside": 20,
+          "total": 20,
+          "reported_support": 20
+        }
+      }
+    },
+    {
+      "id": "352-colmap-exhaustive",
+      "issue": "352",
+      "label": "COLMAP exhaustive, corridor_x",
+      "manifest": "godot_walk/evidence/2026-12-06-splat-godot/routes/splat_route_corridor_x_colmap_exhaustive/alignment_manifest.json",
+      "manifest_sha256": "1d73e1326036c9ce42770a57b067078d2dcca0b8fb05f5c6ac9d53e208554fca",
+      "voxel": "scripts/splat_pipeline/fixtures/collision_replay/voxels/352-colmap-exhaustive.voxel.json",
+      "voxel_sha256": "6e9f9e7b49ab86cdeb2404dd7b51deac850e7187e10a58578731e092a16f06fd",
+      "cameras": "scripts/splat_pipeline/fixtures/collision_replay/cameras/352-colmap-exhaustive.json",
+      "expected": {
+        "chest": {
+          "free": 0,
+          "solid": 0,
+          "outside": 20,
+          "total": 20,
+          "reported_support": 20
+        },
+        "floor": {
+          "free": 0,
+          "solid": 0,
+          "outside": 20,
+          "total": 20,
+          "reported_support": 20
+        }
+      }
+    },
+    {
+      "id": "91-corridor-splat",
+      "issue": "91",
+      "label": "corridor_splat (admitted production route)",
+      "manifest": "godot_walk/assets/corridor_splat/alignment_manifest.json",
+      "manifest_sha256": "85d5b51c8ca9df614b81a6f6dddf8c68015cca14b36e3b007c1a67f50be03598",
+      "voxel": "godot_walk/assets/corridor_splat/collision/corridor_splat.voxel.json",
+      "voxel_sha256": "e2e25ec874f98756d90326be597c63db847983f38d4a300d5adc03f6f4dfa2ab",
+      "cameras": "scripts/splat_pipeline/fixtures/collision_replay/cameras/91-corridor-splat.json",
+      "expected": {
+        "chest": {
+          "free": 39,
+          "solid": 107,
+          "outside": 46,
+          "total": 192,
+          "reported_support": 153
+        },
+        "floor": {
+          "free": 0,
+          "solid": 146,
+          "outside": 46,
+          "total": 192,
+          "reported_support": 192
+        }
+      }
+    },
+    {
+      "id": "355-vggt-cross",
+      "issue": "355",
+      "label": "plain VGGT, chevron cross corridor",
+      "manifest": "godot_walk/evidence/2026-12-07-vggt-full/routes/splat_route_chevron_cross_corridor_z_vggt/alignment_manifest.json",
+      "manifest_sha256": "3fcd6984d39799e35848768b860dc67a7f9bbb6b09a5b48e075131474ba3c0aa",
+      "voxel": "scripts/splat_pipeline/fixtures/collision_replay/voxels/355-vggt-cross.voxel.json",
+      "voxel_sha256": "4af6685f20c6dc93bca0994c94f1bbf3097c01d8f32d8db383c92031a5c95c8f",
+      "cameras": "scripts/splat_pipeline/fixtures/collision_replay/cameras/355-vggt-cross.json",
+      "expected": {
+        "chest": {
+          "free": 16,
+          "solid": 1,
+          "outside": 3,
+          "total": 20,
+          "reported_support": 4
+        },
+        "floor": {
+          "free": 5,
+          "solid": 12,
+          "outside": 3,
+          "total": 20,
+          "reported_support": 15
+        }
+      }
+    },
+    {
+      "id": "355-freeview-cross",
+      "issue": "355",
+      "label": "FreeView VGGT, chevron cross corridor",
+      "manifest": "godot_walk/evidence/2026-12-07-vggt-full/routes/splat_route_chevron_cross_corridor_z_vggt_freeview/alignment_manifest.json",
+      "manifest_sha256": "eb0799d76230cd2ae235edefef8db3b2d45f44f97fcda22d03e2b5c34aec5cfa",
+      "voxel": "scripts/splat_pipeline/fixtures/collision_replay/voxels/355-freeview-cross.voxel.json",
+      "voxel_sha256": "4251f6444b1d7a38ca47d91fe9dd6dafcbd6fcf84859ba20231592f828bc56ff",
+      "cameras": "scripts/splat_pipeline/fixtures/collision_replay/cameras/355-freeview-cross.json",
+      "expected": {
+        "chest": {
+          "free": 17,
+          "solid": 0,
+          "outside": 3,
+          "total": 20,
+          "reported_support": 3
+        },
+        "floor": {
+          "free": 9,
+          "solid": 8,
+          "outside": 3,
+          "total": 20,
+          "reported_support": 11
+        }
+      }
+    }
+  ],
+  "parity": [
+    {
+      "id": "91-known-good-asymmetric",
+      "manifest": "godot_walk/assets/corridor_splat/alignment_manifest.json",
+      "scene": "godot_walk/scenes/corridor.tscn",
+      "glb": "godot_walk/assets/corridor_splat/collision/corridor_splat.collision.glb",
+      "expect_passed": true
+    }
+  ]
+}

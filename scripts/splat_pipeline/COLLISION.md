@@ -258,3 +258,19 @@ The tests build their fixtures to the published formats, so they cannot tell
 whether the pinned tool still accepts the flags `build_argv` emits. That is what
 the recorded benchmark is for; a drift between the two is a reason to re-run it,
 not to relax a test.
+
+## Replaying saved routes
+
+`replay_collision.py` re-derives a saved route's probe counts and checks a
+staged collider without running the tool or Godot:
+
+```bash
+python3 scripts/splat_pipeline/replay_collision.py fixtures
+```
+
+It reports `free / in-grid solid / outside` separately at chest and floor
+height. The historic benchmark counts outside the voxel grid as solid, so a
+route can show 100 % floor support while every probe is outside; the replay
+keeps both numbers beside each other. The `parity` subcommand compares a
+staged scene's collision basis, origin, carrying body and spawn floor against
+the contract's `collision_node_transform` and a known-good asymmetric GLB.

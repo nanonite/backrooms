@@ -37,6 +37,11 @@ const SPAWN_RAY_REACH := 1.5
 const OVERLAP_TOLERANCE := 0.02
 const MAX_SPAWN_DROP := 1.0
 
+## Slack on the collision node's origin vs the contract, in metres. The basis is
+## checked with BASIS_TOLERANCE; the origin is a few metres long, where float32
+## still keeps millimetres.
+const COLLISION_ORIGIN_TOLERANCE := 1e-3
+
 ## Slack on the splat node's basis vs the contract. Float32 Transform3D storage
 ## loses about seven digits; 1e-4 of a metre is far below any real drift.
 const BASIS_TOLERANCE := 1e-4
@@ -89,7 +94,7 @@ func _run() -> void:
 
 	_verify_bodies(instance)
 	_verify_splat(instance, manifest)
-	_verify_collision(instance)
+	_verify_collision(instance, manifest)
 	_verify_spawn(instance, manifest, authored_spawn, authored_player)
 	_finish()
 
@@ -135,7 +140,7 @@ func _verify_splat_transform(node: Node3D, manifest: Dictionary, count: int) -> 
 		% [metres_per_unit, count, _basis_delta(node.transform.basis, expected)])
 
 
-func _verify_collision(instance: Node) -> void:
+func _verify_collision(instance: Node, manifest: Dictionary) -> void:
 	var body := instance.get_node_or_null("GeneratedCollision")
 	if body == null:
 		return
@@ -152,6 +157,36 @@ func _verify_collision(instance: Node) -> void:
 		faces = (shape as ConcavePolygonShape3D).get_faces().size()
 	_record("collision_shape", shape is ConcavePolygonShape3D,
 		"shape=%s face_vertices=%d" % [shape.get_class() if shape != null else "null", faces])
+	_verify_collision_transform(body as Node3D, manifest)
+
+
+func _verify_collision_transform(body: Node3D, manifest: Dictionary) -> void:
+	## The collider's node transform must be the contract's mapping composed with
+	## the engine-frame rotation, with no scale and with the centroid offset as
+	## its translation.  A transposed basis is still a valid rotation, so triangle
+	## and shape checks pass while the room lies on its side; only this check
+	## catches it.
+	var mapping: Dictionary = manifest.get("ply_to_world", {})
+	var basis_columns: Array = mapping.get("basis_columns", [])
+	var origin: Array = mapping.get("origin_ply_units", [])
+	var metres_per_unit := float(mapping.get("metres_per_unit", 0.0))
+	if basis_columns.size() != 3 or origin.size() != 3 or metres_per_unit <= 0.0:
+		_record("collision_transform_matches_manifest", false, "manifest has no usable ply_to_world")
+		return
+	var contract_basis := Basis()
+	for column in range(3):
+		var vector: Array = basis_columns[column]
+		contract_basis[column] = Vector3(float(vector[0]), float(vector[1]), float(vector[2]))
+	var engine_rotation := Basis(Vector3(-1.0, 0.0, 0.0), Vector3(0.0, -1.0, 0.0), Vector3(0.0, 0.0, 1.0))
+	var expected_basis := contract_basis * engine_rotation
+	var origin_vector := Vector3(float(origin[0]), float(origin[1]), float(origin[2]))
+	var expected_origin := -(contract_basis * origin_vector) * metres_per_unit
+	var basis_delta := _basis_delta(body.transform.basis, expected_basis)
+	var origin_delta := (body.transform.origin - expected_origin).length()
+	var matches := basis_delta <= BASIS_TOLERANCE and origin_delta <= COLLISION_ORIGIN_TOLERANCE
+	_record("collision_transform_matches_manifest", matches,
+		"basis_delta=%.6f origin_delta=%.6f m (limits %.6f / %.6f)"
+		% [basis_delta, origin_delta, BASIS_TOLERANCE, COLLISION_ORIGIN_TOLERANCE])
 
 
 func _verify_spawn(instance: Node, manifest: Dictionary, spawn_origin: Vector3, player_origin: Vector3) -> void:
@@ -161,10 +196,14 @@ func _verify_spawn(instance: Node, manifest: Dictionary, spawn_origin: Vector3, 
 		return
 	_record("player_capsule_present", true, "r=%.3f h=%.3f" % [capsule.radius, capsule.height])
 	var from := Vector3(player_origin.x, player_origin.y, player_origin.z)
-	var floor_y: Variant = _floor_below(instance, from, capsule.height + SPAWN_RAY_REACH)
-	if floor_y == null:
+	var hit: Dictionary = _floor_hit(instance, from, capsule.height + SPAWN_RAY_REACH)
+	if hit.is_empty():
 		_record("spawn_floor_hit", false, "no collision surface under PlayerSpawn")
+		_record("spawn_floor_body", false, "no collision surface under PlayerSpawn")
 		return
+	_record("spawn_floor_body", _body_name(hit) == "GeneratedCollision",
+		"body=%s" % _body_name(hit))
+	var floor_y := float(hit["position"].y)
 	var contract_floor := float(manifest.get("collider", {}).get("floor_height", 0.0))
 	var bottom := player_origin.y - 0.5 * capsule.height
 	var fall := float(floor_y) - bottom
@@ -175,6 +214,12 @@ func _verify_spawn(instance: Node, manifest: Dictionary, spawn_origin: Vector3, 
 	_record("spawn_capsule_clear", bottom >= float(floor_y) - OVERLAP_TOLERANCE,
 		"capsule_bottom=%.4f floor=%.4f" % [bottom, float(floor_y)])
 	_record("spawn_fall", fall <= MAX_SPAWN_DROP, "fall=%.4f m (limit %.2f)" % [fall, MAX_SPAWN_DROP])
+
+
+func _body_name(hit: Dictionary) -> String:
+	## The node name a physics query reports for the body it hit.
+	var collider: Variant = hit.get("collider")
+	return String((collider as Node).name) if collider is Node else ""
 
 
 func _read_manifest() -> Dictionary:
@@ -226,7 +271,7 @@ func _write_receipt(receipt: Dictionary) -> void:
 	file.close()
 
 
-func _floor_below(instance: Node, from: Vector3, distance: float) -> Variant:
+func _floor_hit(instance: Node, from: Vector3, distance: float) -> Dictionary:
 	## Cast down for the generated collision surface under a point.
 	##
 	## `SafetyNet` is excluded: it is a failsafe 1.3 m under the floor, and a ray
@@ -238,10 +283,7 @@ func _floor_below(instance: Node, from: Vector3, distance: float) -> Variant:
 	var net := instance.get_node_or_null("SafetyNet")
 	if net is CollisionObject3D:
 		query.exclude = [(net as CollisionObject3D).get_rid()]
-	var hit: Dictionary = space.intersect_ray(query)
-	if hit.is_empty():
-		return null
-	return float(hit["position"].y)
+	return space.intersect_ray(query)
 
 
 func _capsule(body: Node) -> CapsuleShape3D:

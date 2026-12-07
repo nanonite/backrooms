@@ -204,7 +204,15 @@ splat_tf = "Transform3D(%s)" % ", ".join("%.7g" % v for v in values)
 # basis = contract.rotation @ ENGINE_FRAME_ROTATION.T
 # translation = -(contract.rotation @ origin_ply_units) * metres_per_unit
 engine_rot = np.array([[-1.0, 0.0, 0.0], [0.0, -1.0, 0.0], [0.0, 0.0, 1.0]])
-rot_full = np.array(basis)  # columns
+# basis_columns are the *columns* of the rotation, so transpose before using
+# the list as a row-major matrix -- exactly as the splat node above does.  Using
+# it untransposed writes the transpose of the correct transform: a valid
+# rotation that still loads and renders, but lays the room on its side and puts
+# the floor out by the room's width (measured: #355 FreeView's spawn ray landed
+# 1.88 m below the contract floor).  The parity check in
+# `scripts/splat_pipeline/collider_parity.py` compared this branch against
+# `collision_params.collision_node_transform` and caught it.
+rot_full = np.array(basis).T  # now rot_full[i][j] = basis[j][i] = row i, col j
 collision_basis = rot_full @ engine_rot.T
 origin = m["ply_to_world"]["origin_ply_units"]
 translation = -(rot_full @ np.array(origin)) * mpu
