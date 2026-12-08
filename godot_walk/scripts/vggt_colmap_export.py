@@ -108,6 +108,49 @@ def scaled_pinhole_params(frame: ExportFrame) -> tuple[float, float, float, floa
     return fx, fy, cx, cy
 
 
+def confidence_summary(confidence: np.ndarray) -> list[dict[str, float | None]]:
+    """Summarise VGGT depth confidence for every frame.
+
+    The export keeps a global min/median/max, which cannot show whether one
+    frame in a clip is weak.  The measurement work needs a per-frame value, so
+    this reports the same robust statistics plus the finite fraction without
+    retaining the full confidence map.
+    """
+    values = np.asarray(confidence, dtype=np.float64)
+    if values.ndim == 4 and values.shape[-1] == 1:
+        values = values[..., 0]
+    if values.ndim != 3:
+        raise ValueError(f"confidence must be (S, H, W), got {values.shape}")
+    summary: list[dict[str, float | None]] = []
+    for frame in values:
+        finite = frame[np.isfinite(frame)]
+        if finite.size == 0:
+            summary.append(
+                {
+                    "min": None,
+                    "p10": None,
+                    "median": None,
+                    "mean": None,
+                    "p90": None,
+                    "max": None,
+                    "finite_fraction": 0.0,
+                }
+            )
+            continue
+        summary.append(
+            {
+                "min": float(np.min(finite)),
+                "p10": float(np.percentile(finite, 10)),
+                "median": float(np.median(finite)),
+                "mean": float(np.mean(finite)),
+                "p90": float(np.percentile(finite, 90)),
+                "max": float(np.max(finite)),
+                "finite_fraction": float(finite.size / frame.size),
+            }
+        )
+    return summary
+
+
 def select_dense_points(
     points: np.ndarray,
     confidence: np.ndarray,

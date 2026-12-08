@@ -14,6 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from vggt_colmap_export import (
     ExportFrame,
+    confidence_summary,
     rotation_matrix_to_quaternion,
     scaled_pinhole_params,
     select_dense_points,
@@ -184,6 +185,31 @@ class ColmapWriterTests(unittest.TestCase):
             raw = path.read_bytes()
             self.assertTrue(raw.startswith(b"ply\nformat binary_little_endian 1.0\n"))
             self.assertIn(b"element vertex 1\n", raw)
+
+
+class ConfidenceSummaryTest(unittest.TestCase):
+    def test_reports_each_frame_and_drops_the_singleton_axis(self) -> None:
+        confidence = np.array(
+            [
+                [[1.0, 2.0], [3.0, np.inf]],
+                [[5.0, 5.0], [5.0, 5.0]],
+            ]
+        )
+        summary = confidence_summary(confidence[..., None])
+        self.assertEqual(len(summary), 2)
+        self.assertEqual(summary[0]["median"], 2.0)
+        self.assertEqual(summary[0]["finite_fraction"], 0.75)
+        self.assertEqual(summary[1]["mean"], 5.0)
+        self.assertEqual(summary[1]["min"], 5.0)
+
+    def test_rejects_an_unexpected_shape(self) -> None:
+        with self.assertRaises(ValueError):
+            confidence_summary(np.zeros((2, 3)))
+
+    def test_empty_finite_frame_is_marked(self) -> None:
+        summary = confidence_summary(np.full((1, 2, 2), np.nan))
+        self.assertIsNone(summary[0]["median"])
+        self.assertEqual(summary[0]["finite_fraction"], 0.0)
 
 
 if __name__ == "__main__":
