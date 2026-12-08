@@ -354,35 +354,65 @@ def test_a_route_through_a_narrow_neck_is_reported_as_the_opening():
 # --------------------------------------------------------------------------
 
 
-def test_a_clear_cell_accepts_the_capsule(room):
-    fits = _capsule_fits(room, 2.3 - 0.125, 2.3 - 0.125, 0.25, (1, 1), np.array([[-1.0]]))
-    assert bool(fits[0, 0])
+def test_a_clear_cell_accepts_the_capsule():
+    open_at, floor_y, ceiling_y = _columns()
+    fits = _capsule_fits(open_at, floor_y, ceiling_y, 0.25)
+    assert bool(fits[4, 4])
 
 
-def test_a_cell_whose_offset_sample_is_solid_does_not_take_the_capsule(room):
+def test_a_cell_whose_offset_sample_is_solid_does_not_take_the_capsule():
     """The defect the walk run found: a centre-only test calls this walkable.
 
-    A cell against the cavity wall has a clear centre, but its sample one capsule
+    A cell against the cavity wall has a clear centre, but a column one capsule
     radius away is inside the material.  The capsule cannot go there.
     """
-    fits = _capsule_fits(room, 2.7, 2.7, 0.25, (1, 1), np.array([[-1.0]]))
-    assert not bool(fits[0, 0])
+    open_at, floor_y, ceiling_y = _columns()
+    open_at[4, 6] = False
+    fits = _capsule_fits(open_at, floor_y, ceiling_y, 0.25)
+    assert not bool(fits[4, 4])
 
 
-def test_a_floor_step_beyond_one_voxel_rejects_the_cell(room):
+def test_a_one_voxel_post_between_the_old_five_samples_is_caught():
+    """#371's cause: a 0.10 m post on the diagonal was invisible to the old test.
+
+    The five points were the centre and one radius along each axis, so a post
+    between two of them could pinch the capsule while the plan called the cell
+    walkable.  A block two cells along and one across is outside all four axis
+    samples at a 0.25 m lattice, and inside the capsule's cross-section.
+    """
+    open_at, floor_y, ceiling_y = _columns()
+    open_at[6, 5] = False
+    fits = _capsule_fits(open_at, floor_y, ceiling_y, 0.25)
+    assert not bool(fits[4, 4])
+
+
+def test_a_floor_step_beyond_one_voxel_rejects_the_cell():
     """A cell whose samples sit at different heights is a step, not a corridor."""
-    assert bool(_capsule_fits(room, 1.875, 1.875, 0.25, (1, 1), np.array([[-1.0]]))[0, 0])
-    assert not bool(_capsule_fits(room, 1.875, 1.875, 0.25, (1, 1), np.array([[-1.2]]))[0, 0])
+    open_at, floor_y, ceiling_y = _columns()
+    floor_y[5, 4] = -1.2
+    assert not bool(_capsule_fits(open_at, floor_y, ceiling_y, 0.25)[4, 4])
 
 
 def test_a_ceiling_below_the_capsule_rejects_the_cell():
     """``REQUIRED_CLEARANCE_M`` is capsule height plus margin, so the probe uses it."""
     assert REQUIRED_CLEARANCE_M > 1.2
+    open_at, floor_y, ceiling_y = _columns()
+    ceiling_y[4, 5] = 0.0
+    assert not bool(_capsule_fits(open_at, floor_y, ceiling_y, 0.25)[4, 4])
 
 
-def test_an_untested_cell_is_never_walkable(room):
-    fits = _capsule_fits(room, 100.0, 100.0, 0.25, (1, 1), np.full((1, 1), np.nan))
-    assert not bool(fits[0, 0])
+def test_an_untested_cell_is_never_walkable():
+    open_at, floor_y, ceiling_y = _columns()
+    floor_y[4, 4] = np.nan
+    assert not bool(_capsule_fits(open_at, floor_y, ceiling_y, 0.25)[4, 4])
+
+
+def _columns(shape: tuple[int, int] = (9, 9), floor: float = -1.0, ceiling: float = 1.0):
+    """A flat, open lattice: ``(open_at_test, floor_y, ceiling_y)``."""
+    open_at = np.ones(shape, dtype=bool)
+    floor_y = np.full(shape, float(floor))
+    ceiling_y = np.full(shape, float(ceiling))
+    return open_at, floor_y, ceiling_y
 
 
 # --------------------------------------------------------------------------
@@ -411,3 +441,35 @@ def test_the_shipped_mesh_is_the_one_the_plan_was_derived_from():
     low, high = mesh.bounds()
     assert high[1] - low[1] == pytest.approx(3.0, abs=0.01)
     assert ENGINE_FRAME_ROTATION @ np.array([1.0, 2.0, 3.0]) == pytest.approx([-1.0, -2.0, 3.0])
+
+
+# --------------------------------------------------------------------------
+# the CPU plan/walk gap replay
+# --------------------------------------------------------------------------
+
+
+def _plan(route_cells):
+    return {
+        "columns": {"size_m": 0.25, "origin_world_m": [-3.0, -3.0]},
+        "spawn": {"floor_surface_m": -1.0},
+        "route_cells": [list(cell) for cell in route_cells],
+    }
+
+
+def test_replay_reports_the_first_capsule_obstruction(room):
+    """The reproduction #371 asked for: a plan cell clear at its centre, a body
+    pinched by the pillar's face 1.5 m along the route."""
+    from plan_walk_gap import replay
+
+    report = replay(_plan([(2, 12), (21, 12)]), room)
+    assert report["first_failure_m"] is not None
+    assert 1.45 < report["first_failure_m"] < 1.70
+    assert report["reason"] == "solid"
+
+
+def test_replay_clears_a_route_around_the_pillar(room):
+    from plan_walk_gap import replay
+
+    report = replay(_plan([(2, 20), (21, 20)]), room)
+    assert report["first_failure_m"] is None
+    assert report["planned_route_m"] == pytest.approx(4.75, abs=0.01)

@@ -62,10 +62,12 @@ REQUIRED_CLEARANCE_M = PLAYER_CAPSULE_HEIGHT_M + CLEARANCE_MARGIN_M
 #: is not.
 TEST_HEIGHT_M = 1.0
 
-#: Free width a route needs, in whole column cells.  Four cells is 1.00 m, which
-#: admits the narrowest opening in this capture with the player's 0.6 m diameter
-#: and room to spare, and rejects a gap the voxel grid only resolved diagonally.
-MIN_FREE_RUN_CELLS = 4
+#: Free width a route needs, in metres.  Four 0.25 m column cells, which admits
+#: the narrowest opening in this capture with the player's 0.6 m diameter and room
+#: to spare, and rejects a gap the voxel grid only resolved diagonally.  Expressed
+#: in metres because the plan's lattice is now the collision's own voxel size, and
+#: a cell count would silently tighten the requirement as the lattice got finer.
+MIN_FREE_RUN_M = 1.0
 
 #: How many of a pinch cell's eight neighbours may also fit the capsule for the
 #: cell to still count as a passage.  A cell in the middle of open floor has all
@@ -120,10 +122,12 @@ MAX_STEP_M = 0.20
 #: centimetres either side of the nominal position.
 BLOCK_STOP_TOLERANCE_M = 0.12
 
-#: Longest straight walkable run a blocking probe may start from, in cells
-#: (1.00 m at 0.25 m cells).  Enough to reach 4 m/s inside three metres of
-#: travel, and short enough that the run stays inside one corridor.
-MAX_PROBE_RUN_CELLS = 8
+#: Longest straight walkable run a blocking probe may start from, in metres.
+#: Two metres at 0.25 m cells: enough to reach 4 m/s inside three metres of
+#: travel, and short enough that the run stays inside one corridor.  Metres, not
+#: cells, so the run-up does not shrink when the plan lattice follows the
+#: collision's voxel size.
+MAX_PROBE_RUN_M = 2.0
 
 #: A probe that never moved is not evidence, so a probe must cover at least this
 #: much ground along its own aim direction before "it stopped" means anything.
@@ -148,11 +152,16 @@ PROBE_RAY_LIMIT_M = 2.0
 #: solid at the shoulder, which is what the interior column in this capture is.
 CAPSULE_CROSS_SECTIONS = (0.15, 0.35, 0.5, 0.65, 0.85)
 
-#: How many cells away from a blocked cell a probe's approach may start, in cells
-#: (1.5 m at 0.25 m cells).  Beyond that the capsule is standing somewhere the
-#: obstacle is not between it and the room, and the "column" and "wall" labels
-#: stop meaning what they claim to.
-MAX_PROBE_APPROACH_HOPS = 6
+#: How far from a blocked cell a probe's approach may start, in metres.  At the
+#: old 0.25 m lattice this was six cells (1.5 m).  Beyond that the capsule is
+#: standing somewhere the obstacle is not between it and the room, and the
+#: "column" and "wall" labels stop meaning what they claim to.
+MAX_PROBE_APPROACH_M = 1.5
+
+#: Ranked candidates a probe may try before giving up, in count.  Each attempt
+#: marches a two-metre ray at five cross-sections; a fine lattice ties thousands
+#: of candidates, and trying them all made one plan build take minutes.
+MAX_PROBE_CANDIDATES = 24
 
 #: How far past a probe's measured face the same cross-section must still be solid
 #: for that face to count as blocking, in metres.  Wider than the capsule's radius
@@ -190,6 +199,17 @@ class NoOpeningError(TraversalPlanError):
     """
 
 
+class ThinPostError(TraversalPlanError):
+    """Raised when a probe's only face is not a blocking face.
+
+    A one-voxel post is not a wall: the capsule's 0.30 m radius slides around a
+    0.10 m face, so a probe aimed at it comes to rest wherever the slide leaves
+    it, not at the predicted stop.  The same is true of a lip that is the outer
+    boundary of the mesh.  Reported separately from "no solid ahead" so the plan
+    can name the reason instead of leaving a control silently absent.
+    """
+
+
 @dataclass(frozen=True)
 class FreeGrid:
     """Per-column walkability of the generated collision, in world metres."""
@@ -224,49 +244,39 @@ class FreeGrid:
 def build_free_grid(mesh: WorldCollisionMesh, contract: FrameContract, report: dict) -> FreeGrid:
     """Probe every column of #84's floor plan against the generated collision.
 
-    The grid origin and cell size come from #84's ``expected_geometry`` rather
-    than from this module, so the plan is expressed on the same floor plan the
-    collision stage published and a reviewer can lay the two over each other.
+    The grid origin comes from #84's ``expected_geometry`` rather than from this
+    module, so the plan is expressed on the same floor plan the collision stage
+    published and a reviewer can lay the two over each other.
+
+    The grid *size* is the finer of the published column size and the collision's
+    own voxel resolution.  #371 measured the cost of keeping the coarse lattice:
+    the authored shell is a 0.10 m voxel solid, so a 0.25 m plan cell can call
+    itself clear while the capsule is pinched by a face up to half a cell away,
+    and a one-voxel post can sit between the five sample points and never be seen.
+    Reading the surface the capsule collides with, at that surface's resolution,
+    closes the gap at its source instead of widening a tolerance.
     """
     geometry = report["expected_geometry"]
     origin_x, origin_z = (float(v) for v in geometry["column_origin_world_m"])
-    size = float(geometry["column_size_m"])
+    column_size = float(geometry["column_size_m"])
+    voxel_size = (report.get("voxel") or {}).get("voxel_resolution_m")
+    size = min(column_size, float(voxel_size) if voxel_size else DEFAULT_VOXEL_SIZE_M)
     low, high = mesh.bounds()
     rows = int(np.floor((high[0] - origin_x) / size)) + 1
     cols = int(np.floor((high[2] - origin_z) / size)) + 1
-    reference = contract.collider.floor_height + TEST_HEIGHT_M
 
-    shape = (rows, cols)
-    floor_y = np.full(shape, np.nan)
-    ceiling_y = np.full(shape, np.nan)
-    clear_m = np.zeros(shape)
-    open_at_test = np.zeros(shape, dtype=bool)
-    tested = np.zeros(shape, dtype=bool)
-    walkable = np.zeros(shape, dtype=bool)
-    for row in range(rows):
-        for col in range(cols):
-            x, z = _cell_centre(origin_x, origin_z, size, row, col)
-            if not (low[0] <= x <= high[0] and low[2] <= z <= high[2]):
-                # Outside the generated volume there is no mesh to ask.  Marking
-                # it "blocked" would claim solid geometry that does not exist, so
-                # it is left untested and excluded from every count.
-                continue
-            tested[row, col] = True
-            open_at_test[row, col] = mesh.open_at(x, z, reference)
-            band = mesh.band(x, z, reference)
-            if band is None:
-                continue
-            floor_y[row, col], ceiling_y[row, col] = band
-            clear_m[row, col] = band[1] - band[0]
-
+    floor_y, ceiling_y, clear_m, open_at_test, tested = _probe_columns(
+        mesh, contract, origin_x, origin_z, size, (rows, cols)
+    )
     present = tested & open_at_test
     fits = present & (clear_m >= REQUIRED_CLEARANCE_M) & _capsule_fits(
-        mesh, origin_x, origin_z, size, shape, floor_y
+        open_at_test, floor_y, ceiling_y, size
     )
+    minimum = max(1, int(np.ceil(MIN_FREE_RUN_M / size)))
     walkable = (
         fits
-        & _long_runs(present, MIN_FREE_RUN_CELLS, axis=0)
-        & _long_runs(present, MIN_FREE_RUN_CELLS, axis=1)
+        & _long_runs(present, minimum, axis=0)
+        & _long_runs(present, minimum, axis=1)
     )
     return FreeGrid(
         size_m=size,
@@ -284,50 +294,110 @@ def build_free_grid(mesh: WorldCollisionMesh, contract: FrameContract, report: d
     )
 
 
-def _capsule_fits(mesh: WorldCollisionMesh, origin_x: float, origin_z: float, size: float,
-                  shape: tuple[int, int], floor_y: np.ndarray) -> np.ndarray:
+def _probe_columns(
+    mesh: WorldCollisionMesh,
+    contract: FrameContract,
+    origin_x: float,
+    origin_z: float,
+    size: float,
+    shape: tuple[int, int],
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    """Measure every column of a lattice against the collision mesh.
+
+    Returns ``(floor_y, ceiling_y, clear_m, open_at_test, tested)``.  Kept apart
+    from :func:`build_free_grid` so the capsule test can be a pure function of
+    these arrays: a test that queries the mesh again would be measuring a
+    different set of points from the ones the plan publishes.
+    """
+    rows, cols = shape
+    low, high = mesh.bounds()
+    reference = contract.collider.floor_height + TEST_HEIGHT_M
+    floor_y = np.full(shape, np.nan)
+    ceiling_y = np.full(shape, np.nan)
+    clear_m = np.zeros(shape)
+    open_at_test = np.zeros(shape, dtype=bool)
+    tested = np.zeros(shape, dtype=bool)
+    for row in range(rows):
+        for col in range(cols):
+            x, z = _cell_centre(origin_x, origin_z, size, row, col)
+            if not (low[0] <= x <= high[0] and low[2] <= z <= high[2]):
+                # Outside the generated volume there is no mesh to ask.  Marking
+                # it "blocked" would claim solid geometry that does not exist, so
+                # it is left untested and excluded from every count.
+                continue
+            tested[row, col] = True
+            open_at_test[row, col] = mesh.open_at(x, z, reference)
+            band = mesh.band(x, z, reference)
+            if band is None:
+                continue
+            floor_y[row, col], ceiling_y[row, col] = band
+            clear_m[row, col] = band[1] - band[0]
+    return floor_y, ceiling_y, clear_m, open_at_test, tested
+
+
+def _capsule_fits(
+    open_at_test: np.ndarray,
+    floor_y: np.ndarray,
+    ceiling_y: np.ndarray,
+    size: float,
+    margin: float | None = None,
+) -> np.ndarray:
     """Whether the production capsule fits in each cell's navigable volume.
 
-    The five sample points are the cell centre and one capsule radius out along
-    each horizontal axis.  Every one has to be clear of solid for the whole
-    capsule height, and each has to be standing on the same floor to within a
-    voxel: a cell whose samples sit at different heights is a step to be climbed
+    The capsule's full horizontal cross-section is tested, not five points.  The
+    five-point test this replaces (cell centre plus one radius along each axis)
+    missed every solid between the samples, which is exactly where #371's
+    one-voxel posts sit: the capsule was pinched by a face 0.28 m diagonally from
+    the cell centre while the plan called the cell walkable.
+
+    Every lattice cell whose centre lies inside ``radius + margin`` of the cell
+    being tested has to be open, on the same floor and under the same ceiling.
+    The default margin is a whole cell diagonal: an arbitrary point in a cell is
+    up to ``size * sqrt(2) / 2`` from its centre, so a solid within one capsule
+    radius of that point can be a whole cell diagonal further from the centre.
+    With that margin the result holds everywhere inside the cell, not only at its
+    centre, which is what a walk between two waypoints needs.  The half-diagonal
+    margin is the contact prediction's: it holds at the sampled point itself,
+    which is where a probe's stop is measured.
+
+    The floors are compared across the capsule's footprint rather than assumed
+    flat, so a cell straddling a step is rejected: that is a ledge to be climbed
     sideways into, not a corridor.
-
-    This is the check whose absence the first walk run exposed -- a route cell
-    0.5 m from a wall that a single-point ray test called open, because the
-    centre was inside the cavity while the capsule's 0.3 m radius was not.
-
-    The four diagonals are not probed.  That is a deliberate under-sample: the
-    walk test's floor-support and step-size assertions cover the diagonals with
-    real physics, and a plan that rejected every cell with an unchecked quadrant
-    would describe a smaller room than the mesh actually contains.
     """
-    offsets = ((0.0, 0.0), (PLAYER_CAPSULE_RADIUS_M, 0.0), (-PLAYER_CAPSULE_RADIUS_M, 0.0),
-               (0.0, PLAYER_CAPSULE_RADIUS_M), (0.0, -PLAYER_CAPSULE_RADIUS_M))
-    fits = np.zeros(shape, dtype=bool)
-    for row in range(shape[0]):
-        for col in range(shape[1]):
-            floor = float(floor_y[row, col])
-            if not np.isfinite(floor):
+    if margin is None:
+        margin = size * np.sqrt(2.0)
+    radius = PLAYER_CAPSULE_RADIUS_M + margin
+    reach = int(np.ceil(radius / size))
+    valid = (
+        np.isfinite(floor_y)
+        & open_at_test
+    )
+    fits = valid.copy()
+    height = PLAYER_CAPSULE_HEIGHT_M - CLEARANCE_PROBE_M
+    for offset_row in range(-reach, reach + 1):
+        for offset_col in range(-reach, reach + 1):
+            if (size * offset_row) ** 2 + (size * offset_col) ** 2 > radius ** 2:
                 continue
-            x, z = _cell_centre(origin_x, origin_z, size, row, col)
-            equator = floor + 0.5 * PLAYER_CAPSULE_HEIGHT_M
-            head = floor + PLAYER_CAPSULE_HEIGHT_M - CLEARANCE_PROBE_M
-            fits[row, col] = all(
-                _sample_fits(mesh, x + dx, z + dz, equator, head, floor)
-                for dx, dz in offsets
-            )
+            shifted_valid = _shift(valid, offset_row, offset_col, False)
+            shifted_floor = _shift(floor_y, offset_row, offset_col, np.nan)
+            shifted_ceiling = _shift(ceiling_y, offset_row, offset_col, -np.inf)
+            same_floor = np.abs(shifted_floor - floor_y) <= STEP_TOLERANCE_M
+            headroom = shifted_ceiling >= floor_y + height
+            fits &= shifted_valid & same_floor & headroom
     return fits
 
 
-def _sample_fits(mesh: WorldCollisionMesh, x: float, z: float, equator: float, head: float,
-                 floor: float) -> bool:
-    """Whether one capsule sample point is clear from ``floor`` to ``head``."""
-    band = mesh.band(x, z, equator)
-    if band is None:
-        return False
-    return abs(band[0] - floor) <= STEP_TOLERANCE_M and band[1] >= head
+def _shift(array: np.ndarray, row: int, col: int, fill) -> np.ndarray:
+    """Return ``array`` sampled at ``(r + row, c + col)``, filling the border."""
+    shifted = np.full(array.shape, fill, dtype=array.dtype)
+    rows, cols = array.shape
+    target_r = slice(max(0, -row), min(rows, rows - row))
+    target_c = slice(max(0, -col), min(cols, cols - col))
+    source_r = slice(max(0, row), min(rows, rows + row))
+    source_c = slice(max(0, col), min(cols, cols + col))
+    if target_r.start < target_r.stop and target_c.start < target_c.stop:
+        shifted[target_r, target_c] = array[source_r, source_c]
+    return shifted
 
 
 def _cell_centre(origin_x: float, origin_z: float, size: float, row: int, col: int):
@@ -484,6 +554,73 @@ def _corners(path: list[tuple[int, int]]) -> list[tuple[int, int]]:
     return kept
 
 
+def _sightline_route(grid: FreeGrid, path: list[tuple[int, int]]) -> list[tuple[int, int]]:
+    """Reduce a cell path to waypoints joined by straight walkable sightlines.
+
+    A fine plan lattice turns a BFS path into many small corners, and the engine
+    battery pays a fixed settle budget per leg; #372's first run spent most of
+    its time driving short legs rather than testing the route.  Greedily keeping
+    the farthest cell that can be reached in a straight line over walkable cells
+    preserves what the walk proves -- every sampled point on every leg is a cell
+    the capsule fits in -- while cutting the leg count.
+
+    The sightline is sampled at half a cell, so no cell the segment crosses is
+    skipped, and ``walkable`` is the conservative per-cell fit, not the
+    centre-line open test.
+    """
+    if len(path) < 3:
+        return list(path)
+    kept = [path[0]]
+    index = 1
+    while index < len(path):
+        chosen = index
+        for candidate in range(len(path) - 1, index - 1, -1):
+            if _sightline_clear(grid, kept[-1], path[candidate]):
+                chosen = candidate
+                break
+        kept.append(path[chosen])
+        index = chosen + 1
+    return kept
+
+
+def _sightline_clear(grid: FreeGrid, start: tuple[int, int],
+                     end: tuple[int, int]) -> bool:
+    """Whether a straight walk from ``start`` to ``end`` stays on walkable cells."""
+    start_x, start_z = grid.cell_centre(*start)
+    end_x, end_z = grid.cell_centre(*end)
+    length = float(np.hypot(end_x - start_x, end_z - start_z))
+    steps = max(1, int(np.ceil(length / (0.5 * grid.size_m))))
+    for step in range(steps + 1):
+        fraction = step / steps
+        cell = grid.cell_at(
+            start_x + (end_x - start_x) * fraction,
+            start_z + (end_z - start_z) * fraction,
+        )
+        if cell is None or not grid.walkable[cell]:
+            return False
+    return True
+
+
+def _pinned_waypoints(grid: FreeGrid, path: list[tuple[int, int]],
+                      pins: list[tuple[int, int]]) -> list[tuple[int, int]]:
+    """Sightline-reduce a path while keeping every mandatory cell on it.
+
+    The opening cells are pins: the battery's blocked-opening control fills them,
+    so a shortcut that bypassed the pinch would quietly stop testing the passage.
+    """
+    indices = []
+    for pin in pins:
+        try:
+            indices.append(path.index(pin))
+        except ValueError:
+            return _corners(path)
+    waypoints: list[tuple[int, int]] = []
+    for first, last in zip(indices, indices[1:]):
+        segment = _sightline_route(grid, path[first:last + 1])
+        waypoints.extend(segment if not waypoints else segment[1:])
+    return waypoints
+
+
 def _narrowest_run(grid: FreeGrid, path: list[tuple[int, int]]) -> list[tuple[int, int]]:
     """Return ``[before, tightest, after]`` around the tightest cell on a path.
 
@@ -577,13 +714,19 @@ def _probe_into(mesh: WorldCollisionMesh, grid: FreeGrid, name: str, start: tupl
                 stop_tolerance_m: float) -> dict:
     """Describe a walk that must be stopped by solid geometry.
 
-    The expected stop is **measured**, not assumed.  The blocked cell's plan
-    boundary is not where the surface is: the mesh is a smoothed 5 cm voxel shell,
-    and the first walk run found a probe coming to rest 4.5 m from a stop derived
-    from the cell boundary.  So a horizontal ray is marched along the aim direction
-    at the capsule's equator height until it enters solid, and the capsule's centre
-    is predicted to rest one radius short of that surface -- which is what
-    `CharacterBody3D.move_and_slide` leaves it at when a contact arrests the body.
+    The face is **measured**, not assumed.  The blocked cell's plan boundary is
+    not where the surface is: the mesh is a voxel shell, and the first walk run
+    found a probe coming to rest 4.5 m from a stop derived from the cell
+    boundary.  A horizontal ray is marched along the aim direction at the
+    capsule's cross-section heights until it enters solid, and the predicted rest
+    is one capsule radius short of that surface -- where ``move_and_slide``
+    leaves the centre.  The engine compares the *along-aim* travel, because a
+    capsule that grazes a voxel-staircased wall slides along it while staying at
+    the face; a lateral offset is not a missed stop.
+
+    A face is only blocking when it is at least a capsule diameter wide.  A
+    one-voxel post is a post, not a wall: the capsule slides around it, so the
+    probe is reported as unexercised rather than as a stop it cannot make.
     """
     start_x, start_z = grid.cell_centre(*start)
     unit = (float(direction[0]), float(direction[1]))
@@ -600,18 +743,23 @@ def _probe_into(mesh: WorldCollisionMesh, grid: FreeGrid, name: str, start: tupl
     # A face the capsule can squeeze past is not a blocking face.  The first walk
     # run aimed a probe at a pinch the walker slid through in 6.3 m without ever
     # stopping, which would have turned "the opening is blocked" into an
-    # assertion nothing could satisfy.  Requiring the cross-section that blocked
-    # to still be solid a third of a metre further on makes the probe a dead end,
-    # which is what a wall, a column and a walled-off opening all are.
-    if mesh.open_at(
-        start_x + unit[0] * (distance + PROBE_DEAD_END_M),
-        start_z + unit[1] * (distance + PROBE_DEAD_END_M),
-        blocked_at,
-    ):
-        raise TraversalPlanError(
-            "probe %r finds only a %0.2f m lip at %0.2f m from cell %r, open again %0.2f m past "
-            "it; the capsule can walk through that, so it is not a blocking face"
-            % (name, distance, distance, start, PROBE_DEAD_END_M)
+    # assertion nothing could satisfy.  Requiring the same cross-section to be
+    # solid a capsule radius to either side makes the probe a wall the body runs
+    # into, not a post it walks around.
+    perpendicular = (-unit[1], unit[0])
+    beside = [
+        mesh.open_at(
+            start_x + unit[0] * distance + perpendicular[0] * side,
+            start_z + unit[1] * distance + perpendicular[1] * side,
+            blocked_at,
+        )
+        for side in (-PLAYER_CAPSULE_RADIUS_M, PLAYER_CAPSULE_RADIUS_M)
+    ]
+    if any(beside):
+        raise ThinPostError(
+            "probe %r meets a %0.2f m face at %0.2f m from cell %r that is not solid a capsule "
+            "radius to either side; it is narrower than the capsule, which slides around it, so "
+            "it is not a blocking face" % (name, distance, distance, start)
         )
     face = (start_x + unit[0] * distance, start_z + unit[1] * distance)
     resting = (face[0] - unit[0] * PLAYER_CAPSULE_RADIUS_M,
@@ -635,24 +783,12 @@ def _probe_into(mesh: WorldCollisionMesh, grid: FreeGrid, name: str, start: tupl
         "stop_tolerance_m": round(float(stop_tolerance_m), 4),
         "min_displacement_m": round(float(min_displacement), 4),
         "derivation": (
-            "marched along the aim direction asking whether any of the capsule's cross-sections is "
-            "inside solid, then one capsule radius back from that surface: where move_and_slide "
-            "leaves the centre when a contact arrests it"
+            "marched along the aim direction asking whether any of the capsule's cross-sections "
+            "is inside solid, then one capsule radius back from that surface -- where "
+            "move_and_slide leaves the centre -- and required the face to be solid a capsule "
+            "radius either side so the body cannot slide around it"
         ),
     }
-
-
-def _impassable(grid: FreeGrid) -> np.ndarray:
-    """Cells the production capsule cannot occupy.
-
-    Not the same as "solid": a cell can be air at the capsule's equator and still
-    be a wall to the capsule, because the floor drops away or the ceiling comes
-    down within its radius.  The first walk run found a route cell 0.5 m from
-    exactly this kind of cell, so probing and aiming at anything less would have
-    sent the plan through the edge of the room.  A blocking probe has to be aimed
-    at the surface that stops the body, which is this mask's boundary.
-    """
-    return grid.tested & ~grid.capsule_fits
 
 
 def _walkable_neighbours(grid: FreeGrid, cell: tuple[int, int]) -> list[tuple[int, int]]:
@@ -677,7 +813,8 @@ def _approach_run(grid: FreeGrid, approach: tuple[int, int],
     """
     cell = approach
     steps = 0
-    while steps < MAX_PROBE_RUN_CELLS:
+    limit = max(1, int(round(MAX_PROBE_RUN_M / grid.size_m)))
+    while steps < limit:
         candidate = (cell[0] + away[0], cell[1] + away[1])
         if not (0 <= candidate[0] < grid.rows and 0 <= candidate[1] < grid.cols):
             break
@@ -690,7 +827,7 @@ def _approach_run(grid: FreeGrid, approach: tuple[int, int],
 
 def _best_probe(mesh: WorldCollisionMesh, grid: FreeGrid, name: str,
                 blocked_cells: set[tuple[int, int]], distance: np.ndarray,
-                stop_tolerance_m: float) -> dict | None:
+                stop_tolerance_m: float, skip_notes: dict[str, str]) -> dict | None:
     """Probe the blocked cell whose approach has the most room to build up speed.
 
     The approach is the nearest **walkable** cell along one of the four cell axes,
@@ -704,6 +841,11 @@ def _best_probe(mesh: WorldCollisionMesh, grid: FreeGrid, name: str,
     a walker released half a metre from a wall and found stopped has proved
     nothing about the collision.  Axis-aligned approaches only, so the walk does
     not drift out of the corridor.
+
+    A candidate whose face is narrower than the capsule (:class:`ThinPostError`)
+    is not a blocking face -- the capsule slides around it -- so it is skipped and
+    the reason is recorded in ``skip_notes``.  The battery prints that reason
+    instead of silently losing a control.
     """
     ranked: list[tuple[int, tuple[int, int], tuple[int, int], tuple[int, int], int]] = []
     for blocked in sorted(blocked_cells):
@@ -711,19 +853,46 @@ def _best_probe(mesh: WorldCollisionMesh, grid: FreeGrid, name: str,
             approach = _nearest_walkable(grid, blocked, step)
             if approach is None:
                 continue
+            # A probe aimed at a disconnected pocket would need a teleport to
+            # reach its approach; only the spawn's own component is walked.
+            if int(distance[approach]) < 0:
+                continue
             start, run = _approach_run(grid, approach, step)
-            reach = int(distance[start]) * 1000 + run
+            # A candidate whose face is beyond the probe's ray never reaches the
+            # obstacle: skip it before the (thousand-query) march.  Without this
+            # a fine lattice offers thousands of rank-tied candidates that all
+            # fail after a full two-metre ray.
+            face_cells = max(abs(start[0] - blocked[0]), abs(start[1] - blocked[1]))
+            if (face_cells + 1) * grid.size_m > PROBE_RAY_LIMIT_M:
+                continue
+            # Rank the run-up first: a probe released a hand's width from the
+            # wall proves nothing about the controller, and #371's freeview draw
+            # showed a far-away zero-run pocket winning on distance alone.  The
+            # BFS distance breaks ties, preferring the far side of the room.
+            reach = run * 1000 + int(distance[start])
             ranked.append((reach, start, blocked, (-step[0], -step[1]), run))
     ranked.sort(key=lambda entry: -entry[0])
-    for _, start, blocked, direction, run in ranked:
+    rejected: str | None = None
+    for _, start, blocked, direction, run in ranked[:MAX_PROBE_CANDIDATES]:
         try:
             # The cell the plan says is blocked is not necessarily solid anywhere
             # along the capsule's height.  A probe whose ray never meets anything
             # would ask the walk to be stopped by nothing, so it is skipped for
             # the next candidate rather than failing the whole plan.
             return _probe_into(mesh, grid, name, start, blocked, direction, run, stop_tolerance_m)
+        except ThinPostError as error:
+            rejected = str(error)
+            continue
         except TraversalPlanError:
             continue
+    if rejected is not None:
+        skip_notes[name] = rejected
+    elif name not in skip_notes:
+        skip_notes[name] = (
+            "no face within the %.1f m probe ray is at least a capsule diameter wide; the control "
+            "is unexercised rather than tested against a post the body would slide around"
+            % PROBE_RAY_LIMIT_M
+        )
     return None
 
 
@@ -731,7 +900,8 @@ def _nearest_walkable(grid: FreeGrid, cell: tuple[int, int],
                       step: tuple[int, int]) -> tuple[int, int] | None:
     """The nearest walkable cell from ``cell`` along one axis, or ``None``."""
     current = cell
-    for _hop in range(MAX_PROBE_APPROACH_HOPS):
+    limit = max(1, int(round(MAX_PROBE_APPROACH_M / grid.size_m)))
+    for _hop in range(limit):
         current = (current[0] + step[0], current[1] + step[1])
         if not (0 <= current[0] < grid.rows and 0 <= current[1] < grid.cols):
             return None
@@ -781,7 +951,6 @@ def build_plan(contract: FrameContract, mesh: WorldCollisionMesh, transform: np.
     reachable = _reachable(grid, spawn_cell)
     far = _farthest_cell(grid, spawn_cell)
     route = shortest_path(grid, spawn_cell, far)
-    corners = _corners(route)
     try:
         pinch = _narrowest_run(grid, route)
         opening_note = OPENING_NOTE
@@ -794,6 +963,8 @@ def build_plan(contract: FrameContract, mesh: WorldCollisionMesh, transform: np.
             "unavailable: a box dropped in open floor can be walked around, so testing it would "
             "prove nothing. --allow-no-opening was given." % error
         )
+    pins = [spawn_cell] + (list(pinch) if pinch is not None else []) + [far]
+    route_cells = _pinned_waypoints(grid, route, pins)
 
     waypoints: list[dict] = []
     roles = [(spawn_cell, "spawn")]
@@ -801,7 +972,7 @@ def build_plan(contract: FrameContract, mesh: WorldCollisionMesh, transform: np.
         roles += [(pinch[0], "opening_approach"), (pinch[1], "opening_pinch"),
                   (pinch[2], "opening_exit")]
     roles += [(far, "route_far")]
-    roles += [(cell, "corner") for cell in corners[1:-1]]
+    roles += [(cell, "route") for cell in route_cells[1:-1]]
     seen: set[tuple[int, int]] = set()
     for cell, role in roles:
         if cell in seen:
@@ -814,11 +985,13 @@ def build_plan(contract: FrameContract, mesh: WorldCollisionMesh, transform: np.
     waypoints.append(_waypoint(grid, low, "low_ceiling"))
     # A walkable route from the route's end to the boundary cell, so the engine
     # test does not have to invent a path across the room.
-    access = _corners(shortest_path(grid, far, low))
+    access = _pinned_waypoints(grid, shortest_path(grid, far, low), [far, low])
     if access[-1] != low:
         access.append(low)
 
-    probes = _probes(mesh, grid, spawn_cell, far, pinch, _stop_tolerance(report))
+    probes, probe_notes = _probes(
+        mesh, grid, spawn_cell, far, pinch, _stop_tolerance(report)
+    )
     low_band = mesh.band(*grid.cell_centre(*low), reference)
     net_top = float(mesh.bounds()[0][1]) - SAFETY_NET_DROP_M
     return {
@@ -855,7 +1028,12 @@ def build_plan(contract: FrameContract, mesh: WorldCollisionMesh, transform: np.
             "margin_m": CLEARANCE_MARGIN_M,
             "required_m": REQUIRED_CLEARANCE_M,
             "test_height_m": TEST_HEIGHT_M,
-            "min_free_run_cells": MIN_FREE_RUN_CELLS,
+            "min_free_run_m": MIN_FREE_RUN_M,
+            "min_free_run_cells": max(1, int(np.ceil(MIN_FREE_RUN_M / grid.size_m))),
+            "capsule_sample_radius_m": round(
+                PLAYER_CAPSULE_RADIUS_M + grid.size_m * float(np.sqrt(2.0)), 6
+            ),
+            "plan_cell_size_m": grid.size_m,
         },
         "spawn": {
             "marker_m": [round(float(v), 6) for v in spawn_marker],
@@ -897,7 +1075,7 @@ def build_plan(contract: FrameContract, mesh: WorldCollisionMesh, transform: np.
         },
         "columns": _column_record(grid, reachable),
         "waypoints": waypoints,
-        "route_cells": [list(cell) for cell in corners],
+        "route_cells": [list(cell) for cell in route_cells],
         "access_cells": [list(cell) for cell in access],
         "opening_cells": [] if pinch is None else [list(cell) for cell in pinch],
         "opening_note": opening_note,
@@ -906,6 +1084,12 @@ def build_plan(contract: FrameContract, mesh: WorldCollisionMesh, transform: np.
         "low_clearance_band_m": [round(float(value), 6) for value in low_band] if low_band else [],
         "collision_report": _report_verdict(report),
         "probes": probes,
+        "probe_notes": probe_notes,
+        "probe_reset": (
+            "walk the approach path back to its start after each probe, so every probe begins "
+            "from the same place instead of from wherever the previous push left the body"
+        ),
+        "probe_stop_measure": "along_aim",
         "tolerances": {
             "position_m": POSITION_TOLERANCE_M,
             "max_step_m": MAX_STEP_M,
@@ -1001,39 +1185,55 @@ def _stop_tolerance(report: dict) -> float:
 
 def _probes(mesh: WorldCollisionMesh, grid: FreeGrid, spawn_cell: tuple[int, int],
             far_cell: tuple[int, int], pinch: list[tuple[int, int]] | None,
-            stop_tolerance: float) -> list[dict]:
-    """Return the blocking probes: the wall, the column, and the blocked opening.
+            stop_tolerance: float) -> tuple[list[dict], dict[str, str]]:
+    """Return the blocking probes and the reasons any named probe is absent.
 
     The blocked-opening probe is what stops a scene that deleted the opening from
     passing: without it, "no progress" at a probe would be indistinguishable from
     "the whole route is unwalkable".  It is omitted when the plan records no
     opening, because there is then no face beside a passage to aim at.
+
+    A probe can also be absent because the only face it could aim at is thinner
+    than the capsule.  That reason is returned rather than dropped, so the battery
+    can print a named ``SKIP`` instead of silently running one control fewer.
     """
     distance = _bfs_distances(grid, spawn_cell)
     island = set(_interior_solid(grid))
     beside_pinch = _blocked_neighbours(grid, pinch[1]) if pinch is not None else set()
+    # A wall probe needs a wall, not merely a cell the capsule does not fit in:
+    # the floor and ceiling margins around every wall are also non-fit cells, and
+    # aiming at one of those tests a step, not a blocking face.  Solid geometry
+    # outside the interior islands is the room's boundary.
+    solid = grid.tested & ~grid.open_at_test
     wall = {
         tuple(int(v) for v in cell)
-        for cell in zip(*np.nonzero(_impassable(grid)))
+        for cell in zip(*np.nonzero(solid))
         if cell not in island
     } - beside_pinch
     probes: list[dict] = []
+    notes: dict[str, str] = {}
     candidates_by_name = [("column", island), ("wall", wall)]
     if pinch is not None:
         # The face beside the pinch: aiming at it proves the opening is passable
         # on the way in, and a scene with the opening walled off fails here.
         candidates_by_name.append(("opening", beside_pinch))
+    else:
+        notes["opening"] = "the plan records no opening, so there is no passage face to aim at"
     for name, candidates in candidates_by_name:
-        probe = _best_probe(mesh, grid, name, candidates, distance, stop_tolerance)
+        probe = _best_probe(mesh, grid, name, candidates, distance, stop_tolerance, notes)
         if probe is None:
             continue
-        walk = shortest_path(grid, spawn_cell, tuple(probe["approach_cell"]))
-        probe["approach_cells"] = [list(cell) for cell in _corners(walk)]
+        try:
+            walk = shortest_path(grid, spawn_cell, tuple(probe["approach_cell"]))
+        except TraversalPlanError as error:
+            notes[name] = "the approach cell is not reachable from the spawn: %s" % error
+            continue
+        probe["approach_cells"] = [list(cell) for cell in _sightline_route(grid, walk)]
         probe["approach_length_m"] = round(len(walk) * grid.size_m, 4)
         probes.append(probe)
     if not probes:
         raise TraversalPlanError("no blocking probe could be aimed; the route has no solid near it")
-    return probes
+    return probes, notes
 
 
 def _blocked_neighbours(grid: FreeGrid, cell: tuple[int, int]) -> set[tuple[int, int]]:

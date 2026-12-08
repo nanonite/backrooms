@@ -1,0 +1,142 @@
+{
+  "schema": "splat_route_candidate_v1",
+  "issue": "352",
+  "candidate_id": "splat_route_chevron_cross_corridor_z_vggt_seed42",
+  "candidate_identity": "aa1e49ece68d99dfa8740a3b02e3ac8ad21b17a98855a7ba3a0df551abb551a3",
+  "source_id": "render-capture-chevron_cross_corridor_z",
+  "clip": "chevron_cross_corridor_z",
+  "route": "vggt_seed42",
+  "run_id": "2026-12-08-shell-plan-surface",
+  "source_sha256": "4c9ced2bfd03a1e74243133b8b98d634abdd82f4eef4f527fa541e2e4a6b7528",
+  "catalog_admission": "candidate_not_admitted",
+  "catalog_entry_written": false,
+  "layout_eligible_changed": false,
+  "registration_accepted": false,
+  "scale_calibrated": false,
+  "scene_ply_sha256": "cf62bda931526b1d05934795586923d284d62d824000b3bba19d3e12f800a278",
+  "gaussian_count": 275588,
+  "validation": {
+    "mechanical_status": "passed",
+    "loads": true,
+    "collision_passed": true,
+    "traversal_passed": true,
+    "stages": [
+      {
+        "stage_id": "alignment",
+        "status": "ok",
+        "detail": "",
+        "log": "/mnt/sharedOs/backrooms-track-a-runtime/splat-godot-plan-surface/work/splat_route_chevron_cross_corridor_z_vggt_seed42/logs/alignment.log"
+      },
+      {
+        "stage_id": "collision",
+        "status": "ok",
+        "detail": "",
+        "log": "/mnt/sharedOs/backrooms-track-a-runtime/splat-godot-plan-surface/work/splat_route_chevron_cross_corridor_z_vggt_seed42/logs/collision.log"
+      },
+      {
+        "stage_id": "traversal_plan",
+        "status": "ok",
+        "detail": "",
+        "log": "/mnt/sharedOs/backrooms-track-a-runtime/splat-godot-plan-surface/work/splat_route_chevron_cross_corridor_z_vggt_seed42/logs/traversal_plan.log"
+      },
+      {
+        "stage_id": "staging",
+        "status": "ok",
+        "detail": "",
+        "log": "/mnt/sharedOs/backrooms-track-a-runtime/splat-godot-plan-surface/work/splat_route_chevron_cross_corridor_z_vggt_seed42/logs/staging.log"
+      },
+      {
+        "stage_id": "godot_import",
+        "status": "ok",
+        "detail": "",
+        "log": "/mnt/sharedOs/backrooms-track-a-runtime/splat-godot-plan-surface/work/splat_route_chevron_cross_corridor_z_vggt_seed42/logs/godot_import.log"
+      },
+      {
+        "stage_id": "godot_load",
+        "status": "ok",
+        "detail": "",
+        "log": "/mnt/sharedOs/backrooms-track-a-runtime/splat-godot-plan-surface/work/splat_route_chevron_cross_corridor_z_vggt_seed42/logs/godot_load.log"
+      },
+      {
+        "stage_id": "traversal_battery",
+        "status": "ok",
+        "detail": "",
+        "log": "/mnt/sharedOs/backrooms-track-a-runtime/splat-godot-plan-surface/work/splat_route_chevron_cross_corridor_z_vggt_seed42/logs/traversal_battery.log"
+      },
+      {
+        "stage_id": "render_capture",
+        "status": "ok",
+        "detail": "",
+        "log": "/mnt/sharedOs/backrooms-track-a-runtime/splat-godot-plan-surface/work/splat_route_chevron_cross_corridor_z_vggt_seed42/logs/render_capture.log"
+      }
+    ]
+  },
+  "operator_decision": {
+    "status": "pending",
+    "scope": "Headless load, collision acceptance, traversal and render captures are recorded. Walking the scene and any catalogue admission are operator steps.",
+    "decision_record_path": null,
+    "candidate_fingerprint": null
+  },
+  "source_provenance": [
+    {
+      "role": "alignment contract (#83 schema v2)",
+      "path": "godot_walk/evidence/2026-12-08-shell-plan-surface/routes/splat_route_chevron_cross_corridor_z_vggt_seed42/alignment_manifest.json",
+      "sha256": "a03d0aedae85523a69ce2660da613b336bacf55deae5a60840eca0124daf6c92"
+    },
+    {
+      "role": "alignment stage log (present when the route stopped there)",
+      "path": "godot_walk/evidence/2026-12-08-shell-plan-surface/routes/splat_route_chevron_cross_corridor_z_vggt_seed42/alignment.log",
+      "sha256": "874b77af4d1060ff965d15cef462a131d53d7718bbb5c41f0bb670f9fd84730c"
+    },
+    {
+      "role": "collision acceptance report (#84)",
+      "path": "godot_walk/evidence/2026-12-08-shell-plan-surface/routes/splat_route_chevron_cross_corridor_z_vggt_seed42/collision_benchmark.json",
+      "sha256": "6e3e88defb398ca8a757454e8dcbfef3f4b478d8fff4635d65d7a6705ab91d1d"
+    },
+    {
+      "role": "traversal plan (#85)",
+      "path": "godot_walk/evidence/2026-12-08-shell-plan-surface/routes/splat_route_chevron_cross_corridor_z_vggt_seed42/traversal_manifest.json",
+      "sha256": "d9cf8aad4c55d287eb7fdf05682b104e64a598f4831060fe2c4295e13b08fae8"
+    },
+    {
+      "role": "staged scene provenance",
+      "path": "godot_walk/evidence/2026-12-08-shell-plan-surface/routes/splat_route_chevron_cross_corridor_z_vggt_seed42/scene_manifest.json",
+      "sha256": "6646ca3361f584d762bbef1ec7fc1daa3da0576b7a7b1fbf05887b1976501cde"
+    },
+    {
+      "role": "headless load and alignment receipt",
+      "path": "godot_walk/evidence/2026-12-08-shell-plan-surface/routes/splat_route_chevron_cross_corridor_z_vggt_seed42/godot_load.json",
+      "sha256": "130f35277a5f3e120f4579fd80130a9fa4786f1cb3243bfc9ce69f415d766ee8"
+    },
+    {
+      "role": "traversal battery log",
+      "path": "godot_walk/evidence/2026-12-08-shell-plan-surface/routes/splat_route_chevron_cross_corridor_z_vggt_seed42/traversal_run.log",
+      "sha256": "4f7ad6075928e4f2a5ccfea25cf9df86c4c2df46eff17f989061a69a7b81786c"
+    },
+    {
+      "role": "render capture receipt",
+      "path": "godot_walk/evidence/2026-12-08-shell-plan-surface/routes/splat_route_chevron_cross_corridor_z_vggt_seed42/renders/capture_manifest.json",
+      "sha256": "36d1a9e60a36b73fd003f812662b1f19190feb2f0f3fa6635c5afa27e267d3ef"
+    },
+    {
+      "role": "render capture",
+      "path": "godot_walk/evidence/2026-12-08-shell-plan-surface/routes/splat_route_chevron_cross_corridor_z_vggt_seed42/renders/overview.png",
+      "sha256": "3d688c999d9b7044cbbc282f48554a252c7b20870d9cc8e3a55240f853cc8f97"
+    },
+    {
+      "role": "render capture",
+      "path": "godot_walk/evidence/2026-12-08-shell-plan-surface/routes/splat_route_chevron_cross_corridor_z_vggt_seed42/renders/path_centre.png",
+      "sha256": "e5313588aaaec7f146dca9dae6f42de5266778eda0900c87b992e974c35cd427"
+    },
+    {
+      "role": "render capture",
+      "path": "godot_walk/evidence/2026-12-08-shell-plan-surface/routes/splat_route_chevron_cross_corridor_z_vggt_seed42/renders/path_end.png",
+      "sha256": "a8ed143ade9dba1bb2677b5e5778747161c6a736b629bc8bd6292206a7d39181"
+    },
+    {
+      "role": "render capture",
+      "path": "godot_walk/evidence/2026-12-08-shell-plan-surface/routes/splat_route_chevron_cross_corridor_z_vggt_seed42/renders/path_start.png",
+      "sha256": "88cd423a20ec8607147117e6d3f190c07d71b7c34c8f9c82c78a538ba6fb6d60"
+    }
+  ]
+}

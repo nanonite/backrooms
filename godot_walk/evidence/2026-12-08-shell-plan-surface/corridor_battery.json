@@ -1,0 +1,10 @@
+{
+  "run_id": "2026-12-08-shell-plan-surface",
+  "command": "godot4 --headless --path godot_walk --script res://scripts/verify_traversal.gd",
+  "exit_code": 0,
+  "result": "OK: traversal verified -- route both directions, blocking, openings, corners, clearance, spawn and safety net all hold",
+  "log": "godot_walk/assets/corridor_splat/traversal_run.log",
+  "log_sha256": "b826209e8a7a5507fb77e72303db1b73107654ef02a4682a0babf4174404a766",
+  "log_unchanged": true,
+  "note": "The accepted corridor plan predates the probe_reset / probe_stop_measure fields, so the battery keeps its original probe sequence and two-dimensional stop comparison for it; the log is byte-identical to #371's."
+}

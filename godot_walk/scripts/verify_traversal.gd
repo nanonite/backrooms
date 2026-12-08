@@ -533,6 +533,13 @@ func _walk_probes(instance: Node, player: CharacterBody3D) -> Array:
 	## that never moved cannot satisfy the second, so a walker released already
 	## touching the wall does not pass.
 	var failures: Array = []
+	var walked: Dictionary = {}
+	for probe: Dictionary in _plan.probes():
+		walked[String(probe.get("name", "?"))] = true
+	var notes: Dictionary = _plan.probe_notes()
+	for name in notes:
+		if not walked.has(String(name)):
+			_emit("    SKIP [probe %s]: %s" % [String(name), String(notes[name])])
 	for probe: Dictionary in _plan.probes():
 		var name := String(probe.get("name", "?"))
 		for cell in probe.get("approach_cells", []):
@@ -549,16 +556,31 @@ func _walk_probes(instance: Node, player: CharacterBody3D) -> Array:
 		)
 		var tolerance: float = float(probe.get("stop_tolerance_m", _block_stop_m))
 		var offset := rest.distance_to(expected)
+		# Compare what the probe is actually testing: the capsule's travel along
+		# its own aim.  A capsule that grazes a voxel-staircased wall slides along
+		# the face, so its lateral offset grows while its stop stays at the face.
+		var along_offset := absf(travelled - expected.dot(direction))
+		var measured := offset
+		if _plan.probe_stop_measure() == "along_aim":
+			measured = along_offset
 		if travelled < float(probe.get("min_displacement_m", 0.0)):
 			failures.append("probe %s only covered %.3f m, short of the plan's %.3f m minimum"
 				% [name, travelled, float(probe.get("min_displacement_m", 0.0))])
-		if offset > tolerance:
-			failures.append("probe %s came to rest %.3f m from the planned stop, tolerance %.2f m (%s)"
-				% [name, offset, tolerance, samples.summary()])
+		if measured > tolerance:
+			if _plan.probe_stop_measure() == "along_aim":
+				failures.append("probe %s stopped %.3f m from the planned stop along its aim, tolerance %.2f m (travelled %.3f m, planned %.3f m, lateral %.3f m) (%s)"
+					% [name, measured, tolerance, travelled, expected.dot(direction),
+					   absf(rest.dot(Vector2(-direction.y, direction.x))), samples.summary()])
+			else:
+				failures.append("probe %s came to rest %.3f m from the planned stop, tolerance %.2f m (%s)"
+					% [name, offset, tolerance, samples.summary()])
 		failures.append_array(_trace_failures(samples, "probe %s" % name))
 		if failures.is_empty():
 			_emit("    probe %s: ran %.2f m, stopped %.3f m from the planned face at %s (tolerance %.2f m)"
 				% [name, travelled, offset, str(probe["expected_stop_m"]), tolerance])
+		if _plan.probe_reset():
+			for cell in _reversed(probe.get("approach_cells", [])):
+				await _drive_to(player, _plan.waypoint_position(cell), _Trace.new())
 	return failures
 
 

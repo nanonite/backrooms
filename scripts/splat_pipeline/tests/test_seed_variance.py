@@ -264,8 +264,9 @@ def test_a_walk_failure_that_passed_checks_names_the_plan_to_walk_gap(tmp_path: 
     gap = summary["plan_to_walk_gap"]
     assert gap["applies"] is True
     assert len(gap["routes"]) == 2
-    assert "0.25 m lattice" in gap["gap"]
-    assert "0.10 m voxel surface" in gap["gap"]
+    assert "off-axis corner" in gap["gap"]
+    assert "voxel resolution" in gap["closed"]
+    assert "capsule's cross-section" in gap["fix"]
 
 
 def test_seeds_and_scores_are_read_from_the_route_record(tmp_path: Path):

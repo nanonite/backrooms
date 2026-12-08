@@ -56,11 +56,7 @@ from collision_params import contract_from_path
 from glb_mesh import read_glb
 from splat_frame import FrameContract
 from traversal_plan import (
-    PLAYER_CAPSULE_HEIGHT_M,
-    REQUIRED_CLEARANCE_M,
-    TEST_HEIGHT_M,
     FreeGrid,
-    _capsule_fits,
     _cell_centre,
     _long_runs,
     build_free_grid,
