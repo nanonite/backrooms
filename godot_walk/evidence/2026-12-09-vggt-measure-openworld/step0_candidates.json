@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "task": "#376",
+  "date": "2026-12-09",
+  "purpose": "Step 0 of the VGGT open-world measurement test: inspect frames and rank candidates by real camera travel with parallax before any pose recovery.",
+  "method": {
+    "visual": "contact sheets at 1 fps and 2 fps per continuous segment",
+    "cut_detection": "ffmpeg scene score gt(scene,0.02..0.25)",
+    "parallax_probe": "ORB + ratio-test matches on 1 s-apart pairs; RANSAC homography residual on all matches; RANSAC fundamental-model inlier fraction. A pure pan or zoom fits a homography with a small residual; a translating camera leaves depth-dependent residual.",
+    "decision_rule": "select only a continuous segment with real forward travel and a homography residual clearly above the pan/zoom segments; do not run VGGT on a pan, zoom, or cut-heavy source"
+  },
+  "candidates": [
+    {
+      "source": "video-22909eb734e4d8e2",
+      "title": "Antelope Canyon in 4K - World's Most Iconic Slot Canyon - UHD 4K",
+      "path": "data/videos/Antelope Canyon in 4K - World's Most Iconic Slot Canyon - UHD 4K.mp4",
+      "sha256": "22909eb734e4d8e2feede084e0305ae0aecefcc6dd5b46ca7ef884277e2a274a",
+      "resolution": [1280, 720],
+      "duration_seconds": 51.478639,
+      "fps": 29.97003,
+      "scene_cuts_seconds": [7.77443, 23.5902, 31.2312, 41.2078, 45.7457],
+      "segments": {
+        "a_0.0-7.7": {
+          "motion": "slow zoom/pan on a fixed rock opening",
+          "homography_residual_median_px": 2.208,
+          "homography_residual_p75_px": 7.612,
+          "homography_inlier_fraction": 0.432,
+          "fundamental_inlier_fraction": 0.768,
+          "decision": "reject: insufficient translation"
+        },
+        "b_7.8-23.5": {
+          "motion": "pan/tilt around a wall; includes a cut and large residual outliers",
+          "homography_residual_median_px": 3.873,
+          "homography_residual_p75_px": 104.509,
+          "homography_inlier_fraction": 0.359,
+          "fundamental_inlier_fraction": 0.715,
+          "decision": "reject: cut/pan-heavy, not a clean walk-through"
+        },
+        "c_23.6-31.2": {
+          "motion": "slow vertical pan/zoom on a wall",
+          "homography_residual_median_px": 1.822,
+          "homography_residual_p75_px": 3.847,
+          "homography_inlier_fraction": 0.478,
+          "fundamental_inlier_fraction": 0.760,
+          "decision": "reject: lowest residual, no useful parallax"
+        },
+        "d_31.4-41.0": {
+          "motion": "continuous forward dolly through a dark slot into a bright narrowing section; contact sheet shows walls sliding outward and a changing background",
+          "homography_residual_median_px": 6.316,
+          "homography_residual_p75_px": 29.133,
+          "homography_inlier_fraction": 0.329,
+          "fundamental_inlier_fraction": 0.645,
+          "decision": "SELECT: highest depth-dependent residual and lowest homography inlier fraction, i.e. the strongest real parallax"
+        },
+        "e_45.8-51.4": {
+          "motion": "short, dark, downward-looking tail",
+          "homography_residual_median_px": 2.626,
+          "homography_residual_p75_px": 6.829,
+          "homography_inlier_fraction": 0.375,
+          "fundamental_inlier_fraction": 0.797,
+          "decision": "reject: short and too dark"
+        }
+      },
+      "selected_segment": "d_31.4-41.0",
+      "selected_frame_range": [941, 1229],
+      "selected_duration_seconds": [31.398, 41.008],
+      "resolution_note": "720p source is below the #355 1080p render gate. VGGT runs at 518x518, so the source is still larger than the model input, but the source resolution and unknown lens are limitations. No upscale was performed."
+    },
+    {
+      "source": "video-d92fc1fa764aa3a2",
+      "title": "Angel (Joseph Cornell, 1957)",
+      "path": "data/videos/Angel (Joseph Cornell, 1957).mp4",
+      "sha256": "d92fc1fa764aa3a25a40910f01858def4b72dd3b51ca4af8d5d012d788567428",
+      "resolution": [636, 480],
+      "duration_seconds": 226.348118,
+      "fps": 29.97003,
+      "motion": "art film: title cards, black frames, hard cuts, static shots, pans and downward reflections; no continuous walk-through",
+      "decision": "reject: cut-heavy, no usable continuous camera travel"
+    },
+    {
+      "source": "video-102caf53423018b7",
+      "title": "corridor_straight",
+      "path": "data/videos/corridor_straight.mp4",
+      "sha256": "102caf53423018b75dfd1976b5a2346b0576bdd316429f246aee87a884ba3d4b",
+      "resolution": [1920, 1080],
+      "duration_seconds": 4.0,
+      "fps": 24.0,
+      "motion": "synthetic indoor corridor, real forward dolly with passing columns",
+      "decision": "reject as an open-world candidate: not outdoor/open-world, only 4 s, and already the accepted chevron-corridor source"
+    },
+    {
+      "source": "video-2671b32f256a4ee7",
+      "title": "corridor_t",
+      "path": "data/videos/corridor_t.mp4",
+      "sha256": "2671b32f256a4ee7f326fae67290bcec2143efabb4f1000fc4bcfa9507260409",
+      "resolution": [1920, 1080],
+      "duration_seconds": 4.0,
+      "fps": 24.0,
+      "motion": "synthetic indoor T corridor, real forward dolly",
+      "decision": "reject as an open-world candidate: not outdoor/open-world, only 4 s, and already the accepted chevron-corridor source"
+    }
+  ],
+  "selected": {
+    "source": "video-22909eb734e4d8e2",
+    "segment": "d_31.4-41.0",
+    "why": "Only candidate with a continuous, cut-free forward camera move and clear depth-dependent parallax on open-world footage. The other outdoor source is an edited art film, and the two 'outdoor mention' candidates are already-used synthetic indoor corridors."
+  }
+}

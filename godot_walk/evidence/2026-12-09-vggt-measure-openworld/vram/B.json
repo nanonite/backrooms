@@ -1,0 +1,29 @@
+{
+  "command": [
+    "/home/goya/anaconda3/envs/marker/bin/python",
+    "-I",
+    "godot_walk/scripts/run_vggt_gsplat_pilot.py",
+    "export",
+    "--vggt-root",
+    "build/vggt",
+    "--model-path",
+    "/home/goya/.cache/torch/hub/checkpoints/model.pt",
+    "--images-dir",
+    "/mnt/sharedOs/backrooms-track-a-runtime/vggt-measure-openworld/samples/B/chrono",
+    "--output-dir",
+    "/mnt/sharedOs/backrooms-track-a-runtime/vggt-measure-openworld/samples/B/export",
+    "--device",
+    "cuda",
+    "--dtype",
+    "bf16",
+    "--depth-chunk",
+    "4",
+    "--max-points",
+    "300000",
+    "--save-dense"
+  ],
+  "elapsed_seconds": 14.96,
+  "exit_code": 0,
+  "label": "vggt-measure-B-dense",
+  "peak_vram_mib": 11441
+}

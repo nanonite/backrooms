@@ -31,6 +31,7 @@ import numpy as np
 from vggt_colmap_export import (
     VGGT_MODEL_RESOLUTION,
     ExportFrame,
+    confidence_summary,
     select_dense_points,
     write_colmap_model,
     write_points_ply,
@@ -60,6 +61,11 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         type=int,
         default=4,
         help="frames per depth-head chunk (lower uses less VRAM)",
+    )
+    export.add_argument(
+        "--save-dense",
+        action="store_true",
+        help="also save the per-frame depth, confidence and colour maps",
     )
 
     measure = sub.add_parser(
@@ -198,6 +204,7 @@ def _export(args: argparse.Namespace) -> int:
             "median": float(np.median(confidence)),
             "max": float(np.max(confidence)),
         },
+        "per_frame_confidence": confidence_summary(confidence),
         "reprojection_error_px": reprojection,
     }
     output.mkdir(parents=True, exist_ok=True)
@@ -214,6 +221,17 @@ def _export(args: argparse.Namespace) -> int:
         frame_index=frame_index,
         pixel_xy=pixel_xy,
     )
+    if args.save_dense:
+        depth_map = depth[..., 0] if depth.ndim == 4 else depth
+        confidence_map = confidence[..., 0] if confidence.ndim == 4 else confidence
+        np.savez_compressed(
+            output / "vggt_dense.npz",
+            names=np.asarray([path.name for path in paths]),
+            depth=np.asarray(depth_map, dtype=np.float32),
+            confidence=np.asarray(confidence_map, dtype=np.float32),
+            colors=colors.astype(np.uint8),
+            original_coords=original_coords.cpu().numpy().astype(np.float32),
+        )
     print(json.dumps(metadata, sort_keys=True))
     return 0
 

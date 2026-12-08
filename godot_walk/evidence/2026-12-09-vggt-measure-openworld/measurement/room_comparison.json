@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "measurement": "/mnt/sharedOs/backrooms-track-a-runtime/vggt-measure-openworld/measure/A.json",
+  "room": {
+    "adaptation": "godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-courtyard-v1/adaptation_standalone_accepted_v1.json",
+    "footprint_vertices_xz": [
+      [
+        -4.0,
+        -10.0
+      ],
+      [
+        4.0,
+        -10.0
+      ],
+      [
+        4.0,
+        2.0
+      ],
+      [
+        11.0,
+        2.0
+      ],
+      [
+        11.0,
+        8.0
+      ],
+      [
+        -4.0,
+        8.0
+      ]
+    ],
+    "footprint_area_m2": 186.0,
+    "bounding_box_m": [
+      15.0,
+      18.0
+    ],
+    "wall_height_m": 7.0,
+    "ceiling": "none (open to sky)",
+    "scale_calibrated": false
+  },
+  "width": {
+    "measured_waist_median_m": 3.500603937981533,
+    "measured_waist_min_m": 3.386262056175223,
+    "measured_waist_max_m": 4.821093931837194,
+    "measured_floor_median_m": 3.7416248309197626,
+    "measured_upper_median_m": 1.3982520850472093,
+    "room_main_leg_width_m": 8.0,
+    "room_bend_width_m": 7.0,
+    "verdict": "source is 3.4-4.8 m wide at waist height and 1.1-3.1 m wide at 1.5-3 m above the floor; the authored 7-8 m width is about twice the measured waist width and is not a slot profile"
+  },
+  "height": {
+    "measured_visible_median_total_m": 3.635375807571275,
+    "measured_visible_max_total_m": 3.8517528352678863,
+    "measured_visible_p99_total_m": 4.455206042286539,
+    "room_wall_height_m": 7.0,
+    "verdict": "measured height is the visible reconstructed wall, a lower bound: the camera never sees the canyon rim. The authored 7.0 m is not contradicted, but it is not measured by VGGT"
+  },
+  "sky": {
+    "measured_ceiling_detected": false,
+    "room_ceiling": "open to sky with no ceiling mesh",
+    "verdict": "agree: open top, no horizontal ceiling"
+  },
+  "path": {
+    "measured_horizontal_length_m": 3.1072718666723844,
+    "measured_sinuosity": 1.2820414165992553,
+    "measured_net_turn_degrees": -140.99961923881213,
+    "room_shape": "orthogonal L (one 90 degree turn)",
+    "verdict": "measured segment is much shorter than the 25 m room and turns through a larger angle; the L is an authored stand-in"
+  },
+  "scale": {
+    "assumed_eye_height_m": 1.6,
+    "metres_per_unit": 4.678131434234906,
+    "drop_iqr_units": 0.07756165866436482,
+    "note": "metric values inherit the assumed eye height and the measured floor-ray spread; they are not ground truth"
+  },
+  "go_no_go": {
+    "go": [
+      "use the measured width range and wall-height range as design constraints for an authored slot-canyon candidate",
+      "use the open-sky result to keep the current no-ceiling choice",
+      "use the measured path sinuosity to justify a curved rather than orthogonal footprint"
+    ],
+    "no_go": [
+      "do not feed the VGGT point cloud into collision or the frozen room contract as measured geometry",
+      "do not claim the authored L-shaped room is a reconstruction of this source",
+      "do not treat the VGGT path length or metric scale as ground truth; both carry drift and an assumed eye height"
+    ]
+  }
+}
