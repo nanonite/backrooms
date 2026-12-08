@@ -282,3 +282,21 @@ judgement remains with the operator; this note makes none.
   `godot_walk/evidence/2026-10-07-splat-cleanup-candidate/REPORT.md`.
 - Relevant commits: `8a1f91f` (NaN splats), `0a56442` (floaters), `82bc6dd`
   (glTF loader collision), `155c865` (mesh path abandoned).
+
+## Addendum 2026-12-08: third-party exporter add-ons (operator-supplied research)
+
+Sections above test only Blender 5.3's **built-in** exporter, which fails. The
+operator had earlier research, never filed here, that third-party extensions
+close the loop to Godot: import the splat into Blender 5.3, clean it, export a
+splat with an add-on, and load it with the repo's GDGS plugin
+(`godot_walk/addons/gdgs`, reads `.ply`, compressed `.ply`, `.splat`, `.sog`).
+
+Operator-named add-ons ("MAD Gaussian Splat Exporter", "PointCloud & Splat
+Exporter") could **not** be confirmed by web search on 2026-12-08. Search did
+find these Blender 5.3-era options (verify version, license and output before
+use): Splat Prep (paid; 3DGS PLY, compressed PLY, SPZ, .splat export), SplatPort
+(free; PLY export), SplatGen Pro (PLY/SOG export; documented 5.2 only),
+Splatlight (PLY export; tested to 5.2), Better Gaussian Splat Importer by KIRI
+(import only). Downloads were authorized by the operator on 2026-12-08 for the
+test issue that follows this note. Limit: Blender can clean and crop observed
+splat content; it cannot create surfaces the capture never saw (#373).
