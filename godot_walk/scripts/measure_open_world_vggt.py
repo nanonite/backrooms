@@ -139,6 +139,16 @@ def analyse(args: argparse.Namespace) -> dict:
         scale=scale,
     )
     path_record = path_metrics(path, scale=scale)
+    cameras = [
+        {
+            "image": metadata.get("images", [])[index],
+            "centre_units": path.centres[index].tolist(),
+            "centre_metres": (path.centres[index] * scale).tolist(),
+            "forward": path.forwards[index].tolist(),
+            "up": path.ups[index].tolist(),
+        }
+        for index in range(len(path.centres))
+    ]
     footprint_record = footprint(
         geometry,
         path,
@@ -168,6 +178,7 @@ def analyse(args: argparse.Namespace) -> dict:
         "points_exported": metadata.get("points"),
         "reprojection_error_px": metadata.get("reprojection_error_px"),
         "per_frame_confidence": metadata.get("per_frame_confidence"),
+        "cameras": cameras,
         "scale": scale_record,
         "floor_strip": {
             "fraction": 0.10,
