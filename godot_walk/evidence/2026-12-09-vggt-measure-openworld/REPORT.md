@@ -82,6 +82,13 @@ The two plans are disjoint (no shared source frame). They use the same source
 segment but different phases and slightly different inset ranges, so their
 agreement tests sampling stability rather than a second video.
 
+An initial 20-frame run over the wider 31.4–45.6 s range included the 41.21 s
+cut. VGGT's camera centres jumped 1.23 units between the frames straddling the
+cut and the per-frame point clouds stopped overlapping; that run was discarded
+and is not used for any measurement. The final sampling stops at frame 1229
+(41.01 s), before the cut. This is also why the Step 0 cut list includes
+41.21 s even though the selected segment ends at 41.0 s.
+
 The #346 guard passed before each run: 44.16 GiB total available RAM including
 reclaimable ARC, 17.92 GiB `mem_available`, and 10.17 GiB free VRAM, against
 32 GiB RAM / 8 GiB VRAM requirements. The runner was the saved
