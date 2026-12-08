@@ -1,0 +1,234 @@
+{
+  "run_id": "2026-12-08-shell-plan-surface",
+  "before_run": "2026-12-07-shell-seed-variance",
+  "replay_method": "capsule cross-section (radius 0.30 m) walked along the plan route at 0.02 m, disc sampled at 0.05 m",
+  "routes": [
+    {
+      "scene": "splat_route_chevron_cross_corridor_z_vggt_freeview_seed101",
+      "before_outcome": "stopped_at_alignment",
+      "before_stop_m": null,
+      "before_replay": null,
+      "after_outcome": "walkable",
+      "after_replay": {
+        "plan_cells": 10,
+        "planned_route_m": 9.0756,
+        "capsule_sample_radius_m": 0.3,
+        "disc_samples": 109,
+        "first_failure_m": null,
+        "first_failure_point_m": null,
+        "reason": ""
+      }
+    },
+    {
+      "scene": "splat_route_chevron_cross_corridor_z_vggt_freeview_seed202",
+      "before_outcome": "stopped_at_alignment",
+      "before_stop_m": null,
+      "before_replay": null,
+      "after_outcome": "walkable",
+      "after_replay": {
+        "plan_cells": 9,
+        "planned_route_m": 10.3365,
+        "capsule_sample_radius_m": 0.3,
+        "disc_samples": 109,
+        "first_failure_m": null,
+        "first_failure_point_m": null,
+        "reason": ""
+      }
+    },
+    {
+      "scene": "splat_route_chevron_cross_corridor_z_vggt_freeview_seed303",
+      "before_outcome": "loaded_but_traversal_failed",
+      "before_stop_m": 9.49,
+      "before_replay": {
+        "plan_cells": 11,
+        "planned_route_m": null,
+        "capsule_sample_radius_m": 0.3,
+        "disc_samples": 109,
+        "first_failure_m": 2.0962,
+        "first_failure_point_m": [
+          -2.6623,
+          -0.2963
+        ],
+        "obstructed_sample_m": [
+          -2.9123,
+          -0.1963
+        ],
+        "reason": "solid"
+      },
+      "after_outcome": "walkable",
+      "after_replay": {
+        "plan_cells": 12,
+        "planned_route_m": 9.0477,
+        "capsule_sample_radius_m": 0.3,
+        "disc_samples": 109,
+        "first_failure_m": null,
+        "first_failure_point_m": null,
+        "reason": ""
+      }
+    },
+    {
+      "scene": "splat_route_chevron_cross_corridor_z_vggt_freeview_seed404",
+      "before_outcome": "loaded_but_traversal_failed",
+      "before_stop_m": 6.4,
+      "before_replay": {
+        "plan_cells": 11,
+        "planned_route_m": null,
+        "capsule_sample_radius_m": 0.3,
+        "disc_samples": 109,
+        "first_failure_m": 4.9038,
+        "first_failure_point_m": [
+          1.0625,
+          1.9956
+        ],
+        "obstructed_sample_m": [
+          1.3125,
+          1.8456
+        ],
+        "reason": "solid"
+      },
+      "after_outcome": "walkable",
+      "after_replay": {
+        "plan_cells": 9,
+        "planned_route_m": 8.4162,
+        "capsule_sample_radius_m": 0.3,
+        "disc_samples": 109,
+        "first_failure_m": null,
+        "first_failure_point_m": null,
+        "reason": ""
+      }
+    },
+    {
+      "scene": "splat_route_chevron_cross_corridor_z_vggt_freeview_seed42",
+      "before_outcome": "loaded_but_traversal_failed",
+      "before_stop_m": 4.8,
+      "before_replay": {
+        "plan_cells": 9,
+        "planned_route_m": null,
+        "capsule_sample_radius_m": 0.3,
+        "disc_samples": 109,
+        "first_failure_m": 2.32,
+        "first_failure_point_m": [
+          0.3034,
+          0.2523
+        ],
+        "obstructed_sample_m": [
+          0.5034,
+          0.0523
+        ],
+        "reason": "solid"
+      },
+      "after_outcome": "walkable",
+      "after_replay": {
+        "plan_cells": 9,
+        "planned_route_m": 8.0453,
+        "capsule_sample_radius_m": 0.3,
+        "disc_samples": 109,
+        "first_failure_m": null,
+        "first_failure_point_m": null,
+        "reason": ""
+      }
+    },
+    {
+      "scene": "splat_route_chevron_cross_corridor_z_vggt_seed101",
+      "before_outcome": "stopped_at_alignment",
+      "before_stop_m": null,
+      "before_replay": null,
+      "after_outcome": "stopped_at_collision",
+      "after_replay": null
+    },
+    {
+      "scene": "splat_route_chevron_cross_corridor_z_vggt_seed202",
+      "before_outcome": "stopped_at_alignment",
+      "before_stop_m": null,
+      "before_replay": null,
+      "after_outcome": "loaded_but_traversal_failed",
+      "after_replay": {
+        "plan_cells": 7,
+        "planned_route_m": 6.6806,
+        "capsule_sample_radius_m": 0.3,
+        "disc_samples": 109,
+        "first_failure_m": null,
+        "first_failure_point_m": null,
+        "reason": ""
+      }
+    },
+    {
+      "scene": "splat_route_chevron_cross_corridor_z_vggt_seed303",
+      "before_outcome": "stopped_at_alignment",
+      "before_stop_m": null,
+      "before_replay": null,
+      "after_outcome": "loaded_but_collision_failed",
+      "after_replay": {
+        "plan_cells": 7,
+        "planned_route_m": 6.3627,
+        "capsule_sample_radius_m": 0.3,
+        "disc_samples": 109,
+        "first_failure_m": null,
+        "first_failure_point_m": null,
+        "reason": ""
+      }
+    },
+    {
+      "scene": "splat_route_chevron_cross_corridor_z_vggt_seed404",
+      "before_outcome": "loaded_but_traversal_failed",
+      "before_stop_m": null,
+      "before_replay": {
+        "plan_cells": 13,
+        "planned_route_m": null,
+        "capsule_sample_radius_m": 0.3,
+        "disc_samples": 109,
+        "first_failure_m": 3.7115,
+        "first_failure_point_m": [
+          1.6659,
+          0.9111
+        ],
+        "obstructed_sample_m": [
+          1.9159,
+          0.7611
+        ],
+        "reason": "solid"
+      },
+      "after_outcome": "walkable",
+      "after_replay": {
+        "plan_cells": 11,
+        "planned_route_m": 6.9646,
+        "capsule_sample_radius_m": 0.3,
+        "disc_samples": 109,
+        "first_failure_m": null,
+        "first_failure_point_m": null,
+        "reason": ""
+      }
+    },
+    {
+      "scene": "splat_route_chevron_cross_corridor_z_vggt_seed42",
+      "before_outcome": "loaded_but_traversal_failed",
+      "before_stop_m": 8.43,
+      "before_replay": {
+        "plan_cells": 13,
+        "planned_route_m": null,
+        "capsule_sample_radius_m": 0.3,
+        "disc_samples": 109,
+        "first_failure_m": 4.8,
+        "first_failure_point_m": [
+          1.9683,
+          1.4913
+        ],
+        "obstructed_sample_m": [
+          2.2183,
+          1.3413
+        ],
+        "reason": "solid"
+      },
+      "after_outcome": "walkable",
+      "after_replay": {
+        "plan_cells": 9,
+        "planned_route_m": 7.814,
+        "capsule_sample_radius_m": 0.3,
+        "disc_samples": 109,
+        "first_failure_m": null,
+        "first_failure_point_m": null,
+        "reason": ""
+      }
+    }
+  ]
+}

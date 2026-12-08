@@ -1,0 +1,889 @@
+{
+  "schema": "shell_generality_v1",
+  "issue": "368",
+  "routes": [
+    {
+      "scene": "splat_route_chevron_cross_corridor_z_vggt_freeview_seed101",
+      "clip": "chevron_cross_corridor_z",
+      "route": "vggt_freeview_seed101",
+      "source_id": "render-capture-chevron_cross_corridor_z",
+      "outcome": "walkable",
+      "reached_stage": "render_capture",
+      "authoring": {
+        "attempted": true,
+        "succeeded": true,
+        "reached_stage": "collision",
+        "footprint_cells": 1585,
+        "footprint_area_m2": 99.0625,
+        "footprint_rectangles": 138,
+        "floor_surface_m": -0.853136,
+        "ceiling_surface_m": 1.486864,
+        "splat_open_columns": 1239,
+        "route_band_columns_added": 237,
+        "route_band_share": 0.1495,
+        "hole_fill_cells": 10,
+        "snap_cells_added": 203,
+        "obstructed_columns_kept_solid": 76,
+        "cells_dropped_as_islands": 15,
+        "stations": 20,
+        "stations_without_floor_evidence": 13,
+        "stations_outside_observed_bounds": 3,
+        "stations_covered_by_route_band_only": 11,
+        "stations_blocked": 2,
+        "derivation_note": "the camera path, not the splat, decides the footprint: 3 of 20 stations lie outside the measured column grid and the band added 237 of 1585 plan cells"
+      },
+      "circularity": {
+        "applicable": true,
+        "rating": "partial",
+        "route_band_built_from_scored_path": true,
+        "route_band_share": 0.1495,
+        "stations_without_floor_evidence": 13,
+        "stations_covered_by_route_band_only": 11,
+        "stations_outside_observed_bounds": 3,
+        "note": "walkway_covers_camera_path scores the camera path that shell_author used to build the footprint band; this route's score is not independent evidence that the splat shows a floor there"
+      },
+      "checks": {
+        "count": 10,
+        "passed": 10,
+        "failed": [],
+        "verdict": true,
+        "walkway": {
+          "cameras": 20,
+          "navigable": 18,
+          "traversable_fraction": 0.9,
+          "test_height_m": 1.0
+        },
+        "floor_support": {
+          "cameras": 20,
+          "floor_supported": 20,
+          "floor_support_fraction": 1.0
+        },
+        "room_not_filled": {
+          "navigable_m3": 228.229,
+          "room_m3": 336.617,
+          "navigable_fraction": 0.678,
+          "navigable_clear_height_m": 2.3,
+          "contract_clear_height_m": 2.4
+        }
+      },
+      "traversal": {
+        "planned": true,
+        "tested_cells": 15792,
+        "open_at_test_cells": 9163,
+        "walkable_cells": 3924,
+        "reachable_from_spawn_cells": 3542,
+        "waypoints": 11,
+        "probes": [
+          "column",
+          "wall",
+          "opening"
+        ],
+        "opening_cells": 3,
+        "opening_note": "the tightest point on the route the capsule can actually walk, measured as width: how many of a cell's eight neighbours the capsule also fits into. Headroom was tried first and is the wrong measure -- the least headroom on a splat route is often in open floor, which is not a passage and cannot be blocked. These three cells are on the route and are walked in both directions, and the engine test's blocked-opening case fills them, so the passage is load-bearing rather than decorative. No separate blocking probe is aimed at it: a probe needs a dead-end face to push into, and beside a pinch the mesh is usually open again within a capsule radius, which is exactly the lip the capsule walks through.",
+        "low_clearance_m": 2.3
+      },
+      "godot": {
+        "ran": true,
+        "passed": true,
+        "checks_passed": 18,
+        "checks_total": 18,
+        "failed_checks": [],
+        "collision_transform": "basis_delta=0.000000 origin_delta=0.000000 m (limits 0.000100 / 0.001000)",
+        "spawn_floor_body": "body=GeneratedCollision",
+        "spawn_floor_hit": "floor_y=-0.8531 contract_floor=-0.9131",
+        "spawn_floor_delta": "delta=0.0600 m (limit 0.25)"
+      }
+    },
+    {
+      "scene": "splat_route_chevron_cross_corridor_z_vggt_freeview_seed202",
+      "clip": "chevron_cross_corridor_z",
+      "route": "vggt_freeview_seed202",
+      "source_id": "render-capture-chevron_cross_corridor_z",
+      "outcome": "walkable",
+      "reached_stage": "render_capture",
+      "authoring": {
+        "attempted": true,
+        "succeeded": true,
+        "reached_stage": "collision",
+        "footprint_cells": 1618,
+        "footprint_area_m2": 101.125,
+        "footprint_rectangles": 140,
+        "floor_surface_m": -0.844356,
+        "ceiling_surface_m": 1.495644,
+        "splat_open_columns": 1296,
+        "route_band_columns_added": 220,
+        "route_band_share": 0.136,
+        "hole_fill_cells": 12,
+        "snap_cells_added": 200,
+        "obstructed_columns_kept_solid": 80,
+        "cells_dropped_as_islands": 18,
+        "stations": 20,
+        "stations_without_floor_evidence": 12,
+        "stations_outside_observed_bounds": 3,
+        "stations_covered_by_route_band_only": 10,
+        "stations_blocked": 2,
+        "derivation_note": "the camera path, not the splat, decides the footprint: 3 of 20 stations lie outside the measured column grid and the band added 220 of 1618 plan cells"
+      },
+      "circularity": {
+        "applicable": true,
+        "rating": "partial",
+        "route_band_built_from_scored_path": true,
+        "route_band_share": 0.136,
+        "stations_without_floor_evidence": 12,
+        "stations_covered_by_route_band_only": 10,
+        "stations_outside_observed_bounds": 3,
+        "note": "walkway_covers_camera_path scores the camera path that shell_author used to build the footprint band; this route's score is not independent evidence that the splat shows a floor there"
+      },
+      "checks": {
+        "count": 10,
+        "passed": 10,
+        "failed": [],
+        "verdict": true,
+        "walkway": {
+          "cameras": 20,
+          "navigable": 18,
+          "traversable_fraction": 0.9,
+          "test_height_m": 1.0
+        },
+        "floor_support": {
+          "cameras": 20,
+          "floor_supported": 20,
+          "floor_support_fraction": 1.0
+        },
+        "room_not_filled": {
+          "navigable_m3": 233.128,
+          "room_m3": 334.928,
+          "navigable_fraction": 0.6961,
+          "navigable_clear_height_m": 2.3,
+          "contract_clear_height_m": 2.4
+        }
+      },
+      "traversal": {
+        "planned": true,
+        "tested_cells": 15481,
+        "open_at_test_cells": 9431,
+        "walkable_cells": 3822,
+        "reachable_from_spawn_cells": 3370,
+        "waypoints": 10,
+        "probes": [
+          "column",
+          "wall"
+        ],
+        "opening_cells": 3,
+        "opening_note": "the tightest point on the route the capsule can actually walk, measured as width: how many of a cell's eight neighbours the capsule also fits into. Headroom was tried first and is the wrong measure -- the least headroom on a splat route is often in open floor, which is not a passage and cannot be blocked. These three cells are on the route and are walked in both directions, and the engine test's blocked-opening case fills them, so the passage is load-bearing rather than decorative. No separate blocking probe is aimed at it: a probe needs a dead-end face to push into, and beside a pinch the mesh is usually open again within a capsule radius, which is exactly the lip the capsule walks through.",
+        "low_clearance_m": 2.3
+      },
+      "godot": {
+        "ran": true,
+        "passed": true,
+        "checks_passed": 18,
+        "checks_total": 18,
+        "failed_checks": [],
+        "collision_transform": "basis_delta=0.000000 origin_delta=0.000000 m (limits 0.000100 / 0.001000)",
+        "spawn_floor_body": "body=GeneratedCollision",
+        "spawn_floor_hit": "floor_y=-0.8444 contract_floor=-0.9044",
+        "spawn_floor_delta": "delta=0.0600 m (limit 0.25)"
+      }
+    },
+    {
+      "scene": "splat_route_chevron_cross_corridor_z_vggt_freeview_seed303",
+      "clip": "chevron_cross_corridor_z",
+      "route": "vggt_freeview_seed303",
+      "source_id": "render-capture-chevron_cross_corridor_z",
+      "outcome": "walkable",
+      "reached_stage": "render_capture",
+      "authoring": {
+        "attempted": true,
+        "succeeded": true,
+        "reached_stage": "collision",
+        "footprint_cells": 1156,
+        "footprint_area_m2": 72.25,
+        "footprint_rectangles": 86,
+        "floor_surface_m": -0.502848,
+        "ceiling_surface_m": 1.837152,
+        "splat_open_columns": 876,
+        "route_band_columns_added": 221,
+        "route_band_share": 0.1912,
+        "hole_fill_cells": 7,
+        "snap_cells_added": 144,
+        "obstructed_columns_kept_solid": 72,
+        "cells_dropped_as_islands": 18,
+        "stations": 20,
+        "stations_without_floor_evidence": 14,
+        "stations_outside_observed_bounds": 3,
+        "stations_covered_by_route_band_only": 12,
+        "stations_blocked": 2,
+        "derivation_note": "the camera path, not the splat, decides the footprint: 3 of 20 stations lie outside the measured column grid and the band added 221 of 1156 plan cells"
+      },
+      "circularity": {
+        "applicable": true,
+        "rating": "partial",
+        "route_band_built_from_scored_path": true,
+        "route_band_share": 0.1912,
+        "stations_without_floor_evidence": 14,
+        "stations_covered_by_route_band_only": 12,
+        "stations_outside_observed_bounds": 3,
+        "note": "walkway_covers_camera_path scores the camera path that shell_author used to build the footprint band; this route's score is not independent evidence that the splat shows a floor there"
+      },
+      "checks": {
+        "count": 10,
+        "passed": 10,
+        "failed": [],
+        "verdict": true,
+        "walkway": {
+          "cameras": 20,
+          "navigable": 18,
+          "traversable_fraction": 0.9,
+          "test_height_m": 1.0
+        },
+        "floor_support": {
+          "cameras": 20,
+          "floor_supported": 20,
+          "floor_support_fraction": 1.0
+        },
+        "room_not_filled": {
+          "navigable_m3": 165.853,
+          "room_m3": 245.05,
+          "navigable_fraction": 0.6768,
+          "navigable_clear_height_m": 2.3,
+          "contract_clear_height_m": 2.4
+        }
+      },
+      "traversal": {
+        "planned": true,
+        "tested_cells": 11640,
+        "open_at_test_cells": 6586,
+        "walkable_cells": 2627,
+        "reachable_from_spawn_cells": 2315,
+        "waypoints": 13,
+        "probes": [
+          "column",
+          "wall"
+        ],
+        "opening_cells": 3,
+        "opening_note": "the tightest point on the route the capsule can actually walk, measured as width: how many of a cell's eight neighbours the capsule also fits into. Headroom was tried first and is the wrong measure -- the least headroom on a splat route is often in open floor, which is not a passage and cannot be blocked. These three cells are on the route and are walked in both directions, and the engine test's blocked-opening case fills them, so the passage is load-bearing rather than decorative. No separate blocking probe is aimed at it: a probe needs a dead-end face to push into, and beside a pinch the mesh is usually open again within a capsule radius, which is exactly the lip the capsule walks through.",
+        "low_clearance_m": 2.3
+      },
+      "godot": {
+        "ran": true,
+        "passed": true,
+        "checks_passed": 18,
+        "checks_total": 18,
+        "failed_checks": [],
+        "collision_transform": "basis_delta=0.000000 origin_delta=0.000000 m (limits 0.000100 / 0.001000)",
+        "spawn_floor_body": "body=GeneratedCollision",
+        "spawn_floor_hit": "floor_y=-0.5028 contract_floor=-0.5628",
+        "spawn_floor_delta": "delta=0.0600 m (limit 0.25)"
+      }
+    },
+    {
+      "scene": "splat_route_chevron_cross_corridor_z_vggt_freeview_seed404",
+      "clip": "chevron_cross_corridor_z",
+      "route": "vggt_freeview_seed404",
+      "source_id": "render-capture-chevron_cross_corridor_z",
+      "outcome": "walkable",
+      "reached_stage": "render_capture",
+      "authoring": {
+        "attempted": true,
+        "succeeded": true,
+        "reached_stage": "collision",
+        "footprint_cells": 1213,
+        "footprint_area_m2": 75.8125,
+        "footprint_rectangles": 100,
+        "floor_surface_m": -0.751126,
+        "ceiling_surface_m": 1.588874,
+        "splat_open_columns": 930,
+        "route_band_columns_added": 205,
+        "route_band_share": 0.169,
+        "hole_fill_cells": 10,
+        "snap_cells_added": 159,
+        "obstructed_columns_kept_solid": 59,
+        "cells_dropped_as_islands": 24,
+        "stations": 20,
+        "stations_without_floor_evidence": 13,
+        "stations_outside_observed_bounds": 3,
+        "stations_covered_by_route_band_only": 11,
+        "stations_blocked": 2,
+        "derivation_note": "the camera path, not the splat, decides the footprint: 3 of 20 stations lie outside the measured column grid and the band added 205 of 1213 plan cells"
+      },
+      "circularity": {
+        "applicable": true,
+        "rating": "partial",
+        "route_band_built_from_scored_path": true,
+        "route_band_share": 0.169,
+        "stations_without_floor_evidence": 13,
+        "stations_covered_by_route_band_only": 11,
+        "stations_outside_observed_bounds": 3,
+        "note": "walkway_covers_camera_path scores the camera path that shell_author used to build the footprint band; this route's score is not independent evidence that the splat shows a floor there"
+      },
+      "checks": {
+        "count": 10,
+        "passed": 10,
+        "failed": [],
+        "verdict": true,
+        "walkway": {
+          "cameras": 20,
+          "navigable": 18,
+          "traversable_fraction": 0.9,
+          "test_height_m": 1.0
+        },
+        "floor_support": {
+          "cameras": 20,
+          "floor_supported": 20,
+          "floor_support_fraction": 1.0
+        },
+        "room_not_filled": {
+          "navigable_m3": 175.053,
+          "room_m3": 265.132,
+          "navigable_fraction": 0.6602,
+          "navigable_clear_height_m": 2.3,
+          "contract_clear_height_m": 2.4
+        }
+      },
+      "traversal": {
+        "planned": true,
+        "tested_cells": 12300,
+        "open_at_test_cells": 6986,
+        "walkable_cells": 2669,
+        "reachable_from_spawn_cells": 2498,
+        "waypoints": 10,
+        "probes": [
+          "wall"
+        ],
+        "opening_cells": 3,
+        "opening_note": "the tightest point on the route the capsule can actually walk, measured as width: how many of a cell's eight neighbours the capsule also fits into. Headroom was tried first and is the wrong measure -- the least headroom on a splat route is often in open floor, which is not a passage and cannot be blocked. These three cells are on the route and are walked in both directions, and the engine test's blocked-opening case fills them, so the passage is load-bearing rather than decorative. No separate blocking probe is aimed at it: a probe needs a dead-end face to push into, and beside a pinch the mesh is usually open again within a capsule radius, which is exactly the lip the capsule walks through.",
+        "low_clearance_m": 2.3
+      },
+      "godot": {
+        "ran": true,
+        "passed": true,
+        "checks_passed": 18,
+        "checks_total": 18,
+        "failed_checks": [],
+        "collision_transform": "basis_delta=0.000000 origin_delta=0.000000 m (limits 0.000100 / 0.001000)",
+        "spawn_floor_body": "body=GeneratedCollision",
+        "spawn_floor_hit": "floor_y=-0.7511 contract_floor=-0.8111",
+        "spawn_floor_delta": "delta=0.0600 m (limit 0.25)"
+      }
+    },
+    {
+      "scene": "splat_route_chevron_cross_corridor_z_vggt_freeview_seed42",
+      "clip": "chevron_cross_corridor_z",
+      "route": "vggt_freeview_seed42",
+      "source_id": "render-capture-chevron_cross_corridor_z",
+      "outcome": "walkable",
+      "reached_stage": "render_capture",
+      "authoring": {
+        "attempted": true,
+        "succeeded": true,
+        "reached_stage": "collision",
+        "footprint_cells": 1170,
+        "footprint_area_m2": 73.125,
+        "footprint_rectangles": 115,
+        "floor_surface_m": -0.721073,
+        "ceiling_surface_m": 1.618927,
+        "splat_open_columns": 883,
+        "route_band_columns_added": 204,
+        "route_band_share": 0.1744,
+        "hole_fill_cells": 3,
+        "snap_cells_added": 150,
+        "obstructed_columns_kept_solid": 65,
+        "cells_dropped_as_islands": 3,
+        "stations": 20,
+        "stations_without_floor_evidence": 13,
+        "stations_outside_observed_bounds": 3,
+        "stations_covered_by_route_band_only": 12,
+        "stations_blocked": 1,
+        "derivation_note": "the camera path, not the splat, decides the footprint: 3 of 20 stations lie outside the measured column grid and the band added 204 of 1170 plan cells"
+      },
+      "circularity": {
+        "applicable": true,
+        "rating": "partial",
+        "route_band_built_from_scored_path": true,
+        "route_band_share": 0.1744,
+        "stations_without_floor_evidence": 13,
+        "stations_covered_by_route_band_only": 12,
+        "stations_outside_observed_bounds": 3,
+        "note": "walkway_covers_camera_path scores the camera path that shell_author used to build the footprint band; this route's score is not independent evidence that the splat shows a floor there"
+      },
+      "checks": {
+        "count": 10,
+        "passed": 10,
+        "failed": [],
+        "verdict": true,
+        "walkway": {
+          "cameras": 20,
+          "navigable": 19,
+          "traversable_fraction": 0.95,
+          "test_height_m": 1.0
+        },
+        "floor_support": {
+          "cameras": 20,
+          "floor_supported": 20,
+          "floor_support_fraction": 1.0
+        },
+        "room_not_filled": {
+          "navigable_m3": 168.268,
+          "room_m3": 252.005,
+          "navigable_fraction": 0.6677,
+          "navigable_clear_height_m": 2.3,
+          "contract_clear_height_m": 2.4
+        }
+      },
+      "traversal": {
+        "planned": true,
+        "tested_cells": 11931,
+        "open_at_test_cells": 6786,
+        "walkable_cells": 2381,
+        "reachable_from_spawn_cells": 2155,
+        "waypoints": 10,
+        "probes": [
+          "wall"
+        ],
+        "opening_cells": 3,
+        "opening_note": "the tightest point on the route the capsule can actually walk, measured as width: how many of a cell's eight neighbours the capsule also fits into. Headroom was tried first and is the wrong measure -- the least headroom on a splat route is often in open floor, which is not a passage and cannot be blocked. These three cells are on the route and are walked in both directions, and the engine test's blocked-opening case fills them, so the passage is load-bearing rather than decorative. No separate blocking probe is aimed at it: a probe needs a dead-end face to push into, and beside a pinch the mesh is usually open again within a capsule radius, which is exactly the lip the capsule walks through.",
+        "low_clearance_m": 2.3
+      },
+      "godot": {
+        "ran": true,
+        "passed": true,
+        "checks_passed": 18,
+        "checks_total": 18,
+        "failed_checks": [],
+        "collision_transform": "basis_delta=0.000000 origin_delta=0.000000 m (limits 0.000100 / 0.001000)",
+        "spawn_floor_body": "body=GeneratedCollision",
+        "spawn_floor_hit": "floor_y=-0.7210 contract_floor=-0.7811",
+        "spawn_floor_delta": "delta=0.0600 m (limit 0.25)"
+      }
+    },
+    {
+      "scene": "splat_route_chevron_cross_corridor_z_vggt_seed101",
+      "clip": "chevron_cross_corridor_z",
+      "route": "vggt_seed101",
+      "source_id": "render-capture-chevron_cross_corridor_z",
+      "outcome": "stopped_at_collision",
+      "reached_stage": "collision",
+      "authoring": {
+        "attempted": true,
+        "succeeded": false,
+        "reached_stage": "collision",
+        "reason": "ERROR: 1 camera stations are outside the derived plan (station 13 at (-3.56, -0.09)); the evidence does not connect the walked route",
+        "note": "authoring ran but produced no spec"
+      },
+      "circularity": {
+        "applicable": false,
+        "rating": "not-authored",
+        "note": "no footprint was derived, so the walkway score was not produced"
+      },
+      "checks": {
+        "count": 0,
+        "passed": 0,
+        "failed": [],
+        "verdict": null,
+        "walkway": {},
+        "floor_support": {},
+        "room_not_filled": {}
+      },
+      "traversal": {
+        "planned": false
+      },
+      "godot": {
+        "ran": false
+      }
+    },
+    {
+      "scene": "splat_route_chevron_cross_corridor_z_vggt_seed202",
+      "clip": "chevron_cross_corridor_z",
+      "route": "vggt_seed202",
+      "source_id": "render-capture-chevron_cross_corridor_z",
+      "outcome": "loaded_but_traversal_failed",
+      "reached_stage": "render_capture",
+      "authoring": {
+        "attempted": true,
+        "succeeded": true,
+        "reached_stage": "collision",
+        "footprint_cells": 1212,
+        "footprint_area_m2": 75.75,
+        "footprint_rectangles": 98,
+        "floor_surface_m": -0.746292,
+        "ceiling_surface_m": 1.593708,
+        "splat_open_columns": 946,
+        "route_band_columns_added": 186,
+        "route_band_share": 0.1535,
+        "hole_fill_cells": 6,
+        "snap_cells_added": 173,
+        "obstructed_columns_kept_solid": 61,
+        "cells_dropped_as_islands": 34,
+        "stations": 20,
+        "stations_without_floor_evidence": 13,
+        "stations_outside_observed_bounds": 3,
+        "stations_covered_by_route_band_only": 12,
+        "stations_blocked": 1,
+        "derivation_note": "the camera path, not the splat, decides the footprint: 3 of 20 stations lie outside the measured column grid and the band added 186 of 1212 plan cells"
+      },
+      "circularity": {
+        "applicable": true,
+        "rating": "partial",
+        "route_band_built_from_scored_path": true,
+        "route_band_share": 0.1535,
+        "stations_without_floor_evidence": 13,
+        "stations_covered_by_route_band_only": 12,
+        "stations_outside_observed_bounds": 3,
+        "note": "walkway_covers_camera_path scores the camera path that shell_author used to build the footprint band; this route's score is not independent evidence that the splat shows a floor there"
+      },
+      "checks": {
+        "count": 10,
+        "passed": 10,
+        "failed": [],
+        "verdict": true,
+        "walkway": {
+          "cameras": 20,
+          "navigable": 19,
+          "traversable_fraction": 0.95,
+          "test_height_m": 1.0
+        },
+        "floor_support": {
+          "cameras": 20,
+          "floor_supported": 20,
+          "floor_support_fraction": 1.0
+        },
+        "room_not_filled": {
+          "navigable_m3": 174.409,
+          "room_m3": 261.554,
+          "navigable_fraction": 0.6668,
+          "navigable_clear_height_m": 2.3,
+          "contract_clear_height_m": 2.4
+        }
+      },
+      "traversal": {
+        "planned": true,
+        "tested_cells": 12300,
+        "open_at_test_cells": 6913,
+        "walkable_cells": 2874,
+        "reachable_from_spawn_cells": 2593,
+        "waypoints": 8,
+        "probes": [
+          "column",
+          "wall"
+        ],
+        "opening_cells": 3,
+        "opening_note": "the tightest point on the route the capsule can actually walk, measured as width: how many of a cell's eight neighbours the capsule also fits into. Headroom was tried first and is the wrong measure -- the least headroom on a splat route is often in open floor, which is not a passage and cannot be blocked. These three cells are on the route and are walked in both directions, and the engine test's blocked-opening case fills them, so the passage is load-bearing rather than decorative. No separate blocking probe is aimed at it: a probe needs a dead-end face to push into, and beside a pinch the mesh is usually open again within a capsule radius, which is exactly the lip the capsule walks through.",
+        "low_clearance_m": 2.3
+      },
+      "godot": {
+        "ran": true,
+        "passed": true,
+        "checks_passed": 18,
+        "checks_total": 18,
+        "failed_checks": [],
+        "collision_transform": "basis_delta=0.000000 origin_delta=0.000000 m (limits 0.000100 / 0.001000)",
+        "spawn_floor_body": "body=GeneratedCollision",
+        "spawn_floor_hit": "floor_y=-0.7463 contract_floor=-0.8063",
+        "spawn_floor_delta": "delta=0.0600 m (limit 0.25)"
+      }
+    },
+    {
+      "scene": "splat_route_chevron_cross_corridor_z_vggt_seed303",
+      "clip": "chevron_cross_corridor_z",
+      "route": "vggt_seed303",
+      "source_id": "render-capture-chevron_cross_corridor_z",
+      "outcome": "loaded_but_collision_failed",
+      "reached_stage": "render_capture",
+      "authoring": {
+        "attempted": true,
+        "succeeded": true,
+        "reached_stage": "collision",
+        "footprint_cells": 1245,
+        "footprint_area_m2": 77.8125,
+        "footprint_rectangles": 104,
+        "floor_surface_m": -0.704983,
+        "ceiling_surface_m": 1.635017,
+        "splat_open_columns": 928,
+        "route_band_columns_added": 210,
+        "route_band_share": 0.1687,
+        "hole_fill_cells": 12,
+        "snap_cells_added": 185,
+        "obstructed_columns_kept_solid": 78,
+        "cells_dropped_as_islands": 7,
+        "stations": 20,
+        "stations_without_floor_evidence": 13,
+        "stations_outside_observed_bounds": 3,
+        "stations_covered_by_route_band_only": 12,
+        "stations_blocked": 1,
+        "derivation_note": "the camera path, not the splat, decides the footprint: 3 of 20 stations lie outside the measured column grid and the band added 210 of 1245 plan cells"
+      },
+      "circularity": {
+        "applicable": true,
+        "rating": "partial",
+        "route_band_built_from_scored_path": true,
+        "route_band_share": 0.1687,
+        "stations_without_floor_evidence": 13,
+        "stations_covered_by_route_band_only": 12,
+        "stations_outside_observed_bounds": 3,
+        "note": "walkway_covers_camera_path scores the camera path that shell_author used to build the footprint band; this route's score is not independent evidence that the splat shows a floor there"
+      },
+      "checks": {
+        "count": 10,
+        "passed": 9,
+        "failed": [
+          "walls_block"
+        ],
+        "verdict": false,
+        "walkway": {
+          "cameras": 20,
+          "navigable": 19,
+          "traversable_fraction": 0.95,
+          "test_height_m": 1.0
+        },
+        "floor_support": {
+          "cameras": 20,
+          "floor_supported": 20,
+          "floor_support_fraction": 1.0
+        },
+        "room_not_filled": {
+          "navigable_m3": 178.779,
+          "room_m3": 265.112,
+          "navigable_fraction": 0.6744,
+          "navigable_clear_height_m": 2.3,
+          "contract_clear_height_m": 2.4
+        }
+      },
+      "traversal": {
+        "planned": true,
+        "tested_cells": 12625,
+        "open_at_test_cells": 7128,
+        "walkable_cells": 2813,
+        "reachable_from_spawn_cells": 2495,
+        "waypoints": 8,
+        "probes": [
+          "column",
+          "wall"
+        ],
+        "opening_cells": 3,
+        "opening_note": "the tightest point on the route the capsule can actually walk, measured as width: how many of a cell's eight neighbours the capsule also fits into. Headroom was tried first and is the wrong measure -- the least headroom on a splat route is often in open floor, which is not a passage and cannot be blocked. These three cells are on the route and are walked in both directions, and the engine test's blocked-opening case fills them, so the passage is load-bearing rather than decorative. No separate blocking probe is aimed at it: a probe needs a dead-end face to push into, and beside a pinch the mesh is usually open again within a capsule radius, which is exactly the lip the capsule walks through.",
+        "low_clearance_m": 2.3
+      },
+      "godot": {
+        "ran": true,
+        "passed": true,
+        "checks_passed": 18,
+        "checks_total": 18,
+        "failed_checks": [],
+        "collision_transform": "basis_delta=0.000000 origin_delta=0.000000 m (limits 0.000100 / 0.001000)",
+        "spawn_floor_body": "body=GeneratedCollision",
+        "spawn_floor_hit": "floor_y=-0.7050 contract_floor=-0.7650",
+        "spawn_floor_delta": "delta=0.0600 m (limit 0.25)"
+      }
+    },
+    {
+      "scene": "splat_route_chevron_cross_corridor_z_vggt_seed404",
+      "clip": "chevron_cross_corridor_z",
+      "route": "vggt_seed404",
+      "source_id": "render-capture-chevron_cross_corridor_z",
+      "outcome": "walkable",
+      "reached_stage": "render_capture",
+      "authoring": {
+        "attempted": true,
+        "succeeded": true,
+        "reached_stage": "collision",
+        "footprint_cells": 1078,
+        "footprint_area_m2": 67.375,
+        "footprint_rectangles": 82,
+        "floor_surface_m": -0.629534,
+        "ceiling_surface_m": 1.710466,
+        "splat_open_columns": 968,
+        "route_band_columns_added": 207,
+        "route_band_share": 0.192,
+        "hole_fill_cells": 8,
+        "snap_cells_added": 160,
+        "obstructed_columns_kept_solid": 57,
+        "cells_dropped_as_islands": 203,
+        "stations": 20,
+        "stations_without_floor_evidence": 13,
+        "stations_outside_observed_bounds": 3,
+        "stations_covered_by_route_band_only": 11,
+        "stations_blocked": 2,
+        "derivation_note": "the camera path, not the splat, decides the footprint: 3 of 20 stations lie outside the measured column grid and the band added 207 of 1078 plan cells"
+      },
+      "circularity": {
+        "applicable": true,
+        "rating": "partial",
+        "route_band_built_from_scored_path": true,
+        "route_band_share": 0.192,
+        "stations_without_floor_evidence": 13,
+        "stations_covered_by_route_band_only": 11,
+        "stations_outside_observed_bounds": 3,
+        "note": "walkway_covers_camera_path scores the camera path that shell_author used to build the footprint band; this route's score is not independent evidence that the splat shows a floor there"
+      },
+      "checks": {
+        "count": 10,
+        "passed": 10,
+        "failed": [],
+        "verdict": true,
+        "walkway": {
+          "cameras": 20,
+          "navigable": 18,
+          "traversable_fraction": 0.9,
+          "test_height_m": 1.0
+        },
+        "floor_support": {
+          "cameras": 20,
+          "floor_supported": 20,
+          "floor_support_fraction": 1.0
+        },
+        "room_not_filled": {
+          "navigable_m3": 154.721,
+          "room_m3": 262.211,
+          "navigable_fraction": 0.5901,
+          "navigable_clear_height_m": 2.3,
+          "contract_clear_height_m": 2.4
+        }
+      },
+      "traversal": {
+        "planned": true,
+        "tested_cells": 12524,
+        "open_at_test_cells": 6127,
+        "walkable_cells": 2747,
+        "reachable_from_spawn_cells": 2663,
+        "waypoints": 12,
+        "probes": [
+          "column",
+          "wall"
+        ],
+        "opening_cells": 3,
+        "opening_note": "the tightest point on the route the capsule can actually walk, measured as width: how many of a cell's eight neighbours the capsule also fits into. Headroom was tried first and is the wrong measure -- the least headroom on a splat route is often in open floor, which is not a passage and cannot be blocked. These three cells are on the route and are walked in both directions, and the engine test's blocked-opening case fills them, so the passage is load-bearing rather than decorative. No separate blocking probe is aimed at it: a probe needs a dead-end face to push into, and beside a pinch the mesh is usually open again within a capsule radius, which is exactly the lip the capsule walks through.",
+        "low_clearance_m": 2.3
+      },
+      "godot": {
+        "ran": true,
+        "passed": true,
+        "checks_passed": 18,
+        "checks_total": 18,
+        "failed_checks": [],
+        "collision_transform": "basis_delta=0.000000 origin_delta=0.000000 m (limits 0.000100 / 0.001000)",
+        "spawn_floor_body": "body=GeneratedCollision",
+        "spawn_floor_hit": "floor_y=-0.6295 contract_floor=-0.6895",
+        "spawn_floor_delta": "delta=0.0600 m (limit 0.25)"
+      }
+    },
+    {
+      "scene": "splat_route_chevron_cross_corridor_z_vggt_seed42",
+      "clip": "chevron_cross_corridor_z",
+      "route": "vggt_seed42",
+      "source_id": "render-capture-chevron_cross_corridor_z",
+      "outcome": "walkable",
+      "reached_stage": "render_capture",
+      "authoring": {
+        "attempted": true,
+        "succeeded": true,
+        "reached_stage": "collision",
+        "footprint_cells": 1334,
+        "footprint_area_m2": 83.375,
+        "footprint_rectangles": 120,
+        "floor_surface_m": -0.754344,
+        "ceiling_surface_m": 1.585656,
+        "splat_open_columns": 1030,
+        "route_band_columns_added": 187,
+        "route_band_share": 0.1402,
+        "hole_fill_cells": 2,
+        "snap_cells_added": 200,
+        "obstructed_columns_kept_solid": 73,
+        "cells_dropped_as_islands": 2,
+        "stations": 20,
+        "stations_without_floor_evidence": 13,
+        "stations_outside_observed_bounds": 3,
+        "stations_covered_by_route_band_only": 12,
+        "stations_blocked": 1,
+        "derivation_note": "the camera path, not the splat, decides the footprint: 3 of 20 stations lie outside the measured column grid and the band added 187 of 1334 plan cells"
+      },
+      "circularity": {
+        "applicable": true,
+        "rating": "partial",
+        "route_band_built_from_scored_path": true,
+        "route_band_share": 0.1402,
+        "stations_without_floor_evidence": 13,
+        "stations_covered_by_route_band_only": 12,
+        "stations_outside_observed_bounds": 3,
+        "note": "walkway_covers_camera_path scores the camera path that shell_author used to build the footprint band; this route's score is not independent evidence that the splat shows a floor there"
+      },
+      "checks": {
+        "count": 10,
+        "passed": 10,
+        "failed": [],
+        "verdict": true,
+        "walkway": {
+          "cameras": 20,
+          "navigable": 19,
+          "traversable_fraction": 0.95,
+          "test_height_m": 1.0
+        },
+        "floor_support": {
+          "cameras": 20,
+          "floor_supported": 20,
+          "floor_support_fraction": 1.0
+        },
+        "room_not_filled": {
+          "navigable_m3": 192.257,
+          "room_m3": 267.205,
+          "navigable_fraction": 0.7195,
+          "navigable_clear_height_m": 2.3,
+          "contract_clear_height_m": 2.4
+        }
+      },
+      "traversal": {
+        "planned": true,
+        "tested_cells": 12500,
+        "open_at_test_cells": 7749,
+        "walkable_cells": 3062,
+        "reachable_from_spawn_cells": 2863,
+        "waypoints": 10,
+        "probes": [
+          "column",
+          "wall"
+        ],
+        "opening_cells": 3,
+        "opening_note": "the tightest point on the route the capsule can actually walk, measured as width: how many of a cell's eight neighbours the capsule also fits into. Headroom was tried first and is the wrong measure -- the least headroom on a splat route is often in open floor, which is not a passage and cannot be blocked. These three cells are on the route and are walked in both directions, and the engine test's blocked-opening case fills them, so the passage is load-bearing rather than decorative. No separate blocking probe is aimed at it: a probe needs a dead-end face to push into, and beside a pinch the mesh is usually open again within a capsule radius, which is exactly the lip the capsule walks through.",
+        "low_clearance_m": 2.3
+      },
+      "godot": {
+        "ran": true,
+        "passed": true,
+        "checks_passed": 18,
+        "checks_total": 18,
+        "failed_checks": [],
+        "collision_transform": "basis_delta=0.000000 origin_delta=0.000000 m (limits 0.000100 / 0.001000)",
+        "spawn_floor_body": "body=GeneratedCollision",
+        "spawn_floor_hit": "floor_y=-0.7543 contract_floor=-0.8143",
+        "spawn_floor_delta": "delta=0.0600 m (limit 0.25)"
+      }
+    }
+  ],
+  "counts": {
+    "routes": 10,
+    "authoring_reached": 10,
+    "authoring_succeeded": 9,
+    "python_checks": 10,
+    "authoring_failures": [
+      "splat_route_chevron_cross_corridor_z_vggt_seed101"
+    ]
+  },
+  "framework": {
+    "walkway_check": "walkway_covers_camera_path is scored at the 20 camera stations; the footprint band is built from those same stations, so a pass means the shell reaches the path, not that the splat shows floor there",
+    "ten_python_checks": [
+      "stages_applied",
+      "room_not_filled",
+      "floor_supported",
+      "walkway_covers_camera_path",
+      "walls_block",
+      "openings_preserved",
+      "capsule_clearance",
+      "mesh_watertight",
+      "mesh_normals_face_walkable",
+      "within_budget"
+    ],
+    "godot_gate": "verify_staged_scene.gd: structural load, collision transform, and the spawn ray landing on GeneratedCollision at the contract floor"
+  },
+  "verifications": [
+    "godot_walk/evidence/2026-12-08-shell-plan-surface/godot_verification.json"
+  ]
+}

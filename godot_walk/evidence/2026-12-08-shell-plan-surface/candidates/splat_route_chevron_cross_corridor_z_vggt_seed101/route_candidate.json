@@ -1,0 +1,56 @@
+{
+  "schema": "splat_route_candidate_v1",
+  "issue": "352",
+  "candidate_id": "splat_route_chevron_cross_corridor_z_vggt_seed101",
+  "candidate_identity": "db6d97321dd6f398370b52d7cf6eb1946858e4cfc48dabc35cec08388c79916e",
+  "source_id": "render-capture-chevron_cross_corridor_z",
+  "clip": "chevron_cross_corridor_z",
+  "route": "vggt_seed101",
+  "run_id": "2026-12-08-shell-plan-surface",
+  "source_sha256": "4c9ced2bfd03a1e74243133b8b98d634abdd82f4eef4f527fa541e2e4a6b7528",
+  "catalog_admission": "candidate_not_admitted",
+  "catalog_entry_written": false,
+  "layout_eligible_changed": false,
+  "registration_accepted": false,
+  "scale_calibrated": false,
+  "scene_ply_sha256": "fd3dd8f160bbb7c826f2a72d686951b3575fae73ee879a33ae6feede6c406df1",
+  "gaussian_count": 272598,
+  "validation": {
+    "mechanical_status": "failed",
+    "loads": false,
+    "collision_passed": false,
+    "traversal_passed": false,
+    "stages": [
+      {
+        "stage_id": "alignment",
+        "status": "ok",
+        "detail": "",
+        "log": "/mnt/sharedOs/backrooms-track-a-runtime/splat-godot-plan-surface/work/splat_route_chevron_cross_corridor_z_vggt_seed101/logs/alignment.log"
+      },
+      {
+        "stage_id": "collision",
+        "status": "checks_failed",
+        "detail": "ERROR: 1 camera stations are outside the derived plan (station 13 at (-3.56, -0.09)); the evidence does not connect the walked route",
+        "log": "/mnt/sharedOs/backrooms-track-a-runtime/splat-godot-plan-surface/work/splat_route_chevron_cross_corridor_z_vggt_seed101/logs/collision.log"
+      }
+    ]
+  },
+  "operator_decision": {
+    "status": "pending",
+    "scope": "Headless load, collision acceptance, traversal and render captures are recorded. Walking the scene and any catalogue admission are operator steps.",
+    "decision_record_path": null,
+    "candidate_fingerprint": null
+  },
+  "source_provenance": [
+    {
+      "role": "alignment contract (#83 schema v2)",
+      "path": "godot_walk/evidence/2026-12-08-shell-plan-surface/routes/splat_route_chevron_cross_corridor_z_vggt_seed101/alignment_manifest.json",
+      "sha256": "49748d9760bd42ef9237e86b868e1fc415a16aeb7157314cb508c19ce2b972fa"
+    },
+    {
+      "role": "alignment stage log (present when the route stopped there)",
+      "path": "godot_walk/evidence/2026-12-08-shell-plan-surface/routes/splat_route_chevron_cross_corridor_z_vggt_seed101/alignment.log",
+      "sha256": "e0cc6266acf7e161e4cba43072f7fd33b811114e9a5cbc0d3a09ef30358f2bdd"
+    }
+  ]
+}

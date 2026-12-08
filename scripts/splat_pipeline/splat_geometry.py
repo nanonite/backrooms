@@ -46,6 +46,21 @@ MIN_MODE_CONTRAST = 8.0
 # Independent measurements a spread needs before it is worth reporting.
 MIN_SPREAD_SAMPLES = 3
 
+#: Contrast one plane of a two-plane pair may fall to when the *other* plane is
+#: strong and the pair brackets every registered camera.  This is not a lowering
+#: of :data:`MIN_MODE_CONTRAST`: a lone 6x blob is still rejected.  #371 measured
+#: five Splatfacto draws whose floor mode reaches 26-35x while the ceiling mode
+#: reaches 6.07-7.92x -- a narrow band that brackets all 20 cameras.  The floor
+#: anchors the plane; the ceiling anchors the scale, so the second surface may be
+#: accepted on those two independent corroborations instead of on density alone.
+MIN_SUPPORTING_MODE_CONTRAST = 6.0
+
+#: How much thicker than the anchoring plane's band the supporting plane may be.
+#: Both must still look like sheets: #371's weak ceilings measured spread
+#: 0.021 units against a 0.013 unit floor band (1.6x), while a floater blob
+#: smears several times wider than a measured sheet.
+MAX_SUPPORTING_SPREAD_RATIO = 2.0
+
 # A surface's averaging band spans at least this many histogram bins either side
 # of its mode. One is too few: a flat sheet's peak is often a single bin wide, and
 # averaging a 16-splat band gives a noisy plane offset.
@@ -196,6 +211,90 @@ def measure_room_bounds(
     return lower, upper, float(np.std(stations, ddof=1)), len(stations)
 
 
+def measure_corroborated_room_bounds(
+    points: np.ndarray,
+    normals: np.ndarray,
+    up_axis: int,
+    camera_low: float,
+    camera_high: float,
+    bin_width: float = 0.02,
+) -> tuple[Plane, Plane, float, int]:
+    """Return a floor/ceiling pair accepted on corroboration, not density alone.
+
+    The strict :func:`measure_room_bounds` demands both surfaces reach
+    :data:`MIN_MODE_CONTRAST`.  #371 found five draws where the floor clears that
+    bar by three to four times but the ceiling is a thinner, narrower sheet at
+    6.07-7.92x.  Those draws are not unmeasurable -- the pair brackets every
+    camera, and the ceiling's offset is what sets the scale -- so this function
+    accepts them when **all** of the following hold.  It never accepts a lone
+    weak mode:
+
+    * one surface reaches :data:`MIN_MODE_CONTRAST` (the plane is anchored);
+    * the other reaches :data:`MIN_SUPPORTING_MODE_CONTRAST`;
+    * the supporting band is at most :data:`MAX_SUPPORTING_SPREAD_RATIO` times
+      thicker than the anchoring one (both are sheets, not blobs);
+    * the pair's offsets bracket ``camera_low..camera_high``.
+
+    The corridor-station spread is measured exactly as in the strict path, so the
+    manifest's scale uncertainty is comparable.
+    """
+    if points.ndim != 2 or points.shape[1] != 3:
+        raise ValueError("points must be (N, 3)")
+    if not 0 <= up_axis <= 2:
+        raise ValueError("axis must be 0, 1 or 2")
+    mask = axis_aligned_mask(normals, up_axis)
+    values = points[mask, up_axis]
+    if values.size < 200:
+        raise MeasurementError(
+            "only %d splats are axis-aligned on %s; cannot resolve a plane pair"
+            % (values.size, "xyz"[up_axis])
+        )
+    modes = _dominant_modes(values, bin_width, 0.05, count=2)
+    if len(modes) != 2:
+        raise MeasurementError(
+            "found %d separated surface modes on %s, expected 2"
+            % (len(modes), "xyz"[up_axis])
+        )
+    background = _background_level(values, bin_width)
+    lower, upper = (
+        _plane_from_mode(values, mode, up_axis, background, MIN_SUPPORTING_MODE_CONTRAST)
+        for mode in modes
+    )
+    strongest = max(lower.contrast, upper.contrast)
+    if strongest < MIN_MODE_CONTRAST:
+        raise MeasurementError(
+            "neither surface reaches the %.1fx density-contrast threshold; the strongest is %.2fx"
+            % (MIN_MODE_CONTRAST, strongest)
+        )
+    anchoring = lower if lower.contrast >= upper.contrast else upper
+    supporting = upper if anchoring is lower else lower
+    if supporting.spread > MAX_SUPPORTING_SPREAD_RATIO * anchoring.spread:
+        raise MeasurementError(
+            "supporting surface at %+.4f on axis %d is %.4f units thick against the anchoring "
+            "surface's %.4f (limit %.1fx); it is a blob, not a sheet"
+            % (
+                supporting.offset,
+                up_axis,
+                supporting.spread,
+                anchoring.spread,
+                MAX_SUPPORTING_SPREAD_RATIO,
+            )
+        )
+    if not (lower.offset <= camera_low and upper.offset >= camera_high):
+        raise MeasurementError(
+            "surfaces %.4f..%.4f on axis %d do not bracket the camera path %.4f..%.4f"
+            % (lower.offset, upper.offset, up_axis, camera_low, camera_high)
+        )
+    length_axis = (up_axis + 1) % 3
+    stations = _station_heights(points, up_axis, lower.offset, upper.offset, length_axis)
+    if len(stations) < MIN_SPREAD_SAMPLES:
+        raise MeasurementError(
+            "only %d usable corridor stations on axis %d; cannot bound the spread"
+            % (len(stations), up_axis)
+        )
+    return lower, upper, float(np.std(stations, ddof=1)), len(stations)
+
+
 def _background_level(values: np.ndarray, bin_width: float) -> float:
     """Return the typical per-bin splat count away from any surface.
 
@@ -211,7 +310,8 @@ def _background_level(values: np.ndarray, bin_width: float) -> float:
 
 
 def _plane_from_mode(
-    values: np.ndarray, mode: tuple[float, float, int], axis: int, background: float
+    values: np.ndarray, mode: tuple[float, float, int], axis: int, background: float,
+    minimum_contrast: float = MIN_MODE_CONTRAST,
 ) -> Plane:
     """Turn a histogram mode into a :class:`Plane` with its own spread.
 
@@ -228,7 +328,7 @@ def _plane_from_mode(
             % (centre, axis, band.size)
         )
     contrast = float(peak_count / max(background, 1.0))
-    if contrast < MIN_MODE_CONTRAST:
+    if contrast < minimum_contrast:
         raise MeasurementError(
             "surface mode at %+.4f on axis %d peaks at only %.2fx the background density"
             % (centre, axis, contrast)

@@ -295,11 +295,12 @@ def verdict_of(
 def plan_to_walk_gap(routes: list[dict[str, Any]]) -> dict[str, Any]:
     """Explain a walk failure that the plan and the Godot gate both accepted.
 
-    The traversal plan is a 0.25 m lattice with cell-level clearance; the
-    authored shell is a 0.10 m voxel surface.  A plan cell can read walkable
-    because its centre has clearance while the voxel surface beside it pinches
-    the 0.30 m capsule, and a one-voxel post is narrower than the capsule so a
-    blocking probe slides past it instead of stopping.
+    #371 measured the 0.25 m-lattice version of this: a plan cell can read
+    walkable because its centre has clearance while the 0.10 m voxel surface
+    beside it pinches the 0.30 m capsule, and a one-voxel post is narrower than
+    the capsule so a blocking probe slides past it.  #372 derives the plan on the
+    collision's own voxel resolution and tests the capsule's whole cross-section,
+    so a remaining mismatch is a *probe* prediction, not the plan lattice.
     """
     mismatched = [
         route
@@ -311,17 +312,24 @@ def plan_to_walk_gap(routes: list[dict[str, Any]]) -> dict[str, Any]:
     return {
         "applies": bool(mismatched),
         "routes": [route["scene"] for route in mismatched],
+        "closed": (
+            "the plan now uses the collision's own voxel resolution as its lattice and tests "
+            "the capsule's whole cross-section with a cell-sized margin, so a 0.25 m plan cell "
+            "can no longer call itself clear while the 0.10 m voxel surface pinches the body"
+        ),
         "gap": (
-            "the plan's cell-level clearance on a 0.25 m lattice is not a guarantee that "
-            "the 0.30 m capsule can move through the authored 0.10 m voxel surface; a "
-            "one-voxel (0.10 m) post is narrower than the capsule, so one-voxel post "
-            "probes can slide past it"
-        ),
+            "a probe can still stop on an off-axis corner before the centre-line face the ray "
+            "reports, and a one-voxel post is not a blocking face at all"
+        )
+        if mismatched
+        else "",
         "fix": (
-            "close the plan-to-walk gap before filing anything else: derive clearance "
-            "from the voxel surface the capsule actually collides with, and make probes "
-            "target a face wider than the capsule or report 'post narrower than capsule'"
-        ),
+            "predict the probe stop from the capsule's cross-section along the aim rather than "
+            "a centre-line ray, and keep the face-width check that reports a post narrower "
+            "than the capsule instead of a stop-distance failure"
+        )
+        if mismatched
+        else "",
     }
 
 

@@ -154,6 +154,33 @@ func probes() -> Array:
 	return _data.get("probes", [])
 
 
+func probe_notes() -> Dictionary:
+	## Why a named probe is absent: the plan records a reason rather than
+	## silently running one control fewer.  Empty for a plan with every probe.
+	return _data.get("probe_notes", {})
+
+
+func probe_reset() -> bool:
+	## Whether each probe's approach must be walked back after it.
+	##
+	## A fine plan lattice produces a route the battery can walk, but a direct
+	## drive from one probe's rest to the next probe's start can cut a corner the
+	## route never took.  New plans declare this so each probe starts from the
+	## same place; the accepted corridor plan predates the field and keeps its
+	## original sequence.
+	return not String(_data.get("probe_reset", "")).is_empty()
+
+
+func probe_stop_measure() -> String:
+	## How a probe's rest is compared with the planned stop.
+	##
+	## ``along_aim`` measures the capsule's travel along its own push direction:
+	## a body that grazes a voxel-staircased wall slides along the face, so its
+	## lateral offset grows while the stop it was meant to make stays put.  Old
+	## plans omit the field and keep the original two-dimensional offset.
+	return String(_data.get("probe_stop_measure", "offset"))
+
+
 func tolerance(key: String, fallback: float) -> float:
 	return float(_data.get("tolerances", {}).get(key, fallback))
 

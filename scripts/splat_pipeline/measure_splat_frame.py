@@ -284,13 +284,51 @@ def measure(
     normals = splat_geometry.gaussian_normal_axes(np.exp(columns[keep, :3]), columns[keep, 3:7])
 
     up_axis, up_sign, evidence = measure_up_axis(images, dataparser)
+    camera_low = float(camera_centres[:, up_axis].min())
+    camera_high = float(camera_centres[:, up_axis].max())
     try:
         lower, upper, spread, stations = splat_geometry.measure_room_bounds(core, normals, up_axis)
-    except splat_geometry.MeasurementError as error:
-        raise SystemExit(
-            "ERROR: could not measure floor and ceiling on the measured up axis %s: %s"
-            % (frame_axes.AXIS_NAMES[up_axis], error)
-        ) from error
+        pair_evidence = {"method": "strict_density_pair"}
+    except splat_geometry.MeasurementError as strict_error:
+        try:
+            lower, upper, spread, stations = splat_geometry.measure_corroborated_room_bounds(
+                core, normals, up_axis, camera_low, camera_high
+            )
+        except splat_geometry.MeasurementError as corroborated_error:
+            raise SystemExit(
+                "ERROR: could not measure floor and ceiling on the measured up axis %s: %s "
+                "(strict pair: %s)"
+                % (frame_axes.AXIS_NAMES[up_axis], corroborated_error, strict_error)
+            ) from corroborated_error
+        pair_evidence = {
+            "method": "corroborated_density_pair",
+            "strict_error": str(strict_error),
+            "why": (
+                "one surface passes the %.1fx density gate outright, the supporting surface is a "
+                "sheet (<= %.1fx the anchoring band) above %.1fx, and the pair brackets every "
+                "registered camera on the up axis"
+                % (
+                    splat_geometry.MIN_MODE_CONTRAST,
+                    splat_geometry.MAX_SUPPORTING_SPREAD_RATIO,
+                    splat_geometry.MIN_SUPPORTING_MODE_CONTRAST,
+                )
+            ),
+            "camera_range_units": [camera_low, camera_high],
+            "lower": {
+                "offset": lower.offset,
+                "contrast": lower.contrast,
+                "spread": lower.spread,
+                "samples": lower.sample_count,
+            },
+            "upper": {
+                "offset": upper.offset,
+                "contrast": upper.contrast,
+                "spread": upper.spread,
+                "samples": upper.sample_count,
+            },
+        }
+    evidence = dict(evidence)
+    evidence["floor_ceiling_pair"] = pair_evidence
     # Offsets are low/high by position, not by facing: a covariance encodes an
     # axis, never a facing, so only the measured up sign says which one is the floor.
     floor_frame = lower.offset if up_sign > 0 else upper.offset
@@ -706,7 +744,7 @@ def _scale_reason(args: argparse.Namespace, measurement: Measurement) -> str:
         "Synthetic footage (%s): generated frames contain no real-world reference, so this "
         "is an explicit choice, not a measurement. The reconstructed floor-to-ceiling "
         "height is %.5f reconstruction units (spread %.5f over %d corridor stations) and "
-        "the corridor is declared to have a %.2f m clear height. Re-decide it when real "
+        "the corridor is declared to have a %.2f m clear height.%s Re-decide it when real "
         "footage lands; never inherit a factor from a retired mesh."
         % (
             args.video or "unspecified video",
@@ -714,6 +752,24 @@ def _scale_reason(args: argparse.Namespace, measurement: Measurement) -> str:
             measurement.height_spread,
             measurement.height_stations,
             args.target_clear_height,
+            _pair_note(measurement),
+        )
+    )
+
+
+def _pair_note(measurement: Measurement) -> str:
+    """Whether the floor/ceiling pair needed corroboration, and on what evidence."""
+    pair = measurement.up_evidence.get("floor_ceiling_pair", {})
+    if pair.get("method") != "corroborated_density_pair":
+        return ""
+    return (
+        " The supporting surface did not reach the %.1fx density gate on its own "
+        "(%.2fx); it was accepted because the other surface reaches %.2fx, its band is "
+        "no more than twice as thick as that surface, and the pair brackets every camera."
+        % (
+            splat_geometry.MIN_MODE_CONTRAST,
+            min(pair["lower"]["contrast"], pair["upper"]["contrast"]),
+            max(pair["lower"]["contrast"], pair["upper"]["contrast"]),
         )
     )
 

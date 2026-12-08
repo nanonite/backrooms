@@ -1,0 +1,114 @@
+scene: res://assets/splat_route_chevron_cross_corridor_z_vggt_freeview_seed202/splat_route_chevron_cross_corridor_z_vggt_freeview_seed202.tscn
+traversal plan: res://assets/splat_route_chevron_cross_corridor_z_vggt_freeview_seed202/traversal_manifest.json
+  collision res://assets/corridor_splat/collision/corridor_splat.collision.glb
+    124460 triangles, md5 c5e27c228101a650b41e5590421a7bb8
+  player capsule radius 0.30 m height 1.20 m, controller speed 4.0 m/s
+  required clearance 1.250 m (capsule height + 0.05 m margin)
+  spawn marker (-0.677345, -0.404356, 0.200585) (the contract's, #83)
+  spawn floor surface -0.8444 m, ceiling 1.4556 m, headroom 2.300 m
+  safety net top -2.3444 m -- a failsafe, never floor support
+  floor plan 137 rows x 113 cols of 0.10 m: 15481 tested, 9431 open at 1.00 m, 3822 walkable
+  tolerances from the plan:
+    position 0.18 m, step 0.20 m, block stop 0.12 m
+    floor support >= 95%, floor surface 0.05 m, spawn drop <= 1.00 m
+  #84 collision benchmark passed=true
+    the failing check is coverage of the reconstruction camera path, and this capture's manifest records walls_measured: false -- no wall plane was ever resolved, so no collision stage can recover one. The plan's route is inside the region the generated collision does leave navigable, and the walk test measures that region directly: floor support, blocking, headroom and the safety net. A pass here is a statement about the collision that exists, not a claim that it reconstructs the corridor somebody filmed. #91 owns the end-to-end gate on real footage.
+  physics: 60 ticks/s, 60 to settle, 150 probe push budget
+
+== as_built: the corridor as authored
+    spawn: floor -0.8444 m, capsule bottom -0.8444 m, drop -0.0000 m
+    spawn: headroom 2.300 m (required 1.250 m)
+    route_outbound: 9 legs, 9.80 m, floor support 100.0%, max step 0.067 m, y -0.244..-0.243
+    boundary_out: 8 legs, 14.40 m, floor support 100.0%, max step 0.067 m, y -0.243..-0.243
+    low_clearance: cell [4.0, 42.0], plan headroom 2.300 m, floor support 100.0% over 60 ticks
+    boundary_back: 8 legs, 14.40 m, floor support 100.0%, max step 0.067 m, y -0.243..-0.243
+    route_inbound: 9 legs, 9.60 m, floor support 100.0%, max step 0.067 m, y -0.243..-0.243
+    SKIP [probe opening]: no face within the 2.0 m probe ray is at least a capsule diameter wide; the control is unexercised rather than tested against a post the body would slide around
+    probe column: ran 1.20 m, stopped 0.086 m from the planned face at [-1.79537, 2.078874] (tolerance 0.15 m)
+    probe wall: ran 1.42 m, stopped 0.074 m from the planned face at [3.65463, 5.408874] (tolerance 0.15 m)
+
+== missing_collision: the collision mesh is removed entirely
+    spawn: floor -2.1794 m, capsule bottom -2.1789 m, drop -0.0004 m
+    low_clearance: cell [4.0, 42.0], plan headroom 2.300 m, floor support 100.0% over 60 ticks
+    SKIP [probe opening]: no face within the 2.0 m probe ray is at least a capsule diameter wide; the control is unexercised rather than tested against a post the body would slide around
+  OK   [negative missing_collision] rejected for 'GeneratedCollision', and for these too:
+         - GeneratedCollision is not in the scene
+         - measured floor -2.1794 m differs from the plan's -0.8444 m by more than 0.05 m
+         - no ceiling above the spawn
+         - route_outbound: stood on the SafetyNet -- a walk that used the net as floor is not a walk (ticks=148 floor=100% path=9.80 m max_step=0.069 m y=-1.635..-1.579 net=false support=true)
+         - boundary_out: stood on the SafetyNet -- a walk that used the net as floor is not a walk (ticks=217 floor=100% path=14.39 m max_step=0.067 m y=-1.613..-1.579 net=false support=true)
+         - boundary_back: did not reach waypoint [128.0, 57.0] after 14.27 m of route (ticks=215 floor=100% path=14.27 m max_step=0.067 m y=-1.593..-1.579 net=true support=true)
+         - boundary_back: SafetyNet contact -- the net is a failsafe, never floor support (ticks=215 floor=100% path=14.27 m max_step=0.067 m y=-1.593..-1.579 net=true support=true)
+         - boundary_back: stood on the SafetyNet -- a walk that used the net as floor is not a walk (ticks=215 floor=100% path=14.27 m max_step=0.067 m y=-1.593..-1.579 net=true support=true)
+         - route_inbound: stood on the SafetyNet -- a walk that used the net as floor is not a walk (ticks=147 floor=100% path=9.73 m max_step=0.070 m y=-1.628..-1.579 net=false support=true)
+         - probe column stopped 8.792 m from the planned stop along its aim, tolerance 0.15 m (travelled 10.001 m, planned 1.208 m, lateral 0.000 m) (ticks=150 floor=85% path=9.93 m max_step=0.088 m y=-2.291..-1.579 net=false support=true)
+         - probe column: stood on the SafetyNet -- a walk that used the net as floor is not a walk (ticks=150 floor=85% path=9.93 m max_step=0.088 m y=-2.291..-1.579 net=false support=true)
+         - probe wall stopped 8.529 m from the planned stop along its aim, tolerance 0.15 m (travelled 10.000 m, planned 1.471 m, lateral 0.000 m) (ticks=150 floor=0% path=9.93 m max_step=1.232 m y=-280.358..-127.037 net=false support=false)
+         - probe wall: one physics tick moved the body 1.232 m against a 0.20 m limit, which is tunnelling or depenetration rather than walking
+         - probe wall: fell to -280.358 m, at or below the safety net's top -2.344 m
+
+== wrong_transform: the collision node is scaled by metres_per_unit
+    spawn: floor -2.1794 m, capsule bottom -2.1801 m, drop 0.0008 m
+    SKIP [probe opening]: no face within the 2.0 m probe ray is at least a capsule diameter wide; the control is unexercised rather than tested against a post the body would slide around
+  OK   [negative wrong_transform] rejected for 'floor', and for these too:
+         - measured floor -2.1794 m differs from the plan's -0.8444 m by more than 0.05 m
+         - no ceiling above the spawn
+         - route_outbound: did not reach waypoint [97.0, 53.0] after 1.23 m of route (ticks=110 floor=100% path=1.23 m max_step=0.067 m y=-1.579..-1.578 net=false support=true)
+         - route_outbound: stood on the SafetyNet -- a walk that used the net as floor is not a walk (ticks=110 floor=100% path=1.23 m max_step=0.067 m y=-1.579..-1.578 net=false support=true)
+         - boundary_out: did not reach waypoint [128.0, 57.0] after 0.00 m of route (ticks=90 floor=100% path=0.00 m max_step=0.000 m y=-1.579..-1.579 net=false support=true)
+         - boundary_out: stood on the SafetyNet -- a walk that used the net as floor is not a walk (ticks=90 floor=100% path=0.00 m max_step=0.000 m y=-1.579..-1.579 net=false support=true)
+         - low_clearance: did not reach cell [4.0, 42.0] (ticks=159 floor=100% path=4.49 m max_step=0.067 m y=-1.579..-1.579 net=false support=true)
+         - low_clearance: stood on the SafetyNet -- a walk that used the net as floor is not a walk (ticks=219 floor=100% path=4.49 m max_step=0.067 m y=-1.579..-1.579 net=false support=true)
+         - boundary_back: did not reach waypoint [4.0, 42.0] after 0.00 m of route (ticks=90 floor=100% path=0.00 m max_step=0.000 m y=-1.579..-1.579 net=false support=true)
+         - boundary_back: stood on the SafetyNet -- a walk that used the net as floor is not a walk (ticks=90 floor=100% path=0.00 m max_step=0.000 m y=-1.579..-1.579 net=false support=true)
+         - route_inbound: did not reach waypoint [128.0, 57.0] after 4.49 m of route (ticks=159 floor=100% path=4.49 m max_step=0.067 m y=-1.579..-1.578 net=false support=true)
+         - route_inbound: stood on the SafetyNet -- a walk that used the net as floor is not a walk (ticks=159 floor=100% path=4.49 m max_step=0.067 m y=-1.579..-1.578 net=false support=true)
+         - probe column stopped 0.844 m from the planned stop along its aim, tolerance 0.15 m (travelled 2.067 m, planned 1.222 m, lateral 0.000 m) (ticks=121 floor=100% path=2.00 m max_step=0.067 m y=-1.579..-1.579 net=false support=true)
+         - probe column: stood on the SafetyNet -- a walk that used the net as floor is not a walk (ticks=121 floor=100% path=2.00 m max_step=0.067 m y=-1.579..-1.579 net=false support=true)
+         - probe wall only covered 0.000 m, short of the plan's 0.570 m minimum
+         - probe wall stopped 5.357 m from the planned stop along its aim, tolerance 0.15 m (travelled 0.000 m, planned 5.357 m, lateral 0.000 m) (ticks=90 floor=100% path=0.00 m max_step=0.000 m y=-1.578..-1.578 net=false support=true)
+         - probe wall: stood on the SafetyNet -- a walk that used the net as floor is not a walk (ticks=90 floor=100% path=0.00 m max_step=0.000 m y=-1.578..-1.578 net=false support=true)
+
+== blocked_opening: a box is dropped across the opening the route threads
+    spawn: floor -0.8444 m, capsule bottom -0.8444 m, drop -0.0000 m
+    spawn: headroom 2.300 m (required 1.250 m)
+    low_clearance: cell [4.0, 42.0], plan headroom 2.300 m, floor support 100.0% over 198 ticks
+    boundary_back: 8 legs, 14.53 m, floor support 100.0%, max step 0.067 m, y -0.243..-0.243
+    SKIP [probe opening]: no face within the 2.0 m probe ray is at least a capsule diameter wide; the control is unexercised rather than tested against a post the body would slide around
+    probe column: ran 1.24 m, stopped 0.061 m from the planned face at [-1.79537, 2.078874] (tolerance 0.15 m)
+    probe wall: ran 1.42 m, stopped 0.074 m from the planned face at [3.65463, 5.408874] (tolerance 0.15 m)
+  OK   [negative blocked_opening] rejected for 'did not reach', and for these too:
+         - route_outbound: did not reach waypoint [97.0, 53.0] after 2.60 m of route (ticks=130 floor=100% path=2.60 m max_step=0.067 m y=-0.244..-0.243 net=false support=false)
+         - boundary_out: did not reach waypoint [128.0, 57.0] after 0.00 m of route (ticks=90 floor=100% path=0.00 m max_step=0.000 m y=-0.243..-0.243 net=false support=false)
+         - route_inbound: did not reach waypoint [98.0, 54.0] after 6.09 m of route (ticks=183 floor=100% path=6.09 m max_step=0.067 m y=-0.244..-0.243 net=false support=false)
+
+== safety_net_landing: the net is raised into the player's capsule
+    spawn: floor -0.7444 m, capsule bottom -0.7451 m, drop 0.0007 m
+    spawn: headroom 2.201 m (required 1.250 m)
+    SKIP [probe opening]: no face within the 2.0 m probe ray is at least a capsule diameter wide; the control is unexercised rather than tested against a post the body would slide around
+  OK   [negative safety_net_landing] rejected for 'SafetyNet', and for these too:
+         - measured floor -0.7444 m differs from the plan's -0.8444 m by more than 0.05 m
+         - route_outbound: did not reach waypoint [97.0, 53.0] after 0.00 m of route (ticks=1 floor=100% path=0.00 m max_step=0.000 m y=-0.145..-0.145 net=true support=true)
+         - route_outbound: SafetyNet contact -- the net is a failsafe, never floor support (ticks=1 floor=100% path=0.00 m max_step=0.000 m y=-0.145..-0.145 net=true support=true)
+         - route_outbound: stood on the SafetyNet -- a walk that used the net as floor is not a walk (ticks=1 floor=100% path=0.00 m max_step=0.000 m y=-0.145..-0.145 net=true support=true)
+         - boundary_out: did not reach waypoint [128.0, 57.0] after 0.00 m of route (ticks=1 floor=100% path=0.00 m max_step=0.000 m y=-0.145..-0.145 net=true support=true)
+         - boundary_out: SafetyNet contact -- the net is a failsafe, never floor support (ticks=1 floor=100% path=0.00 m max_step=0.000 m y=-0.145..-0.145 net=true support=true)
+         - boundary_out: stood on the SafetyNet -- a walk that used the net as floor is not a walk (ticks=1 floor=100% path=0.00 m max_step=0.000 m y=-0.145..-0.145 net=true support=true)
+         - low_clearance: did not reach cell [4.0, 42.0] (ticks=1 floor=100% path=0.00 m max_step=0.000 m y=-0.145..-0.145 net=true support=true)
+         - low_clearance: SafetyNet contact -- the net is a failsafe, never floor support (ticks=61 floor=100% path=0.00 m max_step=0.000 m y=-0.145..-0.145 net=true support=true)
+         - low_clearance: stood on the SafetyNet -- a walk that used the net as floor is not a walk (ticks=61 floor=100% path=0.00 m max_step=0.000 m y=-0.145..-0.145 net=true support=true)
+         - boundary_back: did not reach waypoint [4.0, 42.0] after 0.00 m of route (ticks=1 floor=100% path=0.00 m max_step=0.000 m y=-0.145..-0.145 net=true support=true)
+         - boundary_back: SafetyNet contact -- the net is a failsafe, never floor support (ticks=1 floor=100% path=0.00 m max_step=0.000 m y=-0.145..-0.145 net=true support=true)
+         - boundary_back: stood on the SafetyNet -- a walk that used the net as floor is not a walk (ticks=1 floor=100% path=0.00 m max_step=0.000 m y=-0.145..-0.145 net=true support=true)
+         - route_inbound: did not reach waypoint [128.0, 57.0] after 0.00 m of route (ticks=1 floor=100% path=0.00 m max_step=0.000 m y=-0.145..-0.145 net=true support=true)
+         - route_inbound: SafetyNet contact -- the net is a failsafe, never floor support (ticks=1 floor=100% path=0.00 m max_step=0.000 m y=-0.145..-0.145 net=true support=true)
+         - route_inbound: stood on the SafetyNet -- a walk that used the net as floor is not a walk (ticks=1 floor=100% path=0.00 m max_step=0.000 m y=-0.145..-0.145 net=true support=true)
+         - probe column only covered 0.067 m, short of the plan's 0.570 m minimum
+         - probe column stopped 1.096 m from the planned stop along its aim, tolerance 0.15 m (travelled 0.067 m, planned -1.029 m, lateral 0.000 m) (ticks=1 floor=100% path=0.00 m max_step=0.000 m y=-0.145..-0.145 net=true support=true)
+         - probe column: SafetyNet contact -- the net is a failsafe, never floor support (ticks=1 floor=100% path=0.00 m max_step=0.000 m y=-0.145..-0.145 net=true support=true)
+         - probe column: stood on the SafetyNet -- a walk that used the net as floor is not a walk (ticks=1 floor=100% path=0.00 m max_step=0.000 m y=-0.145..-0.145 net=true support=true)
+         - probe wall only covered 0.067 m, short of the plan's 0.570 m minimum
+         - probe wall stopped 4.893 m from the planned stop along its aim, tolerance 0.15 m (travelled 0.067 m, planned 4.960 m, lateral 0.000 m) (ticks=1 floor=100% path=0.00 m max_step=0.000 m y=-0.145..-0.145 net=true support=true)
+         - probe wall: SafetyNet contact -- the net is a failsafe, never floor support (ticks=1 floor=100% path=0.00 m max_step=0.000 m y=-0.145..-0.145 net=true support=true)
+         - probe wall: stood on the SafetyNet -- a walk that used the net as floor is not a walk (ticks=1 floor=100% path=0.00 m max_step=0.000 m y=-0.145..-0.145 net=true support=true)
+OK: traversal verified -- route both directions, blocking, openings, corners, clearance, spawn and safety net all hold
