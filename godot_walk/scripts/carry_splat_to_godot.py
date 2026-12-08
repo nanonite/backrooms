@@ -62,6 +62,7 @@ def load_route_records(route_runs: Path) -> list[dict[str, Any]]:
         if not route_path.is_file():
             continue
         record = json.loads(route_path.read_text())
+        record["_record_path"] = str(route_path)
         records.append(record)
     return records
 
@@ -117,7 +118,8 @@ def run_route(
         "route": route["route"],
         "source_id": record.get("source", {}).get("source_id"),
         "run_id": record.get("run_id"),
-        "route_record": str(route_runs / clip / "route.json"),
+        "route_record": record.get("_record_path")
+        or str(route_runs / clip / "route.json"),
         "work_dir": str(work),
         "source_sha256": record.get("source", {}).get("source_sha256", ""),
         "scene_ply_sha256": _sha256(Path(resolve(route_runs, route["scene_ply"]))),

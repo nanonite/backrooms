@@ -63,6 +63,7 @@ def train_scene(
     nerfstudio_bin: Path,
     run_dir: Path,
     label: str,
+    seed: int | None = None,
 ) -> dict[str, Any]:
     """Train the same Splatfacto budget for one route."""
     environment = os.environ.copy()
@@ -79,6 +80,8 @@ def train_scene(
         "--eval-mode",
         eval_mode,
     ]
+    if seed is not None:
+        command.extend(["--seed", str(seed)])
     measured = run_measured(
         label=label,
         command=command,

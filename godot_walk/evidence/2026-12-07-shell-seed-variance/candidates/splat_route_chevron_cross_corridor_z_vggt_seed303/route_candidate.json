@@ -1,0 +1,45 @@
+{
+  "schema": "splat_route_candidate_v1",
+  "issue": "352",
+  "candidate_id": "splat_route_chevron_cross_corridor_z_vggt_seed303",
+  "candidate_identity": "360ad7901cbdbf3c4bef42afadda3973cb9ae08e25ed68c53efb45ee78b432ac",
+  "source_id": "render-capture-chevron_cross_corridor_z",
+  "clip": "chevron_cross_corridor_z",
+  "route": "vggt_seed303",
+  "run_id": "2026-12-07-shell-seed-variance",
+  "source_sha256": "4c9ced2bfd03a1e74243133b8b98d634abdd82f4eef4f527fa541e2e4a6b7528",
+  "catalog_admission": "candidate_not_admitted",
+  "catalog_entry_written": false,
+  "layout_eligible_changed": false,
+  "registration_accepted": false,
+  "scale_calibrated": false,
+  "scene_ply_sha256": "56d14a3c72ae1ae3b009f22f88e57c41070ec1d883b823c24e4f602eb5799d4b",
+  "gaussian_count": 285084,
+  "validation": {
+    "mechanical_status": "failed",
+    "loads": false,
+    "collision_passed": false,
+    "traversal_passed": false,
+    "stages": [
+      {
+        "stage_id": "alignment",
+        "status": "failed",
+        "detail": "ERROR: could not measure floor and ceiling on the measured up axis z: surface mode at +0.3017 on axis 2 peaks at only 7.44x the background density",
+        "log": "/mnt/sharedOs/backrooms-track-a-runtime/splat-godot-seed-variance/work/splat_route_chevron_cross_corridor_z_vggt_seed303/logs/alignment.log"
+      }
+    ]
+  },
+  "operator_decision": {
+    "status": "pending",
+    "scope": "Headless load, collision acceptance, traversal and render captures are recorded. Walking the scene and any catalogue admission are operator steps.",
+    "decision_record_path": null,
+    "candidate_fingerprint": null
+  },
+  "source_provenance": [
+    {
+      "role": "alignment stage log (present when the route stopped there)",
+      "path": "godot_walk/evidence/2026-12-07-shell-seed-variance/routes/splat_route_chevron_cross_corridor_z_vggt_seed303/alignment.log",
+      "sha256": "e0afc6181e0c5aa75ca53df842341b01a6e71a8f2352f2fcb1c7f463759effaa"
+    }
+  ]
+}

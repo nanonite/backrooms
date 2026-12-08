@@ -1,0 +1,81 @@
+{
+  "scene": "splat_route_chevron_cross_corridor_z_vggt_freeview_seed101",
+  "clip": "chevron_cross_corridor_z",
+  "route": "vggt_freeview_seed101",
+  "source_id": "render-capture-chevron_cross_corridor_z",
+  "run_id": "2026-12-07-shell-seed-variance",
+  "route_record": "/mnt/sharedOs/backrooms-track-a-runtime/splat-seed-variance/2026-12-07-shell-seed-variance/chevron_cross_corridor_z_vggt_freeview_seed101/route.json",
+  "work_dir": "/mnt/sharedOs/backrooms-track-a-runtime/splat-godot-seed-variance/work/splat_route_chevron_cross_corridor_z_vggt_freeview_seed101",
+  "source_sha256": "4c9ced2bfd03a1e74243133b8b98d634abdd82f4eef4f527fa541e2e4a6b7528",
+  "scene_ply_sha256": "96724ee8a67981753ac93471f779172d39ae10bf436b54b210ab04da63e234d7",
+  "gaussian_count": 294041,
+  "eval": {
+    "aggregate": {
+      "frames": 5,
+      "psnr": 18.2126,
+      "ssim": 0.4014
+    },
+    "groups": {
+      "far": {
+        "frames": 3,
+        "psnr": 16.7561,
+        "psnr_std": 0.6349,
+        "ssim": 0.3768,
+        "ssim_std": 0.0021
+      },
+      "near": {
+        "frames": 2,
+        "psnr": 20.3973,
+        "psnr_std": 0.6702,
+        "ssim": 0.4382,
+        "ssim_std": 0.0172
+      }
+    },
+    "per_frame": [
+      {
+        "frame": "evalfar_00_idx0085.png",
+        "group": "far",
+        "psnr": 17.6442,
+        "ssim": 0.379
+      },
+      {
+        "frame": "evalfar_01_idx0090.png",
+        "group": "far",
+        "psnr": 16.4264,
+        "ssim": 0.3739
+      },
+      {
+        "frame": "evalfar_02_idx0095.png",
+        "group": "far",
+        "psnr": 16.1977,
+        "ssim": 0.3775
+      },
+      {
+        "frame": "evalnear_00_idx0075.png",
+        "group": "near",
+        "psnr": 21.0674,
+        "ssim": 0.4554
+      },
+      {
+        "frame": "evalnear_01_idx0080.png",
+        "group": "near",
+        "psnr": 19.7271,
+        "ssim": 0.4209
+      }
+    ]
+  },
+  "scene_ply": "/mnt/sharedOs/backrooms-track-a-runtime/splat-seed-variance/2026-12-07-shell-seed-variance/chevron_cross_corridor_z_vggt_freeview_seed101/scene/scene.ply",
+  "sparse_model": "/mnt/sharedOs/backrooms-track-a-runtime/splat-full-extent/2026-12-07-vggt-full/chevron_cross_corridor_z/run/datasets/vggt/sparse/0",
+  "dataparser_transforms": "/mnt/sharedOs/backrooms-track-a-runtime/splat-seed-variance/2026-12-07-shell-seed-variance/chevron_cross_corridor_z_vggt_freeview_seed101/train/.splatfacto_dataset/splatfacto/2026-12-07_192912/dataparser_transforms.json",
+  "steps": [
+    {
+      "stage": "alignment",
+      "status": "failed",
+      "exit_code": 1,
+      "seconds": 0.37,
+      "log": "/mnt/sharedOs/backrooms-track-a-runtime/splat-godot-seed-variance/work/splat_route_chevron_cross_corridor_z_vggt_freeview_seed101/logs/alignment.log",
+      "detail": "ERROR: could not measure floor and ceiling on the measured up axis z: surface mode at +0.2397 on axis 2 peaks at only 7.92x the background density"
+    }
+  ],
+  "outcome": "stopped_at_alignment"
+}

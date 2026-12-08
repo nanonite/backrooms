@@ -9,14 +9,18 @@
 # for hosts where nerfstudio is unavailable.
 #
 # Usage:
-#   train_splatfacto.sh <scene_dir> [--max-steps N] [--eval-mode MODE]
+#   train_splatfacto.sh <scene_dir> [--max-steps N] [--eval-mode MODE] [--seed N]
 #
 #   scene_dir      Per-scene working directory containing images/ and a COLMAP
 #                  sparse model (the sub-model run_pipeline.sh selected).
 #   --max-steps    Maximum training iterations (default: 30000).
 #   --eval-mode    COLMAP split mode: fraction | filename | interval | all (default: all).
+#   --seed         Training seed: fixes the global torch/init seed and the
+#                  train-camera sampling order. Omitted, nerfstudio's defaults
+#                  apply (both 42).
 #
 # Environment:
+#   NS_SEED            Default training seed (overridable by --seed).
 #   SPARSE_MODEL_DIR   Selected COLMAP model dir (default: <scene_dir>/sparse/0).
 #   NS_BIN             Path to the ns-train binary (default: ns-train).
 #   NS_MAX_STEPS       Default --max-steps (overridable by CLI; default: 30000).
@@ -60,7 +64,7 @@ PINNED_GSPLAT_VERSION="${PINNED_GSPLAT_VERSION:-1.5.1}"
 
 usage() {
     cat <<'EOF'
-Usage: train_splatfacto.sh <scene_dir> [--max-steps N] [--eval-mode MODE]
+Usage: train_splatfacto.sh <scene_dir> [--max-steps N] [--eval-mode MODE] [--seed N]
 
   scene_dir      Per-scene working directory containing images/ and a COLMAP
                  sparse model.
@@ -68,8 +72,10 @@ Usage: train_splatfacto.sh <scene_dir> [--max-steps N] [--eval-mode MODE]
 Options:
   --max-steps N    Maximum training iterations (default: 30000).
   --eval-mode MODE COLMAP split: fraction | filename | interval | all (default: all).
+  --seed N         Training seed (global init seed and camera sampling seed).
 
 Environment:
+  NS_SEED            Default training seed.
   SPARSE_MODEL_DIR   Selected COLMAP model dir (default: <scene_dir>/sparse/0).
   NS_BIN             Path to the ns-train binary (default: ns-train).
   NS_MAX_STEPS       Default max steps (overridable by --max-steps).
@@ -123,6 +129,7 @@ shift
 
 NS_MAX_STEPS_VAL="${NS_MAX_STEPS:-$DEFAULT_MAX_STEPS}"
 NS_EVAL_MODE_VAL="${NS_EVAL_MODE:-$DEFAULT_EVAL_MODE}"
+NS_SEED_VAL="${NS_SEED:-}"
 NS_USE_SCALE_REGULARIZATION_VAL="${NS_USE_SCALE_REGULARIZATION:-false}"
 
 while [[ $# -gt 0 ]]; do
@@ -132,6 +139,13 @@ while [[ $# -gt 0 ]]; do
                 die 1 "--max-steps requires a positive integer argument."
             fi
             NS_MAX_STEPS_VAL="$2"
+            shift 2
+            ;;
+        --seed)
+            if [[ $# -lt 2 ]] || [[ ! "$2" =~ ^[0-9]+$ ]]; then
+                die 1 "--seed requires a non-negative integer argument."
+            fi
+            NS_SEED_VAL="$2"
             shift 2
             ;;
         --eval-mode)
@@ -177,6 +191,7 @@ echo "Scene:      $SCENE_DIR"
 echo "Max steps:  $NS_MAX_STEPS_VAL"
 echo "Eval mode:  $NS_EVAL_MODE_VAL"
 echo "Scale regularization: $NS_USE_SCALE_REGULARIZATION_VAL"
+echo "Training seed: ${NS_SEED_VAL:-nerfstudio default (42)}"
 echo "Output dir: $OUTPUT_DIR"
 echo
 
@@ -281,6 +296,17 @@ NS_TRAIN_ARGS=(
     "--viewer.quit-on-train-completion" "True"
     "--pipeline.model.use-scale-regularization" "$NS_SCALE_REGULARIZATION_ARGUMENT"
     "--max-num-iterations" "$NS_MAX_STEPS_VAL"
+)
+# A training seed fixes both the global init RNG and the train-camera sampling
+# order; without it nerfstudio's defaults (42 and 42) apply.  Both flags must
+# precede the dataparser subcommand.
+if [[ -n "$NS_SEED_VAL" ]]; then
+    NS_TRAIN_ARGS+=(
+        "--machine.seed" "$NS_SEED_VAL"
+        "--pipeline.datamanager.train-cameras-sampling-seed" "$NS_SEED_VAL"
+    )
+fi
+NS_TRAIN_ARGS+=(
     "colmap" "--colmap-path" "$COLMAP_REL_PATH" "--eval-mode" "$NS_EVAL_MODE_VAL"
 )
 
