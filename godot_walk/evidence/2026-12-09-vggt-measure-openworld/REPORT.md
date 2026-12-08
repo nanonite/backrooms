@@ -372,7 +372,7 @@ sheets are in git.
 ## 9. Checks
 
 - `python3 -m pytest -q godot_walk/scripts`: **2071 passed, 5 skipped, 96
-  subtests passed** (399 s).
+  subtests passed** (405 s).
 - `/home/goya/anaconda3/envs/nerfstudio/bin/python -m pytest -q
   scripts/splat_pipeline/tests`: **937 passed** (127 s).
 - `python3 -m pytest -q godot_walk/scripts/test_vggt_scene_geometry.py`:
