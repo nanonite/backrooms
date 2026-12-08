@@ -158,3 +158,4 @@ def test_route_records_are_loaded_in_clip_order(tmp_path: Path) -> None:
         (directory / "route.json").write_text(json.dumps({"clip": clip, "routes": []}))
     records = carry_splat_to_godot.load_route_records(tmp_path)
     assert [record["clip"] for record in records] == ["corridor_corner", "corridor_x"]
+    assert records[0]["_record_path"] == str(tmp_path / "corridor_corner" / "route.json")

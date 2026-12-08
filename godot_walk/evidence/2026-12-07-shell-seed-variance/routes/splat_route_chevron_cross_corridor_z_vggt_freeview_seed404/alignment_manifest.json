@@ -1,0 +1,318 @@
+{
+  "schema_version": 2,
+  "scene_id": "splat_route_chevron_cross_corridor_z_vggt_freeview_seed404",
+  "ply_to_world": {
+    "basis_columns": [
+      [
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ]
+    ],
+    "metres_per_unit": 5.060022026149581,
+    "origin_ply_units": [
+      -0.00444292395782967,
+      0.8224774631436306,
+      -0.01493304548996795
+    ],
+    "frame_name": "nerfstudio_export",
+    "up_axis": "z",
+    "up_sign": 1,
+    "handedness": "right"
+  },
+  "scale_reference": {
+    "kind": "chosen",
+    "quantity": "floor_to_ceiling_clear_height",
+    "raw_units": 0.4743062357430641,
+    "raw_units_spread": 0.011532550389864662,
+    "raw_units_spread_samples": 14,
+    "target_metres": 2.4,
+    "reason": "Synthetic footage (unspecified video): generated frames contain no real-world reference, so this is an explicit choice, not a measurement. The reconstructed floor-to-ceiling height is 0.47431 reconstruction units (spread 0.01153 over 14 corridor stations) and the corridor is declared to have a 2.40 m clear height. Re-decide it when real footage lands; never inherit a factor from a retired mesh."
+  },
+  "automatic_transforms": [
+    {
+      "stage": "import",
+      "source": "addons/gdgs/importers/decoders/standard_ply_decoder.gd",
+      "summary": "Centres, exp(scale_N) extents and (rot_1..3, rot_0) quaternions are stored verbatim. No axis swap, no handedness flip, no unit change: a z-up PLY reaches the renderer still z-up.",
+      "basis": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "neutralised": false,
+      "neutralised_by": ""
+    },
+    {
+      "stage": "import",
+      "source": "addons/gdgs/importers/builders/gaussian_resource_builder.gd",
+      "summary": "Subtracts the mean Gaussian centre. A pure translation, so Gaussian orientations, covariances and extents are untouched and stay correct.",
+      "basis": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "neutralised": false,
+      "neutralised_by": "Applied once by the addon and accounted for explicitly: the contract is expressed relative to the PLY origin, and the runtime verifier predicts the world AABB from the raw PLY bounds and the recorded centroid."
+    },
+    {
+      "stage": "node_enter_tree",
+      "source": "addons/gdgs/runtime/nodes/gaussian_splat_node.gd:_apply_default_orientation_if_needed",
+      "summary": "When a node's basis is identity, right-multiplies by a -180 degree z rotation. It leaves the up axis alone, so it cannot make a z-up splat stand up in Godot's y-up world -- which is why an earlier fix that relied on it silently did nothing.",
+      "basis": [
+        [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "neutralised": true,
+      "neutralised_by": "Splat nodes now carry this contract's explicit non-identity basis, so the identity test cannot fire. verify_alignment.gd proves the effective transform equals the manifest and fails loudly if a future addon changes that rule."
+    },
+    {
+      "stage": "render",
+      "source": "addons/gdgs/runtime/render/gaussian_scene_registry.gd + render/shaders/compute/gsplat_projection.glsl",
+      "summary": "world = node.global_transform * centre and covariance_world = M3 * covariance * M3^T, so orientations, covariances and splat extents are transformed along with centres.",
+      "basis": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "neutralised": false,
+      "neutralised_by": ""
+    }
+  ],
+  "landmarks": {
+    "floor": [
+      -1.822381925865155,
+      -0.8111262911939799,
+      0.05639027276527964
+    ],
+    "ceiling": [
+      -1.822381925865155,
+      1.5888737088060199,
+      0.05639027276527964
+    ],
+    "room_centre": [
+      -1.8223819258651552,
+      0.38887370880601996,
+      0.05639027276527919
+    ]
+  },
+  "collider": {
+    "min_corner": [
+      -7.716394749237422,
+      -0.8111262911939799,
+      -4.629370777512059
+    ],
+    "max_corner": [
+      4.071630897507111,
+      1.5888737088060199,
+      4.742151323042617
+    ],
+    "floor_height": -0.8111262911939799,
+    "ceiling_height": 1.5888737088060199,
+    "derivation": "Floor/ceiling from the measured sheet offsets; horizontal extents from the opaque splats inside the camera-path window; all mapped through ply_to_world."
+  },
+  "splat_bounds": {
+    "observed_min": [
+      -7.716394749237422,
+      -0.8111262911939799,
+      -4.629370777512059
+    ],
+    "observed_max": [
+      4.071630897507111,
+      1.5888737088060199,
+      4.742151323042617
+    ],
+    "core_min": [
+      -7.716394749237422,
+      -3.0126646287987824,
+      -4.629370777512059
+    ],
+    "core_max": [
+      4.071630897507111,
+      3.1947768891762767,
+      4.742151323042617
+    ],
+    "full_min": [
+      -8.063124094673658,
+      -33.5487721150727,
+      -53.42233652161668
+    ],
+    "full_max": [
+      60.08149246960213,
+      36.96173696575823,
+      37.13967329313754
+    ],
+    "splat_count": 261219
+  },
+  "cameras": {
+    "count": 20,
+    "world_min": [
+      -9.221775131726835,
+      0.023184390124657804,
+      -0.07535909227013117
+    ],
+    "world_max": [
+      -0.48229115513040527,
+      0.15897534698993232,
+      0.18982421632222998
+    ],
+    "height_min_m": 0.023184390124657804,
+    "height_mean_m": 0.07556153415217688,
+    "height_max_m": 0.15897534698993232,
+    "source": "20 registered cameras mapped through the nerfstudio dataparser transform (/mnt/sharedOs/backrooms-track-a-runtime/splat-full-extent/2026-12-07-vggt-full/chevron_cross_corridor_z/run/datasets/vggt/sparse/0) then through ply_to_world"
+  },
+  "spawn": [
+    -1.8223819258651552,
+    -0.31112629119397994,
+    0.05639027276527919
+  ],
+  "spawn_clearance_m": 0.5,
+  "asset": {
+    "resource_path": "",
+    "source_path": "",
+    "md5": "3f3ee9a818772da70cd24858911a093f",
+    "splat_count": 261219,
+    "ply_header": {
+      "generated": "by Nerstudio 1.1.5",
+      "vertical": "Axis: z"
+    },
+    "builder_centroid_ply": [
+      -0.00444292395782967,
+      0.8224774631436306,
+      -0.01493304548996795
+    ],
+    "up_axis_evidence": {
+      "colmap_up": [
+        -0.0020675277830242518,
+        -0.9999534188306806,
+        0.009427910569153085
+      ],
+      "ply_frame_up": [
+        -6.6479154052685e-07,
+        3.030655277292756e-06,
+        0.9999999999951866
+      ],
+      "principal_axis": "z",
+      "principal_share": 0.9999999999951866,
+      "registered_images": 20,
+      "method": "mean registered-camera up axis mapped through the nerfstudio dataparser transform (COLMAP y-down world -> exported frame)"
+    }
+  },
+  "capture": {
+    "footage_kind": "synthetic",
+    "video": "",
+    "colmap_model": "/mnt/sharedOs/backrooms-track-a-runtime/splat-full-extent/2026-12-07-vggt-full/chevron_cross_corridor_z/run/datasets/vggt/sparse/0",
+    "nerfstudio_dataparser_transforms": "/mnt/sharedOs/backrooms-track-a-runtime/splat-seed-variance/2026-12-07-shell-seed-variance/chevron_cross_corridor_z_vggt_freeview_seed404/train/.splatfacto_dataset/splatfacto/2026-12-07_193331/dataparser_transforms.json",
+    "core_window_splats": 119726,
+    "core_margin_units": [
+      0.9,
+      0.9,
+      0.6
+    ],
+    "core_bounds_ply_units": [
+      [
+        -0.919334352016449,
+        -0.7024950981140137,
+        -0.6103187203407288
+      ],
+      [
+        0.9327370524406433,
+        1.6271440982818604,
+        0.6164430379867554
+      ]
+    ],
+    "walls_measured": false,
+    "width_note": "Wall planes were NOT measured: No horizontal axis showed two surfaces above the 8.0x density-contrast threshold. The room's horizontal extents therefore come from the measured splat extent inside the camera-path window, not from measured wall offsets. Treat them as observation bounds, not as a measured room."
+  },
+  "rejected_scales": [
+    {
+      "value": "0.800977",
+      "source": "data/scenes/corridor_straight/scene_transform.txt",
+      "why": "Computed as 2.0 m divided by the Z extent of the retired COLMAP-dense Poisson mesh (scripts/splat_pipeline/blender_cleanup_mesh.py:estimate_scale). That mesh is a different asset, from a reconstruction path proven non-viable for these captures (PLAN_pipeline_visual_feedback.md). It is not the splat any scene loads, so the number carries an assumption with no evidence behind it."
+    },
+    {
+      "value": "1.0",
+      "source": "implicit (loading the PLY unscaled)",
+      "why": "COLMAP and nerfstudio normalise a similarity transform, so one reconstruction unit is not one metre. Unscaled loading is the defect this contract removes."
+    }
+  ],
+  "notes": "ply_to_world.matrix() maps raw PLY coordinates to world metres and includes the centroid subtraction. node_transform_matrix() is what a Godot node carries: identical except the translation is ZERO, because the GDGS resource builder has already subtracted the mean Gaussian centre at import. Reapplying the centroid on the node would double-subtract it and shift the room while still importing and rendering. The mapping is a pure rotation times one uniform scale, so Gaussian orientations, covariances and extents all stay correct under the renderer's M3 * covariance * M3^T; nothing is baked into the PLY. The exported frame's up axis and Godot's differ by a -90 degree rotation about x, and both scenes must apply this basis explicitly: equal serialised transforms are not evidence of equal effective world mapping."
+}

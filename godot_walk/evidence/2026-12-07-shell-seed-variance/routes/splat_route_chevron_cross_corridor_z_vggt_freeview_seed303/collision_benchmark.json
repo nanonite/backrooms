@@ -1,0 +1,2953 @@
+{
+  "scene_id": "splat_route_chevron_cross_corridor_z_vggt_freeview_seed303",
+  "contract_scene_id": "splat_route_chevron_cross_corridor_z_vggt_freeview_seed303",
+  "tool": {
+    "package": "authored-collision-shell",
+    "pinned_version": "authored-shell/1",
+    "installed_version": "authored-shell/1",
+    "gpu_adapters": [],
+    "cli": "scripts/splat_pipeline/build_collision_shell.py",
+    "note": "CPU geometry: no GPU adapter is probed or used"
+  },
+  "inputs": {
+    "manifest": "/mnt/sharedOs/backrooms-track-a-runtime/splat-godot-seed-variance/work/splat_route_chevron_cross_corridor_z_vggt_freeview_seed303/alignment_manifest.json",
+    "ply": "/mnt/sharedOs/backrooms-track-a-runtime/splat-seed-variance/2026-12-07-shell-seed-variance/chevron_cross_corridor_z_vggt_freeview_seed303/scene/scene.ply",
+    "ply_md5": "de3a275288ffb6c0383e650f04ea8541",
+    "footage_kind": "synthetic",
+    "contract_splat_count": 279712,
+    "shell_spec": ""
+  },
+  "settings": {
+    "voxel_size_m": 0.1,
+    "voxel_opacity": 0.1,
+    "cluster_resolution_m": 0.25,
+    "cluster_opacity": 0.999,
+    "cluster_min_contribution": 0.1,
+    "exterior_fill_radius_m": 1.2,
+    "capsule_height_m": 1.25,
+    "capsule_radius_m": 0.35,
+    "clearance_margin_m": 0.05,
+    "seed_engine_frame_m": [
+      -0.033,
+      -2.238,
+      -0.219
+    ],
+    "mesh_shape": "smooth",
+    "max_triangles": 200000,
+    "max_peak_cpu_bytes": 4294967296,
+    "max_peak_gpu_bytes": 2147483648,
+    "voxel_size_ply_units": 0.02057361059016882,
+    "backend": "authored-shell",
+    "unused_options": [
+      "exterior_fill_radius_m",
+      "cluster_resolution_m",
+      "cluster_opacity",
+      "cluster_min_contribution",
+      "mesh_shape",
+      "seed_engine_frame_m"
+    ],
+    "why_unused": "the shell is built from the authored plan, not by voxelising and flooding a splat, so the tool-specific options are recorded for comparison only"
+  },
+  "godot_transform": {
+    "collision_node_3x4": [
+      [
+        0.0,
+        -1.0,
+        0.0,
+        -3.509273
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.280886
+      ],
+      [
+        -1.0,
+        0.0,
+        0.0,
+        0.297152
+      ]
+    ],
+    "note": "basis = the splat node basis composed with the 180-degree z engine-frame rotation; translation is non-zero because Godot's glTF importer applies no centroid subtraction"
+  },
+  "shell_authoring": {
+    "method": "splat columns + camera-path band",
+    "details": {
+      "column_size_m": 0.25,
+      "lattice_origin_world_m": [
+        -10.3699,
+        -4.1713
+      ],
+      "lattice_shape": [
+        60,
+        37
+      ],
+      "splat_open_columns": 876,
+      "route_band_columns_added": 221,
+      "hole_fill_cells": 7,
+      "snap_block_cells": 2,
+      "snap_cells_added": 144,
+      "snap_cells_removed": 0,
+      "obstructed_columns_kept_solid": 72,
+      "diagonal_contacts_removed": 2,
+      "cells_dropped_as_islands": 18,
+      "footprint_cells": 1156,
+      "footprint_area_m2": 72.25,
+      "corridor_half_width_m": 1.0,
+      "domain_margin_m": 2.0,
+      "station_coverage": [
+        {
+          "station": 0,
+          "label": "station 0 at (-0.11, 0.23)",
+          "x_m": -0.1089,
+          "z_m": 0.2255,
+          "inside_observed_bounds": true,
+          "splat_floor_evidence": false,
+          "splat_obstructed": false,
+          "state": "covered"
+        },
+        {
+          "station": 1,
+          "label": "station 1 at (0.03, 0.26)",
+          "x_m": 0.0252,
+          "z_m": 0.2565,
+          "inside_observed_bounds": true,
+          "splat_floor_evidence": false,
+          "splat_obstructed": false,
+          "state": "covered"
+        },
+        {
+          "station": 2,
+          "label": "station 2 at (-0.02, 0.25)",
+          "x_m": -0.0208,
+          "z_m": 0.2466,
+          "inside_observed_bounds": true,
+          "splat_floor_evidence": false,
+          "splat_obstructed": false,
+          "state": "covered"
+        },
+        {
+          "station": 3,
+          "label": "station 3 at (-0.62, 0.20)",
+          "x_m": -0.6231,
+          "z_m": 0.2049,
+          "inside_observed_bounds": true,
+          "splat_floor_evidence": false,
+          "splat_obstructed": false,
+          "state": "covered"
+        },
+        {
+          "station": 4,
+          "label": "station 4 at (-0.28, 0.20)",
+          "x_m": -0.2823,
+          "z_m": 0.2032,
+          "inside_observed_bounds": true,
+          "splat_floor_evidence": false,
+          "splat_obstructed": false,
+          "state": "covered"
+        },
+        {
+          "station": 5,
+          "label": "station 5 at (-8.37, 0.44)",
+          "x_m": -8.3699,
+          "z_m": 0.4421,
+          "inside_observed_bounds": false,
+          "splat_floor_evidence": false,
+          "splat_obstructed": false,
+          "state": "covered"
+        },
+        {
+          "station": 6,
+          "label": "station 6 at (-7.72, 0.46)",
+          "x_m": -7.7196,
+          "z_m": 0.4579,
+          "inside_observed_bounds": false,
+          "splat_floor_evidence": false,
+          "splat_obstructed": false,
+          "state": "covered"
+        },
+        {
+          "station": 7,
+          "label": "station 7 at (-7.25, 0.42)",
+          "x_m": -7.2477,
+          "z_m": 0.4187,
+          "inside_observed_bounds": false,
+          "splat_floor_evidence": false,
+          "splat_obstructed": false,
+          "state": "covered"
+        },
+        {
+          "station": 8,
+          "label": "station 8 at (-6.60, 0.41)",
+          "x_m": -6.5983,
+          "z_m": 0.4065,
+          "inside_observed_bounds": true,
+          "splat_floor_evidence": true,
+          "splat_obstructed": false,
+          "state": "covered"
+        },
+        {
+          "station": 9,
+          "label": "station 9 at (-6.22, 0.35)",
+          "x_m": -6.2154,
+          "z_m": 0.3514,
+          "inside_observed_bounds": true,
+          "splat_floor_evidence": true,
+          "splat_obstructed": false,
+          "state": "covered"
+        },
+        {
+          "station": 10,
+          "label": "station 10 at (-5.57, 0.33)",
+          "x_m": -5.5658,
+          "z_m": 0.3294,
+          "inside_observed_bounds": true,
+          "splat_floor_evidence": true,
+          "splat_obstructed": false,
+          "state": "covered"
+        },
+        {
+          "station": 11,
+          "label": "station 11 at (-5.03, 0.29)",
+          "x_m": -5.0346,
+          "z_m": 0.292,
+          "inside_observed_bounds": true,
+          "splat_floor_evidence": true,
+          "splat_obstructed": false,
+          "state": "covered"
+        },
+        {
+          "station": 12,
+          "label": "station 12 at (-4.59, 0.32)",
+          "x_m": -4.5913,
+          "z_m": 0.3176,
+          "inside_observed_bounds": true,
+          "splat_floor_evidence": true,
+          "splat_obstructed": false,
+          "state": "covered"
+        },
+        {
+          "station": 13,
+          "label": "station 13 at (-4.03, 0.28)",
+          "x_m": -4.0305,
+          "z_m": 0.2769,
+          "inside_observed_bounds": true,
+          "splat_floor_evidence": true,
+          "splat_obstructed": false,
+          "state": "covered"
+        },
+        {
+          "station": 14,
+          "label": "station 14 at (-3.50, 0.27)",
+          "x_m": -3.4988,
+          "z_m": 0.2716,
+          "inside_observed_bounds": true,
+          "splat_floor_evidence": false,
+          "splat_obstructed": true,
+          "state": "blocked"
+        },
+        {
+          "station": 15,
+          "label": "station 15 at (-3.01, 0.26)",
+          "x_m": -3.0119,
+          "z_m": 0.2572,
+          "inside_observed_bounds": true,
+          "splat_floor_evidence": false,
+          "splat_obstructed": true,
+          "state": "blocked"
+        },
+        {
+          "station": 16,
+          "label": "station 16 at (-2.51, 0.26)",
+          "x_m": -2.5097,
+          "z_m": 0.2558,
+          "inside_observed_bounds": true,
+          "splat_floor_evidence": false,
+          "splat_obstructed": false,
+          "state": "covered"
+        },
+        {
+          "station": 17,
+          "label": "station 17 at (-2.08, 0.26)",
+          "x_m": -2.0814,
+          "z_m": 0.2555,
+          "inside_observed_bounds": true,
+          "splat_floor_evidence": false,
+          "splat_obstructed": false,
+          "state": "covered"
+        },
+        {
+          "station": 18,
+          "label": "station 18 at (-1.59, 0.23)",
+          "x_m": -1.5941,
+          "z_m": 0.2271,
+          "inside_observed_bounds": true,
+          "splat_floor_evidence": false,
+          "splat_obstructed": false,
+          "state": "covered"
+        },
+        {
+          "station": 19,
+          "label": "station 19 at (-1.11, 0.25)",
+          "x_m": -1.1066,
+          "z_m": 0.2467,
+          "inside_observed_bounds": true,
+          "splat_floor_evidence": false,
+          "splat_obstructed": false,
+          "state": "covered"
+        }
+      ],
+      "stations_without_floor_evidence": 14,
+      "stations_outside_observed_bounds": 3,
+      "stations_covered_by_route_band_only": 12,
+      "floor_surface_offset_m": 0.06,
+      "why_no_openings": "no interior wall segment is present in the observed plan; declaring an opening would label reconstruction dropout as architecture"
+    }
+  },
+  "tool_run": {
+    "argv": [
+      "build_collision_shell",
+      "--manifest",
+      "/mnt/sharedOs/backrooms-track-a-runtime/splat-godot-seed-variance/work/splat_route_chevron_cross_corridor_z_vggt_freeview_seed303/alignment_manifest.json",
+      "--spec",
+      "/mnt/sharedOs/backrooms-track-a-runtime/splat-godot-seed-variance/work/splat_route_chevron_cross_corridor_z_vggt_freeview_seed303/collision.shell.json",
+      "--out",
+      "/mnt/sharedOs/backrooms-track-a-runtime/splat-godot-seed-variance/work/splat_route_chevron_cross_corridor_z_vggt_freeview_seed303/collision"
+    ],
+    "version": "authored-shell/1",
+    "elapsed_s": 0.548,
+    "peak_cpu_bytes": 56836865,
+    "peak_gpu_bytes": 0,
+    "gaussians_in": 0,
+    "gaussians_out": 0,
+    "gaussians_removed": 0,
+    "cluster_blocks": [
+      0,
+      0
+    ],
+    "collision_mesh": {
+      "pre_merge_triangles": 84884,
+      "pre_merge_vertices": 42434,
+      "triangles": 84884,
+      "vertices": 42434
+    },
+    "octree_depth": 0,
+    "mixed_leaves": 0,
+    "seed_was_unoccupied": false,
+    "exterior_fill_skipped": false,
+    "carve_skipped": false,
+    "files": {
+      "collision.voxel.json": 674,
+      "collision.voxel.bin": 45044,
+      "collision.collision.glb": 1528564
+    }
+  },
+  "voxel": {
+    "format_version": "1.1",
+    "generator": "authored-collision-shell",
+    "voxel_resolution_m": 0.1,
+    "grid_min_m": [
+      -5.2028,
+      -8.6093,
+      -1.0837
+    ],
+    "grid_max_m": [
+      4.7972,
+      6.1907,
+      2.1163
+    ],
+    "grid_shape": [
+      100,
+      148,
+      32
+    ],
+    "tree_depth": 6,
+    "node_count": 6775,
+    "mixed_leaves": 2243
+  },
+  "collision_mesh": {
+    "triangles": 84884,
+    "vertices": 42434,
+    "bounds_min_m": [
+      -5.2028,
+      -8.6093,
+      -1.0837
+    ],
+    "bounds_max_m": [
+      4.7972,
+      6.1907,
+      2.1163
+    ],
+    "edges": {
+      "boundary": 0,
+      "manifold": 127326,
+      "non_manifold": 0
+    },
+    "signed_volume_m3": 307.747,
+    "carries_vertex_normals": false
+  },
+  "shell": {
+    "schema_version": 1,
+    "scene_id": "splat_route_chevron_cross_corridor_z_vggt_freeview_seed303",
+    "generated_by": "scripts/splat_pipeline/build_collision_shell.py",
+    "backend": "authored-shell/1",
+    "spec_path": "/mnt/sharedOs/backrooms-track-a-runtime/splat-godot-seed-variance/work/splat_route_chevron_cross_corridor_z_vggt_freeview_seed303/collision.shell.json",
+    "spec_sha256": "13d601abf7c1b617e1c597c418343634e68d024103d9cdacd5a079bd08f8a363",
+    "spec": {
+      "schema_version": 1,
+      "scene_id": "splat_route_chevron_cross_corridor_z_vggt_freeview_seed303",
+      "floor": {
+        "surface_m": -0.502848,
+        "thickness_m": 0.3
+      },
+      "ceiling": {
+        "surface_m": 1.837152,
+        "thickness_m": 0.3
+      },
+      "wall_thickness_m": 0.3,
+      "footprint": [
+        {
+          "x": [
+            -9.369868,
+            -6.869868
+          ],
+          "z": [
+            -0.671289,
+            1.828711
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            -6.869868,
+            -6.619868
+          ],
+          "z": [
+            -1.671289,
+            -0.921289
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            -6.869868,
+            -6.619868
+          ],
+          "z": [
+            -0.671289,
+            2.828711
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            -6.619868,
+            -6.369868
+          ],
+          "z": [
+            -1.421289,
+            -0.921289
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            -6.619868,
+            -6.369868
+          ],
+          "z": [
+            -0.421289,
+            2.828711
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            -6.369868,
+            -6.119868
+          ],
+          "z": [
+            -2.171289,
+            -1.921289
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            -6.369868,
+            -6.119868
+          ],
+          "z": [
+            -1.421289,
+            -0.671289
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            -6.369868,
+            -6.119868
+          ],
+          "z": [
+            -0.171289,
+            2.328711
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            -6.119868,
+            -5.869868
+          ],
+          "z": [
+            -2.171289,
+            -0.671289
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            -6.119868,
+            -5.869868
+          ],
+          "z": [
+            -0.171289,
+            1.578711
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            -6.119868,
+            -5.869868
+          ],
+          "z": [
+            1.828711,
+            2.328711
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            -5.869868,
+            -5.619868
+          ],
+          "z": [
+            -2.171289,
+            2.328711
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            -5.619868,
+            -5.369868
+          ],
+          "z": [
+            -2.171289,
+            0.828711
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            -5.619868,
+            -5.369868
+          ],
+          "z": [
+            2.078711,
+            2.828711
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            -5.369868,
+            -5.119868
+          ],
+          "z": [
+            -3.171289,
+            -0.671289
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            -5.369868,
+            -5.119868
+          ],
+          "z": [
+            -0.171289,
+            1.328711
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            -5.369868,
+            -5.119868
+          ],
+          "z": [
+            2.078711,
+            3.328711
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            -5.119868,
+            -4.869868
+          ],
+          "z": [
+            -3.421289,
+            -0.421289
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            -5.119868,
+            -4.869868
+          ],
+          "z": [
+            0.078711,
+            1.328711
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            -5.119868,
+            -4.869868
+          ],
+          "z": [
+            1.828711,
+            3.328711
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            -4.869868,
+            -4.619868
+          ],
+          "z": [
+            -4.171289,
+            -3.171289
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            -4.869868,
+            -4.619868
+          ],
+          "z": [
+            -1.921289,
+            3.078711
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            -4.869868,
+            -4.619868
+          ],
+          "z": [
+            3.828711,
+            4.828711
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            -4.619868,
+            -4.369868
+          ],
+          "z": [
+            -4.171289,
+            -2.921289
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            -4.619868,
+            -4.369868
+          ],
+          "z": [
+            -1.921289,
+            1.828711
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            -4.619868,
+            -4.119868
+          ],
+          "z": [
+            2.078711,
+            2.828711
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            -4.619868,
+            -4.369868
+          ],
+          "z": [
+            3.578711,
+            5.078711
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            -4.369868,
+            -4.119868
+          ],
+          "z": [
+            -4.171289,
+            -2.421289
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            -4.369868,
+            -4.119868
+          ],
+          "z": [
+            -1.671289,
+            1.828711
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            -4.369868,
+            -4.119868
+          ],
+          "z": [
+            3.828711,
+            5.078711
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            -4.119868,
+            -3.869868
+          ],
+          "z": [
+            -4.171289,
+            -2.171289
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            -4.119868,
+            -3.869868
+          ],
+          "z": [
+            -1.671289,
+            5.078711
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            -3.869868,
+            -2.869868
+          ],
+          "z": [
+            -4.171289,
+            -2.671289
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            -3.869868,
+            -3.619868
+          ],
+          "z": [
+            -2.421289,
+            -1.921289
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            -3.869868,
+            -3.619868
+          ],
+          "z": [
+            -1.671289,
+            4.828711
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            -3.619868,
+            -3.369868
+          ],
+          "z": [
+            -2.171289,
+            0.078711
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            -3.619868,
+            -3.119868
+          ],
+          "z": [
+            0.578711,
+            4.828711
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            -3.369868,
+            -2.869868
+          ],
+          "z": [
+            -2.171289,
+            -0.171289
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            -3.119868,
+            -2.869868
+          ],
+          "z": [
+            0.328711,
+            0.828711
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            -3.119868,
+            -2.869868
+          ],
+          "z": [
+            1.328711,
+            4.828711
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            -2.869868,
+            -2.619868
+          ],
+          "z": [
+            -3.671289,
+            4.828711
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            -2.619868,
+            -2.369868
+          ],
+          "z": [
+            -3.671289,
+            2.578711
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            -2.619868,
+            -2.369868
+          ],
+          "z": [
+            3.078711,
+            4.828711
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            -2.369868,
+            -2.119868
+          ],
+          "z": [
+            -3.171289,
+            -2.671289
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            -2.369868,
+            -1.369868
+          ],
+          "z": [
+            -1.921289,
+            1.328711
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            -2.369868,
+            -2.119868
+          ],
+          "z": [
+            2.328711,
+            2.578711
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            -2.369868,
+            -2.119868
+          ],
+          "z": [
+            2.828711,
+            4.828711
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            -2.119868,
+            -1.869868
+          ],
+          "z": [
+            -3.171289,
+            -2.421289
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            -2.119868,
+            -1.869868
+          ],
+          "z": [
+            2.328711,
+            4.828711
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            -1.869868,
+            -1.619868
+          ],
+          "z": [
+            -2.921289,
+            -2.671289
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            -1.869868,
+            -1.369868
+          ],
+          "z": [
+            2.828711,
+            4.328711
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            -1.369868,
+            -0.869868
+          ],
+          "z": [
+            -1.921289,
+            -1.671289
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            -1.369868,
+            -0.869868
+          ],
+          "z": [
+            -1.171289,
+            1.328711
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            -1.369868,
+            -1.119868
+          ],
+          "z": [
+            2.828711,
+            3.578711
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            -1.119868,
+            -0.369868
+          ],
+          "z": [
+            2.828711,
+            3.328711
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            -1.119868,
+            -0.869868
+          ],
+          "z": [
+            4.578711,
+            4.828711
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            -0.869868,
+            0.130132
+          ],
+          "z": [
+            -1.921289,
+            1.328711
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            -0.869868,
+            -0.369868
+          ],
+          "z": [
+            3.828711,
+            4.828711
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            -0.369868,
+            -0.119868
+          ],
+          "z": [
+            1.828711,
+            4.828711
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            -0.119868,
+            0.130132
+          ],
+          "z": [
+            1.578711,
+            2.328711
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            -0.119868,
+            0.380132
+          ],
+          "z": [
+            2.828711,
+            4.828711
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            0.130132,
+            0.380132
+          ],
+          "z": [
+            -1.921289,
+            2.328711
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            0.380132,
+            0.630132
+          ],
+          "z": [
+            -2.421289,
+            4.828711
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            0.630132,
+            0.880132
+          ],
+          "z": [
+            -2.171289,
+            4.828711
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            0.880132,
+            1.130132
+          ],
+          "z": [
+            -2.171289,
+            3.828711
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            0.880132,
+            1.130132
+          ],
+          "z": [
+            4.078711,
+            5.078711
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            1.130132,
+            1.630132
+          ],
+          "z": [
+            -1.671289,
+            4.328711
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            1.630132,
+            1.880132
+          ],
+          "z": [
+            -1.671289,
+            -0.671289
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            1.630132,
+            1.880132
+          ],
+          "z": [
+            -0.171289,
+            4.078711
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            1.880132,
+            2.130132
+          ],
+          "z": [
+            -1.671289,
+            -0.421289
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            1.880132,
+            2.130132
+          ],
+          "z": [
+            -0.171289,
+            3.828711
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            2.130132,
+            3.130132
+          ],
+          "z": [
+            -4.171289,
+            -3.671289
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            2.130132,
+            2.630132
+          ],
+          "z": [
+            1.828711,
+            3.328711
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            2.630132,
+            2.880132
+          ],
+          "z": [
+            -2.671289,
+            -2.171289
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            2.630132,
+            3.130132
+          ],
+          "z": [
+            1.328711,
+            3.328711
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            2.880132,
+            3.130132
+          ],
+          "z": [
+            -2.921289,
+            -2.171289
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            3.130132,
+            3.380132
+          ],
+          "z": [
+            -4.171289,
+            -0.671289
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            3.130132,
+            3.380132
+          ],
+          "z": [
+            0.828711,
+            3.328711
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            3.380132,
+            3.630132
+          ],
+          "z": [
+            -4.171289,
+            -0.421289
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            3.380132,
+            3.880132
+          ],
+          "z": [
+            0.578711,
+            3.328711
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            3.630132,
+            3.880132
+          ],
+          "z": [
+            -4.171289,
+            0.328711
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            3.880132,
+            4.130132
+          ],
+          "z": [
+            -4.171289,
+            -1.921289
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            3.880132,
+            4.130132
+          ],
+          "z": [
+            -1.671289,
+            -0.671289
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            3.880132,
+            4.130132
+          ],
+          "z": [
+            0.828711,
+            3.328711
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            4.130132,
+            4.380132
+          ],
+          "z": [
+            -4.171289,
+            3.078711
+          ],
+          "source": "observed open floor column run"
+        },
+        {
+          "x": [
+            4.380132,
+            4.630132
+          ],
+          "z": [
+            -4.171289,
+            2.828711
+          ],
+          "source": "observed open floor column run"
+        }
+      ],
+      "obstacles": [],
+      "openings": [],
+      "origin": "derived from splat floor/obstruction columns and the walked camera path",
+      "notes": "Footprint = floor-supported, splat-open columns united with a 1.00 m half-width band along the camera path; single-cell holes filled (7 cells); 72 splat-obstructed columns kept solid; 2 diagonal contacts removed. No interior wall segments exist in the observed plan, so no opening is declared: the plan's gaps are reconstruction dropout, not doorways. Half-width and margins are named constants in shell_author.py."
+    },
+    "evidence": {
+      "method": "splat columns + camera-path band",
+      "details": {
+        "column_size_m": 0.25,
+        "lattice_origin_world_m": [
+          -10.3699,
+          -4.1713
+        ],
+        "lattice_shape": [
+          60,
+          37
+        ],
+        "splat_open_columns": 876,
+        "route_band_columns_added": 221,
+        "hole_fill_cells": 7,
+        "snap_block_cells": 2,
+        "snap_cells_added": 144,
+        "snap_cells_removed": 0,
+        "obstructed_columns_kept_solid": 72,
+        "diagonal_contacts_removed": 2,
+        "cells_dropped_as_islands": 18,
+        "footprint_cells": 1156,
+        "footprint_area_m2": 72.25,
+        "corridor_half_width_m": 1.0,
+        "domain_margin_m": 2.0,
+        "station_coverage": [
+          {
+            "station": 0,
+            "label": "station 0 at (-0.11, 0.23)",
+            "x_m": -0.1089,
+            "z_m": 0.2255,
+            "inside_observed_bounds": true,
+            "splat_floor_evidence": false,
+            "splat_obstructed": false,
+            "state": "covered"
+          },
+          {
+            "station": 1,
+            "label": "station 1 at (0.03, 0.26)",
+            "x_m": 0.0252,
+            "z_m": 0.2565,
+            "inside_observed_bounds": true,
+            "splat_floor_evidence": false,
+            "splat_obstructed": false,
+            "state": "covered"
+          },
+          {
+            "station": 2,
+            "label": "station 2 at (-0.02, 0.25)",
+            "x_m": -0.0208,
+            "z_m": 0.2466,
+            "inside_observed_bounds": true,
+            "splat_floor_evidence": false,
+            "splat_obstructed": false,
+            "state": "covered"
+          },
+          {
+            "station": 3,
+            "label": "station 3 at (-0.62, 0.20)",
+            "x_m": -0.6231,
+            "z_m": 0.2049,
+            "inside_observed_bounds": true,
+            "splat_floor_evidence": false,
+            "splat_obstructed": false,
+            "state": "covered"
+          },
+          {
+            "station": 4,
+            "label": "station 4 at (-0.28, 0.20)",
+            "x_m": -0.2823,
+            "z_m": 0.2032,
+            "inside_observed_bounds": true,
+            "splat_floor_evidence": false,
+            "splat_obstructed": false,
+            "state": "covered"
+          },
+          {
+            "station": 5,
+            "label": "station 5 at (-8.37, 0.44)",
+            "x_m": -8.3699,
+            "z_m": 0.4421,
+            "inside_observed_bounds": false,
+            "splat_floor_evidence": false,
+            "splat_obstructed": false,
+            "state": "covered"
+          },
+          {
+            "station": 6,
+            "label": "station 6 at (-7.72, 0.46)",
+            "x_m": -7.7196,
+            "z_m": 0.4579,
+            "inside_observed_bounds": false,
+            "splat_floor_evidence": false,
+            "splat_obstructed": false,
+            "state": "covered"
+          },
+          {
+            "station": 7,
+            "label": "station 7 at (-7.25, 0.42)",
+            "x_m": -7.2477,
+            "z_m": 0.4187,
+            "inside_observed_bounds": false,
+            "splat_floor_evidence": false,
+            "splat_obstructed": false,
+            "state": "covered"
+          },
+          {
+            "station": 8,
+            "label": "station 8 at (-6.60, 0.41)",
+            "x_m": -6.5983,
+            "z_m": 0.4065,
+            "inside_observed_bounds": true,
+            "splat_floor_evidence": true,
+            "splat_obstructed": false,
+            "state": "covered"
+          },
+          {
+            "station": 9,
+            "label": "station 9 at (-6.22, 0.35)",
+            "x_m": -6.2154,
+            "z_m": 0.3514,
+            "inside_observed_bounds": true,
+            "splat_floor_evidence": true,
+            "splat_obstructed": false,
+            "state": "covered"
+          },
+          {
+            "station": 10,
+            "label": "station 10 at (-5.57, 0.33)",
+            "x_m": -5.5658,
+            "z_m": 0.3294,
+            "inside_observed_bounds": true,
+            "splat_floor_evidence": true,
+            "splat_obstructed": false,
+            "state": "covered"
+          },
+          {
+            "station": 11,
+            "label": "station 11 at (-5.03, 0.29)",
+            "x_m": -5.0346,
+            "z_m": 0.292,
+            "inside_observed_bounds": true,
+            "splat_floor_evidence": true,
+            "splat_obstructed": false,
+            "state": "covered"
+          },
+          {
+            "station": 12,
+            "label": "station 12 at (-4.59, 0.32)",
+            "x_m": -4.5913,
+            "z_m": 0.3176,
+            "inside_observed_bounds": true,
+            "splat_floor_evidence": true,
+            "splat_obstructed": false,
+            "state": "covered"
+          },
+          {
+            "station": 13,
+            "label": "station 13 at (-4.03, 0.28)",
+            "x_m": -4.0305,
+            "z_m": 0.2769,
+            "inside_observed_bounds": true,
+            "splat_floor_evidence": true,
+            "splat_obstructed": false,
+            "state": "covered"
+          },
+          {
+            "station": 14,
+            "label": "station 14 at (-3.50, 0.27)",
+            "x_m": -3.4988,
+            "z_m": 0.2716,
+            "inside_observed_bounds": true,
+            "splat_floor_evidence": false,
+            "splat_obstructed": true,
+            "state": "blocked"
+          },
+          {
+            "station": 15,
+            "label": "station 15 at (-3.01, 0.26)",
+            "x_m": -3.0119,
+            "z_m": 0.2572,
+            "inside_observed_bounds": true,
+            "splat_floor_evidence": false,
+            "splat_obstructed": true,
+            "state": "blocked"
+          },
+          {
+            "station": 16,
+            "label": "station 16 at (-2.51, 0.26)",
+            "x_m": -2.5097,
+            "z_m": 0.2558,
+            "inside_observed_bounds": true,
+            "splat_floor_evidence": false,
+            "splat_obstructed": false,
+            "state": "covered"
+          },
+          {
+            "station": 17,
+            "label": "station 17 at (-2.08, 0.26)",
+            "x_m": -2.0814,
+            "z_m": 0.2555,
+            "inside_observed_bounds": true,
+            "splat_floor_evidence": false,
+            "splat_obstructed": false,
+            "state": "covered"
+          },
+          {
+            "station": 18,
+            "label": "station 18 at (-1.59, 0.23)",
+            "x_m": -1.5941,
+            "z_m": 0.2271,
+            "inside_observed_bounds": true,
+            "splat_floor_evidence": false,
+            "splat_obstructed": false,
+            "state": "covered"
+          },
+          {
+            "station": 19,
+            "label": "station 19 at (-1.11, 0.25)",
+            "x_m": -1.1066,
+            "z_m": 0.2467,
+            "inside_observed_bounds": true,
+            "splat_floor_evidence": false,
+            "splat_obstructed": false,
+            "state": "covered"
+          }
+        ],
+        "stations_without_floor_evidence": 14,
+        "stations_outside_observed_bounds": 3,
+        "stations_covered_by_route_band_only": 12,
+        "floor_surface_offset_m": 0.06,
+        "why_no_openings": "no interior wall segment is present in the observed plan; declaring an opening would label reconstruction dropout as architecture"
+      }
+    },
+    "voxel": {
+      "format_version": "1.1",
+      "resolution_m": 0.1,
+      "grid_min_engine_m": [
+        -5.2028,
+        -8.6093,
+        -1.0837
+      ],
+      "grid_max_engine_m": [
+        4.7972,
+        6.1907,
+        2.1163
+      ],
+      "grid_shape": [
+        100,
+        148,
+        32
+      ]
+    },
+    "mesh": {
+      "triangles": 84884,
+      "vertices": 42434
+    },
+    "stages": {
+      "exterior_fill_equivalent": {
+        "ran": true,
+        "reason": "the plan is surrounded by solid at every edge, so the cavity cannot leak into unobserved space"
+      },
+      "carve_equivalent": {
+        "ran": true,
+        "reason": "the cavity is exactly the plan between the two authored planes; there is no flood fill whose seed could be buried",
+        "seed_m": [
+          -1.270843,
+          -0.002848,
+          0.330443
+        ],
+        "seed_in_cavity": true
+      },
+      "cavity_volume_m3": 165.853,
+      "ground_area_m2": 72.11,
+      "quantised_area_delta_m2": -0.14,
+      "floor_probe_clearance_m": 0.06,
+      "declared_openings": [],
+      "splat_floor_columns_inside_plan": 860,
+      "note": "no GPU ran: the shell is CPU geometry, so the GPU budget below is zero and the CPU figure is the build's peak traced allocation, not the whole process's resident size"
+    },
+    "run": {
+      "argv": [
+        "build_collision_shell",
+        "--manifest",
+        "/mnt/sharedOs/backrooms-track-a-runtime/splat-godot-seed-variance/work/splat_route_chevron_cross_corridor_z_vggt_freeview_seed303/alignment_manifest.json",
+        "--spec",
+        "/mnt/sharedOs/backrooms-track-a-runtime/splat-godot-seed-variance/work/splat_route_chevron_cross_corridor_z_vggt_freeview_seed303/collision.shell.json",
+        "--out",
+        "/mnt/sharedOs/backrooms-track-a-runtime/splat-godot-seed-variance/work/splat_route_chevron_cross_corridor_z_vggt_freeview_seed303/collision"
+      ],
+      "version": "authored-shell/1",
+      "elapsed_s": 0.548,
+      "peak_cpu_bytes": 56836865,
+      "peak_gpu_bytes": 0,
+      "gaussians_in": 0,
+      "gaussians_out": 0,
+      "gaussians_removed": 0,
+      "cluster_blocks": [
+        0,
+        0
+      ],
+      "collision_mesh": {
+        "pre_merge_triangles": 84884,
+        "pre_merge_vertices": 42434,
+        "triangles": 84884,
+        "vertices": 42434
+      },
+      "octree_depth": 0,
+      "mixed_leaves": 0,
+      "seed_was_unoccupied": false,
+      "exterior_fill_skipped": false,
+      "carve_skipped": false,
+      "files": {
+        "collision.voxel.json": 674,
+        "collision.voxel.bin": 45044,
+        "collision.collision.glb": 1528564
+      }
+    }
+  },
+  "splat_columns": {
+    "column_size_m": 0.25,
+    "cells": 1702,
+    "floor_supported_cells": 974,
+    "obstructed_supported_cells": 98,
+    "open_supported_cells": 876
+  },
+  "determinism": {
+    "tested": true,
+    "runs": 2,
+    "byte_identical": true,
+    "files": {
+      "voxel.json": {
+        "matched": true,
+        "md5": "924ba6205f60f3bfc6ba331fd557e2a3"
+      },
+      "voxel.bin": {
+        "matched": true,
+        "md5": "2b165e9d65873934854baa94b620a2e5"
+      },
+      "collision.glb": {
+        "matched": true,
+        "md5": "15366fcb7576db65c377ce8c2ec5c276"
+      }
+    },
+    "note": "the authored shell is deterministic by construction: the same spec and resolution must give byte-identical occupancy and mesh"
+  },
+  "expected_geometry": {
+    "columns_are_measured_planes": false,
+    "why": "the alignment manifest records walls_measured: false for this capture, so no wall offset can be quoted; what is reported is which observed columns the collision blocks",
+    "test_height_m": 1.0,
+    "column_size_m": 0.25,
+    "column_origin_world_m": [
+      -6.941118856978451,
+      -4.1712887694307605
+    ],
+    "blocked_column_runs": [
+      {
+        "row": 0,
+        "spans": [
+          [
+            13,
+            14
+          ]
+        ]
+      },
+      {
+        "row": 1,
+        "spans": [
+          [
+            9,
+            11
+          ],
+          [
+            13,
+            15
+          ]
+        ]
+      },
+      {
+        "row": 2,
+        "spans": [
+          [
+            9,
+            11
+          ],
+          [
+            14,
+            16
+          ],
+          [
+            26,
+            29
+          ]
+        ]
+      },
+      {
+        "row": 3,
+        "spans": [
+          [
+            14,
+            16
+          ],
+          [
+            23,
+            24
+          ],
+          [
+            26,
+            29
+          ]
+        ]
+      },
+      {
+        "row": 4,
+        "spans": [
+          [
+            26,
+            28
+          ]
+        ]
+      },
+      {
+        "row": 5,
+        "spans": [
+          [
+            20,
+            25
+          ]
+        ]
+      },
+      {
+        "row": 6,
+        "spans": [
+          [
+            14,
+            16
+          ],
+          [
+            22,
+            25
+          ]
+        ]
+      },
+      {
+        "row": 7,
+        "spans": [
+          [
+            15,
+            17
+          ],
+          [
+            22,
+            24
+          ]
+        ]
+      },
+      {
+        "row": 8,
+        "spans": [
+          [
+            4,
+            9
+          ]
+        ]
+      },
+      {
+        "row": 9,
+        "spans": [
+          [
+            5,
+            9
+          ],
+          [
+            24,
+            25
+          ],
+          [
+            28,
+            31
+          ]
+        ]
+      },
+      {
+        "row": 10,
+        "spans": [
+          [
+            7,
+            10
+          ],
+          [
+            24,
+            25
+          ],
+          [
+            28,
+            32
+          ]
+        ]
+      },
+      {
+        "row": 11,
+        "spans": [
+          [
+            8,
+            10
+          ]
+        ]
+      },
+      {
+        "row": 12,
+        "spans": [
+          [
+            9,
+            10
+          ]
+        ]
+      },
+      {
+        "row": 13,
+        "spans": [
+          [
+            17,
+            19
+          ]
+        ]
+      },
+      {
+        "row": 14,
+        "spans": [
+          [
+            16,
+            19
+          ]
+        ]
+      },
+      {
+        "row": 15,
+        "spans": [
+          [
+            16,
+            18
+          ],
+          [
+            20,
+            22
+          ]
+        ]
+      },
+      {
+        "row": 17,
+        "spans": [
+          [
+            27,
+            29
+          ]
+        ]
+      },
+      {
+        "row": 18,
+        "spans": [
+          [
+            6,
+            9
+          ],
+          [
+            27,
+            28
+          ]
+        ]
+      },
+      {
+        "row": 19,
+        "spans": [
+          [
+            7,
+            9
+          ]
+        ]
+      },
+      {
+        "row": 20,
+        "spans": [
+          [
+            7,
+            9
+          ]
+        ]
+      },
+      {
+        "row": 21,
+        "spans": [
+          [
+            7,
+            9
+          ]
+        ]
+      },
+      {
+        "row": 22,
+        "spans": [
+          [
+            7,
+            9
+          ]
+        ]
+      },
+      {
+        "row": 23,
+        "spans": [
+          [
+            7,
+            9
+          ]
+        ]
+      },
+      {
+        "row": 24,
+        "spans": [
+          [
+            3,
+            9
+          ]
+        ]
+      },
+      {
+        "row": 25,
+        "spans": [
+          [
+            6,
+            9
+          ]
+        ]
+      },
+      {
+        "row": 26,
+        "spans": [
+          [
+            6,
+            9
+          ]
+        ]
+      },
+      {
+        "row": 27,
+        "spans": [
+          [
+            6,
+            9
+          ],
+          [
+            26,
+            28
+          ]
+        ]
+      },
+      {
+        "row": 28,
+        "spans": [
+          [
+            7,
+            9
+          ],
+          [
+            26,
+            28
+          ]
+        ]
+      },
+      {
+        "row": 31,
+        "spans": [
+          [
+            32,
+            33
+          ]
+        ]
+      },
+      {
+        "row": 43,
+        "spans": [
+          [
+            9,
+            10
+          ],
+          [
+            14,
+            18
+          ],
+          [
+            35,
+            37
+          ]
+        ]
+      },
+      {
+        "row": 44,
+        "spans": [
+          [
+            35,
+            37
+          ]
+        ]
+      }
+    ],
+    "open_column_runs": [
+      {
+        "row": 0,
+        "spans": [
+          [
+            10,
+            13
+          ],
+          [
+            14,
+            26
+          ]
+        ]
+      },
+      {
+        "row": 1,
+        "spans": [
+          [
+            11,
+            13
+          ],
+          [
+            15,
+            28
+          ]
+        ]
+      },
+      {
+        "row": 2,
+        "spans": [
+          [
+            8,
+            9
+          ],
+          [
+            11,
+            14
+          ],
+          [
+            16,
+            26
+          ]
+        ]
+      },
+      {
+        "row": 3,
+        "spans": [
+          [
+            8,
+            14
+          ],
+          [
+            16,
+            23
+          ],
+          [
+            24,
+            26
+          ]
+        ]
+      },
+      {
+        "row": 4,
+        "spans": [
+          [
+            8,
+            26
+          ]
+        ]
+      },
+      {
+        "row": 5,
+        "spans": [
+          [
+            9,
+            20
+          ],
+          [
+            25,
+            28
+          ]
+        ]
+      },
+      {
+        "row": 6,
+        "spans": [
+          [
+            6,
+            8
+          ],
+          [
+            9,
+            14
+          ],
+          [
+            16,
+            22
+          ],
+          [
+            25,
+            29
+          ]
+        ]
+      },
+      {
+        "row": 7,
+        "spans": [
+          [
+            3,
+            15
+          ],
+          [
+            17,
+            22
+          ],
+          [
+            24,
+            29
+          ]
+        ]
+      },
+      {
+        "row": 8,
+        "spans": [
+          [
+            2,
+            4
+          ],
+          [
+            9,
+            29
+          ],
+          [
+            32,
+            34
+          ],
+          [
+            35,
+            36
+          ]
+        ]
+      },
+      {
+        "row": 9,
+        "spans": [
+          [
+            0,
+            5
+          ],
+          [
+            9,
+            24
+          ],
+          [
+            25,
+            28
+          ],
+          [
+            31,
+            37
+          ]
+        ]
+      },
+      {
+        "row": 10,
+        "spans": [
+          [
+            0,
+            7
+          ],
+          [
+            10,
+            24
+          ],
+          [
+            25,
+            28
+          ],
+          [
+            32,
+            37
+          ]
+        ]
+      },
+      {
+        "row": 11,
+        "spans": [
+          [
+            0,
+            5
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            10,
+            25
+          ],
+          [
+            27,
+            37
+          ]
+        ]
+      },
+      {
+        "row": 12,
+        "spans": [
+          [
+            1,
+            5
+          ],
+          [
+            7,
+            9
+          ],
+          [
+            10,
+            25
+          ],
+          [
+            26,
+            36
+          ]
+        ]
+      },
+      {
+        "row": 13,
+        "spans": [
+          [
+            0,
+            5
+          ],
+          [
+            9,
+            17
+          ],
+          [
+            19,
+            36
+          ]
+        ]
+      },
+      {
+        "row": 14,
+        "spans": [
+          [
+            0,
+            6
+          ],
+          [
+            9,
+            12
+          ],
+          [
+            13,
+            16
+          ],
+          [
+            19,
+            36
+          ]
+        ]
+      },
+      {
+        "row": 15,
+        "spans": [
+          [
+            0,
+            5
+          ],
+          [
+            8,
+            16
+          ],
+          [
+            18,
+            20
+          ],
+          [
+            22,
+            24
+          ],
+          [
+            25,
+            35
+          ]
+        ]
+      },
+      {
+        "row": 16,
+        "spans": [
+          [
+            2,
+            35
+          ]
+        ]
+      },
+      {
+        "row": 17,
+        "spans": [
+          [
+            4,
+            14
+          ],
+          [
+            20,
+            24
+          ],
+          [
+            25,
+            27
+          ],
+          [
+            29,
+            36
+          ]
+        ]
+      },
+      {
+        "row": 18,
+        "spans": [
+          [
+            4,
+            6
+          ],
+          [
+            9,
+            14
+          ],
+          [
+            26,
+            27
+          ],
+          [
+            28,
+            36
+          ]
+        ]
+      },
+      {
+        "row": 19,
+        "spans": [
+          [
+            5,
+            7
+          ],
+          [
+            9,
+            16
+          ],
+          [
+            26,
+            33
+          ]
+        ]
+      },
+      {
+        "row": 20,
+        "spans": [
+          [
+            5,
+            6
+          ],
+          [
+            9,
+            16
+          ],
+          [
+            28,
+            34
+          ]
+        ]
+      },
+      {
+        "row": 21,
+        "spans": [
+          [
+            9,
+            10
+          ],
+          [
+            13,
+            16
+          ],
+          [
+            28,
+            32
+          ]
+        ]
+      },
+      {
+        "row": 22,
+        "spans": [
+          [
+            9,
+            10
+          ],
+          [
+            14,
+            16
+          ],
+          [
+            28,
+            31
+          ]
+        ]
+      },
+      {
+        "row": 23,
+        "spans": [
+          [
+            9,
+            10
+          ],
+          [
+            29,
+            30
+          ],
+          [
+            35,
+            36
+          ]
+        ]
+      },
+      {
+        "row": 24,
+        "spans": [
+          [
+            9,
+            10
+          ],
+          [
+            35,
+            36
+          ]
+        ]
+      },
+      {
+        "row": 25,
+        "spans": [
+          [
+            9,
+            12
+          ],
+          [
+            28,
+            30
+          ],
+          [
+            32,
+            35
+          ]
+        ]
+      },
+      {
+        "row": 26,
+        "spans": [
+          [
+            9,
+            13
+          ],
+          [
+            24,
+            35
+          ]
+        ]
+      },
+      {
+        "row": 27,
+        "spans": [
+          [
+            9,
+            14
+          ],
+          [
+            23,
+            26
+          ],
+          [
+            28,
+            35
+          ]
+        ]
+      },
+      {
+        "row": 28,
+        "spans": [
+          [
+            9,
+            14
+          ],
+          [
+            23,
+            26
+          ],
+          [
+            28,
+            35
+          ]
+        ]
+      },
+      {
+        "row": 29,
+        "spans": [
+          [
+            7,
+            13
+          ],
+          [
+            23,
+            35
+          ]
+        ]
+      },
+      {
+        "row": 30,
+        "spans": [
+          [
+            8,
+            12
+          ],
+          [
+            23,
+            36
+          ]
+        ]
+      },
+      {
+        "row": 31,
+        "spans": [
+          [
+            9,
+            11
+          ],
+          [
+            12,
+            32
+          ],
+          [
+            33,
+            37
+          ]
+        ]
+      },
+      {
+        "row": 32,
+        "spans": [
+          [
+            12,
+            34
+          ]
+        ]
+      },
+      {
+        "row": 33,
+        "spans": [
+          [
+            10,
+            12
+          ],
+          [
+            14,
+            34
+          ]
+        ]
+      },
+      {
+        "row": 34,
+        "spans": [
+          [
+            10,
+            14
+          ],
+          [
+            16,
+            33
+          ]
+        ]
+      },
+      {
+        "row": 35,
+        "spans": [
+          [
+            11,
+            15
+          ],
+          [
+            18,
+            23
+          ],
+          [
+            26,
+            31
+          ]
+        ]
+      },
+      {
+        "row": 36,
+        "spans": [
+          [
+            25,
+            29
+          ]
+        ]
+      },
+      {
+        "row": 37,
+        "spans": [
+          [
+            0,
+            2
+          ],
+          [
+            24,
+            30
+          ]
+        ]
+      },
+      {
+        "row": 38,
+        "spans": [
+          [
+            0,
+            2
+          ],
+          [
+            23,
+            30
+          ]
+        ]
+      },
+      {
+        "row": 39,
+        "spans": [
+          [
+            0,
+            2
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            23,
+            30
+          ]
+        ]
+      },
+      {
+        "row": 40,
+        "spans": [
+          [
+            0,
+            14
+          ],
+          [
+            21,
+            26
+          ],
+          [
+            28,
+            30
+          ]
+        ]
+      },
+      {
+        "row": 41,
+        "spans": [
+          [
+            0,
+            15
+          ],
+          [
+            19,
+            25
+          ],
+          [
+            26,
+            29
+          ]
+        ]
+      },
+      {
+        "row": 42,
+        "spans": [
+          [
+            0,
+            18
+          ],
+          [
+            19,
+            24
+          ],
+          [
+            26,
+            30
+          ]
+        ]
+      },
+      {
+        "row": 43,
+        "spans": [
+          [
+            0,
+            9
+          ],
+          [
+            10,
+            14
+          ],
+          [
+            20,
+            23
+          ],
+          [
+            24,
+            30
+          ]
+        ]
+      },
+      {
+        "row": 44,
+        "spans": [
+          [
+            0,
+            29
+          ]
+        ]
+      },
+      {
+        "row": 45,
+        "spans": [
+          [
+            0,
+            28
+          ]
+        ]
+      }
+    ],
+    "navigable_bounds_engine_frame_m": [
+      [
+        -5.2028,
+        -8.6093,
+        -1.0837
+      ],
+      [
+        4.7972,
+        6.1907,
+        2.1163
+      ]
+    ],
+    "floor_height_m": -0.5628484069452715,
+    "ceiling_height_m": 1.8371515930547284,
+    "spawn_m": [
+      -1.270843,
+      -0.062848,
+      0.330443
+    ],
+    "player_capsule_m": {
+      "radius": 0.3,
+      "height": 1.2
+    },
+    "carve_capsule_m": {
+      "radius": 0.35,
+      "height": 1.25
+    }
+  },
+  "verdict": {
+    "scene_id": "splat_route_chevron_cross_corridor_z_vggt_freeview_seed303",
+    "passed": true,
+    "checks": [
+      {
+        "name": "stages_applied",
+        "passed": true,
+        "detail": "exterior fill and carve both ran",
+        "metrics": {
+          "exterior_fill_skipped": false,
+          "carve_skipped": false,
+          "seed_was_unoccupied": false
+        }
+      },
+      {
+        "name": "room_not_filled",
+        "passed": true,
+        "detail": "navigable volume is 67.7% of the observed room",
+        "metrics": {
+          "navigable_m3": 165.853,
+          "room_m3": 245.05,
+          "navigable_fraction": 0.6768,
+          "navigable_clear_height_m": 2.3,
+          "contract_clear_height_m": 2.4
+        }
+      },
+      {
+        "name": "floor_supported",
+        "passed": true,
+        "detail": "collision floor is present under all 20 camera positions",
+        "metrics": {
+          "cameras": 20,
+          "floor_supported": 20,
+          "floor_support_fraction": 1.0
+        }
+      },
+      {
+        "name": "walkway_covers_camera_path",
+        "passed": true,
+        "detail": "90.0% of camera positions are in navigable space",
+        "metrics": {
+          "cameras": 20,
+          "navigable": 18,
+          "traversable_fraction": 0.9,
+          "test_height_m": 1.0
+        }
+      },
+      {
+        "name": "walls_block",
+        "passed": true,
+        "detail": "98 of 98 splat-obstructed columns are solid in the collision (100.0%, need 80%)",
+        "metrics": {
+          "obstructed_columns": 98,
+          "solid": 98,
+          "recall": 1.0
+        }
+      },
+      {
+        "name": "openings_preserved",
+        "passed": true,
+        "detail": "860 of 1056 navigable columns are columns the splat saw as open (81.4% precision, need 60%); 98.2% of splat-open columns survived",
+        "metrics": {
+          "open_columns": 876,
+          "navigable_columns": 1056,
+          "both": 860,
+          "precision": 0.8144,
+          "recall": 0.9817
+        }
+      },
+      {
+        "name": "capsule_clearance",
+        "passed": true,
+        "detail": "the carve capsule fits at the spawn with 1.800 m of clear height above it",
+        "metrics": {
+          "capsule_radius_m": 0.35,
+          "capsule_height_m": 1.25,
+          "samples": 48,
+          "blocked": 0,
+          "clear_height_above_spawn_m": 1.8,
+          "clear_height_limit_m": 2.2
+        }
+      },
+      {
+        "name": "mesh_watertight",
+        "passed": true,
+        "detail": "0 boundary edges, 0 edges shared by three or more faces, 0 degenerate triangles",
+        "metrics": {
+          "boundary": 0,
+          "manifold": 127326,
+          "non_manifold": 0,
+          "degenerate_triangles": 0,
+          "triangles": 84884
+        }
+      },
+      {
+        "name": "mesh_normals_face_walkable",
+        "passed": true,
+        "detail": "84872 of 84884 triangles face out of the solid into navigable space (100.0%, need 80%); the mesh carries no vertex normals, so this is a winding check",
+        "metrics": {
+          "triangles": 84884,
+          "facing_navigable": 84872,
+          "fraction": 0.9999,
+          "signed_volume_m3": 307.747
+        }
+      },
+      {
+        "name": "within_budget",
+        "passed": true,
+        "detail": "triangle, CPU-memory and GPU-memory budgets all met",
+        "metrics": {
+          "triangles": 84884,
+          "max_triangles": 200000,
+          "peak_cpu_bytes": 56836865,
+          "peak_gpu_bytes": 0,
+          "elapsed_s": 0.548
+        }
+      }
+    ]
+  }
+}

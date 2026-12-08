@@ -1,0 +1,631 @@
+{
+  "schema_version": 1,
+  "scene_id": "splat_route_chevron_cross_corridor_z_vggt_freeview_seed303",
+  "generated_by": "scripts/splat_pipeline/traversal_plan.py",
+  "why": "the route, the spawn and every tolerance are derived from the collision mesh #84 generated and the #83 contract, so a reviewer can recompute them instead of taking a coordinate on trust",
+  "sources": {
+    "alignment_manifest": "/mnt/sharedOs/backrooms-track-a-runtime/splat-godot-seed-variance/work/splat_route_chevron_cross_corridor_z_vggt_freeview_seed303/alignment_manifest.json",
+    "collision_report": "/mnt/sharedOs/backrooms-track-a-runtime/splat-godot-seed-variance/work/splat_route_chevron_cross_corridor_z_vggt_freeview_seed303/collision_benchmark.json",
+    "collision_glb": "/mnt/sharedOs/backrooms-track-a-runtime/splat-godot-seed-variance/work/splat_route_chevron_cross_corridor_z_vggt_freeview_seed303/collision.collision.glb",
+    "collision_glb_md5": "15366fcb7576db65c377ce8c2ec5c276",
+    "collision_triangles": 84884,
+    "collision_report_triangles": 84884,
+    "collision_report_passed": true
+  },
+  "collision_node": {
+    "transform_3x4": [
+      [
+        0.0,
+        -1.0,
+        0.0,
+        -3.509273
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.280886
+      ],
+      [
+        -1.0,
+        0.0,
+        0.0,
+        0.297152
+      ]
+    ],
+    "transform_godot": "Transform3D(0.0, -1.0, 0.0, 0.0, 0.0, 1.0, -1.0, 0.0, 0.0, -3.5092735290527344, 0.2808855175971985, 0.29715242981910706)",
+    "world_bounds_min_m": [
+      -9.7,
+      -0.8028,
+      -4.5
+    ],
+    "world_bounds_max_m": [
+      5.1,
+      2.3972,
+      5.5
+    ]
+  },
+  "player": {
+    "capsule_radius_m": 0.3,
+    "capsule_height_m": 1.2,
+    "half_height_m": 0.6,
+    "speed_mps": 4.0
+  },
+  "clearance": {
+    "margin_m": 0.05,
+    "required_m": 1.25,
+    "test_height_m": 1.0,
+    "min_free_run_cells": 4
+  },
+  "spawn": {
+    "marker_m": [
+      -1.270843,
+      -0.062848,
+      0.330443
+    ],
+    "cell": [
+      22,
+      18
+    ],
+    "contract_floor_m": -0.5628484069452715,
+    "contract_clearance_m": 0.5,
+    "floor_surface_m": -0.502848,
+    "ceiling_surface_m": 1.797152,
+    "clear_m": 2.3,
+    "drop_m": 0.44,
+    "player_origin_m": [
+      -1.270843,
+      0.097152,
+      0.330443
+    ],
+    "derivation": "the contract's spawn marker is 0.5 m above the contract's floor plane, which is a drop-in clearance and not the capsule centre: the production capsule is 1.2 m tall, so a CharacterBody3D placed at the marker would put its lower hemisphere inside any floor at the contract height. The player's origin is therefore the generated collision's own floor surface under the marker plus half the capsule height, which is the same rule #84 used to place its carve seed."
+  },
+  "safety_net": {
+    "top_m": -2.002848,
+    "centre_m": -2.027848,
+    "centre_xz_m": [
+      -2.3,
+      0.5
+    ],
+    "thickness_m": 0.05,
+    "size_m": [
+      17.200001,
+      0.05,
+      12.4
+    ],
+    "drop_below_collision_m": 1.2,
+    "why": "a diagnostic failsafe, never floor support. It sits 1.2 m below the lowest surface the generated collision reaches, so nothing that walks on the generated floor can reach it; a contact is a walk failure, and the report says so."
+  },
+  "columns": {
+    "size_m": 0.25,
+    "origin_world_m": [
+      -6.941118856978451,
+      -4.1712887694307605
+    ],
+    "rows": 49,
+    "cols": 39,
+    "tested_cells": 1872,
+    "open_at_test_cells": 1056,
+    "capsule_fits_cells": 684,
+    "walkable_cells": 664,
+    "reachable_from_spawn_cells": 576,
+    "untested_outside_mesh_cells": 39,
+    "why_reachable_matters": "probing the mesh with the real capsule leaves several disconnected pockets; every route and boundary target is restricted to the spawn's own component so the walk test never has to teleport to reach one"
+  },
+  "waypoints": [
+    {
+      "name": "spawn_22_18",
+      "role": "spawn",
+      "cell": [
+        22,
+        18
+      ],
+      "x_m": -1.316119,
+      "z_m": 0.453711,
+      "floor_y_m": -0.502848,
+      "ceiling_y_m": 1.797152,
+      "clear_m": 2.3
+    },
+    {
+      "name": "opening_approach_9_16",
+      "role": "opening_approach",
+      "cell": [
+        9,
+        16
+      ],
+      "x_m": -4.566119,
+      "z_m": -0.046289,
+      "floor_y_m": -0.502848,
+      "ceiling_y_m": 1.797152,
+      "clear_m": 2.3
+    },
+    {
+      "name": "opening_pinch_8_16",
+      "role": "opening_pinch",
+      "cell": [
+        8,
+        16
+      ],
+      "x_m": -4.816119,
+      "z_m": -0.046289,
+      "floor_y_m": -0.502848,
+      "ceiling_y_m": 1.797152,
+      "clear_m": 2.3
+    },
+    {
+      "name": "opening_exit_8_17",
+      "role": "opening_exit",
+      "cell": [
+        8,
+        17
+      ],
+      "x_m": -4.816119,
+      "z_m": 0.203711,
+      "floor_y_m": -0.502848,
+      "ceiling_y_m": 1.797152,
+      "clear_m": 2.3
+    },
+    {
+      "name": "route_far_0_22",
+      "role": "route_far",
+      "cell": [
+        0,
+        22
+      ],
+      "x_m": -6.816119,
+      "z_m": 1.453711,
+      "floor_y_m": -0.502848,
+      "ceiling_y_m": 1.797152,
+      "clear_m": 2.3
+    },
+    {
+      "name": "corner_17_18",
+      "role": "corner",
+      "cell": [
+        17,
+        18
+      ],
+      "x_m": -2.566119,
+      "z_m": 0.453711,
+      "floor_y_m": -0.502848,
+      "ceiling_y_m": 1.797152,
+      "clear_m": 2.3
+    },
+    {
+      "name": "corner_17_15",
+      "role": "corner",
+      "cell": [
+        17,
+        15
+      ],
+      "x_m": -2.566119,
+      "z_m": -0.296289,
+      "floor_y_m": -0.502848,
+      "ceiling_y_m": 1.797152,
+      "clear_m": 2.3
+    },
+    {
+      "name": "corner_16_15",
+      "role": "corner",
+      "cell": [
+        16,
+        15
+      ],
+      "x_m": -2.816119,
+      "z_m": -0.296289,
+      "floor_y_m": -0.502848,
+      "ceiling_y_m": 1.797152,
+      "clear_m": 2.3
+    },
+    {
+      "name": "corner_16_14",
+      "role": "corner",
+      "cell": [
+        16,
+        14
+      ],
+      "x_m": -2.816119,
+      "z_m": -0.546289,
+      "floor_y_m": -0.502848,
+      "ceiling_y_m": 1.797152,
+      "clear_m": 2.3
+    },
+    {
+      "name": "corner_9_14",
+      "role": "corner",
+      "cell": [
+        9,
+        14
+      ],
+      "x_m": -4.566119,
+      "z_m": -0.546289,
+      "floor_y_m": -0.502848,
+      "ceiling_y_m": 1.797152,
+      "clear_m": 2.3
+    },
+    {
+      "name": "corner_8_18",
+      "role": "corner",
+      "cell": [
+        8,
+        18
+      ],
+      "x_m": -4.816119,
+      "z_m": 0.453711,
+      "floor_y_m": -0.502848,
+      "ceiling_y_m": 1.797152,
+      "clear_m": 2.3
+    },
+    {
+      "name": "corner_0_18",
+      "role": "corner",
+      "cell": [
+        0,
+        18
+      ],
+      "x_m": -6.816119,
+      "z_m": 0.453711,
+      "floor_y_m": -0.502848,
+      "ceiling_y_m": 1.797152,
+      "clear_m": 2.3
+    },
+    {
+      "name": "low_ceiling_0_16",
+      "role": "low_ceiling",
+      "cell": [
+        0,
+        16
+      ],
+      "x_m": -6.816119,
+      "z_m": -0.046289,
+      "floor_y_m": -0.502848,
+      "ceiling_y_m": 1.797152,
+      "clear_m": 2.3
+    }
+  ],
+  "route_cells": [
+    [
+      22,
+      18
+    ],
+    [
+      17,
+      18
+    ],
+    [
+      17,
+      15
+    ],
+    [
+      16,
+      15
+    ],
+    [
+      16,
+      14
+    ],
+    [
+      9,
+      14
+    ],
+    [
+      9,
+      16
+    ],
+    [
+      8,
+      16
+    ],
+    [
+      8,
+      18
+    ],
+    [
+      0,
+      18
+    ],
+    [
+      0,
+      22
+    ]
+  ],
+  "access_cells": [
+    [
+      0,
+      22
+    ],
+    [
+      0,
+      16
+    ]
+  ],
+  "opening_cells": [
+    [
+      9,
+      16
+    ],
+    [
+      8,
+      16
+    ],
+    [
+      8,
+      17
+    ]
+  ],
+  "opening_note": "the tightest point on the route the capsule can actually walk, measured as width: how many of a cell's eight neighbours the capsule also fits into. Headroom was tried first and is the wrong measure -- the least headroom on a splat route is often in open floor, which is not a passage and cannot be blocked. These three cells are on the route and are walked in both directions, and the engine test's blocked-opening case fills them, so the passage is load-bearing rather than decorative. No separate blocking probe is aimed at it: a probe needs a dead-end face to push into, and beside a pinch the mesh is usually open again within a capsule radius, which is exactly the lip the capsule walks through.",
+  "low_clearance_cell": [
+    0,
+    16
+  ],
+  "low_clearance_m": 2.3,
+  "low_clearance_band_m": [
+    -0.502848,
+    1.797152
+  ],
+  "collision_report": {
+    "passed": true,
+    "failed_checks": [],
+    "why_this_still_supports_a_walk": "the failing check is coverage of the reconstruction camera path, and this capture's manifest records walls_measured: false -- no wall plane was ever resolved, so no collision stage can recover one. The plan's route is inside the region the generated collision does leave navigable, and the walk test measures that region directly: floor support, blocking, headroom and the safety net. A pass here is a statement about the collision that exists, not a claim that it reconstructs the corridor somebody filmed. #91 owns the end-to-end gate on real footage."
+  },
+  "probes": [
+    {
+      "name": "column",
+      "approach_cell": [
+        0,
+        22
+      ],
+      "approach_m": [
+        -6.816118856978451,
+        1.4537112305692395
+      ],
+      "cross_section_heights_m": [
+        -0.3228,
+        -0.0828,
+        0.0972,
+        0.2772,
+        0.5172
+      ],
+      "blocked_cell": [
+        5,
+        22
+      ],
+      "direction": [
+        1.0,
+        0.0
+      ],
+      "measured_face_distance_m": 1.22,
+      "blocked_at_y_m": -0.3228,
+      "blocked_face_m": [
+        -5.596119,
+        1.453711
+      ],
+      "expected_stop_m": [
+        -5.896119,
+        1.453711
+      ],
+      "stop_tolerance_m": 0.15,
+      "min_displacement_m": 0.32,
+      "derivation": "marched along the aim direction asking whether any of the capsule's cross-sections is inside solid, then one capsule radius back from that surface: where move_and_slide leaves the centre when a contact arrests it",
+      "approach_cells": [
+        [
+          22,
+          18
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          16,
+          14
+        ],
+        [
+          9,
+          14
+        ],
+        [
+          9,
+          16
+        ],
+        [
+          8,
+          16
+        ],
+        [
+          8,
+          18
+        ],
+        [
+          0,
+          18
+        ],
+        [
+          0,
+          22
+        ]
+      ],
+      "approach_length_m": 8.75
+    },
+    {
+      "name": "wall",
+      "approach_cell": [
+        0,
+        22
+      ],
+      "approach_m": [
+        -6.816118856978451,
+        1.4537112305692395
+      ],
+      "cross_section_heights_m": [
+        -0.3228,
+        -0.0828,
+        0.0972,
+        0.2772,
+        0.5172
+      ],
+      "blocked_cell": [
+        3,
+        22
+      ],
+      "direction": [
+        1.0,
+        0.0
+      ],
+      "measured_face_distance_m": 1.22,
+      "blocked_at_y_m": -0.3228,
+      "blocked_face_m": [
+        -5.596119,
+        1.453711
+      ],
+      "expected_stop_m": [
+        -5.896119,
+        1.453711
+      ],
+      "stop_tolerance_m": 0.15,
+      "min_displacement_m": 0.32,
+      "derivation": "marched along the aim direction asking whether any of the capsule's cross-sections is inside solid, then one capsule radius back from that surface: where move_and_slide leaves the centre when a contact arrests it",
+      "approach_cells": [
+        [
+          22,
+          18
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          16,
+          14
+        ],
+        [
+          9,
+          14
+        ],
+        [
+          9,
+          16
+        ],
+        [
+          8,
+          16
+        ],
+        [
+          8,
+          18
+        ],
+        [
+          0,
+          18
+        ],
+        [
+          0,
+          22
+        ]
+      ],
+      "approach_length_m": 8.75
+    },
+    {
+      "name": "opening",
+      "approach_cell": [
+        7,
+        9
+      ],
+      "approach_m": [
+        -5.066118856978451,
+        -1.7962887694307605
+      ],
+      "cross_section_heights_m": [
+        -0.3228,
+        -0.0828,
+        0.0972,
+        0.2772,
+        0.5172
+      ],
+      "blocked_cell": [
+        7,
+        16
+      ],
+      "direction": [
+        0.0,
+        1.0
+      ],
+      "measured_face_distance_m": 1.4,
+      "blocked_at_y_m": -0.3228,
+      "blocked_face_m": [
+        -5.066119,
+        -0.396289
+      ],
+      "expected_stop_m": [
+        -5.066119,
+        -0.696289
+      ],
+      "stop_tolerance_m": 0.15,
+      "min_displacement_m": 0.57,
+      "derivation": "marched along the aim direction asking whether any of the capsule's cross-sections is inside solid, then one capsule radius back from that surface: where move_and_slide leaves the centre when a contact arrests it",
+      "approach_cells": [
+        [
+          22,
+          18
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          16,
+          14
+        ],
+        [
+          9,
+          14
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          7,
+          13
+        ],
+        [
+          7,
+          9
+        ]
+      ],
+      "approach_length_m": 6.25
+    }
+  ],
+  "tolerances": {
+    "position_m": 0.18,
+    "max_step_m": 0.2,
+    "block_stop_m": 0.12,
+    "min_floor_support_fraction": 0.95,
+    "floor_surface_m": 0.05,
+    "max_spawn_drop_m": 1.0
+  }
+}
