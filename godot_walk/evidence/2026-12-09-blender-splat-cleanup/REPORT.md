@@ -53,7 +53,7 @@ godot4 --headless --path godot_walk --script res://scripts/verify_staged_scene.g
 godot4 --headless --path godot_walk --script res://scripts/probe_splat_aabb.gd -- \
   --scene=res://assets/<scene>/<scene>.tscn --out=<aabb>.json
 
-# 4. 66 matched renders (7 scenes at 960x540, 5 of them again at 1920x1080)
+# 4. 66 matched renders (7 scenes at 960x540, 4 of them again at 1920x1080)
 python3 godot_walk/scripts/build_blender_splat_cleanup_walk.py captures \
   --evidence-dir godot_walk/evidence/2026-12-09-blender-splat-cleanup \
   --runtime-root /mnt/sharedOs/backrooms-track-a-runtime/blender-splat-cleanup \
@@ -225,7 +225,7 @@ renders. Re-running the builder recreates them.
 | Canonical PLY verification (4 exports) | 62 properties / 15 SH, positions+colour+SH bit-identical, alpha Δ ≤ 9.8e-7 |
 | GDGS load verification (4 cleaned scenes) | **18/18** checks each |
 | AABB probe | cleaned AABB equals the Blender kept bounds to mm |
-| Captures | 66 PNGs (7 scenes × 6 at 960×540, 5 × 6 at 1920×1080), 0 black tiles |
+| Captures | 66 PNGs (7 scenes × 6 at 960×540, 4 × 6 at 1920×1080), 0 black tiles |
 | Add-on install | extension built and installed from disk; operator clean+export reproduced the evidence byte for byte |
 
 ## 9. Constraints honoured
