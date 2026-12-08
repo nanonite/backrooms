@@ -89,13 +89,13 @@ and is not used for any measurement. The final sampling stops at frame 1229
 (41.01 s), before the cut. This is also why the Step 0 cut list includes
 41.21 s even though the selected segment ends at 41.0 s.
 
-The #346 guard passed before each run: 44.16 GiB total available RAM including
-reclaimable ARC, 17.92 GiB `mem_available`, and 10.17 GiB free VRAM, against
-32 GiB RAM / 8 GiB VRAM requirements. The runner was the saved
+The #346 guard passed before the GPU work: 44.16 GiB total available RAM
+including reclaimable ARC, 17.92 GiB `mem_available`, and 10.17 GiB free VRAM,
+against 32 GiB RAM / 8 GiB VRAM requirements. The two final runs were then made
+one at a time with no other GPU user. The runner was the saved
 `run_vggt_gsplat_pilot.py` at bf16 with `--depth-chunk 4` and
 `--max-points 300000`; `--save-dense` was added to retain the depth maps for
-measurement. Each run was measured with the existing `measure` wrapper and
-run one at a time.
+measurement. Each run was measured with the existing `measure` wrapper.
 
 | Sample | Frames | Points | Reprojection median / p95 / max (px) | Export peak VRAM (MiB) | Process peak (MiB) |
 |---|---:|---:|---:|---:|---:|
