@@ -81,6 +81,9 @@ def parse_args():
                         help="Minimum accepted exported X/Y footprint in meters")
     parser.add_argument("--min-component-faces", type=int, default=DEFAULT_MIN_COMPONENT_FACES,
                         help="Minimum loose-component face count kept before scaling")
+    parser.add_argument("--restyle-materials", action="store_true",
+                        help="Discard imported materials/UVs and assign the shared source "
+                             "textures by face normal with Smart UV Project")
     parser.add_argument("--log-file", default=None)
     return parser.parse_args(argv)
 
@@ -536,6 +539,11 @@ def main():
 
     obj = import_mesh(input_mesh)
     obj = remove_floating_components(obj, min_component_faces)
+    if args.restyle_materials:
+        log("Discarding imported materials and UVs for --restyle-materials.")
+        obj.data.materials.clear()
+        while len(obj.data.uv_layers):
+            obj.data.uv_layers.remove(obj.data.uv_layers[0])
     has_materials = bool(obj.data.materials)
     has_uvs = bool(obj.data.uv_layers)
 

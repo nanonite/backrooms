@@ -66,6 +66,9 @@ Environment:
                          Used only by non-photogrammetry inputs without materials.
   MESH_MIN_FOOTPRINT     Minimum accepted horizontal GLB footprint in metres
                          (default: 1.5; use a value grounded in the player capsule).
+  MESH_DOORWAY_HEIGHT    Assumed vertical extent in metres used to scale the
+                         cleaned mesh (default: 2.0; pass the declared clear
+                         height when that is the contract the scene must match).
 
   Exit codes:
   0 success  1 usage  2 missing deps  3 bad input  4 pipeline failed  5 blender failed
@@ -159,6 +162,7 @@ TEXTURE_MESH_SCRIPT="${TEXTURE_MESH_SCRIPT:-$SCRIPT_DIR/texture_mesh_from_views.
 STAGE_MESH_SCENE_SCRIPT="${STAGE_MESH_SCENE_SCRIPT:-$SCRIPT_DIR/stage_mesh_scene.py}"
 GODOT_PROJECT_DIR="${GODOT_PROJECT_DIR:-$REPO_ROOT/godot_walk}"
 TEXTURES_DIR="${TEXTURES_DIR:-$REPO_ROOT/data/textures}"
+MESH_DOORWAY_HEIGHT="${MESH_DOORWAY_HEIGHT:-2.0}"
 
 echo "Dependency + input contract satisfied."
 echo
@@ -306,6 +310,7 @@ PYEOF
         --textures-dir "$TEXTURES_DIR" \
       --target-tris "${MESH_TARGET_TRIS:-500000}" \
       --min-footprint "${MESH_MIN_FOOTPRINT:-1.5}" \
+      --doorway-height "$MESH_DOORWAY_HEIGHT" \
         || die 5 "Blender cleanup failed. See $SCENE_DIR/blender_cleanup.log"
 
     if [[ ! -f "$SCENE_DIR/scene.glb" ]]; then
@@ -430,6 +435,7 @@ PYEOF
         --textures-dir "$TEXTURES_DIR" \
         --target-tris "${MESH_TARGET_TRIS:-500000}" \
         --min-footprint "${MESH_MIN_FOOTPRINT:-1.5}" \
+        --doorway-height "$MESH_DOORWAY_HEIGHT" \
         || die 5 "Blender cleanup failed. See $SCENE_DIR/blender_cleanup.log"
 
     if [[ ! -f "$SCENE_DIR/scene.glb" ]]; then

@@ -1,0 +1,104 @@
+{
+  "schema": "mesh_polish_walk_package_v1",
+  "issue": 374,
+  "created_at_utc": "2026-12-08T18:51:59.017732+00:00",
+  "inputs": {
+    "splat_pass": "#371/#373 saved chevron cross-corridor seed101 VGGT freeview pass",
+    "registered_cameras": 20,
+    "source_frame_set": "godot_walk/evidence/2026-12-07-vggt-full/capture-chevron_cross_corridor_z.json",
+    "no_new_video": true,
+    "no_training": true,
+    "no_hunyuan": true
+  },
+  "mesh": {
+    "scene_glb": "/mnt/sharedOs/backrooms-track-a-runtime/splat-mesh-polish/work/chevron_cross_corridor_z_vggt_freeview_seed101/scene.glb",
+    "scene_glb_bytes": 21147892,
+    "scene_glb_sha256": "736e4acde04a54b79aec5ae9a81c97103c8e9fffadd64d21f3514e7b444a13e9",
+    "vertices": 544061,
+    "triangles": 181505,
+    "bounds_min": [
+      -3.3128,
+      -0.9187,
+      -4.4815
+    ],
+    "bounds_max": [
+      2.8558,
+      1.4813,
+      5.0239
+    ],
+    "extent_m": [
+      6.1687,
+      2.4,
+      9.5055
+    ],
+    "textured_faces": 181898,
+    "input_faces": 232571,
+    "textured_fraction": 0.7821,
+    "used_views": 20,
+    "blender_scale_factor": 2.714792,
+    "mesh_floor_used_m": -0.61,
+    "camera_path_floor_hits": 0,
+    "camera_path_poses": 20,
+    "walkable": false,
+    "low_horizontal_support_area_m2": 7.131518187110366
+  },
+  "assets": {
+    "splat_scene_ply": {
+      "path": "/mnt/sharedOs/backrooms-track-a-runtime/splat-seed-variance/2026-12-07-shell-seed-variance/chevron_cross_corridor_z_vggt_freeview_seed101/scene/scene.ply",
+      "sha256": "96724ee8a67981753ac93471f779172d39ae10bf436b54b210ab04da63e234d7"
+    },
+    "runtime_scene": {
+      "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/generated_mesh_scenes/mesh_chevron_cross_corridor_z_vggt_seed101/scene_runtime.tscn",
+      "sha256": "6833cd1e1c4ec12f9b387323aa71ce91744a0a8d9b3e46f4968a20109ec2bd01"
+    },
+    "runtime_script": {
+      "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/scripts/mesh_scene_runtime.gd",
+      "sha256": "125981c069c600fa4527a89addd3cf60ec59a601894dae2cc6044d36a0087014"
+    },
+    "texture_report": {
+      "path": "/mnt/sharedOs/backrooms-track-a-runtime/splat-mesh-polish/work/chevron_cross_corridor_z_vggt_freeview_seed101/textured_mesh/texture_report.json",
+      "sha256": "764295d9aa4fa5f330b06d46da8b1ca09291149879ad2648a2cd2e0135b1caf3"
+    },
+    "textured_obj": {
+      "path": "/mnt/sharedOs/backrooms-track-a-runtime/splat-mesh-polish/work/chevron_cross_corridor_z_vggt_freeview_seed101/textured_mesh/mesh.obj",
+      "sha256": "997bf54cf95c579d094a4d1075214febf3c567472df3caca2a81ad4c8aa20e7c",
+      "bytes": 23848599
+    },
+    "vggt_geometry": {
+      "path": "/mnt/sharedOs/backrooms-track-a-runtime/splat-full-extent/2026-12-07-vggt-full/chevron_cross_corridor_z/run/datasets/vggt/vggt_geometry.npz"
+    },
+    "blender_log": {
+      "path": "/mnt/sharedOs/backrooms-track-a-runtime/splat-mesh-polish/work/chevron_cross_corridor_z_vggt_freeview_seed101/blender_cleanup.log",
+      "sha256": "511166cbe282489e47fc500b8ec3f369f4cb318c7aea7133280cc2cc9815aee2"
+    }
+  },
+  "launch": {
+    "mesh": "godot4 --path godot_walk --rendering-driver vulkan --resolution 1920x1080 res://generated_mesh_scenes/mesh_chevron_cross_corridor_z_vggt_seed101/scene_runtime.tscn",
+    "library": "godot4 --path godot_walk --rendering-driver vulkan --resolution 1920x1080 res://source_library/sources/video-61b91dbeb9026dc7/rooms/chevron-cross-corridor-v2-north-south-socket/room.tscn"
+  },
+  "tools": {
+    "blender": "Blender 5.3.1",
+    "colmap": "COLMAP 3.10-dev -- Structure-from-Motion and Multi-View Stereo",
+    "godot": "4.6.3.stable.official.7d41c59c4",
+    "python": "3.10.20",
+    "numpy": "1.26.1"
+  },
+  "renders": {
+    "primary": [
+      960,
+      540
+    ],
+    "intended_play": [
+      1920,
+      1080
+    ],
+    "manifests": [
+      "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-08-splat-mesh-polish/renders/960/library/capture_manifest.json",
+      "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-08-splat-mesh-polish/renders/960/mesh/capture_manifest.json",
+      "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-08-splat-mesh-polish/renders/1080/library/capture_manifest.json",
+      "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-08-splat-mesh-polish/renders/1080/mesh/capture_manifest.json",
+      "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-08-splat-mesh-polish/renders/960/mesh_spawn/capture_manifest.json",
+      "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-08-splat-mesh-polish/renders/1080/mesh_spawn/capture_manifest.json"
+    ]
+  }
+}
