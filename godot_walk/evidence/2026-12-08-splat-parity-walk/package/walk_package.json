@@ -1,0 +1,1697 @@
+{
+  "schema": "operator_walk_package_v1",
+  "package_version": "1.0.0",
+  "issue": 373,
+  "generated_at_utc": "2026-12-08T16:02:56.278885+00:00",
+  "review_state": "operator_decision_pending",
+  "scope": "step 1 only: matched captures and a standalone walk package; no repair, no retraining, no hybrid, no cleanup and no #369",
+  "eye_height_m": 1.1,
+  "captures_root": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-08-splat-parity-walk/renders",
+  "poses": {
+    "schema": "parity_walk_poses_v1",
+    "fov_deg": 75.0,
+    "eye_height_m": 1.1,
+    "resolutions": {
+      "primary": [
+        960,
+        540
+      ],
+      "intended_play": [
+        1920,
+        1080
+      ]
+    },
+    "source_capture": {
+      "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-07-vggt-full/capture-chevron_cross_corridor_z.json",
+      "sha256": "0542cff1a4edb58f8d1f6418d8721b209e9af350130615100eb905046a30d1f1",
+      "bytes": 32481
+    },
+    "library": {
+      "layout": "room",
+      "floor_m": 0.0,
+      "eye_height_m": 1.1,
+      "poses": [
+        {
+          "name": "spawn",
+          "eye": [
+            0.0,
+            1.1,
+            8.4
+          ],
+          "look_at": [
+            0.0,
+            1.1,
+            4.4
+          ],
+          "description": "authored spawn position at eye height, facing the north opening"
+        },
+        {
+          "name": "reverse",
+          "eye": [
+            0.0,
+            1.1,
+            8.4
+          ],
+          "look_at": [
+            0.0,
+            1.1,
+            12.4
+          ],
+          "description": "the same spawn position, looking back toward the south doorway"
+        },
+        {
+          "name": "lateral_wall_approach",
+          "eye": [
+            3.0,
+            1.1,
+            1.5
+          ],
+          "look_at": [
+            7.0,
+            1.1,
+            1.5
+          ],
+          "description": "1.5 m from the east partition, facing it across the lane"
+        },
+        {
+          "name": "corner",
+          "eye": [
+            5.5,
+            1.1,
+            -8.0
+          ],
+          "look_at": [
+            8.623476,
+            1.1,
+            -10.49878
+          ],
+          "description": "facing the north-east room corner at (8.0, -10.0)"
+        },
+        {
+          "name": "doorway",
+          "eye": [
+            0.0,
+            1.1,
+            -7.0
+          ],
+          "look_at": [
+            0.0,
+            1.1,
+            -11.0
+          ],
+          "description": "3.15 m from the north doorway, facing through it"
+        },
+        {
+          "name": "spawn_player",
+          "eye": [
+            0.0,
+            1.1,
+            8.4
+          ],
+          "look_at": [
+            0.0,
+            1.1,
+            4.4
+          ],
+          "description": "the library room's own Player at its authored spawn; the room's identity yaw faces room north, so this view is the matched spawn"
+        }
+      ],
+      "scene": "res://source_library/sources/video-61b91dbeb9026dc7/rooms/chevron-cross-corridor-v2-north-south-socket/room.tscn",
+      "camera_mode": "player",
+      "spawn_player": {
+        "description": "the library room's authored spawn; identical to the matched spawn pose"
+      }
+    },
+    "routes": {
+      "fv101": {
+        "scene": "res://assets/splat_route_chevron_cross_corridor_z_vggt_freeview_seed101/splat_route_chevron_cross_corridor_z_vggt_freeview_seed101.tscn",
+        "asset_dir": "/mnt/sharedOs/backrooms-workspace/godot_walk/assets/splat_route_chevron_cross_corridor_z_vggt_freeview_seed101",
+        "floor_m": -0.853136,
+        "camera_mode": "free",
+        "mapping": {
+          "camera_count": 20,
+          "scale_m_per_room_m": 0.696304,
+          "rotation_columns": [
+            [
+              0.00345,
+              1e-06,
+              0.999994
+            ],
+            [
+              2e-06,
+              1.0,
+              -1e-06
+            ],
+            [
+              -0.999994,
+              2e-06,
+              0.00345
+            ]
+          ],
+          "translation_m": [
+            -1.906666,
+            -1.021013,
+            -0.09665
+          ],
+          "horizontal_residual_rms_m": 0.3852,
+          "horizontal_residual_max_m": 1.1282,
+          "source_floor_world_m": -1.021013,
+          "note": "rotation columns are the world images of room x, y, z; source floor is where y=0 lands under the full fit, not the floor used for the eye"
+        },
+        "source_floor_mapped_m": -1.021013,
+        "vertical_scale_note": "the eye is placed 1.10 m above the route's own floor, not by applying the fitted horizontal scale to room y",
+        "spawn": {
+          "marker_m": [
+            -0.303362,
+            -0.413136,
+            -0.053853
+          ],
+          "player_origin_m": [
+            -0.303362,
+            -0.253136,
+            -0.053853
+          ],
+          "floor_surface_m": -0.853136,
+          "eye_height_m": 0.246864,
+          "eye_above_floor_m": 1.1
+        },
+        "poses": [
+          {
+            "name": "spawn",
+            "eye": [
+              -7.755583,
+              0.246864,
+              -0.076472
+            ],
+            "look_at": [
+              -3.755607,
+              0.246864,
+              -0.090272
+            ],
+            "description": "authored spawn position at eye height, facing the north opening"
+          },
+          {
+            "name": "reverse",
+            "eye": [
+              -7.755583,
+              0.246864,
+              -0.076472
+            ],
+            "look_at": [
+              -11.755559,
+              0.246864,
+              -0.062673
+            ],
+            "description": "the same spawn position, looking back toward the south doorway"
+          },
+          {
+            "name": "lateral_wall_approach",
+            "eye": [
+              -2.943909,
+              0.246864,
+              1.995852
+            ],
+            "look_at": [
+              -2.93011,
+              0.246864,
+              5.995828
+            ],
+            "description": "1.5 m from the east partition, facing it across the lane"
+          },
+          {
+            "name": "corner",
+            "eye": [
+              3.676942,
+              0.246864,
+              3.71378
+            ],
+            "look_at": [
+              6.186482,
+              0.246864,
+              6.828617
+            ],
+            "description": "facing the north-east room corner at (8.0, -10.0)"
+          },
+          {
+            "name": "doorway",
+            "eye": [
+              2.967431,
+              0.246864,
+              -0.113465
+            ],
+            "look_at": [
+              6.967407,
+              0.246864,
+              -0.127265
+            ],
+            "description": "3.15 m from the north doorway, facing through it"
+          },
+          {
+            "name": "spawn_player",
+            "eye": [
+              -0.303362,
+              0.246864,
+              -0.053853
+            ],
+            "look_at": [
+              -0.303362,
+              0.246864,
+              -4.053853
+            ],
+            "description": "the staged Player at its traversal spawn; identity yaw faces world -Z across the lane"
+          }
+        ]
+      },
+      "fv202": {
+        "scene": "res://assets/splat_route_chevron_cross_corridor_z_vggt_freeview_seed202/splat_route_chevron_cross_corridor_z_vggt_freeview_seed202.tscn",
+        "asset_dir": "/mnt/sharedOs/backrooms-workspace/godot_walk/assets/splat_route_chevron_cross_corridor_z_vggt_freeview_seed202",
+        "floor_m": -0.844356,
+        "camera_mode": "free",
+        "mapping": {
+          "camera_count": 20,
+          "scale_m_per_room_m": 0.694668,
+          "rotation_columns": [
+            [
+              0.00345,
+              1e-06,
+              0.999994
+            ],
+            [
+              2e-06,
+              1.0,
+              -1e-06
+            ],
+            [
+              -0.999994,
+              2e-06,
+              0.00345
+            ]
+          ],
+          "translation_m": [
+            -2.278952,
+            -1.010967,
+            0.157844
+          ],
+          "horizontal_residual_rms_m": 0.3843,
+          "horizontal_residual_max_m": 1.1256,
+          "source_floor_world_m": -1.010967,
+          "note": "rotation columns are the world images of room x, y, z; source floor is where y=0 lands under the full fit, not the floor used for the eye"
+        },
+        "source_floor_mapped_m": -1.010967,
+        "vertical_scale_note": "the eye is placed 1.10 m above the route's own floor, not by applying the fitted horizontal scale to room y",
+        "spawn": {
+          "marker_m": [
+            -0.677345,
+            -0.404356,
+            0.200585
+          ],
+          "player_origin_m": [
+            -0.677345,
+            -0.244356,
+            0.200585
+          ],
+          "floor_surface_m": -0.844356,
+          "eye_height_m": 0.255644,
+          "eye_above_floor_m": 1.1
+        },
+        "poses": [
+          {
+            "name": "spawn",
+            "eye": [
+              -8.114124,
+              0.255644,
+              0.177974
+            ],
+            "look_at": [
+              -4.114148,
+              0.255644,
+              0.164175
+            ],
+            "description": "authored spawn position at eye height, facing the north opening"
+          },
+          {
+            "name": "reverse",
+            "eye": [
+              -8.114124,
+              0.255644,
+              0.177974
+            ],
+            "look_at": [
+              -12.114101,
+              0.255644,
+              0.191774
+            ],
+            "description": "the same spawn position, looking back toward the south doorway"
+          },
+          {
+            "name": "lateral_wall_approach",
+            "eye": [
+              -3.313758,
+              0.255644,
+              2.245429
+            ],
+            "look_at": [
+              -3.299958,
+              0.255644,
+              6.245405
+            ],
+            "description": "1.5 m from the east partition, facing it across the lane"
+          },
+          {
+            "name": "corner",
+            "eye": [
+              3.291536,
+              0.255644,
+              3.959321
+            ],
+            "look_at": [
+              5.801076,
+              0.255644,
+              7.074157
+            ],
+            "description": "facing the north-east room corner at (8.0, -10.0)"
+          },
+          {
+            "name": "doorway",
+            "eye": [
+              2.583692,
+              0.255644,
+              0.141068
+            ],
+            "look_at": [
+              6.583668,
+              0.255644,
+              0.127269
+            ],
+            "description": "3.15 m from the north doorway, facing through it"
+          },
+          {
+            "name": "spawn_player",
+            "eye": [
+              -0.677345,
+              0.255644,
+              0.200585
+            ],
+            "look_at": [
+              -0.677345,
+              0.255644,
+              -3.799415
+            ],
+            "description": "the staged Player at its traversal spawn; identity yaw faces world -Z across the lane"
+          }
+        ]
+      }
+    },
+    "notes": "poses 1-5 are the matched set: spawn, reverse look, lateral wall approach, corner and doorway. spawn_player is each scene's own staged spawn and is context, not a matched location."
+  },
+  "launch": {
+    "command_template": "godot4 --path godot_walk --rendering-driver vulkan --resolution 1920x1080 {scene_res}",
+    "note": "the staged assets are local to this workspace and are ignored by git; verify the hashes in this package before walking"
+  },
+  "controls": {
+    "move": "W A S D",
+    "look": "mouse",
+    "release_mouse": "Esc",
+    "recapture_mouse": "click",
+    "walk_speed_mps": 4.0,
+    "jump": "none implemented in the production player",
+    "reset": "no in-scene reset key: quit the process and relaunch to respawn at the traversal spawn marker"
+  },
+  "review_route": "spawn, turn both ways, walk out and back along the lane, hug a wall, try the north opening, then compare against the library-room captures",
+  "operator_decision": {
+    "status": "pending",
+    "write_here": "record the decision against the candidate_identity hashes"
+  },
+  "routes": {
+    "fv101": {
+      "label": "fv101",
+      "candidate_identity": "96724ee8a67981753ac93471f779172d39ae10bf436b54b210ab04da63e234d7",
+      "scene": {
+        "res_path": "res://assets/splat_route_chevron_cross_corridor_z_vggt_freeview_seed101/splat_route_chevron_cross_corridor_z_vggt_freeview_seed101.tscn",
+        "asset_dir": "/mnt/sharedOs/backrooms-workspace/godot_walk/assets/splat_route_chevron_cross_corridor_z_vggt_freeview_seed101",
+        "scene_file": {
+          "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/assets/splat_route_chevron_cross_corridor_z_vggt_freeview_seed101/splat_route_chevron_cross_corridor_z_vggt_freeview_seed101.tscn",
+          "sha256": "9e3c41fce7f64c21a0b50a9b70443405d62acb303c1687c79aa97a2ab503da31",
+          "bytes": 3076
+        }
+      },
+      "assets": {
+        "splat": {
+          "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/assets/splat_route_chevron_cross_corridor_z_vggt_freeview_seed101/scene.ply",
+          "sha256": "96724ee8a67981753ac93471f779172d39ae10bf436b54b210ab04da63e234d7",
+          "bytes": 72923761
+        },
+        "collision": {
+          "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/assets/splat_route_chevron_cross_corridor_z_vggt_freeview_seed101/collision/splat_route_chevron_cross_corridor_z_vggt_freeview_seed101.collision.glb",
+          "sha256": "5610f72470cb3f51bb2ed625a00405e33007e0eac59ba0a91e7972ef2d74c764",
+          "bytes": 2164392
+        },
+        "alignment_manifest": {
+          "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/assets/splat_route_chevron_cross_corridor_z_vggt_freeview_seed101/alignment_manifest.json",
+          "sha256": "d9f6c9f15201fa52ec323ed163df9002f534f285d88d82328345c506e1ee5bd4",
+          "bytes": 11414
+        },
+        "traversal_manifest": {
+          "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/assets/splat_route_chevron_cross_corridor_z_vggt_freeview_seed101/traversal_manifest.json",
+          "sha256": "33ff249a07fb000462682450bf8586cf216a70e23e0fc0107567dd2736e3cd03",
+          "bytes": 13496
+        },
+        "scene_manifest": {
+          "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/assets/splat_route_chevron_cross_corridor_z_vggt_freeview_seed101/scene_manifest.json",
+          "sha256": "ca3fac0cb5a5351e983644a23fdb07745e4bf2e8457a6c140c0e729e2231f624",
+          "bytes": 2000
+        },
+        "splat_count": 294041
+      },
+      "provenance": {
+        "route_record": "/mnt/sharedOs/backrooms-track-a-runtime/splat-seed-variance/2026-12-07-shell-seed-variance/chevron_cross_corridor_z_vggt_freeview_seed101/route.json",
+        "route_record_sha256": "b9c3a734f6d4da3f4c8a876024ee970bbb43752c19ee68684f371c6d16903c12",
+        "source_sha256": "4c9ced2bfd03a1e74243133b8b98d634abdd82f4eef4f527fa541e2e4a6b7528",
+        "scene_ply_sha256": "96724ee8a67981753ac93471f779172d39ae10bf436b54b210ab04da63e234d7",
+        "gaussian_count": 294041,
+        "source_video": "/mnt/sharedOs/backrooms-track-a-runtime/splat-godot-plan-surface/work/splat_route_chevron_cross_corridor_z_vggt_freeview_seed101/video.mp4",
+        "source_video_sha256": "",
+        "seed": 101,
+        "train_steps": 5000,
+        "train_seconds": 72.44,
+        "sparse_model": "/mnt/sharedOs/backrooms-track-a-runtime/splat-full-extent/2026-12-07-vggt-full/chevron_cross_corridor_z/run/datasets/vggt/sparse/0",
+        "sparse_model_sha256": {
+          "cameras.bin": "4e34a0f12de93d665938392bc0fc1c80442c926d71c033790c6a0e4401ae1886",
+          "images.bin": "fa0bab6796c0ca37461310c8186ed260a19d92067daece28a85e99435b345755",
+          "points3D.bin": "95d5036e88858606a8db50c613d61cb15073b4724b153670c96ca633e4ef7727"
+        },
+        "frame_set_sha256": "d989ad21841a2dbbd22500fe144a68114d6194aa5a694d95a31817556196695b",
+        "frame_count": 20,
+        "route_label": "vggt_freeview"
+      },
+      "alignment": {
+        "metres_per_unit": 5.7053598257185945,
+        "height_axis": "z",
+        "floor_m": -0.9131364078275737,
+        "ceiling_m": 1.4868635921724267,
+        "clear_height_m": 2.4,
+        "walls_measured": false,
+        "scale_kind": "chosen",
+        "scale_quantity": "floor_to_ceiling_clear_height",
+        "scale_raw_units": 0.42065707918741446,
+        "scale_target_metres": 2.4,
+        "scale_reason": "Synthetic footage (unspecified video): generated frames contain no real-world reference, so this is an explicit choice, not a measurement. The reconstructed floor-to-ceiling height is 0.42066 reconstruction units (spread 0.00791 over 14 corridor stations) and the corridor is declared to have a 2.40 m clear height. The supporting surface did not reach the 8.0x density gate on its own (7.92x); it was accepted because the other surface reaches 34.93x, its band is no more than twice as thick as that surface, and the pair brackets every camera. Re-decide it when real footage lands; never inherit a factor from a retired mesh.",
+        "camera_count": 20,
+        "camera_world_min": [
+          -8.656471524848667,
+          0.034018554557586234,
+          -0.20336634073216972
+        ],
+        "camera_world_max": [
+          1.1976161688223068,
+          0.187127822855487,
+          0.09563753464133021
+        ],
+        "camera_height_min_m": 0.034018554557586234,
+        "camera_height_max_m": 0.187127822855487
+      },
+      "spawn": {
+        "marker_m": [
+          -0.303362,
+          -0.413136,
+          -0.053853
+        ],
+        "player_origin_m": [
+          -0.303362,
+          -0.253136,
+          -0.053853
+        ],
+        "floor_surface_m": -0.853136,
+        "eye_height_m": 0.246864,
+        "eye_above_floor_m": 1.1,
+        "heading": "the staged Player carries an identity rotation, so its first view faces world -Z, across the reconstructed lane; the operator must turn about 90 degrees to look along it"
+      },
+      "traversal": {
+        "passed": true,
+        "fact_source": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-08-splat-parity-walk/package/receipts/fv101/rerun_traversal_run.log",
+        "routes": {
+          "route_outbound": {
+            "metres": 8.47,
+            "floor_support_pct": 100.0
+          },
+          "boundary_out": {
+            "metres": 15.26,
+            "floor_support_pct": 100.0
+          },
+          "boundary_back": {
+            "metres": 15.2,
+            "floor_support_pct": 100.0
+          },
+          "route_inbound": {
+            "metres": 8.4,
+            "floor_support_pct": 100.0
+          }
+        },
+        "probes": [
+          {
+            "name": "column",
+            "travel_m": 1.33,
+            "stop_error_m": 0.031,
+            "planned_face_m": [
+              -3.589141,
+              -2.007978
+            ],
+            "tolerance_m": 0.15
+          },
+          {
+            "name": "wall",
+            "travel_m": 1.25,
+            "stop_error_m": 0.012,
+            "planned_face_m": [
+              5.610859,
+              3.402022
+            ],
+            "tolerance_m": 0.15
+          },
+          {
+            "name": "opening",
+            "travel_m": 0.61,
+            "stop_error_m": 0.087,
+            "planned_face_m": [
+              6.300859,
+              1.512022
+            ],
+            "tolerance_m": 0.15
+          }
+        ],
+        "probe_skips": [],
+        "plan_probe_notes": {},
+        "probe_stop_measure": "along_aim"
+      },
+      "captures": [
+        {
+          "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-08-splat-parity-walk/renders/960/fv101/capture_manifest.json",
+          "sha256": "7949d77b1cf22d6390712a208780b38c50488a0150d6d12b378880a70b9aa0d5",
+          "bytes": 5193
+        },
+        {
+          "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-08-splat-parity-walk/renders/960/fv101_shell/capture_manifest.json",
+          "sha256": "eea75761c03c47d94981c14ec43f3c4a601d0a9441e0438921fbfc9a6577dff9",
+          "bytes": 5389
+        },
+        {
+          "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-08-splat-parity-walk/renders/960/fv101_shellonly/capture_manifest.json",
+          "sha256": "5204b5344a341f5874af94d481bf200ff200737fbf9416c8a7606e48afe277b1",
+          "bytes": 5406
+        },
+        {
+          "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-08-splat-parity-walk/renders/1080/fv101/capture_manifest.json",
+          "sha256": "129c583fa814e0dde99d8c19daa70d40f570f12d0fe55844b1086c702bf583cf",
+          "bytes": 5207
+        }
+      ],
+      "receipts": {
+        "saved_dir": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-08-splat-parity-walk/package/receipts/fv101/saved",
+        "rerun_load": {
+          "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-08-splat-parity-walk/package/receipts/fv101/rerun_godot_load.json",
+          "sha256": "fcfd431e99bc96c1cbab988e689c32878a8445725820fe6bd5a11d0e44455398",
+          "bytes": 2889
+        },
+        "rerun_traversal": {
+          "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-08-splat-parity-walk/package/receipts/fv101/rerun_traversal_run.log",
+          "sha256": "f095bebc714ec66288772acfde3891235d411fa102f04b891e215d7f3185914a",
+          "bytes": 17305
+        },
+        "probes": {
+          "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-08-splat-parity-walk/package/receipts/fv101/probes.json",
+          "sha256": "4d3006cf0981a2e93945d30f6580149ef7c6b2b7b1f316f65f3043b67c3c4c0e",
+          "bytes": 1717
+        }
+      }
+    },
+    "fv202": {
+      "label": "fv202",
+      "candidate_identity": "55bd05052fba4f48946ea4ab3a119092cc47de58e292b2fd4413343f28247806",
+      "scene": {
+        "res_path": "res://assets/splat_route_chevron_cross_corridor_z_vggt_freeview_seed202/splat_route_chevron_cross_corridor_z_vggt_freeview_seed202.tscn",
+        "asset_dir": "/mnt/sharedOs/backrooms-workspace/godot_walk/assets/splat_route_chevron_cross_corridor_z_vggt_freeview_seed202",
+        "scene_file": {
+          "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/assets/splat_route_chevron_cross_corridor_z_vggt_freeview_seed202/splat_route_chevron_cross_corridor_z_vggt_freeview_seed202.tscn",
+          "sha256": "6ffa33ed12d57eba0a02832dcc8820742abd57efaff15fa5ed0b49ea3259b101",
+          "bytes": 3071
+        }
+      },
+      "assets": {
+        "splat": {
+          "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/assets/splat_route_chevron_cross_corridor_z_vggt_freeview_seed202/scene.ply",
+          "sha256": "55bd05052fba4f48946ea4ab3a119092cc47de58e292b2fd4413343f28247806",
+          "bytes": 70099785
+        },
+        "collision": {
+          "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/assets/splat_route_chevron_cross_corridor_z_vggt_freeview_seed202/collision/splat_route_chevron_cross_corridor_z_vggt_freeview_seed202.collision.glb",
+          "sha256": "0ddb84869b183f47e6d31fd85556aba9ab4fc2b4b1643eb3bb2b7293f2a6a1c8",
+          "bytes": 2240856
+        },
+        "alignment_manifest": {
+          "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/assets/splat_route_chevron_cross_corridor_z_vggt_freeview_seed202/alignment_manifest.json",
+          "sha256": "96321cf82c79ae261832fafd1c32c7214d7bdfad7d286611b6e50cbd833dcf78",
+          "bytes": 11405
+        },
+        "traversal_manifest": {
+          "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/assets/splat_route_chevron_cross_corridor_z_vggt_freeview_seed202/traversal_manifest.json",
+          "sha256": "61803876c34e9eadc80c60593a618953d6e47cd6feb2a68faea315f97d7d3bdd",
+          "bytes": 11859
+        },
+        "scene_manifest": {
+          "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/assets/splat_route_chevron_cross_corridor_z_vggt_freeview_seed202/scene_manifest.json",
+          "sha256": "f78c8fa65a567ab50d1b6cbcea099d44871ca1d9a9e0f74ec2353a62331adef1",
+          "bytes": 2000
+        },
+        "splat_count": 282654
+      },
+      "provenance": {
+        "route_record": "/mnt/sharedOs/backrooms-track-a-runtime/splat-seed-variance/2026-12-07-shell-seed-variance/chevron_cross_corridor_z_vggt_freeview_seed202/route.json",
+        "route_record_sha256": "b04a2b7ec6c13c25341b384e27dfeccb21378e2c7fa34c74a1c6ceb919e3735b",
+        "source_sha256": "4c9ced2bfd03a1e74243133b8b98d634abdd82f4eef4f527fa541e2e4a6b7528",
+        "scene_ply_sha256": "55bd05052fba4f48946ea4ab3a119092cc47de58e292b2fd4413343f28247806",
+        "gaussian_count": 282654,
+        "source_video": "/mnt/sharedOs/backrooms-track-a-runtime/splat-godot-plan-surface/work/splat_route_chevron_cross_corridor_z_vggt_freeview_seed202/video.mp4",
+        "source_video_sha256": "",
+        "seed": 202,
+        "train_steps": 5000,
+        "train_seconds": 70.04,
+        "sparse_model": "/mnt/sharedOs/backrooms-track-a-runtime/splat-full-extent/2026-12-07-vggt-full/chevron_cross_corridor_z/run/datasets/vggt/sparse/0",
+        "sparse_model_sha256": {
+          "cameras.bin": "4e34a0f12de93d665938392bc0fc1c80442c926d71c033790c6a0e4401ae1886",
+          "images.bin": "fa0bab6796c0ca37461310c8186ed260a19d92067daece28a85e99435b345755",
+          "points3D.bin": "95d5036e88858606a8db50c613d61cb15073b4724b153670c96ca633e4ef7727"
+        },
+        "frame_set_sha256": "d989ad21841a2dbbd22500fe144a68114d6194aa5a694d95a31817556196695b",
+        "frame_count": 20,
+        "route_label": "vggt_freeview"
+      },
+      "alignment": {
+        "metres_per_unit": 5.691953309666261,
+        "height_axis": "z",
+        "floor_m": -0.9043562950647173,
+        "ceiling_m": 1.4956437049352824,
+        "clear_height_m": 2.4,
+        "walls_measured": false,
+        "scale_kind": "chosen",
+        "scale_quantity": "floor_to_ceiling_clear_height",
+        "scale_raw_units": 0.42164787190440256,
+        "scale_target_metres": 2.4,
+        "scale_reason": "Synthetic footage (unspecified video): generated frames contain no real-world reference, so this is an explicit choice, not a measurement. The reconstructed floor-to-ceiling height is 0.42165 reconstruction units (spread 0.00985 over 14 corridor stations) and the corridor is declared to have a 2.40 m clear height. The supporting surface did not reach the 8.0x density gate on its own (6.80x); it was accepted because the other surface reaches 26.70x, its band is no more than twice as thick as that surface, and the pair brackets every camera. Re-decide it when real footage lands; never inherit a factor from a retired mesh.",
+        "camera_count": 20,
+        "camera_world_min": [
+          -9.012896250545113,
+          0.041585346153712566,
+          0.05137853317761331
+        ],
+        "camera_world_max": [
+          0.8180362015842535,
+          0.1943348366416418,
+          0.3496798060199223
+        ],
+        "camera_height_min_m": 0.041585346153712566,
+        "camera_height_max_m": 0.1943348366416418
+      },
+      "spawn": {
+        "marker_m": [
+          -0.677345,
+          -0.404356,
+          0.200585
+        ],
+        "player_origin_m": [
+          -0.677345,
+          -0.244356,
+          0.200585
+        ],
+        "floor_surface_m": -0.844356,
+        "eye_height_m": 0.255644,
+        "eye_above_floor_m": 1.1,
+        "heading": "the staged Player carries an identity rotation, so its first view faces world -Z, across the reconstructed lane; the operator must turn about 90 degrees to look along it"
+      },
+      "traversal": {
+        "passed": true,
+        "fact_source": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-08-splat-parity-walk/package/receipts/fv202/rerun_traversal_run.log",
+        "routes": {
+          "route_outbound": {
+            "metres": 9.8,
+            "floor_support_pct": 100.0
+          },
+          "boundary_out": {
+            "metres": 14.4,
+            "floor_support_pct": 100.0
+          },
+          "boundary_back": {
+            "metres": 14.4,
+            "floor_support_pct": 100.0
+          },
+          "route_inbound": {
+            "metres": 9.6,
+            "floor_support_pct": 100.0
+          }
+        },
+        "probes": [
+          {
+            "name": "column",
+            "travel_m": 1.2,
+            "stop_error_m": 0.086,
+            "planned_face_m": [
+              -1.79537,
+              2.078874
+            ],
+            "tolerance_m": 0.15
+          },
+          {
+            "name": "wall",
+            "travel_m": 1.42,
+            "stop_error_m": 0.074,
+            "planned_face_m": [
+              3.65463,
+              5.408874
+            ],
+            "tolerance_m": 0.15
+          }
+        ],
+        "probe_skips": [
+          {
+            "name": "opening",
+            "reason": "no face within the 2.0 m probe ray is at least a capsule diameter wide; the control is unexercised rather than tested against a post the body would slide around"
+          }
+        ],
+        "plan_probe_notes": {
+          "opening": "no face within the 2.0 m probe ray is at least a capsule diameter wide; the control is unexercised rather than tested against a post the body would slide around"
+        },
+        "probe_stop_measure": "along_aim"
+      },
+      "captures": [
+        {
+          "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-08-splat-parity-walk/renders/960/fv202/capture_manifest.json",
+          "sha256": "e8aea7218456bc9369052dfa13e45ccf7b026f0d40c0b712676cbc787a8687d1",
+          "bytes": 5167
+        },
+        {
+          "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-08-splat-parity-walk/renders/960/fv202_shell/capture_manifest.json",
+          "sha256": "636508e9087098716001feeb1863a4b38e4f927c8d8a23741eff6b79da97cb9e",
+          "bytes": 5363
+        },
+        {
+          "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-08-splat-parity-walk/renders/960/fv202_shellonly/capture_manifest.json",
+          "sha256": "c0d60a01aed17db6836e48fab9a486073d7cbf0165a632eb8e8eef367a1155fd",
+          "bytes": 5380
+        },
+        {
+          "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-08-splat-parity-walk/renders/1080/fv202/capture_manifest.json",
+          "sha256": "698f94a6723c76e60bd0af7eedac96a88d100226bb5da79a1d253edb49d6eede",
+          "bytes": 5181
+        }
+      ],
+      "receipts": {
+        "saved_dir": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-08-splat-parity-walk/package/receipts/fv202/saved",
+        "rerun_load": {
+          "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-08-splat-parity-walk/package/receipts/fv202/rerun_godot_load.json",
+          "sha256": "1cc38399a3e21d2eed7011669a9f592cba2547d1f81491baef84fa584ae58bb1",
+          "bytes": 2890
+        },
+        "rerun_traversal": {
+          "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-08-splat-parity-walk/package/receipts/fv202/rerun_traversal_run.log",
+          "sha256": "e0370e4113ef2f5922651e8a51b031299587abffa88c2a5d43357bfd64bc50e2",
+          "bytes": 14738
+        },
+        "probes": {
+          "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-08-splat-parity-walk/package/receipts/fv202/probes.json",
+          "sha256": "401e5601307a18ae05dc24a38ba650e7104f5e86aa65a21bf99e3576c3ad830f",
+          "bytes": 1733
+        }
+      }
+    }
+  },
+  "content_sha256": "d9d34b1cfa36a1fe39d94bb6ac916e52cb251310cd33153efc9918bbc1a6dc30",
+  "receipts": {
+    "fv101": {
+      "route": "fv101",
+      "saved_log_matches_rerun": true,
+      "saved_as_built_matches_rerun": true,
+      "saved_log_sha256": "f095bebc714ec66288772acfde3891235d411fa102f04b891e215d7f3185914a",
+      "rerun_log_sha256": "f095bebc714ec66288772acfde3891235d411fa102f04b891e215d7f3185914a",
+      "as_built_sha256_saved": "96b5139ce25a77b7e97a2d3d44328dd96e4b56299149f07f910a44ec7161e7f0",
+      "as_built_sha256_rerun": "96b5139ce25a77b7e97a2d3d44328dd96e4b56299149f07f910a44ec7161e7f0",
+      "note": "the as-built block is the acceptance evidence; a differing full log is a floating-point line inside a negative control, not a failed walk",
+      "receipts": {
+        "passed": true,
+        "routes": {
+          "route_outbound": {
+            "metres": 8.47,
+            "floor_support_pct": 100.0
+          },
+          "boundary_out": {
+            "metres": 15.26,
+            "floor_support_pct": 100.0
+          },
+          "boundary_back": {
+            "metres": 15.2,
+            "floor_support_pct": 100.0
+          },
+          "route_inbound": {
+            "metres": 8.4,
+            "floor_support_pct": 100.0
+          }
+        },
+        "probes": [
+          {
+            "name": "column",
+            "travel_m": 1.33,
+            "stop_error_m": 0.031,
+            "planned_face_m": [
+              -3.589141,
+              -2.007978
+            ],
+            "tolerance_m": 0.15
+          },
+          {
+            "name": "wall",
+            "travel_m": 1.25,
+            "stop_error_m": 0.012,
+            "planned_face_m": [
+              5.610859,
+              3.402022
+            ],
+            "tolerance_m": 0.15
+          },
+          {
+            "name": "opening",
+            "travel_m": 0.61,
+            "stop_error_m": 0.087,
+            "planned_face_m": [
+              6.300859,
+              1.512022
+            ],
+            "tolerance_m": 0.15
+          }
+        ],
+        "probe_skips": []
+      }
+    },
+    "fv202": {
+      "route": "fv202",
+      "saved_log_matches_rerun": true,
+      "saved_as_built_matches_rerun": true,
+      "saved_log_sha256": "e0370e4113ef2f5922651e8a51b031299587abffa88c2a5d43357bfd64bc50e2",
+      "rerun_log_sha256": "e0370e4113ef2f5922651e8a51b031299587abffa88c2a5d43357bfd64bc50e2",
+      "as_built_sha256_saved": "ccafec36dced54d3bf49175f00b83fd3b97dd98eaf63a410b78e2f765e9218bc",
+      "as_built_sha256_rerun": "ccafec36dced54d3bf49175f00b83fd3b97dd98eaf63a410b78e2f765e9218bc",
+      "note": "the as-built block is the acceptance evidence; a differing full log is a floating-point line inside a negative control, not a failed walk",
+      "receipts": {
+        "passed": true,
+        "routes": {
+          "route_outbound": {
+            "metres": 9.8,
+            "floor_support_pct": 100.0
+          },
+          "boundary_out": {
+            "metres": 14.4,
+            "floor_support_pct": 100.0
+          },
+          "boundary_back": {
+            "metres": 14.4,
+            "floor_support_pct": 100.0
+          },
+          "route_inbound": {
+            "metres": 9.6,
+            "floor_support_pct": 100.0
+          }
+        },
+        "probes": [
+          {
+            "name": "column",
+            "travel_m": 1.2,
+            "stop_error_m": 0.086,
+            "planned_face_m": [
+              -1.79537,
+              2.078874
+            ],
+            "tolerance_m": 0.15
+          },
+          {
+            "name": "wall",
+            "travel_m": 1.42,
+            "stop_error_m": 0.074,
+            "planned_face_m": [
+              3.65463,
+              5.408874
+            ],
+            "tolerance_m": 0.15
+          }
+        ],
+        "probe_skips": [
+          {
+            "name": "opening",
+            "reason": "no face within the 2.0 m probe ray is at least a capsule diameter wide; the control is unexercised rather than tested against a post the body would slide around"
+          }
+        ]
+      }
+    }
+  },
+  "black_tile_analysis": {
+    "library_960:spawn": {
+      "resolution": [
+        960,
+        540
+      ],
+      "black_fraction": 0.0,
+      "dark_fraction": 0.0,
+      "tile_count": 0,
+      "tile_area_fraction": 0.0,
+      "void_fraction": 0.0
+    },
+    "library_960:reverse": {
+      "resolution": [
+        960,
+        540
+      ],
+      "black_fraction": 0.0,
+      "dark_fraction": 0.0,
+      "tile_count": 0,
+      "tile_area_fraction": 0.0,
+      "void_fraction": 0.0
+    },
+    "library_960:lateral_wall_approach": {
+      "resolution": [
+        960,
+        540
+      ],
+      "black_fraction": 0.0,
+      "dark_fraction": 0.0,
+      "tile_count": 0,
+      "tile_area_fraction": 0.0,
+      "void_fraction": 0.0
+    },
+    "library_960:corner": {
+      "resolution": [
+        960,
+        540
+      ],
+      "black_fraction": 0.0,
+      "dark_fraction": 0.0,
+      "tile_count": 0,
+      "tile_area_fraction": 0.0,
+      "void_fraction": 0.0
+    },
+    "library_960:doorway": {
+      "resolution": [
+        960,
+        540
+      ],
+      "black_fraction": 0.0,
+      "dark_fraction": 0.0,
+      "tile_count": 0,
+      "tile_area_fraction": 0.0,
+      "void_fraction": 0.0
+    },
+    "library_960:spawn_player": {
+      "resolution": [
+        960,
+        540
+      ],
+      "black_fraction": 0.0,
+      "dark_fraction": 0.0,
+      "tile_count": 0,
+      "tile_area_fraction": 0.0,
+      "void_fraction": 0.0
+    },
+    "library_1080:spawn": {
+      "resolution": [
+        1920,
+        1080
+      ],
+      "black_fraction": 0.0,
+      "dark_fraction": 0.0,
+      "tile_count": 0,
+      "tile_area_fraction": 0.0,
+      "void_fraction": 0.0
+    },
+    "library_1080:reverse": {
+      "resolution": [
+        1920,
+        1080
+      ],
+      "black_fraction": 0.0,
+      "dark_fraction": 0.0,
+      "tile_count": 0,
+      "tile_area_fraction": 0.0,
+      "void_fraction": 0.0
+    },
+    "library_1080:lateral_wall_approach": {
+      "resolution": [
+        1920,
+        1080
+      ],
+      "black_fraction": 0.0,
+      "dark_fraction": 0.0,
+      "tile_count": 0,
+      "tile_area_fraction": 0.0,
+      "void_fraction": 0.0
+    },
+    "library_1080:corner": {
+      "resolution": [
+        1920,
+        1080
+      ],
+      "black_fraction": 0.0,
+      "dark_fraction": 0.0,
+      "tile_count": 0,
+      "tile_area_fraction": 0.0,
+      "void_fraction": 0.0
+    },
+    "library_1080:doorway": {
+      "resolution": [
+        1920,
+        1080
+      ],
+      "black_fraction": 0.0,
+      "dark_fraction": 0.0,
+      "tile_count": 0,
+      "tile_area_fraction": 0.0,
+      "void_fraction": 0.0
+    },
+    "library_1080:spawn_player": {
+      "resolution": [
+        1920,
+        1080
+      ],
+      "black_fraction": 0.0,
+      "dark_fraction": 0.0,
+      "tile_count": 0,
+      "tile_area_fraction": 0.0,
+      "void_fraction": 0.0
+    },
+    "fv101_960:spawn": {
+      "resolution": [
+        960,
+        540
+      ],
+      "black_fraction": 0.0,
+      "dark_fraction": 0.0,
+      "tile_count": 0,
+      "tile_area_fraction": 0.0,
+      "void_fraction": 0.0
+    },
+    "fv101_960:reverse": {
+      "resolution": [
+        960,
+        540
+      ],
+      "black_fraction": 0.0,
+      "dark_fraction": 1.0,
+      "tile_count": 0,
+      "tile_area_fraction": 0.0,
+      "void_fraction": 0.0
+    },
+    "fv101_960:lateral_wall_approach": {
+      "resolution": [
+        960,
+        540
+      ],
+      "black_fraction": 0.0,
+      "dark_fraction": 0.038887,
+      "tile_count": 0,
+      "tile_area_fraction": 0.0,
+      "void_fraction": 0.0
+    },
+    "fv101_960:corner": {
+      "resolution": [
+        960,
+        540
+      ],
+      "black_fraction": 0.0,
+      "dark_fraction": 0.0,
+      "tile_count": 0,
+      "tile_area_fraction": 0.0,
+      "void_fraction": 0.0
+    },
+    "fv101_960:doorway": {
+      "resolution": [
+        960,
+        540
+      ],
+      "black_fraction": 0.0,
+      "dark_fraction": 0.0,
+      "tile_count": 0,
+      "tile_area_fraction": 0.0,
+      "void_fraction": 0.0
+    },
+    "fv101_960:spawn_player": {
+      "resolution": [
+        960,
+        540
+      ],
+      "black_fraction": 0.0,
+      "dark_fraction": 0.06026,
+      "tile_count": 0,
+      "tile_area_fraction": 0.0,
+      "void_fraction": 0.0
+    },
+    "fv101_960_shell:spawn": {
+      "resolution": [
+        960,
+        540
+      ],
+      "black_fraction": 0.0,
+      "dark_fraction": 0.0,
+      "tile_count": 0,
+      "tile_area_fraction": 0.0,
+      "void_fraction": 0.0
+    },
+    "fv101_960_shell:reverse": {
+      "resolution": [
+        960,
+        540
+      ],
+      "black_fraction": 0.0,
+      "dark_fraction": 0.0,
+      "tile_count": 0,
+      "tile_area_fraction": 0.0,
+      "void_fraction": 0.0
+    },
+    "fv101_960_shell:lateral_wall_approach": {
+      "resolution": [
+        960,
+        540
+      ],
+      "black_fraction": 0.0,
+      "dark_fraction": 0.0,
+      "tile_count": 0,
+      "tile_area_fraction": 0.0,
+      "void_fraction": 0.0
+    },
+    "fv101_960_shell:corner": {
+      "resolution": [
+        960,
+        540
+      ],
+      "black_fraction": 0.0,
+      "dark_fraction": 0.0,
+      "tile_count": 0,
+      "tile_area_fraction": 0.0,
+      "void_fraction": 0.0
+    },
+    "fv101_960_shell:doorway": {
+      "resolution": [
+        960,
+        540
+      ],
+      "black_fraction": 0.0,
+      "dark_fraction": 0.0,
+      "tile_count": 0,
+      "tile_area_fraction": 0.0,
+      "void_fraction": 0.0
+    },
+    "fv101_960_shell:spawn_player": {
+      "resolution": [
+        960,
+        540
+      ],
+      "black_fraction": 0.0,
+      "dark_fraction": 0.0,
+      "tile_count": 0,
+      "tile_area_fraction": 0.0,
+      "void_fraction": 0.0
+    },
+    "fv101_960_shellonly:spawn": {
+      "resolution": [
+        960,
+        540
+      ],
+      "black_fraction": 0.0,
+      "dark_fraction": 0.0,
+      "tile_count": 0,
+      "tile_area_fraction": 0.0,
+      "void_fraction": 0.0
+    },
+    "fv101_960_shellonly:reverse": {
+      "resolution": [
+        960,
+        540
+      ],
+      "black_fraction": 0.0,
+      "dark_fraction": 0.0,
+      "tile_count": 0,
+      "tile_area_fraction": 0.0,
+      "void_fraction": 0.0
+    },
+    "fv101_960_shellonly:lateral_wall_approach": {
+      "resolution": [
+        960,
+        540
+      ],
+      "black_fraction": 0.0,
+      "dark_fraction": 0.0,
+      "tile_count": 0,
+      "tile_area_fraction": 0.0,
+      "void_fraction": 0.0
+    },
+    "fv101_960_shellonly:corner": {
+      "resolution": [
+        960,
+        540
+      ],
+      "black_fraction": 0.0,
+      "dark_fraction": 0.0,
+      "tile_count": 0,
+      "tile_area_fraction": 0.0,
+      "void_fraction": 0.0
+    },
+    "fv101_960_shellonly:doorway": {
+      "resolution": [
+        960,
+        540
+      ],
+      "black_fraction": 0.0,
+      "dark_fraction": 0.0,
+      "tile_count": 0,
+      "tile_area_fraction": 0.0,
+      "void_fraction": 0.0
+    },
+    "fv101_960_shellonly:spawn_player": {
+      "resolution": [
+        960,
+        540
+      ],
+      "black_fraction": 0.0,
+      "dark_fraction": 0.0,
+      "tile_count": 0,
+      "tile_area_fraction": 0.0,
+      "void_fraction": 0.0
+    },
+    "fv101_1080:spawn": {
+      "resolution": [
+        1920,
+        1080
+      ],
+      "black_fraction": 0.0,
+      "dark_fraction": 0.0,
+      "tile_count": 0,
+      "tile_area_fraction": 0.0,
+      "void_fraction": 0.0
+    },
+    "fv101_1080:reverse": {
+      "resolution": [
+        1920,
+        1080
+      ],
+      "black_fraction": 0.0,
+      "dark_fraction": 1.0,
+      "tile_count": 0,
+      "tile_area_fraction": 0.0,
+      "void_fraction": 0.0
+    },
+    "fv101_1080:lateral_wall_approach": {
+      "resolution": [
+        1920,
+        1080
+      ],
+      "black_fraction": 0.0,
+      "dark_fraction": 0.041734,
+      "tile_count": 0,
+      "tile_area_fraction": 0.0,
+      "void_fraction": 0.0
+    },
+    "fv101_1080:corner": {
+      "resolution": [
+        1920,
+        1080
+      ],
+      "black_fraction": 0.0,
+      "dark_fraction": 0.0,
+      "tile_count": 0,
+      "tile_area_fraction": 0.0,
+      "void_fraction": 0.0
+    },
+    "fv101_1080:doorway": {
+      "resolution": [
+        1920,
+        1080
+      ],
+      "black_fraction": 0.0,
+      "dark_fraction": 0.0,
+      "tile_count": 0,
+      "tile_area_fraction": 0.0,
+      "void_fraction": 0.0
+    },
+    "fv101_1080:spawn_player": {
+      "resolution": [
+        1920,
+        1080
+      ],
+      "black_fraction": 0.0,
+      "dark_fraction": 0.066733,
+      "tile_count": 0,
+      "tile_area_fraction": 0.0,
+      "void_fraction": 0.0
+    },
+    "fv202_960:spawn": {
+      "resolution": [
+        960,
+        540
+      ],
+      "black_fraction": 0.0,
+      "dark_fraction": 0.0,
+      "tile_count": 0,
+      "tile_area_fraction": 0.0,
+      "void_fraction": 0.0
+    },
+    "fv202_960:reverse": {
+      "resolution": [
+        960,
+        540
+      ],
+      "black_fraction": 0.0,
+      "dark_fraction": 1.0,
+      "tile_count": 0,
+      "tile_area_fraction": 0.0,
+      "void_fraction": 0.0
+    },
+    "fv202_960:lateral_wall_approach": {
+      "resolution": [
+        960,
+        540
+      ],
+      "black_fraction": 0.0,
+      "dark_fraction": 0.017849,
+      "tile_count": 0,
+      "tile_area_fraction": 0.0,
+      "void_fraction": 0.0
+    },
+    "fv202_960:corner": {
+      "resolution": [
+        960,
+        540
+      ],
+      "black_fraction": 0.0,
+      "dark_fraction": 0.001769,
+      "tile_count": 0,
+      "tile_area_fraction": 0.0,
+      "void_fraction": 0.0
+    },
+    "fv202_960:doorway": {
+      "resolution": [
+        960,
+        540
+      ],
+      "black_fraction": 0.0,
+      "dark_fraction": 6e-06,
+      "tile_count": 0,
+      "tile_area_fraction": 0.0,
+      "void_fraction": 0.0
+    },
+    "fv202_960:spawn_player": {
+      "resolution": [
+        960,
+        540
+      ],
+      "black_fraction": 0.0,
+      "dark_fraction": 0.028326,
+      "tile_count": 0,
+      "tile_area_fraction": 0.0,
+      "void_fraction": 0.0
+    },
+    "fv202_960_shell:spawn": {
+      "resolution": [
+        960,
+        540
+      ],
+      "black_fraction": 0.0,
+      "dark_fraction": 0.0,
+      "tile_count": 0,
+      "tile_area_fraction": 0.0,
+      "void_fraction": 0.0
+    },
+    "fv202_960_shell:reverse": {
+      "resolution": [
+        960,
+        540
+      ],
+      "black_fraction": 0.0,
+      "dark_fraction": 0.0,
+      "tile_count": 0,
+      "tile_area_fraction": 0.0,
+      "void_fraction": 0.0
+    },
+    "fv202_960_shell:lateral_wall_approach": {
+      "resolution": [
+        960,
+        540
+      ],
+      "black_fraction": 0.0,
+      "dark_fraction": 0.0,
+      "tile_count": 0,
+      "tile_area_fraction": 0.0,
+      "void_fraction": 0.0
+    },
+    "fv202_960_shell:corner": {
+      "resolution": [
+        960,
+        540
+      ],
+      "black_fraction": 0.0,
+      "dark_fraction": 0.0,
+      "tile_count": 0,
+      "tile_area_fraction": 0.0,
+      "void_fraction": 0.0
+    },
+    "fv202_960_shell:doorway": {
+      "resolution": [
+        960,
+        540
+      ],
+      "black_fraction": 0.0,
+      "dark_fraction": 0.0,
+      "tile_count": 0,
+      "tile_area_fraction": 0.0,
+      "void_fraction": 0.0
+    },
+    "fv202_960_shell:spawn_player": {
+      "resolution": [
+        960,
+        540
+      ],
+      "black_fraction": 0.0,
+      "dark_fraction": 0.0,
+      "tile_count": 0,
+      "tile_area_fraction": 0.0,
+      "void_fraction": 0.0
+    },
+    "fv202_960_shellonly:spawn": {
+      "resolution": [
+        960,
+        540
+      ],
+      "black_fraction": 0.0,
+      "dark_fraction": 0.0,
+      "tile_count": 0,
+      "tile_area_fraction": 0.0,
+      "void_fraction": 0.0
+    },
+    "fv202_960_shellonly:reverse": {
+      "resolution": [
+        960,
+        540
+      ],
+      "black_fraction": 0.0,
+      "dark_fraction": 0.0,
+      "tile_count": 0,
+      "tile_area_fraction": 0.0,
+      "void_fraction": 0.0
+    },
+    "fv202_960_shellonly:lateral_wall_approach": {
+      "resolution": [
+        960,
+        540
+      ],
+      "black_fraction": 0.0,
+      "dark_fraction": 0.0,
+      "tile_count": 0,
+      "tile_area_fraction": 0.0,
+      "void_fraction": 0.0
+    },
+    "fv202_960_shellonly:corner": {
+      "resolution": [
+        960,
+        540
+      ],
+      "black_fraction": 0.0,
+      "dark_fraction": 0.0,
+      "tile_count": 0,
+      "tile_area_fraction": 0.0,
+      "void_fraction": 0.0
+    },
+    "fv202_960_shellonly:doorway": {
+      "resolution": [
+        960,
+        540
+      ],
+      "black_fraction": 0.0,
+      "dark_fraction": 0.0,
+      "tile_count": 0,
+      "tile_area_fraction": 0.0,
+      "void_fraction": 0.0
+    },
+    "fv202_960_shellonly:spawn_player": {
+      "resolution": [
+        960,
+        540
+      ],
+      "black_fraction": 0.0,
+      "dark_fraction": 0.0,
+      "tile_count": 0,
+      "tile_area_fraction": 0.0,
+      "void_fraction": 0.0
+    },
+    "fv202_1080:spawn": {
+      "resolution": [
+        1920,
+        1080
+      ],
+      "black_fraction": 0.0,
+      "dark_fraction": 0.0,
+      "tile_count": 0,
+      "tile_area_fraction": 0.0,
+      "void_fraction": 0.0
+    },
+    "fv202_1080:reverse": {
+      "resolution": [
+        1920,
+        1080
+      ],
+      "black_fraction": 0.0,
+      "dark_fraction": 1.0,
+      "tile_count": 0,
+      "tile_area_fraction": 0.0,
+      "void_fraction": 0.0
+    },
+    "fv202_1080:lateral_wall_approach": {
+      "resolution": [
+        1920,
+        1080
+      ],
+      "black_fraction": 0.0,
+      "dark_fraction": 0.01915,
+      "tile_count": 0,
+      "tile_area_fraction": 0.0,
+      "void_fraction": 0.0
+    },
+    "fv202_1080:corner": {
+      "resolution": [
+        1920,
+        1080
+      ],
+      "black_fraction": 0.0,
+      "dark_fraction": 0.00268,
+      "tile_count": 0,
+      "tile_area_fraction": 0.0,
+      "void_fraction": 0.0
+    },
+    "fv202_1080:doorway": {
+      "resolution": [
+        1920,
+        1080
+      ],
+      "black_fraction": 0.0,
+      "dark_fraction": 1e-05,
+      "tile_count": 0,
+      "tile_area_fraction": 0.0,
+      "void_fraction": 0.0
+    },
+    "fv202_1080:spawn_player": {
+      "resolution": [
+        1920,
+        1080
+      ],
+      "black_fraction": 0.0,
+      "dark_fraction": 0.03342,
+      "tile_count": 0,
+      "tile_area_fraction": 0.0,
+      "void_fraction": 0.0
+    }
+  },
+  "differences": [
+    {
+      "view": "spawn",
+      "library": "continuous floor, ceiling grid, wallpaper and crisp light fittings; north opening visible",
+      "fv101": "room shape and lighting recognisable; ceiling lines, wall/floor edges and one floor edge smear",
+      "fv202": "same as fv101 with slightly more ceiling smear",
+      "difference": "shared edges are view-dependent rather than surfaces"
+    },
+    {
+      "view": "reverse",
+      "library": "south doorway and wall, lit and continuous",
+      "fv101": "100 % dark background",
+      "fv202": "100 % dark background",
+      "difference": "no reconstruction behind the first camera; the shell still has a surface there"
+    },
+    {
+      "view": "lateral_wall_approach",
+      "library": "wall filling the frame, wallpaper weave and trim visible",
+      "fv101": "streaks and floaters, no coherent wall; 3.9 % dark",
+      "fv202": "streaks and floaters; 1.8 % dark",
+      "difference": "the partition is not reconstructed as a surface"
+    },
+    {
+      "view": "corner",
+      "library": "two clean wall planes meeting at the floor",
+      "fv101": "dense floaters, purple floater, dark gaps; no corner",
+      "fv202": "same, slightly tighter",
+      "difference": "corner geometry and view coverage are missing"
+    },
+    {
+      "view": "doorway",
+      "library": "clear 2.0 x 2.1 m opening with the next corridor visible through it",
+      "fv101": "smeared wall and bright blob; no doorframe or opening",
+      "fv202": "same",
+      "difference": "the source doorway is not reproduced; the shell's only opening is off-axis"
+    },
+    {
+      "view": "spawn_player",
+      "library": "clean spawn view toward the north opening",
+      "fv101": "heavy black holes and streaks across the first frame; 6.0 % dark",
+      "fv202": "heavy black holes and streaks; 2.8 % dark",
+      "difference": "the staged identity yaw faces across the lane, where coverage is weakest"
+    }
+  ],
+  "resolutions": {
+    "primary": [
+      960,
+      540
+    ],
+    "intended_play": [
+      1920,
+      1080
+    ],
+    "fov_deg": 75.0
+  },
+  "reference_scene": {
+    "res_path": "res://source_library/sources/video-61b91dbeb9026dc7/rooms/chevron-cross-corridor-v2-north-south-socket/room.tscn",
+    "room": "chevron-cross-corridor-v2-north-south-socket",
+    "floor_m": 0.0,
+    "authored_size_m": [
+      16.0,
+      4.2,
+      20.0
+    ],
+    "eye_height_m": 1.1,
+    "source_capture": {
+      "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-07-vggt-full/capture-chevron_cross_corridor_z.json",
+      "sha256": "0542cff1a4edb58f8d1f6418d8721b209e9af350130615100eb905046a30d1f1",
+      "bytes": 32481
+    },
+    "captures": [
+      {
+        "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-08-splat-parity-walk/renders/960/library/capture_manifest.json",
+        "sha256": "37aa9374b69b9091c575e7f3a3f57a009163a80d114319e0c2aa7a9e847c130d",
+        "bytes": 4597
+      },
+      {
+        "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-08-splat-parity-walk/renders/1080/library/capture_manifest.json",
+        "sha256": "9866b3e342f81fafd4faed2a3e3e72a1bf8f3b8cb7c5c7a0a6934fd8e3d5b4ae",
+        "bytes": 4610
+      }
+    ]
+  }
+}
