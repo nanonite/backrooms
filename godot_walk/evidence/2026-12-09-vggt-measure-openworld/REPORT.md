@@ -96,7 +96,10 @@ run one at a time.
 | B | 20/20 posed | 300 000 | 0.227 / 0.774 / 1.335 | 8 780 | 11 441 |
 
 VGGT does not "register" frames the way COLMAP does; all 20 frames are posed,
-so the coverage is 20/20 by construction. Reprojection error is internal
+so the coverage is 20/20 by construction. The per-frame camera centre and
+forward/up axes are recorded under `cameras` in
+[`measurement/A.json`](measurement/A.json) and
+[`measurement/B.json`](measurement/B.json). Reprojection error is internal
 consistency, not accuracy. Per-frame depth-confidence medians are compressed
 near 1.0 (A 1.02–2.64, B 1.03–2.43), which is the same behaviour #355 recorded;
 it is reported per frame in [`export_meta/A.json`](export_meta/A.json) and
