@@ -1,0 +1,20 @@
+schema_version = "1.0.0"
+
+id = "blender_splat_cleanup"
+version = "0.1.0"
+name = "GDGS Splat Cleanup"
+tagline = "Crop, de-floater and export canonical 3DGS PLY for Godot"
+maintainer = "Backrooms / splat_walk"
+type = "add-on"
+website = "https://code.blender.org/2026/10/splatting-the-gaussians-into-blender/"
+
+tags = ["Import-Export", "Object"]
+
+blender_version_min = "5.3.0"
+
+license = [
+  "SPDX:GPL-3.0-or-later",
+]
+
+[permissions]
+files = "Import and export Gaussian splat PLY files"

@@ -1,0 +1,655 @@
+{
+  "schema": "blender_splat_cleanup_poses_v1",
+  "fov_deg": 75.0,
+  "eye_height_m": 1.1,
+  "source_poses": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-08-splat-parity-walk/poses.json",
+  "resolutions": {
+    "primary": [
+      960,
+      540
+    ],
+    "intended_play": [
+      1920,
+      1080
+    ]
+  },
+  "library": {
+    "layout": "room",
+    "floor_m": 0.0,
+    "eye_height_m": 1.1,
+    "poses": [
+      {
+        "name": "spawn",
+        "eye": [
+          0.0,
+          1.1,
+          8.4
+        ],
+        "look_at": [
+          0.0,
+          1.1,
+          4.4
+        ],
+        "description": "authored spawn position at eye height, facing the north opening"
+      },
+      {
+        "name": "reverse",
+        "eye": [
+          0.0,
+          1.1,
+          8.4
+        ],
+        "look_at": [
+          0.0,
+          1.1,
+          12.4
+        ],
+        "description": "the same spawn position, looking back toward the south doorway"
+      },
+      {
+        "name": "lateral_wall_approach",
+        "eye": [
+          3.0,
+          1.1,
+          1.5
+        ],
+        "look_at": [
+          7.0,
+          1.1,
+          1.5
+        ],
+        "description": "1.5 m from the east partition, facing it across the lane"
+      },
+      {
+        "name": "corner",
+        "eye": [
+          5.5,
+          1.1,
+          -8.0
+        ],
+        "look_at": [
+          8.623476,
+          1.1,
+          -10.49878
+        ],
+        "description": "facing the north-east room corner at (8.0, -10.0)"
+      },
+      {
+        "name": "doorway",
+        "eye": [
+          0.0,
+          1.1,
+          -7.0
+        ],
+        "look_at": [
+          0.0,
+          1.1,
+          -11.0
+        ],
+        "description": "3.15 m from the north doorway, facing through it"
+      },
+      {
+        "name": "spawn_player",
+        "eye": [
+          0.0,
+          1.1,
+          8.4
+        ],
+        "look_at": [
+          0.0,
+          1.1,
+          4.4
+        ],
+        "description": "the library room's own Player at its authored spawn; the room's identity yaw faces room north, so this view is the matched spawn"
+      }
+    ],
+    "scene": "res://source_library/sources/video-61b91dbeb9026dc7/rooms/chevron-cross-corridor-v2-north-south-socket/room.tscn",
+    "camera_mode": "player",
+    "spawn_player": {
+      "description": "the library room's authored spawn; identical to the matched spawn pose"
+    }
+  },
+  "routes": {
+    "fv101_crop": {
+      "scene": "res://assets/splat_route_chevron_cross_corridor_z_vggt_freeview_seed101_blender_crop/splat_route_chevron_cross_corridor_z_vggt_freeview_seed101_blender_crop.tscn",
+      "variant": "crop",
+      "poses": [
+        {
+          "name": "spawn",
+          "eye": [
+            -7.755583,
+            0.246864,
+            -0.076472
+          ],
+          "look_at": [
+            -3.755607,
+            0.246864,
+            -0.090272
+          ],
+          "description": "authored spawn position at eye height, facing the north opening"
+        },
+        {
+          "name": "reverse",
+          "eye": [
+            -7.755583,
+            0.246864,
+            -0.076472
+          ],
+          "look_at": [
+            -11.755559,
+            0.246864,
+            -0.062673
+          ],
+          "description": "the same spawn position, looking back toward the south doorway"
+        },
+        {
+          "name": "lateral_wall_approach",
+          "eye": [
+            -2.943909,
+            0.246864,
+            1.995852
+          ],
+          "look_at": [
+            -2.93011,
+            0.246864,
+            5.995828
+          ],
+          "description": "1.5 m from the east partition, facing it across the lane"
+        },
+        {
+          "name": "corner",
+          "eye": [
+            3.676942,
+            0.246864,
+            3.71378
+          ],
+          "look_at": [
+            6.186482,
+            0.246864,
+            6.828617
+          ],
+          "description": "facing the north-east room corner at (8.0, -10.0)"
+        },
+        {
+          "name": "doorway",
+          "eye": [
+            2.967431,
+            0.246864,
+            -0.113465
+          ],
+          "look_at": [
+            6.967407,
+            0.246864,
+            -0.127265
+          ],
+          "description": "3.15 m from the north doorway, facing through it"
+        },
+        {
+          "name": "spawn_player",
+          "eye": [
+            -0.303362,
+            0.246864,
+            -0.053853
+          ],
+          "look_at": [
+            -0.303362,
+            0.246864,
+            -4.053853
+          ],
+          "description": "the staged Player at its traversal spawn; identity yaw faces world -Z across the lane"
+        }
+      ]
+    },
+    "fv101_floater": {
+      "scene": "res://assets/splat_route_chevron_cross_corridor_z_vggt_freeview_seed101_blender_floater/splat_route_chevron_cross_corridor_z_vggt_freeview_seed101_blender_floater.tscn",
+      "variant": "floater",
+      "poses": [
+        {
+          "name": "spawn",
+          "eye": [
+            -7.755583,
+            0.246864,
+            -0.076472
+          ],
+          "look_at": [
+            -3.755607,
+            0.246864,
+            -0.090272
+          ],
+          "description": "authored spawn position at eye height, facing the north opening"
+        },
+        {
+          "name": "reverse",
+          "eye": [
+            -7.755583,
+            0.246864,
+            -0.076472
+          ],
+          "look_at": [
+            -11.755559,
+            0.246864,
+            -0.062673
+          ],
+          "description": "the same spawn position, looking back toward the south doorway"
+        },
+        {
+          "name": "lateral_wall_approach",
+          "eye": [
+            -2.943909,
+            0.246864,
+            1.995852
+          ],
+          "look_at": [
+            -2.93011,
+            0.246864,
+            5.995828
+          ],
+          "description": "1.5 m from the east partition, facing it across the lane"
+        },
+        {
+          "name": "corner",
+          "eye": [
+            3.676942,
+            0.246864,
+            3.71378
+          ],
+          "look_at": [
+            6.186482,
+            0.246864,
+            6.828617
+          ],
+          "description": "facing the north-east room corner at (8.0, -10.0)"
+        },
+        {
+          "name": "doorway",
+          "eye": [
+            2.967431,
+            0.246864,
+            -0.113465
+          ],
+          "look_at": [
+            6.967407,
+            0.246864,
+            -0.127265
+          ],
+          "description": "3.15 m from the north doorway, facing through it"
+        },
+        {
+          "name": "spawn_player",
+          "eye": [
+            -0.303362,
+            0.246864,
+            -0.053853
+          ],
+          "look_at": [
+            -0.303362,
+            0.246864,
+            -4.053853
+          ],
+          "description": "the staged Player at its traversal spawn; identity yaw faces world -Z across the lane"
+        }
+      ]
+    },
+    "fv202_crop": {
+      "scene": "res://assets/splat_route_chevron_cross_corridor_z_vggt_freeview_seed202_blender_crop/splat_route_chevron_cross_corridor_z_vggt_freeview_seed202_blender_crop.tscn",
+      "variant": "crop",
+      "poses": [
+        {
+          "name": "spawn",
+          "eye": [
+            -8.114124,
+            0.255644,
+            0.177974
+          ],
+          "look_at": [
+            -4.114148,
+            0.255644,
+            0.164175
+          ],
+          "description": "authored spawn position at eye height, facing the north opening"
+        },
+        {
+          "name": "reverse",
+          "eye": [
+            -8.114124,
+            0.255644,
+            0.177974
+          ],
+          "look_at": [
+            -12.114101,
+            0.255644,
+            0.191774
+          ],
+          "description": "the same spawn position, looking back toward the south doorway"
+        },
+        {
+          "name": "lateral_wall_approach",
+          "eye": [
+            -3.313758,
+            0.255644,
+            2.245429
+          ],
+          "look_at": [
+            -3.299958,
+            0.255644,
+            6.245405
+          ],
+          "description": "1.5 m from the east partition, facing it across the lane"
+        },
+        {
+          "name": "corner",
+          "eye": [
+            3.291536,
+            0.255644,
+            3.959321
+          ],
+          "look_at": [
+            5.801076,
+            0.255644,
+            7.074157
+          ],
+          "description": "facing the north-east room corner at (8.0, -10.0)"
+        },
+        {
+          "name": "doorway",
+          "eye": [
+            2.583692,
+            0.255644,
+            0.141068
+          ],
+          "look_at": [
+            6.583668,
+            0.255644,
+            0.127269
+          ],
+          "description": "3.15 m from the north doorway, facing through it"
+        },
+        {
+          "name": "spawn_player",
+          "eye": [
+            -0.677345,
+            0.255644,
+            0.200585
+          ],
+          "look_at": [
+            -0.677345,
+            0.255644,
+            -3.799415
+          ],
+          "description": "the staged Player at its traversal spawn; identity yaw faces world -Z across the lane"
+        }
+      ]
+    },
+    "fv202_floater": {
+      "scene": "res://assets/splat_route_chevron_cross_corridor_z_vggt_freeview_seed202_blender_floater/splat_route_chevron_cross_corridor_z_vggt_freeview_seed202_blender_floater.tscn",
+      "variant": "floater",
+      "poses": [
+        {
+          "name": "spawn",
+          "eye": [
+            -8.114124,
+            0.255644,
+            0.177974
+          ],
+          "look_at": [
+            -4.114148,
+            0.255644,
+            0.164175
+          ],
+          "description": "authored spawn position at eye height, facing the north opening"
+        },
+        {
+          "name": "reverse",
+          "eye": [
+            -8.114124,
+            0.255644,
+            0.177974
+          ],
+          "look_at": [
+            -12.114101,
+            0.255644,
+            0.191774
+          ],
+          "description": "the same spawn position, looking back toward the south doorway"
+        },
+        {
+          "name": "lateral_wall_approach",
+          "eye": [
+            -3.313758,
+            0.255644,
+            2.245429
+          ],
+          "look_at": [
+            -3.299958,
+            0.255644,
+            6.245405
+          ],
+          "description": "1.5 m from the east partition, facing it across the lane"
+        },
+        {
+          "name": "corner",
+          "eye": [
+            3.291536,
+            0.255644,
+            3.959321
+          ],
+          "look_at": [
+            5.801076,
+            0.255644,
+            7.074157
+          ],
+          "description": "facing the north-east room corner at (8.0, -10.0)"
+        },
+        {
+          "name": "doorway",
+          "eye": [
+            2.583692,
+            0.255644,
+            0.141068
+          ],
+          "look_at": [
+            6.583668,
+            0.255644,
+            0.127269
+          ],
+          "description": "3.15 m from the north doorway, facing through it"
+        },
+        {
+          "name": "spawn_player",
+          "eye": [
+            -0.677345,
+            0.255644,
+            0.200585
+          ],
+          "look_at": [
+            -0.677345,
+            0.255644,
+            -3.799415
+          ],
+          "description": "the staged Player at its traversal spawn; identity yaw faces world -Z across the lane"
+        }
+      ]
+    },
+    "fv101": {
+      "scene": "res://assets/splat_route_chevron_cross_corridor_z_vggt_freeview_seed101/splat_route_chevron_cross_corridor_z_vggt_freeview_seed101.tscn",
+      "variant": "original",
+      "poses": [
+        {
+          "name": "spawn",
+          "eye": [
+            -7.755583,
+            0.246864,
+            -0.076472
+          ],
+          "look_at": [
+            -3.755607,
+            0.246864,
+            -0.090272
+          ],
+          "description": "authored spawn position at eye height, facing the north opening"
+        },
+        {
+          "name": "reverse",
+          "eye": [
+            -7.755583,
+            0.246864,
+            -0.076472
+          ],
+          "look_at": [
+            -11.755559,
+            0.246864,
+            -0.062673
+          ],
+          "description": "the same spawn position, looking back toward the south doorway"
+        },
+        {
+          "name": "lateral_wall_approach",
+          "eye": [
+            -2.943909,
+            0.246864,
+            1.995852
+          ],
+          "look_at": [
+            -2.93011,
+            0.246864,
+            5.995828
+          ],
+          "description": "1.5 m from the east partition, facing it across the lane"
+        },
+        {
+          "name": "corner",
+          "eye": [
+            3.676942,
+            0.246864,
+            3.71378
+          ],
+          "look_at": [
+            6.186482,
+            0.246864,
+            6.828617
+          ],
+          "description": "facing the north-east room corner at (8.0, -10.0)"
+        },
+        {
+          "name": "doorway",
+          "eye": [
+            2.967431,
+            0.246864,
+            -0.113465
+          ],
+          "look_at": [
+            6.967407,
+            0.246864,
+            -0.127265
+          ],
+          "description": "3.15 m from the north doorway, facing through it"
+        },
+        {
+          "name": "spawn_player",
+          "eye": [
+            -0.303362,
+            0.246864,
+            -0.053853
+          ],
+          "look_at": [
+            -0.303362,
+            0.246864,
+            -4.053853
+          ],
+          "description": "the staged Player at its traversal spawn; identity yaw faces world -Z across the lane"
+        }
+      ]
+    },
+    "fv202": {
+      "scene": "res://assets/splat_route_chevron_cross_corridor_z_vggt_freeview_seed202/splat_route_chevron_cross_corridor_z_vggt_freeview_seed202.tscn",
+      "variant": "original",
+      "poses": [
+        {
+          "name": "spawn",
+          "eye": [
+            -8.114124,
+            0.255644,
+            0.177974
+          ],
+          "look_at": [
+            -4.114148,
+            0.255644,
+            0.164175
+          ],
+          "description": "authored spawn position at eye height, facing the north opening"
+        },
+        {
+          "name": "reverse",
+          "eye": [
+            -8.114124,
+            0.255644,
+            0.177974
+          ],
+          "look_at": [
+            -12.114101,
+            0.255644,
+            0.191774
+          ],
+          "description": "the same spawn position, looking back toward the south doorway"
+        },
+        {
+          "name": "lateral_wall_approach",
+          "eye": [
+            -3.313758,
+            0.255644,
+            2.245429
+          ],
+          "look_at": [
+            -3.299958,
+            0.255644,
+            6.245405
+          ],
+          "description": "1.5 m from the east partition, facing it across the lane"
+        },
+        {
+          "name": "corner",
+          "eye": [
+            3.291536,
+            0.255644,
+            3.959321
+          ],
+          "look_at": [
+            5.801076,
+            0.255644,
+            7.074157
+          ],
+          "description": "facing the north-east room corner at (8.0, -10.0)"
+        },
+        {
+          "name": "doorway",
+          "eye": [
+            2.583692,
+            0.255644,
+            0.141068
+          ],
+          "look_at": [
+            6.583668,
+            0.255644,
+            0.127269
+          ],
+          "description": "3.15 m from the north doorway, facing through it"
+        },
+        {
+          "name": "spawn_player",
+          "eye": [
+            -0.677345,
+            0.255644,
+            0.200585
+          ],
+          "look_at": [
+            -0.677345,
+            0.255644,
+            -3.799415
+          ],
+          "description": "the staged Player at its traversal spawn; identity yaw faces world -Z across the lane"
+        }
+      ]
+    }
+  },
+  "notes": "Poses are the #373 matched set unchanged: the cleaned PLY keeps the source raw frame, so the same world poses apply. Eye height is 1.10 m above each scene's own floor."
+}

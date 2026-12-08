@@ -1,0 +1,144 @@
+{
+  "verification": {
+    "checks": [
+      {
+        "check": "manifest_read",
+        "detail": "res://assets/splat_route_chevron_cross_corridor_z_vggt_freeview_seed202_blender_crop/alignment_manifest.json",
+        "passed": true
+      },
+      {
+        "check": "scene_loads",
+        "detail": "res://assets/splat_route_chevron_cross_corridor_z_vggt_freeview_seed202_blender_crop/splat_route_chevron_cross_corridor_z_vggt_freeview_seed202_blender_crop.tscn",
+        "passed": true
+      },
+      {
+        "check": "scene_instantiates",
+        "detail": "res://assets/splat_route_chevron_cross_corridor_z_vggt_freeview_seed202_blender_crop/splat_route_chevron_cross_corridor_z_vggt_freeview_seed202_blender_crop.tscn",
+        "passed": true
+      },
+      {
+        "check": "body_GeneratedCollision",
+        "detail": "present=true static=true",
+        "passed": true
+      },
+      {
+        "check": "body_SafetyNet",
+        "detail": "present=true static=true",
+        "passed": true
+      },
+      {
+        "check": "splat_node_present",
+        "detail": "CorridorSplatNode",
+        "passed": true
+      },
+      {
+        "check": "splat_resource_present",
+        "detail": "res:// resource on the node",
+        "passed": true
+      },
+      {
+        "check": "splat_count_positive",
+        "detail": "194681 splats",
+        "passed": true
+      },
+      {
+        "check": "alignment_transform_matches_manifest",
+        "detail": "metres_per_unit=5.691953 splat_count=194681 basis_delta=0.000000",
+        "passed": true
+      },
+      {
+        "check": "collision_triangles",
+        "detail": "124460 triangles load_error=",
+        "passed": true
+      },
+      {
+        "check": "collision_shape",
+        "detail": "shape=ConcavePolygonShape3D face_vertices=373380",
+        "passed": true
+      },
+      {
+        "check": "collision_transform_matches_manifest",
+        "detail": "basis_delta=0.000000 origin_delta=0.000000 m (limits 0.000100 / 0.001000)",
+        "passed": true
+      },
+      {
+        "check": "player_capsule_present",
+        "detail": "r=0.300 h=1.200",
+        "passed": true
+      },
+      {
+        "check": "spawn_floor_body",
+        "detail": "body=GeneratedCollision",
+        "passed": true
+      },
+      {
+        "check": "spawn_floor_hit",
+        "detail": "floor_y=-0.8444 contract_floor=-0.9044",
+        "passed": true
+      },
+      {
+        "check": "spawn_floor_matches_contract",
+        "detail": "delta=0.0600 m (limit 0.25)",
+        "passed": true
+      },
+      {
+        "check": "spawn_capsule_clear",
+        "detail": "capsule_bottom=-0.8444 floor=-0.8444",
+        "passed": true
+      },
+      {
+        "check": "spawn_fall",
+        "detail": "fall=-0.0000 m (limit 1.00)",
+        "passed": true
+      }
+    ],
+    "engine_version": "4.6.3-stable (official)",
+    "failed_checks": [],
+    "manifest": "res://assets/splat_route_chevron_cross_corridor_z_vggt_freeview_seed202_blender_crop/alignment_manifest.json",
+    "passed": true,
+    "scene": "res://assets/splat_route_chevron_cross_corridor_z_vggt_freeview_seed202_blender_crop/splat_route_chevron_cross_corridor_z_vggt_freeview_seed202_blender_crop.tscn"
+  },
+  "aabb": {
+    "local_aabb": {
+      "end": [
+        1.07272112369537,
+        1.60136640071869,
+        0.355850577354431
+      ],
+      "position": [
+        -0.954713463783264,
+        -0.86663830280304,
+        -0.241462245583534
+      ],
+      "size": [
+        2.02743458747864,
+        2.46800470352173,
+        0.597312808036804
+      ]
+    },
+    "node_origin": [
+      -2.67424201965332,
+      -0.0298510007560253,
+      -0.136931002140045
+    ],
+    "scene": "res://assets/splat_route_chevron_cross_corridor_z_vggt_freeview_seed202_blender_crop/splat_route_chevron_cross_corridor_z_vggt_freeview_seed202_blender_crop.tscn",
+    "splat_count": 194681,
+    "world_aabb": {
+      "end": [
+        6.44066095352173,
+        1.99563384056091,
+        5.9689474105835
+      ],
+      "position": [
+        -7.60710668563843,
+        -1.40424275398254,
+        -5.57111549377441
+      ],
+      "size": [
+        14.0477676391602,
+        3.39987659454346,
+        11.5400629043579
+      ]
+    }
+  }
+}

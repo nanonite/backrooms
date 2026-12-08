@@ -1,0 +1,120 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Read and write Blender 5.3 native Gaussian splats as canonical 3DGS PLY.
+
+Blender 5.3 imports a 3DGS PLY as a point cloud of type ``GAUSSIAN_SPLAT`` and
+has no exporter for it. The attribute mapping is documented in
+``docs/BLENDER_GAUSSIAN_SPLAT_RESEARCH_NOTE.md``:
+
+* ``position``          -- world position (3 floats)
+* ``scale``             -- linear Gaussian scale (3 floats; PLY stores log)
+* ``rotation``          -- unit quaternion w, x, y, z (4 floats)
+* ``radiance:base``     -- f_dc_0..2 and sigmoid(opacity) (4 floats)
+* ``radiance:sh_0..14`` -- one RGB vector per SH coefficient (45 floats)
+
+The canonical PLY this module writes is the reference 3DGS layout: 62 float
+properties, ``f_rest_*`` channel by channel (R coefficients 0..14, then G, then
+B), log scale, logit opacity. That is the layout the repository's GDGS importer
+reads (``standard_ply_decoder.gd``).
+"""
+
+from __future__ import annotations
+
+import numpy as np
+
+PLY_SCALE_MIN = 1e-30
+ALPHA_MIN = 1e-6
+SH_COEFFICIENTS = 15
+
+
+class SplatFormatError(RuntimeError):
+    """The point cloud is not a canonical Blender native splat."""
+
+
+def _read(attributes, name: str, width: int, property_name: str) -> np.ndarray:
+    attribute = attributes.get(name)
+    if attribute is None:
+        raise SplatFormatError("missing attribute %r" % name)
+    out = np.empty(len(attribute.data) * width, dtype=np.float32)
+    attribute.data.foreach_get(property_name, out)
+    return out.reshape(-1, width) if width > 1 else out
+
+
+def read_native(data) -> dict:
+    """Return the splat columns of a ``GAUSSIAN_SPLAT`` point cloud datablock."""
+    attributes = data.attributes
+    count = len(data.points)
+    position = _read(attributes, "position", 3, "vector").astype(np.float64)
+    scale = _read(attributes, "scale", 3, "vector").astype(np.float64)
+    rotation = _read(attributes, "rotation", 4, "value").astype(np.float64)
+    base = _read(attributes, "radiance:base", 4, "vector").astype(np.float64)
+    harmonics = []
+    for index in range(SH_COEFFICIENTS):
+        name = "radiance:sh_%d" % index
+        if name in attributes:
+            harmonics.append(_read(attributes, name, 3, "vector").astype(np.float64))
+    if position.shape != (count, 3) or scale.shape != (count, 3):
+        raise SplatFormatError("position/scale attribute length disagrees with the point count")
+    if rotation.shape != (count, 4) or base.shape != (count, 4):
+        raise SplatFormatError("rotation/radiance:base attribute length disagrees with the count")
+    sh = np.stack(harmonics, axis=1) if harmonics else np.zeros((count, 0, 3), dtype=np.float64)
+    return {
+        "position": position,
+        "scale": scale,
+        "rotation": rotation,
+        "f_dc": base[:, :3],
+        "alpha": base[:, 3],
+        "f_rest": sh,
+    }
+
+
+def canonical_property_names(sh_count: int) -> list[str]:
+    names = ["x", "y", "z", "nx", "ny", "nz", "f_dc_0", "f_dc_1", "f_dc_2"]
+    names += ["f_rest_%d" % index for index in range(3 * sh_count)]
+    names += ["opacity", "scale_0", "scale_1", "scale_2", "rot_0", "rot_1", "rot_2", "rot_3"]
+    return names
+
+
+def canonical_table(splats: dict) -> tuple[list[str], np.ndarray]:
+    """Return ``(property_names, (N, C) float32 table)`` in canonical order."""
+    position = np.asarray(splats["position"], dtype=np.float64)
+    count = position.shape[0]
+    alpha = np.clip(np.asarray(splats["alpha"], dtype=np.float64), ALPHA_MIN, 1.0 - ALPHA_MIN)
+    scale = np.maximum(np.asarray(splats["scale"], dtype=np.float64), PLY_SCALE_MIN)
+    rotation = np.asarray(splats["rotation"], dtype=np.float64)
+    norms = np.linalg.norm(rotation, axis=1, keepdims=True)
+    if np.any(norms < PLY_SCALE_MIN):
+        raise SplatFormatError("a rotation has zero length")
+    rotation = rotation / norms
+    f_rest = np.asarray(splats["f_rest"], dtype=np.float64)
+    columns = [
+        position,
+        np.zeros((count, 3), dtype=np.float64),
+        np.asarray(splats["f_dc"], dtype=np.float64),
+    ]
+    if f_rest.shape[1]:
+        # (N, k, 3) -> channel-major (N, 3k): all R coefficients, then G, then B.
+        columns.append(f_rest.transpose(0, 2, 1).reshape(count, f_rest.shape[1] * 3))
+    columns += [
+        np.log(alpha / (1.0 - alpha))[:, None],
+        np.log(scale),
+        rotation,
+    ]
+    table = np.ascontiguousarray(np.concatenate(columns, axis=1), dtype="<f4")
+    if not np.isfinite(table).all():
+        raise SplatFormatError("the point cloud contains non-finite splat values")
+    return canonical_property_names(f_rest.shape[1]), table
+
+
+def write_canonical_ply(path: str, splats: dict) -> int:
+    """Write ``splats`` as a canonical binary 3DGS PLY. Returns the count."""
+    names, table = canonical_table(splats)
+    count = table.shape[0]
+    header = ["ply", "format binary_little_endian 1.0", "comment Generated by GDGS Splat Cleanup"]
+    header.append("comment Vertical Axis: z")
+    header.append("element vertex %d" % count)
+    header += ["property float %s" % name for name in names]
+    header.append("end_header")
+    with open(path, "wb") as handle:
+        handle.write(("\n".join(header) + "\n").encode("ascii"))
+        table.tofile(handle)
+    return count

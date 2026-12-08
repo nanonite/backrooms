@@ -1,0 +1,52 @@
+{
+  "schema": "blender_splat_ply_verification_v1",
+  "layout": {
+    "path": "/mnt/sharedOs/backrooms-track-a-runtime/blender-splat-cleanup/work/fv101_crop.ply",
+    "sha256": "6e7afa700867589e8d27746a85867a7f6adf6b5d277159c050214de0c82b856c",
+    "splat_count": 197224,
+    "properties": 62,
+    "sh_coefficients": 15,
+    "properties_canonical": true,
+    "finite": true,
+    "rotation_norm_min": 0.999999948578719,
+    "rotation_norm_max": 1.0000000507496156,
+    "alpha_min": 0.004946492957464116,
+    "alpha_max": 0.9999990000002382,
+    "bounds": {
+      "min": [
+        -1.006879448890686,
+        -0.7071948647499084,
+        -0.26399558782577515
+      ],
+      "max": [
+        1.020612120628357,
+        1.7147858142852783,
+        0.33192870020866394
+      ]
+    }
+  },
+  "roundtrip": {
+    "source": "/mnt/sharedOs/backrooms-workspace/godot_walk/assets/splat_route_chevron_cross_corridor_z_vggt_freeview_seed101/scene.ply",
+    "exported": "/mnt/sharedOs/backrooms-track-a-runtime/blender-splat-cleanup/work/fv101_crop.ply",
+    "exported_count": 197224,
+    "positions_exact": true,
+    "position_max_abs_delta": 0.0,
+    "f_dc_max_abs_delta": 0.0,
+    "f_rest_max_abs_delta": 0.0,
+    "scale_log_max_abs_delta": 0.0,
+    "alpha_max_abs_delta": 9.837975177839908e-07,
+    "opacity_logit_max_abs_delta_unsaturated": 0.0052967071533203125,
+    "opacity_saturated_source_count": 304,
+    "rotation_orientation_max_error": 4.218847493575595e-15,
+    "rotation_source_norm_min": 0.5752173033094651,
+    "rotation_source_norm_max": 2.037073369736007,
+    "tolerances": {
+      "scale_log_max_abs_delta": 0.0001,
+      "alpha_max_abs_delta": 9.999999999999999e-06,
+      "opacity_logit_max_abs_delta_unsaturated": 0.01,
+      "rotation_orientation_max_error": 1e-06
+    },
+    "failures": [],
+    "passed": true
+  }
+}

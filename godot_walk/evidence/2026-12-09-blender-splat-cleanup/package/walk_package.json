@@ -1,0 +1,594 @@
+{
+  "schema": "blender_splat_cleanup_walk_package_v1",
+  "version": "1.0.0",
+  "created": "2026-12-09",
+  "issue": 375,
+  "source_pass": "2026-12-08-splat-parity-walk (#373)",
+  "blender": "5.3.1 (/snap/bin/blender)",
+  "normalisation": "All splat scenes use the #373 world poses unchanged and the source collision shell byte for byte. Each cleaned scene's splat node carries M*(kept centroid - source centroid) so GDGS re-centring does not move the room.",
+  "controls": "W A S D move (4.0 m/s), mouse look, Esc releases the mouse, click recaptures. No in-scene reset: quit and relaunch to respawn.",
+  "scenes": {
+    "fv101_crop": {
+      "scene": "res://assets/splat_route_chevron_cross_corridor_z_vggt_freeview_seed101_blender_crop/splat_route_chevron_cross_corridor_z_vggt_freeview_seed101_blender_crop.tscn",
+      "variant": "crop",
+      "splat_sha256": "6e7afa700867589e8d27746a85867a7f6adf6b5d277159c050214de0c82b856c",
+      "splat_count": 197224,
+      "collision_sha256": "5610f72470cb3f51bb2ed625a00405e33007e0eac59ba0a91e7972ef2d74c764",
+      "splat_node_translation_m": [
+        -2.272079287278688,
+        -0.0013915448731683917,
+        -0.37352700598861666
+      ],
+      "verification": true,
+      "world_aabb": {
+        "end": [
+          6.83236026763916,
+          1.98684811592102,
+          5.72991561889648
+        ],
+        "position": [
+          -6.9859094619751,
+          -1.41311454772949,
+          -5.83765411376953
+        ],
+        "size": [
+          13.8182697296143,
+          3.39996266365051,
+          11.567569732666
+        ]
+      },
+      "ply_verification": true
+    },
+    "fv101_floater": {
+      "scene": "res://assets/splat_route_chevron_cross_corridor_z_vggt_freeview_seed101_blender_floater/splat_route_chevron_cross_corridor_z_vggt_freeview_seed101_blender_floater.tscn",
+      "variant": "floater",
+      "splat_sha256": "49f7448f05e0231cafd0d288c81d5854b107b50713b3f6721fecf5991496dcaa",
+      "splat_count": 186113,
+      "collision_sha256": "5610f72470cb3f51bb2ed625a00405e33007e0eac59ba0a91e7972ef2d74c764",
+      "splat_node_translation_m": [
+        -2.4847212330134902,
+        -0.018076542001422866,
+        -0.4332561450413503
+      ],
+      "verification": true,
+      "world_aabb": {
+        "end": [
+          6.8312463760376,
+          1.98684549331665,
+          5.72959280014038
+        ],
+        "position": [
+          -6.98591423034668,
+          -1.41267776489258,
+          -5.8334584236145
+        ],
+        "size": [
+          13.8171606063843,
+          3.39952325820923,
+          11.5630512237549
+        ]
+      },
+      "ply_verification": true
+    },
+    "fv202_crop": {
+      "scene": "res://assets/splat_route_chevron_cross_corridor_z_vggt_freeview_seed202_blender_crop/splat_route_chevron_cross_corridor_z_vggt_freeview_seed202_blender_crop.tscn",
+      "variant": "crop",
+      "splat_sha256": "56925803552a089072e996975ffdeba87de9faf99803f9a6840cac52b7f5de3e",
+      "splat_count": 194681,
+      "collision_sha256": "0ddb84869b183f47e6d31fd85556aba9ab4fc2b4b1643eb3bb2b7293f2a6a1c8",
+      "splat_node_translation_m": [
+        -2.6742417608656828,
+        -0.029851106796933688,
+        -0.13693058703168787
+      ],
+      "verification": true,
+      "world_aabb": {
+        "end": [
+          6.44066095352173,
+          1.99563384056091,
+          5.9689474105835
+        ],
+        "position": [
+          -7.60710668563843,
+          -1.40424275398254,
+          -5.57111549377441
+        ],
+        "size": [
+          14.0477676391602,
+          3.39987659454346,
+          11.5400629043579
+        ]
+      },
+      "ply_verification": true
+    },
+    "fv202_floater": {
+      "scene": "res://assets/splat_route_chevron_cross_corridor_z_vggt_freeview_seed202_blender_floater/splat_route_chevron_cross_corridor_z_vggt_freeview_seed202_blender_floater.tscn",
+      "variant": "floater",
+      "splat_sha256": "b40352c16ca4f1f55dcc55311f9dae4fa85bac15caa8793e44be01d01155bc85",
+      "splat_count": 182992,
+      "collision_sha256": "0ddb84869b183f47e6d31fd85556aba9ab4fc2b4b1643eb3bb2b7293f2a6a1c8",
+      "splat_node_translation_m": [
+        -2.9099534353076475,
+        -0.05231823548108564,
+        -0.1942901092752533
+      ],
+      "verification": true,
+      "world_aabb": {
+        "end": [
+          6.44065618515015,
+          1.99563503265381,
+          5.95799922943115
+        ],
+        "position": [
+          -7.32070589065552,
+          -1.40334606170654,
+          -5.570387840271
+        ],
+        "size": [
+          13.7613620758057,
+          3.39898109436035,
+          11.5283870697021
+        ]
+      },
+      "ply_verification": true
+    },
+    "fv101": {
+      "scene": "res://assets/splat_route_chevron_cross_corridor_z_vggt_freeview_seed101/splat_route_chevron_cross_corridor_z_vggt_freeview_seed101.tscn",
+      "variant": "original",
+      "splat_sha256": "96724ee8a67981753ac93471f779172d39ae10bf436b54b210ab04da63e234d7",
+      "splat_count": 294041,
+      "collision_sha256": "5610f72470cb3f51bb2ed625a00405e33007e0eac59ba0a91e7972ef2d74c764",
+      "splat_node_translation_m": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "fv202": {
+      "scene": "res://assets/splat_route_chevron_cross_corridor_z_vggt_freeview_seed202/splat_route_chevron_cross_corridor_z_vggt_freeview_seed202.tscn",
+      "variant": "original",
+      "splat_sha256": "55bd05052fba4f48946ea4ab3a119092cc47de58e292b2fd4413343f28247806",
+      "splat_count": 282654,
+      "collision_sha256": "0ddb84869b183f47e6d31fd85556aba9ab4fc2b4b1643eb3bb2b7293f2a6a1c8",
+      "splat_node_translation_m": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "library": {
+      "scene": "res://source_library/sources/video-61b91dbeb9026dc7/rooms/chevron-cross-corridor-v2-north-south-socket/room.tscn",
+      "variant": "reference",
+      "splat_sha256": null,
+      "splat_count": null,
+      "collision_sha256": null,
+      "splat_node_translation_m": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "launch": {
+    "fv101_crop": {
+      "command": "godot4 --path godot_walk --rendering-driver vulkan --resolution 1920x1080 \\\n  res://assets/splat_route_chevron_cross_corridor_z_vggt_freeview_seed101_blender_crop/splat_route_chevron_cross_corridor_z_vggt_freeview_seed101_blender_crop.tscn"
+    },
+    "fv101_floater": {
+      "command": "godot4 --path godot_walk --rendering-driver vulkan --resolution 1920x1080 \\\n  res://assets/splat_route_chevron_cross_corridor_z_vggt_freeview_seed101_blender_floater/splat_route_chevron_cross_corridor_z_vggt_freeview_seed101_blender_floater.tscn"
+    },
+    "fv202_crop": {
+      "command": "godot4 --path godot_walk --rendering-driver vulkan --resolution 1920x1080 \\\n  res://assets/splat_route_chevron_cross_corridor_z_vggt_freeview_seed202_blender_crop/splat_route_chevron_cross_corridor_z_vggt_freeview_seed202_blender_crop.tscn"
+    },
+    "fv202_floater": {
+      "command": "godot4 --path godot_walk --rendering-driver vulkan --resolution 1920x1080 \\\n  res://assets/splat_route_chevron_cross_corridor_z_vggt_freeview_seed202_blender_floater/splat_route_chevron_cross_corridor_z_vggt_freeview_seed202_blender_floater.tscn"
+    },
+    "fv101": {
+      "command": "godot4 --path godot_walk --rendering-driver vulkan --resolution 1920x1080 \\\n  res://assets/splat_route_chevron_cross_corridor_z_vggt_freeview_seed101/splat_route_chevron_cross_corridor_z_vggt_freeview_seed101.tscn"
+    },
+    "fv202": {
+      "command": "godot4 --path godot_walk --rendering-driver vulkan --resolution 1920x1080 \\\n  res://assets/splat_route_chevron_cross_corridor_z_vggt_freeview_seed202/splat_route_chevron_cross_corridor_z_vggt_freeview_seed202.tscn"
+    },
+    "library": {
+      "command": "godot4 --path godot_walk --rendering-driver vulkan --resolution 1920x1080 \\\n  res://source_library/sources/video-61b91dbeb9026dc7/rooms/chevron-cross-corridor-v2-north-south-socket/room.tscn"
+    }
+  },
+  "renders": {
+    "analysis": {
+      "path": "godot_walk/evidence/2026-12-09-blender-splat-cleanup/renders/analysis.json",
+      "sha256": "3f86c2e702169a2bc24e9a81d2820c422edb0e86862c6bf15729be873352f4c7",
+      "bytes": 46321
+    },
+    "index": {
+      "path": "godot_walk/evidence/2026-12-09-blender-splat-cleanup/renders/index.json",
+      "sha256": "fe9afa9a387b32e93090cfaf17e669b6ca2c5d258cab5fce6371967b7dec1d57",
+      "bytes": 73839
+    },
+    "primary": [
+      960,
+      540
+    ],
+    "intended_play": [
+      1920,
+      1080
+    ]
+  },
+  "operator_decision": {
+    "status": "pending",
+    "write_here": {
+      "keep": null,
+      "reason": "",
+      "notes": ""
+    }
+  },
+  "runtime_root": "/mnt/sharedOs/backrooms-track-a-runtime/blender-splat-cleanup",
+  "checks": {
+    "fv101_crop": [
+      {
+        "check": "manifest_read",
+        "detail": "res://assets/splat_route_chevron_cross_corridor_z_vggt_freeview_seed101_blender_crop/alignment_manifest.json",
+        "passed": true
+      },
+      {
+        "check": "scene_loads",
+        "detail": "res://assets/splat_route_chevron_cross_corridor_z_vggt_freeview_seed101_blender_crop/splat_route_chevron_cross_corridor_z_vggt_freeview_seed101_blender_crop.tscn",
+        "passed": true
+      },
+      {
+        "check": "scene_instantiates",
+        "detail": "res://assets/splat_route_chevron_cross_corridor_z_vggt_freeview_seed101_blender_crop/splat_route_chevron_cross_corridor_z_vggt_freeview_seed101_blender_crop.tscn",
+        "passed": true
+      },
+      {
+        "check": "body_GeneratedCollision",
+        "detail": "present=true static=true",
+        "passed": true
+      },
+      {
+        "check": "body_SafetyNet",
+        "detail": "present=true static=true",
+        "passed": true
+      },
+      {
+        "check": "splat_node_present",
+        "detail": "CorridorSplatNode",
+        "passed": true
+      },
+      {
+        "check": "splat_resource_present",
+        "detail": "res:// resource on the node",
+        "passed": true
+      },
+      {
+        "check": "splat_count_positive",
+        "detail": "197224 splats",
+        "passed": true
+      },
+      {
+        "check": "alignment_transform_matches_manifest",
+        "detail": "metres_per_unit=5.705360 splat_count=197224 basis_delta=0.000000",
+        "passed": true
+      },
+      {
+        "check": "collision_triangles",
+        "detail": "120204 triangles load_error=",
+        "passed": true
+      },
+      {
+        "check": "collision_shape",
+        "detail": "shape=ConcavePolygonShape3D face_vertices=360612",
+        "passed": true
+      },
+      {
+        "check": "collision_transform_matches_manifest",
+        "detail": "basis_delta=0.000000 origin_delta=0.000000 m (limits 0.000100 / 0.001000)",
+        "passed": true
+      },
+      {
+        "check": "player_capsule_present",
+        "detail": "r=0.300 h=1.200",
+        "passed": true
+      },
+      {
+        "check": "spawn_floor_body",
+        "detail": "body=GeneratedCollision",
+        "passed": true
+      },
+      {
+        "check": "spawn_floor_hit",
+        "detail": "floor_y=-0.8531 contract_floor=-0.9131",
+        "passed": true
+      },
+      {
+        "check": "spawn_floor_matches_contract",
+        "detail": "delta=0.0600 m (limit 0.25)",
+        "passed": true
+      },
+      {
+        "check": "spawn_capsule_clear",
+        "detail": "capsule_bottom=-0.8531 floor=-0.8531",
+        "passed": true
+      },
+      {
+        "check": "spawn_fall",
+        "detail": "fall=0.0000 m (limit 1.00)",
+        "passed": true
+      }
+    ],
+    "fv101_floater": [
+      {
+        "check": "manifest_read",
+        "detail": "res://assets/splat_route_chevron_cross_corridor_z_vggt_freeview_seed101_blender_floater/alignment_manifest.json",
+        "passed": true
+      },
+      {
+        "check": "scene_loads",
+        "detail": "res://assets/splat_route_chevron_cross_corridor_z_vggt_freeview_seed101_blender_floater/splat_route_chevron_cross_corridor_z_vggt_freeview_seed101_blender_floater.tscn",
+        "passed": true
+      },
+      {
+        "check": "scene_instantiates",
+        "detail": "res://assets/splat_route_chevron_cross_corridor_z_vggt_freeview_seed101_blender_floater/splat_route_chevron_cross_corridor_z_vggt_freeview_seed101_blender_floater.tscn",
+        "passed": true
+      },
+      {
+        "check": "body_GeneratedCollision",
+        "detail": "present=true static=true",
+        "passed": true
+      },
+      {
+        "check": "body_SafetyNet",
+        "detail": "present=true static=true",
+        "passed": true
+      },
+      {
+        "check": "splat_node_present",
+        "detail": "CorridorSplatNode",
+        "passed": true
+      },
+      {
+        "check": "splat_resource_present",
+        "detail": "res:// resource on the node",
+        "passed": true
+      },
+      {
+        "check": "splat_count_positive",
+        "detail": "186113 splats",
+        "passed": true
+      },
+      {
+        "check": "alignment_transform_matches_manifest",
+        "detail": "metres_per_unit=5.705360 splat_count=186113 basis_delta=0.000000",
+        "passed": true
+      },
+      {
+        "check": "collision_triangles",
+        "detail": "120204 triangles load_error=",
+        "passed": true
+      },
+      {
+        "check": "collision_shape",
+        "detail": "shape=ConcavePolygonShape3D face_vertices=360612",
+        "passed": true
+      },
+      {
+        "check": "collision_transform_matches_manifest",
+        "detail": "basis_delta=0.000000 origin_delta=0.000000 m (limits 0.000100 / 0.001000)",
+        "passed": true
+      },
+      {
+        "check": "player_capsule_present",
+        "detail": "r=0.300 h=1.200",
+        "passed": true
+      },
+      {
+        "check": "spawn_floor_body",
+        "detail": "body=GeneratedCollision",
+        "passed": true
+      },
+      {
+        "check": "spawn_floor_hit",
+        "detail": "floor_y=-0.8531 contract_floor=-0.9131",
+        "passed": true
+      },
+      {
+        "check": "spawn_floor_matches_contract",
+        "detail": "delta=0.0600 m (limit 0.25)",
+        "passed": true
+      },
+      {
+        "check": "spawn_capsule_clear",
+        "detail": "capsule_bottom=-0.8531 floor=-0.8531",
+        "passed": true
+      },
+      {
+        "check": "spawn_fall",
+        "detail": "fall=0.0000 m (limit 1.00)",
+        "passed": true
+      }
+    ],
+    "fv202_crop": [
+      {
+        "check": "manifest_read",
+        "detail": "res://assets/splat_route_chevron_cross_corridor_z_vggt_freeview_seed202_blender_crop/alignment_manifest.json",
+        "passed": true
+      },
+      {
+        "check": "scene_loads",
+        "detail": "res://assets/splat_route_chevron_cross_corridor_z_vggt_freeview_seed202_blender_crop/splat_route_chevron_cross_corridor_z_vggt_freeview_seed202_blender_crop.tscn",
+        "passed": true
+      },
+      {
+        "check": "scene_instantiates",
+        "detail": "res://assets/splat_route_chevron_cross_corridor_z_vggt_freeview_seed202_blender_crop/splat_route_chevron_cross_corridor_z_vggt_freeview_seed202_blender_crop.tscn",
+        "passed": true
+      },
+      {
+        "check": "body_GeneratedCollision",
+        "detail": "present=true static=true",
+        "passed": true
+      },
+      {
+        "check": "body_SafetyNet",
+        "detail": "present=true static=true",
+        "passed": true
+      },
+      {
+        "check": "splat_node_present",
+        "detail": "CorridorSplatNode",
+        "passed": true
+      },
+      {
+        "check": "splat_resource_present",
+        "detail": "res:// resource on the node",
+        "passed": true
+      },
+      {
+        "check": "splat_count_positive",
+        "detail": "194681 splats",
+        "passed": true
+      },
+      {
+        "check": "alignment_transform_matches_manifest",
+        "detail": "metres_per_unit=5.691953 splat_count=194681 basis_delta=0.000000",
+        "passed": true
+      },
+      {
+        "check": "collision_triangles",
+        "detail": "124460 triangles load_error=",
+        "passed": true
+      },
+      {
+        "check": "collision_shape",
+        "detail": "shape=ConcavePolygonShape3D face_vertices=373380",
+        "passed": true
+      },
+      {
+        "check": "collision_transform_matches_manifest",
+        "detail": "basis_delta=0.000000 origin_delta=0.000000 m (limits 0.000100 / 0.001000)",
+        "passed": true
+      },
+      {
+        "check": "player_capsule_present",
+        "detail": "r=0.300 h=1.200",
+        "passed": true
+      },
+      {
+        "check": "spawn_floor_body",
+        "detail": "body=GeneratedCollision",
+        "passed": true
+      },
+      {
+        "check": "spawn_floor_hit",
+        "detail": "floor_y=-0.8444 contract_floor=-0.9044",
+        "passed": true
+      },
+      {
+        "check": "spawn_floor_matches_contract",
+        "detail": "delta=0.0600 m (limit 0.25)",
+        "passed": true
+      },
+      {
+        "check": "spawn_capsule_clear",
+        "detail": "capsule_bottom=-0.8444 floor=-0.8444",
+        "passed": true
+      },
+      {
+        "check": "spawn_fall",
+        "detail": "fall=-0.0000 m (limit 1.00)",
+        "passed": true
+      }
+    ],
+    "fv202_floater": [
+      {
+        "check": "manifest_read",
+        "detail": "res://assets/splat_route_chevron_cross_corridor_z_vggt_freeview_seed202_blender_floater/alignment_manifest.json",
+        "passed": true
+      },
+      {
+        "check": "scene_loads",
+        "detail": "res://assets/splat_route_chevron_cross_corridor_z_vggt_freeview_seed202_blender_floater/splat_route_chevron_cross_corridor_z_vggt_freeview_seed202_blender_floater.tscn",
+        "passed": true
+      },
+      {
+        "check": "scene_instantiates",
+        "detail": "res://assets/splat_route_chevron_cross_corridor_z_vggt_freeview_seed202_blender_floater/splat_route_chevron_cross_corridor_z_vggt_freeview_seed202_blender_floater.tscn",
+        "passed": true
+      },
+      {
+        "check": "body_GeneratedCollision",
+        "detail": "present=true static=true",
+        "passed": true
+      },
+      {
+        "check": "body_SafetyNet",
+        "detail": "present=true static=true",
+        "passed": true
+      },
+      {
+        "check": "splat_node_present",
+        "detail": "CorridorSplatNode",
+        "passed": true
+      },
+      {
+        "check": "splat_resource_present",
+        "detail": "res:// resource on the node",
+        "passed": true
+      },
+      {
+        "check": "splat_count_positive",
+        "detail": "182992 splats",
+        "passed": true
+      },
+      {
+        "check": "alignment_transform_matches_manifest",
+        "detail": "metres_per_unit=5.691953 splat_count=182992 basis_delta=0.000000",
+        "passed": true
+      },
+      {
+        "check": "collision_triangles",
+        "detail": "124460 triangles load_error=",
+        "passed": true
+      },
+      {
+        "check": "collision_shape",
+        "detail": "shape=ConcavePolygonShape3D face_vertices=373380",
+        "passed": true
+      },
+      {
+        "check": "collision_transform_matches_manifest",
+        "detail": "basis_delta=0.000000 origin_delta=0.000000 m (limits 0.000100 / 0.001000)",
+        "passed": true
+      },
+      {
+        "check": "player_capsule_present",
+        "detail": "r=0.300 h=1.200",
+        "passed": true
+      },
+      {
+        "check": "spawn_floor_body",
+        "detail": "body=GeneratedCollision",
+        "passed": true
+      },
+      {
+        "check": "spawn_floor_hit",
+        "detail": "floor_y=-0.8444 contract_floor=-0.9044",
+        "passed": true
+      },
+      {
+        "check": "spawn_floor_matches_contract",
+        "detail": "delta=0.0600 m (limit 0.25)",
+        "passed": true
+      },
+      {
+        "check": "spawn_capsule_clear",
+        "detail": "capsule_bottom=-0.8444 floor=-0.8444",
+        "passed": true
+      },
+      {
+        "check": "spawn_fall",
+        "detail": "fall=-0.0000 m (limit 1.00)",
+        "passed": true
+      }
+    ]
+  }
+}
