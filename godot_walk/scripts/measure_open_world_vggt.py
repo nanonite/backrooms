@@ -154,6 +154,10 @@ def analyse(args: argparse.Namespace) -> dict:
     )
     topdown_path = args.out.parent / f"{args.label}_topdown.png"
     _write_topdown(topdown_path, {**footprint_record, "metres_per_unit": scale})
+    footprint_record["occupied_rows"] = [
+        "".join("#" if cell else "." for cell in row)
+        for row in footprint_record["occupied"]
+    ]
     footprint_record.pop("occupied")
     record = {
         "schema_version": 1,
