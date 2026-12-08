@@ -1,0 +1,59 @@
+{
+  "route": "fv202",
+  "saved_log_matches_rerun": true,
+  "saved_as_built_matches_rerun": true,
+  "saved_log_sha256": "e0370e4113ef2f5922651e8a51b031299587abffa88c2a5d43357bfd64bc50e2",
+  "rerun_log_sha256": "e0370e4113ef2f5922651e8a51b031299587abffa88c2a5d43357bfd64bc50e2",
+  "as_built_sha256_saved": "ccafec36dced54d3bf49175f00b83fd3b97dd98eaf63a410b78e2f765e9218bc",
+  "as_built_sha256_rerun": "ccafec36dced54d3bf49175f00b83fd3b97dd98eaf63a410b78e2f765e9218bc",
+  "note": "the as-built block is the acceptance evidence; a differing full log is a floating-point line inside a negative control, not a failed walk",
+  "receipts": {
+    "passed": true,
+    "routes": {
+      "route_outbound": {
+        "metres": 9.8,
+        "floor_support_pct": 100.0
+      },
+      "boundary_out": {
+        "metres": 14.4,
+        "floor_support_pct": 100.0
+      },
+      "boundary_back": {
+        "metres": 14.4,
+        "floor_support_pct": 100.0
+      },
+      "route_inbound": {
+        "metres": 9.6,
+        "floor_support_pct": 100.0
+      }
+    },
+    "probes": [
+      {
+        "name": "column",
+        "travel_m": 1.2,
+        "stop_error_m": 0.086,
+        "planned_face_m": [
+          -1.79537,
+          2.078874
+        ],
+        "tolerance_m": 0.15
+      },
+      {
+        "name": "wall",
+        "travel_m": 1.42,
+        "stop_error_m": 0.074,
+        "planned_face_m": [
+          3.65463,
+          5.408874
+        ],
+        "tolerance_m": 0.15
+      }
+    ],
+    "probe_skips": [
+      {
+        "name": "opening",
+        "reason": "no face within the 2.0 m probe ray is at least a capsule diameter wide; the control is unexercised rather than tested against a post the body would slide around"
+      }
+    ]
+  }
+}

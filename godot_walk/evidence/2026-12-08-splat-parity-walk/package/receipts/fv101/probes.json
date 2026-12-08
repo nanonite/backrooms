@@ -1,0 +1,64 @@
+{
+  "route": "fv101",
+  "saved_log_matches_rerun": true,
+  "saved_as_built_matches_rerun": true,
+  "saved_log_sha256": "f095bebc714ec66288772acfde3891235d411fa102f04b891e215d7f3185914a",
+  "rerun_log_sha256": "f095bebc714ec66288772acfde3891235d411fa102f04b891e215d7f3185914a",
+  "as_built_sha256_saved": "96b5139ce25a77b7e97a2d3d44328dd96e4b56299149f07f910a44ec7161e7f0",
+  "as_built_sha256_rerun": "96b5139ce25a77b7e97a2d3d44328dd96e4b56299149f07f910a44ec7161e7f0",
+  "note": "the as-built block is the acceptance evidence; a differing full log is a floating-point line inside a negative control, not a failed walk",
+  "receipts": {
+    "passed": true,
+    "routes": {
+      "route_outbound": {
+        "metres": 8.47,
+        "floor_support_pct": 100.0
+      },
+      "boundary_out": {
+        "metres": 15.26,
+        "floor_support_pct": 100.0
+      },
+      "boundary_back": {
+        "metres": 15.2,
+        "floor_support_pct": 100.0
+      },
+      "route_inbound": {
+        "metres": 8.4,
+        "floor_support_pct": 100.0
+      }
+    },
+    "probes": [
+      {
+        "name": "column",
+        "travel_m": 1.33,
+        "stop_error_m": 0.031,
+        "planned_face_m": [
+          -3.589141,
+          -2.007978
+        ],
+        "tolerance_m": 0.15
+      },
+      {
+        "name": "wall",
+        "travel_m": 1.25,
+        "stop_error_m": 0.012,
+        "planned_face_m": [
+          5.610859,
+          3.402022
+        ],
+        "tolerance_m": 0.15
+      },
+      {
+        "name": "opening",
+        "travel_m": 0.61,
+        "stop_error_m": 0.087,
+        "planned_face_m": [
+          6.300859,
+          1.512022
+        ],
+        "tolerance_m": 0.15
+      }
+    ],
+    "probe_skips": []
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "width": 960,
+  "height": 540,
+  "fov": 75.0,
+  "eye_height_m": 1.1,
+  "poses": [
+    {
+      "name": "spawn",
+      "eye": [
+        0.0,
+        1.1,
+        8.4
+      ],
+      "look_at": [
+        0.0,
+        1.1,
+        4.4
+      ],
+      "description": "authored spawn position at eye height, facing the north opening"
+    },
+    {
+      "name": "reverse",
+      "eye": [
+        0.0,
+        1.1,
+        8.4
+      ],
+      "look_at": [
+        0.0,
+        1.1,
+        12.4
+      ],
+      "description": "the same spawn position, looking back toward the south doorway"
+    },
+    {
+      "name": "lateral_wall_approach",
+      "eye": [
+        3.0,
+        1.1,
+        1.5
+      ],
+      "look_at": [
+        7.0,
+        1.1,
+        1.5
+      ],
+      "description": "1.5 m from the east partition, facing it across the lane"
+    },
+    {
+      "name": "corner",
+      "eye": [
+        5.5,
+        1.1,
+        -8.0
+      ],
+      "look_at": [
+        8.623476,
+        1.1,
+        -10.49878
+      ],
+      "description": "facing the north-east room corner at (8.0, -10.0)"
+    },
+    {
+      "name": "doorway",
+      "eye": [
+        0.0,
+        1.1,
+        -7.0
+      ],
+      "look_at": [
+        0.0,
+        1.1,
+        -11.0
+      ],
+      "description": "3.15 m from the north doorway, facing through it"
+    },
+    {
+      "name": "spawn_player",
+      "eye": [
+        0.0,
+        1.1,
+        8.4
+      ],
+      "look_at": [
+        0.0,
+        1.1,
+        4.4
+      ],
+      "description": "the library room's own Player at its authored spawn; the room's identity yaw faces room north, so this view is the matched spawn"
+    }
+  ]
+}
