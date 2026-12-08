@@ -180,12 +180,15 @@ open-sky frames and the current room's no-ceiling choice.
 | Footprint bounds (m) | 6.5 × 7.5 | 6.5 × 7.25 | — |
 
 The footprint is a coarse occupied-cell raster at 0.25 m from points 0–3 m
-above the local floor and within 5 m of the camera path. The maps are
-[`topdown/A_topdown.png`](topdown/A_topdown.png) and
-[`topdown/B_topdown.png`](topdown/B_topdown.png). The path overlay was removed
-because the global camera path and the aggregate point cloud drift relative to
-each other over the clip; the occupied blob is the measurement, and the path
-metrics are reported separately.
+above the local floor and within 5 m of the camera path. The committed rasters
+are [`topdown/A_grid.txt`](topdown/A_grid.txt) and
+[`topdown/B_grid.txt`](topdown/B_grid.txt), with `#` for an occupied cell.
+The same rasters are written as PNGs under the runtime root
+(`.../vggt-measure-openworld/measure/{A,B}_topdown.png`); image files are
+runtime artifacts under the repository's evidence ignore rule. The path
+overlay was removed from the map because the global camera path and the
+aggregate point cloud drift relative to each other over the clip; the occupied
+blob is the measurement, and the path metrics are reported separately.
 
 The path drift is real: per-frame point clouds overlap well for nearby frames
 (median nearest-neighbour distance 0.006–0.011 units for frames 0/1, 0/5 and
