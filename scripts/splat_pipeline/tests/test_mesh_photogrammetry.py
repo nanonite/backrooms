@@ -108,6 +108,7 @@ esac
 
 _BLENDER_STUB = r"""#!/bin/bash
 set -euo pipefail
+echo "$*" > "${BLENDER_LOG:?}"
 scene_dir=""
 input_mesh=""
 while [[ $# -gt 0 ]]; do
@@ -192,6 +193,7 @@ def _make_stub_env(tmp_path: Path) -> dict:
     env["STAGE_MESH_SCENE_SCRIPT"] = str(stage_stub)
     env["GODOT_PROJECT_DIR"] = str(tmp_path / "godot_walk")
     env["COLMAP_LOG"] = str(tmp_path / "colmap.log")
+    env["BLENDER_LOG"] = str(tmp_path / "blender.log")
     return env
 
 
@@ -289,6 +291,21 @@ class TestColmapMesherSelection:
         assert "--StereoFusion.max_reproj_error 4" in log
         assert "--StereoFusion.max_depth_error 0.02" in log
         assert "--StereoFusion.check_num_images 2" in log
+
+    def test_doorway_height_default_reaches_blender(self, tmp_path):
+        scene_dir = _make_scene_dir(tmp_path)
+        env = _make_stub_env(tmp_path)
+        rc, stdout, stderr = _run(scene_dir, env=env)
+        assert rc == 0, stderr
+        assert "--doorway-height 2.0" in Path(env["BLENDER_LOG"]).read_text()
+
+    def test_doorway_height_env_reaches_blender(self, tmp_path):
+        scene_dir = _make_scene_dir(tmp_path)
+        env = _make_stub_env(tmp_path)
+        env["MESH_DOORWAY_HEIGHT"] = "2.4"
+        rc, stdout, stderr = _run(scene_dir, env=env)
+        assert rc == 0, stderr
+        assert "--doorway-height 2.4" in Path(env["BLENDER_LOG"]).read_text()
 
     def test_missing_delaunay_routes_to_meshroom_escalation(self, tmp_path):
         scene_dir = _make_scene_dir(tmp_path)

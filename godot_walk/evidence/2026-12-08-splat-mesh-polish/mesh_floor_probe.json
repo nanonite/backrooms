@@ -1,0 +1,27 @@
+{
+  "schema": "mesh_floor_probe_v1",
+  "glb_bounds": [
+    [-3.3128, -0.9187, -4.4815],
+    [2.8558, 1.4813, 5.0239]
+  ],
+  "as_exported": {
+    "walkable": false,
+    "hits": 0,
+    "support_m2": 7.1315
+  },
+  "after_normal_flip": {
+    "walkable": false,
+    "hits": 7,
+    "support_m2": 7.1315,
+    "floor_heights": {
+      "train_07_idx0035.png": -0.6156,
+      "train_06_idx0030.png": -0.6049,
+      "train_05_idx0025.png": -0.6076,
+      "train_03_idx0015.png": -0.6111,
+      "train_10_idx0050.png": -0.5167,
+      "train_09_idx0045.png": -0.6111,
+      "train_08_idx0040.png": -0.6233
+    }
+  },
+  "note": "Poisson normals point outward on the closed shell, so Godot's floor test (up-facing) returns 0/20 as exported. A normal flip makes 7/20 camera positions report a floor at -0.517 to -0.623 m. The runtime scene uses two-sided collision, which is why the spawn still supports the player."
+}
