@@ -1,0 +1,495 @@
+{
+  "authored_path": {
+    "interpolation": "uniform Catmull-Rom through the 20 stations, endpoint tangents reflected from the two adjacent stations",
+    "lead_controls_m": [
+      [
+        0.0,
+        -4.0
+      ],
+      [
+        4.0,
+        -0.4
+      ]
+    ],
+    "lead_end_m": [
+      4.0,
+      3.0
+    ],
+    "lead_start_m": [
+      0.0,
+      -7.0
+    ],
+    "length_m": 20.1795,
+    "minimum_nonadjacent_centre_distance_m": 4.5856,
+    "net_turn_degrees": 145.496,
+    "note": "Same authored 20 m extension as the measured candidate: the 3.11 m measured segment's 1.282 sinuosity cannot be extended to a walkable 3.5 m-wide corridor without folding, so sinuosity and net turn magnitude are matched at a walkable curvature.",
+    "sample_count": 79,
+    "samples_per_station_interval": 4,
+    "sinuosity": 1.282128,
+    "span_m": 15.7391,
+    "turn_angle_degrees": 152.0,
+    "turn_centre_m": [
+      7.5,
+      3.0
+    ],
+    "turn_radius_m": 3.5
+  },
+  "candidate_id": "slot-canyon-loft-v1",
+  "comparison_rooms": [
+    {
+      "geometry": "stacked axis-aligned box bands (the #377 baseline)",
+      "room_id": "slot-canyon-measured-v1",
+      "scene": "res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-measured-v1/room.tscn"
+    },
+    {
+      "geometry": "authored 8 m orthogonal courtyard",
+      "room_id": "slot-canyon-courtyard-v1",
+      "scene": "res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-courtyard-v1/room.tscn"
+    }
+  ],
+  "derived_from": {
+    "measured_room": "slot-canyon-measured-v1",
+    "measured_spec_path": "godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-measured-v1/geometry_spec.json",
+    "measured_spec_sha256": "ccc7fa9509b2f10ed30a8a5729acdba628b95a3e3d5627f308efaa2cd2fabc3f",
+    "measurement_path": "godot_walk/evidence/2026-12-09-vggt-measure-openworld/measurement/A.json",
+    "measurement_sha256": "518defc9e175e32daff2b461828ff7770055933f09adfe0ef0e0cdd3e5117971",
+    "pose_source": "the #377 matched capture poses; asserted identical",
+    "station_source": "the 20 #376 stations as committed by #377; regenerated here and asserted identical before the loft spec is written"
+  },
+  "loft": {
+    "cap_end": true,
+    "cap_start": true,
+    "ceiling": null,
+    "collision": "the same loft mesh: every visual triangle is also a ConcavePolygonShape3D face with backface_collision enabled; no VGGT point cloud, mesh or depth map is a collider",
+    "end_overlap_m": 0.5,
+    "floor_band_simplification": "the measured floor band (0-0.5 m, median 3.7416 m) is about 0.24 m wider than the waist band. A wider floor under a narrower waist is a reflex undercut: its floor-wall dihedral exceeds 140 degrees, which is the same jagged-edge class as the box slabs. The loft therefore keeps the vertical waist wall down to the floor and records the measured floor band as a reference, not as geometry.",
+    "materials": {
+      "floor": "sandy_floor.png",
+      "lower_wall": "wall_strata_dark.png",
+      "upper_wall": "wall_strata_warm.png"
+    },
+    "rim_lip_m": 0.12,
+    "ring_count": 79,
+    "ring_index": {
+      "floor_centre": 7,
+      "left_floor_edge": 5,
+      "left_floor_middle": 6,
+      "left_rim": 0,
+      "left_shoulder": 2,
+      "left_upper_middle": 1,
+      "left_waist_middle": 4,
+      "left_waist_top": 3,
+      "right_floor_edge": 9,
+      "right_floor_middle": 8,
+      "right_rim": 14,
+      "right_shoulder": 12,
+      "right_upper_middle": 13,
+      "right_waist_middle": 10,
+      "right_waist_top": 11
+    },
+    "ring_vertex_count": 15,
+    "samples_per_station_interval": 4,
+    "texture_tile_m": {
+      "floor": 3.0,
+      "wall": 2.4
+    },
+    "triangle_count": 2214,
+    "upper_shoulder_m": 2.25,
+    "usable_floor_width": "measured waist width (0.5-1.5 m band)",
+    "waist_top_m": 1.5
+  },
+  "matched_poses": [
+    {
+      "eye_height_m": 1.1,
+      "fraction": 0.0,
+      "id": "spawn_up_corridor",
+      "inside_courtyard_footprint": true,
+      "position": [
+        0.0,
+        0.6,
+        -7.0
+      ],
+      "target": [
+        0.338,
+        1.5,
+        -1.0095
+      ]
+    },
+    {
+      "eye_height_m": 1.1,
+      "fraction": 0.18,
+      "id": "walk_01_forward",
+      "inside_courtyard_footprint": true,
+      "position": [
+        1.1631,
+        0.6,
+        -3.5981
+      ],
+      "target": [
+        4.0576,
+        1.5,
+        1.6576
+      ]
+    },
+    {
+      "eye_height_m": 1.1,
+      "fraction": 0.34,
+      "id": "west_wall_strata",
+      "inside_courtyard_footprint": true,
+      "position": [
+        2.7716,
+        0.6,
+        -0.7987
+      ],
+      "target": [
+        5.4109,
+        1.0,
+        -2.2249
+      ]
+    },
+    {
+      "eye_height_m": 1.1,
+      "fraction": 0.55,
+      "id": "open_sky_slot",
+      "inside_courtyard_footprint": true,
+      "position": [
+        4.006,
+        0.6,
+        3.2043
+      ],
+      "target": [
+        4.0766,
+        8.0,
+        4.2018
+      ]
+    },
+    {
+      "eye_height_m": 1.1,
+      "fraction": 0.75,
+      "id": "bend_exit",
+      "inside_courtyard_footprint": true,
+      "position": [
+        6.2694,
+        0.6,
+        6.2765
+      ],
+      "target": [
+        11.8863,
+        1.5,
+        8.3862
+      ]
+    }
+  ],
+  "measurement": {
+    "declared_eye_height_m": 1.6,
+    "label": "A",
+    "metres_per_vggt_unit": 4.678131434234906,
+    "metric_uncertainty_fraction": 0.13,
+    "path": "godot_walk/evidence/2026-12-09-vggt-measure-openworld/measurement/A.json",
+    "recorded_ceiling_detected": false,
+    "recorded_horizontal_length_m": 3.1072718666723844,
+    "recorded_net_turn_degrees": -140.99961923881213,
+    "recorded_sinuosity": 1.2820414165992553,
+    "recorded_visible_height_max_m": 3.8517528352678863,
+    "recorded_visible_height_median_m": 3.635375807571275,
+    "sha256": "518defc9e175e32daff2b461828ff7770055933f09adfe0ef0e0cdd3e5117971"
+  },
+  "schema_version": 1,
+  "source_id": "video-22909eb734e4d8e2",
+  "stations": [
+    {
+      "arc_length_m": 0.0,
+      "authored_wall_height_m": 4.1375,
+      "floor_width_m": 3.432,
+      "heading_radians": 0.056365,
+      "index": 0,
+      "position": [
+        0.0,
+        -7.0
+      ],
+      "upper_width_m": 1.4381,
+      "visible_wall_height_m": 3.5875,
+      "waist_width_m": 3.5227
+    },
+    {
+      "arc_length_m": 1.0621,
+      "authored_wall_height_m": 4.1548,
+      "floor_width_m": 3.3852,
+      "heading_radians": 0.250629,
+      "index": 1,
+      "position": [
+        0.1444,
+        -5.9506
+      ],
+      "upper_width_m": 1.3118,
+      "visible_wall_height_m": 3.6048,
+      "waist_width_m": 3.4389
+    },
+    {
+      "arc_length_m": 2.1242,
+      "authored_wall_height_m": 4.2159,
+      "floor_width_m": 3.4108,
+      "heading_radians": 0.400091,
+      "index": 2,
+      "position": [
+        0.4927,
+        -4.9483
+      ],
+      "upper_width_m": 1.2933,
+      "visible_wall_height_m": 3.6659,
+      "waist_width_m": 3.4774
+    },
+    {
+      "arc_length_m": 3.1862,
+      "authored_wall_height_m": 4.2464,
+      "floor_width_m": 3.4102,
+      "heading_radians": 0.482422,
+      "index": 3,
+      "position": [
+        0.9515,
+        -3.9908
+      ],
+      "upper_width_m": 1.179,
+      "visible_wall_height_m": 3.6964,
+      "waist_width_m": 3.3922
+    },
+    {
+      "arc_length_m": 4.2483,
+      "authored_wall_height_m": 4.2832,
+      "floor_width_m": 3.4371,
+      "heading_radians": 0.522174,
+      "index": 4,
+      "position": [
+        1.4662,
+        -3.0619
+      ],
+      "upper_width_m": 1.1916,
+      "visible_wall_height_m": 3.7332,
+      "waist_width_m": 3.3863
+    },
+    {
+      "arc_length_m": 5.3104,
+      "authored_wall_height_m": 4.3286,
+      "floor_width_m": 3.4733,
+      "heading_radians": 0.531075,
+      "index": 5,
+      "position": [
+        2.0028,
+        -2.1453
+      ],
+      "upper_width_m": 1.1898,
+      "visible_wall_height_m": 3.7786,
+      "waist_width_m": 3.4103
+    },
+    {
+      "arc_length_m": 6.3725,
+      "authored_wall_height_m": 4.3454,
+      "floor_width_m": 3.5124,
+      "heading_radians": 0.513023,
+      "index": 6,
+      "position": [
+        2.535,
+        -1.2262
+      ],
+      "upper_width_m": 1.1575,
+      "visible_wall_height_m": 3.7954,
+      "waist_width_m": 3.3889
+    },
+    {
+      "arc_length_m": 7.4345,
+      "authored_wall_height_m": 4.3905,
+      "floor_width_m": 3.5801,
+      "heading_radians": 0.466374,
+      "index": 7,
+      "position": [
+        3.0376,
+        -0.2907
+      ],
+      "upper_width_m": 1.2157,
+      "visible_wall_height_m": 3.8405,
+      "waist_width_m": 3.407
+    },
+    {
+      "arc_length_m": 8.4966,
+      "authored_wall_height_m": 4.4018,
+      "floor_width_m": 3.6198,
+      "heading_radians": 0.38413,
+      "index": 8,
+      "position": [
+        3.4799,
+        0.6746
+      ],
+      "upper_width_m": 1.1804,
+      "visible_wall_height_m": 3.8518,
+      "waist_width_m": 3.4011
+    },
+    {
+      "arc_length_m": 9.5587,
+      "authored_wall_height_m": 4.397,
+      "floor_width_m": 3.6709,
+      "heading_radians": 0.253483,
+      "index": 9,
+      "position": [
+        3.8186,
+        1.6804
+      ],
+      "upper_width_m": 1.2613,
+      "visible_wall_height_m": 3.847,
+      "waist_width_m": 3.3917
+    },
+    {
+      "arc_length_m": 10.6208,
+      "authored_wall_height_m": 4.3762,
+      "floor_width_m": 3.8124,
+      "heading_radians": 0.064633,
+      "index": 10,
+      "position": [
+        3.9916,
+        2.7266
+      ],
+      "upper_width_m": 1.3584,
+      "visible_wall_height_m": 3.8262,
+      "waist_width_m": 3.4785
+    },
+    {
+      "arc_length_m": 11.6829,
+      "authored_wall_height_m": 4.2719,
+      "floor_width_m": 3.938,
+      "heading_radians": 0.225293,
+      "index": 11,
+      "position": [
+        4.0884,
+        3.7819
+      ],
+      "upper_width_m": 1.5212,
+      "visible_wall_height_m": 3.7219,
+      "waist_width_m": 3.5473
+    },
+    {
+      "arc_length_m": 12.7449,
+      "authored_wall_height_m": 4.1547,
+      "floor_width_m": 4.0994,
+      "heading_radians": 0.528744,
+      "index": 12,
+      "position": [
+        4.478,
+        4.7656
+      ],
+      "upper_width_m": 1.7898,
+      "visible_wall_height_m": 3.6047,
+      "waist_width_m": 3.6813
+    },
+    {
+      "arc_length_m": 13.807,
+      "authored_wall_height_m": 4.0178,
+      "floor_width_m": 4.2089,
+      "heading_radians": 0.832195,
+      "index": 13,
+      "position": [
+        5.1436,
+        5.5879
+      ],
+      "upper_width_m": 2.0834,
+      "visible_wall_height_m": 3.4678,
+      "waist_width_m": 3.8163
+    },
+    {
+      "arc_length_m": 14.8691,
+      "authored_wall_height_m": 3.9248,
+      "floor_width_m": 4.2903,
+      "heading_radians": 1.135646,
+      "index": 14,
+      "position": [
+        6.0246,
+        6.1738
+      ],
+      "upper_width_m": 2.2643,
+      "visible_wall_height_m": 3.3748,
+      "waist_width_m": 3.9987
+    },
+    {
+      "arc_length_m": 15.9312,
+      "authored_wall_height_m": 3.8621,
+      "floor_width_m": 4.406,
+      "heading_radians": 1.439097,
+      "index": 15,
+      "position": [
+        7.0404,
+        6.4697
+      ],
+      "upper_width_m": 2.4496,
+      "visible_wall_height_m": 3.3121,
+      "waist_width_m": 4.1746
+    },
+    {
+      "arc_length_m": 16.9933,
+      "authored_wall_height_m": 3.8096,
+      "floor_width_m": 4.527,
+      "heading_radians": 1.742548,
+      "index": 16,
+      "position": [
+        8.0982,
+        6.4485
+      ],
+      "upper_width_m": 2.6571,
+      "visible_wall_height_m": 3.2596,
+      "waist_width_m": 4.3203
+    },
+    {
+      "arc_length_m": 18.0553,
+      "authored_wall_height_m": 3.755,
+      "floor_width_m": 4.6499,
+      "heading_radians": 2.045999,
+      "index": 17,
+      "position": [
+        9.1013,
+        6.1122
+      ],
+      "upper_width_m": 2.858,
+      "visible_wall_height_m": 3.205,
+      "waist_width_m": 4.4761
+    },
+    {
+      "arc_length_m": 19.1174,
+      "authored_wall_height_m": 3.6973,
+      "floor_width_m": 4.7847,
+      "heading_radians": 2.34945,
+      "index": 18,
+      "position": [
+        9.9581,
+        5.4915
+      ],
+      "upper_width_m": 3.059,
+      "visible_wall_height_m": 3.1473,
+      "waist_width_m": 4.6837
+    },
+    {
+      "arc_length_m": 20.1795,
+      "authored_wall_height_m": 3.6285,
+      "floor_width_m": 4.8844,
+      "heading_radians": 2.595757,
+      "index": 19,
+      "position": [
+        10.5903,
+        4.6432
+      ],
+      "upper_width_m": 3.1196,
+      "visible_wall_height_m": 3.0785,
+      "waist_width_m": 4.8211
+    }
+  ],
+  "summary": {
+    "authored_wall_height_max_m": 4.4018,
+    "authored_wall_height_min_m": 3.6285,
+    "floor_median_m": 3.7416,
+    "ring_count": 79,
+    "station_count": 20,
+    "triangle_count": 2214,
+    "upper_max_m": 3.1196,
+    "upper_median_m": 1.3982,
+    "upper_min_m": 1.1575,
+    "waist_max_m": 4.8211,
+    "waist_median_m": 3.5006,
+    "waist_min_m": 3.3863
+  }
+}
