@@ -484,3 +484,25 @@ Pearls and caveats:
 No frozen file, library room, catalog entry, `scripts/player.gd`,
 `project.godot` or `MATERIAL_LANGUAGE.md` was modified. No model was downloaded
 or run. No capture was rendered. No catalog or layout eligibility changed.
+
+## 9. Result of the authorized experiment (#384, 2026-12-09)
+
+The experiment recommended in section 6 was authorized by the operator and run
+once (#384, commit 8d86db7, evidence
+`godot_walk/evidence/2026-12-09-moge-panorama-depth/REPORT.md`).
+
+- **Ran on CPU.** The #346 guard blocked the GPU (free VRAM 4.7-5.95 GiB against
+  the 8 GiB floor, because a foreign process held the card), so inference used
+  the CPU fallback. No foreign process was touched.
+- **Waist width agrees in magnitude only.** MoGe's shell gives 4.09 m at the
+  panorama centre against the #376 station-0 waist of 3.52 m (+16.1 %), inside
+  the pre-registered +/-25 % band. Not independent: both use the same assumed
+  1.6 m eye height and the panorama is generated.
+- **Vertical profile is inverted.** At 1.5-3.0 m above the floor MoGe gives
+  5.43 m (ratio 1.33 to waist); #376 measured a narrowing slot, 3.50 m to
+  1.40 m (ratio 0.40). The generated panorama is a flared canyon, not the
+  measured slot.
+- **Verdict: no-go** for validating or replacing the #376 stations, for
+  collision, and for seeding a room. At most a low-value synthetic sanity check.
+  The measured loft (#378-#381) remains the better geometry source. This closes
+  the panorama-depth route opened by this note.
