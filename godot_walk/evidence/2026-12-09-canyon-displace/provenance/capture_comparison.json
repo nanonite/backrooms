@@ -1,0 +1,404 @@
+{
+  "detail_energy_definition": "mean absolute luminance gradient (vertical + horizontal)/2 over the 1152x648 frame; a coarse proxy for added high-frequency rock detail",
+  "eye_height_m": 1.1,
+  "issue": 380,
+  "near_black_threshold_max_channel": 24,
+  "pose_ids": [
+    "spawn_up_corridor",
+    "walk_01_forward",
+    "west_wall_strata",
+    "open_sky_slot",
+    "bend_exit",
+    "walk_00_entry",
+    "walk_01_mid",
+    "walk_02_turn",
+    "walk_03_exit"
+  ],
+  "pose_match": {
+    "errors": [],
+    "matched": true
+  },
+  "poses": [
+    {
+      "after": "godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-displace-v1/captures/spawn_up_corridor.png",
+      "after_sha256": "e72046824f3cf8f26737554444c030cedb7d319c60d5de6909c855a737c39a25",
+      "before": "godot_walk/evidence/2026-12-09-canyon-displace/captures/before/spawn_up_corridor.png",
+      "before_sha256": "0ba1d81861d07184a28a8e5a100ba9ba8fd761ad6a24bd76ea576a29cd369d9e",
+      "detail_energy": {
+        "after": 5.807082,
+        "before": 5.845195,
+        "ratio": 0.9935
+      },
+      "difference": {
+        "available": true,
+        "changed_pixel_fraction": 0.405946,
+        "max_absolute_difference": 111,
+        "mean_absolute_difference": 2.6974,
+        "same_size": true
+      },
+      "id": "spawn_up_corridor",
+      "near_black": {
+        "after": {
+          "count": 5411,
+          "fraction": 0.007249,
+          "pixels": 746496
+        },
+        "before": {
+          "count": 4931,
+          "fraction": 0.006606,
+          "pixels": 746496
+        }
+      },
+      "position": [
+        0.0,
+        0.6,
+        -7.0
+      ],
+      "target": [
+        0.338,
+        1.5,
+        -1.0095
+      ]
+    },
+    {
+      "after": "godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-displace-v1/captures/walk_01_forward.png",
+      "after_sha256": "28277dace067255a7899e9f1d8ccd40351da3a67066f9276811069c8d5602423",
+      "before": "godot_walk/evidence/2026-12-09-canyon-displace/captures/before/walk_01_forward.png",
+      "before_sha256": "36f5398b8ea313a0785a1d7f916b03cc242acf7c8f42f0e29315fb5ec2621046",
+      "detail_energy": {
+        "after": 5.728544,
+        "before": 5.705933,
+        "ratio": 1.004
+      },
+      "difference": {
+        "available": true,
+        "changed_pixel_fraction": 0.361792,
+        "max_absolute_difference": 111,
+        "mean_absolute_difference": 2.2669,
+        "same_size": true
+      },
+      "id": "walk_01_forward",
+      "near_black": {
+        "after": {
+          "count": 5570,
+          "fraction": 0.007462,
+          "pixels": 746496
+        },
+        "before": {
+          "count": 5649,
+          "fraction": 0.007567,
+          "pixels": 746496
+        }
+      },
+      "position": [
+        1.1631,
+        0.6,
+        -3.5981
+      ],
+      "target": [
+        4.0576,
+        1.5,
+        1.6576
+      ]
+    },
+    {
+      "after": "godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-displace-v1/captures/west_wall_strata.png",
+      "after_sha256": "948a78468bb038a134d36b7ac2213c367cb67816d9c64dafd22898ecde5874f6",
+      "before": "godot_walk/evidence/2026-12-09-canyon-displace/captures/before/west_wall_strata.png",
+      "before_sha256": "aed29598cfd6da77d1fb1d608816e30bbdd291b1caa0409474c1256ab973e2fa",
+      "detail_energy": {
+        "after": 5.347885,
+        "before": 5.363109,
+        "ratio": 0.9972
+      },
+      "difference": {
+        "available": true,
+        "changed_pixel_fraction": 0.247691,
+        "max_absolute_difference": 56,
+        "mean_absolute_difference": 1.2673,
+        "same_size": true
+      },
+      "id": "west_wall_strata",
+      "near_black": {
+        "after": {
+          "count": 0,
+          "fraction": 0.0,
+          "pixels": 746496
+        },
+        "before": {
+          "count": 0,
+          "fraction": 0.0,
+          "pixels": 746496
+        }
+      },
+      "position": [
+        2.7716,
+        0.6,
+        -0.7987
+      ],
+      "target": [
+        5.4109,
+        1.0,
+        -2.2249
+      ]
+    },
+    {
+      "after": "godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-displace-v1/captures/open_sky_slot.png",
+      "after_sha256": "a70e43902b5a1038911fbc82f288fae7a4e34d88fd584e0b56f3ab387aee0492",
+      "before": "godot_walk/evidence/2026-12-09-canyon-displace/captures/before/open_sky_slot.png",
+      "before_sha256": "61cfe6b8bec5d6c7e4d6c2dce4fe2fdc5c3af72bd9135b95e052857ee3b7c545",
+      "detail_energy": {
+        "after": 5.648224,
+        "before": 5.626312,
+        "ratio": 1.0039
+      },
+      "difference": {
+        "available": true,
+        "changed_pixel_fraction": 0.361159,
+        "max_absolute_difference": 200,
+        "mean_absolute_difference": 3.0719,
+        "same_size": true
+      },
+      "id": "open_sky_slot",
+      "near_black": {
+        "after": {
+          "count": 1006,
+          "fraction": 0.001348,
+          "pixels": 746496
+        },
+        "before": {
+          "count": 1052,
+          "fraction": 0.001409,
+          "pixels": 746496
+        }
+      },
+      "position": [
+        4.006,
+        0.6,
+        3.2043
+      ],
+      "target": [
+        4.0766,
+        8.0,
+        4.2018
+      ]
+    },
+    {
+      "after": "godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-displace-v1/captures/bend_exit.png",
+      "after_sha256": "3b6d84329570d7a81cf596dd7eb6782bba66cfb0b5d502ecb70cb5f9a511de9d",
+      "before": "godot_walk/evidence/2026-12-09-canyon-displace/captures/before/bend_exit.png",
+      "before_sha256": "46d32d19a2668e79494b8c0b13d03c7f8517885c79b1671e5e0d416d92b52e1c",
+      "detail_energy": {
+        "after": 5.568031,
+        "before": 5.556404,
+        "ratio": 1.0021
+      },
+      "difference": {
+        "available": true,
+        "changed_pixel_fraction": 0.310815,
+        "max_absolute_difference": 122,
+        "mean_absolute_difference": 1.8722,
+        "same_size": true
+      },
+      "id": "bend_exit",
+      "near_black": {
+        "after": {
+          "count": 14018,
+          "fraction": 0.018778,
+          "pixels": 746496
+        },
+        "before": {
+          "count": 13852,
+          "fraction": 0.018556,
+          "pixels": 746496
+        }
+      },
+      "position": [
+        6.2694,
+        0.6,
+        6.2765
+      ],
+      "target": [
+        11.8863,
+        1.5,
+        8.3862
+      ]
+    },
+    {
+      "after": "godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-displace-v1/captures/walk_00_entry.png",
+      "after_sha256": "68f39e32c55ecc8541dadcf39590b7441c900abc4eedaacb9c53c16bb01fe351",
+      "before": "godot_walk/evidence/2026-12-09-canyon-displace/captures/before/walk_00_entry.png",
+      "before_sha256": "2d307eb5e22a5998d379c3443d1b6a85d94a9ab3201792adbf1efcb493598a63",
+      "detail_energy": {
+        "after": 5.379734,
+        "before": 5.384318,
+        "ratio": 0.9991
+      },
+      "difference": {
+        "available": true,
+        "changed_pixel_fraction": 0.330413,
+        "max_absolute_difference": 122,
+        "mean_absolute_difference": 2.2349,
+        "same_size": true
+      },
+      "id": "walk_00_entry",
+      "near_black": {
+        "after": {
+          "count": 7696,
+          "fraction": 0.010309,
+          "pixels": 746496
+        },
+        "before": {
+          "count": 7937,
+          "fraction": 0.010632,
+          "pixels": 746496
+        }
+      },
+      "position": [
+        0.4579,
+        0.6,
+        -5.0486
+      ],
+      "target": [
+        2.712,
+        1.2,
+        0.5119
+      ]
+    },
+    {
+      "after": "godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-displace-v1/captures/walk_01_mid.png",
+      "after_sha256": "1c8913fc3234a3f6149c7700c984a18ace0d3c7147361cbfc6b54a9834912ee2",
+      "before": "godot_walk/evidence/2026-12-09-canyon-displace/captures/before/walk_01_mid.png",
+      "before_sha256": "f6686e186c8b6011e1807845c9961e6e0c6059fc83121e06f64955a7837ef18f",
+      "detail_energy": {
+        "after": 5.902216,
+        "before": 5.886858,
+        "ratio": 1.0026
+      },
+      "difference": {
+        "available": true,
+        "changed_pixel_fraction": 0.324035,
+        "max_absolute_difference": 200,
+        "mean_absolute_difference": 2.1437,
+        "same_size": true
+      },
+      "id": "walk_01_mid",
+      "near_black": {
+        "after": {
+          "count": 1419,
+          "fraction": 0.001901,
+          "pixels": 746496
+        },
+        "before": {
+          "count": 1150,
+          "fraction": 0.001541,
+          "pixels": 746496
+        }
+      },
+      "position": [
+        3.6662,
+        0.6,
+        1.2278
+      ],
+      "target": [
+        5.5095,
+        1.2,
+        6.9376
+      ]
+    },
+    {
+      "after": "godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-displace-v1/captures/walk_02_turn.png",
+      "after_sha256": "8eb3b0ef3320073abb0642115a424a2e00a0c5fca1d66e73774110cbb12aff7a",
+      "before": "godot_walk/evidence/2026-12-09-canyon-displace/captures/before/walk_02_turn.png",
+      "before_sha256": "2e1b5e8bcedd136e024f638dc044f68793dba0e6b52e84eaf227ab029fb3a3ee",
+      "detail_energy": {
+        "after": 5.527891,
+        "before": 5.501876,
+        "ratio": 1.0047
+      },
+      "difference": {
+        "available": true,
+        "changed_pixel_fraction": 0.324104,
+        "max_absolute_difference": 111,
+        "mean_absolute_difference": 2.2417,
+        "same_size": true
+      },
+      "id": "walk_02_turn",
+      "near_black": {
+        "after": {
+          "count": 13138,
+          "fraction": 0.0176,
+          "pixels": 746496
+        },
+        "before": {
+          "count": 11667,
+          "fraction": 0.015629,
+          "pixels": 746496
+        }
+      },
+      "position": [
+        4.711,
+        0.6,
+        5.0534
+      ],
+      "target": [
+        8.2699,
+        1.2,
+        9.884
+      ]
+    },
+    {
+      "after": "godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-displace-v1/captures/walk_03_exit.png",
+      "after_sha256": "f10057ad1d4efce2eec708ccd54e4a463486a87303474ef817f015e7fc09bfb9",
+      "before": "godot_walk/evidence/2026-12-09-canyon-displace/captures/before/walk_03_exit.png",
+      "before_sha256": "4025fd0e57f555e90ac8d5ef440333096f6ae912633f190c97a94303d310c0a0",
+      "detail_energy": {
+        "after": 5.352199,
+        "before": 5.35007,
+        "ratio": 1.0004
+      },
+      "difference": {
+        "available": true,
+        "changed_pixel_fraction": 0.243222,
+        "max_absolute_difference": 100,
+        "mean_absolute_difference": 1.3144,
+        "same_size": true
+      },
+      "id": "walk_03_exit",
+      "near_black": {
+        "after": {
+          "count": 231,
+          "fraction": 0.000309,
+          "pixels": 746496
+        },
+        "before": {
+          "count": 287,
+          "fraction": 0.000384,
+          "pixels": 746496
+        }
+      },
+      "position": [
+        9.187,
+        0.6,
+        6.0501
+      ],
+      "target": [
+        14.4364,
+        1.2,
+        3.1443
+      ]
+    }
+  ],
+  "schema_version": 1,
+  "summary": {
+    "detail_energy_ratio": 1.0008,
+    "max_pose_mean_absolute_difference": 3.0719,
+    "mean_absolute_difference": 2.1234,
+    "mean_detail_energy_after": 5.584645,
+    "mean_detail_energy_before": 5.580008,
+    "near_black_delta": 1964,
+    "near_black_pixels_after": 48489,
+    "near_black_pixels_before": 46525,
+    "pose_count": 9
+  }
+}
