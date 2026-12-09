@@ -1,0 +1,73 @@
+{
+  "command": {
+    "args": [
+      "--input",
+      "godot_walk/source_library/sources/video-22909eb734e4d8e2/hunyuan/attempt-001/panorama/panorama.png",
+      "--output",
+      "/mnt/sharedOs/backrooms-track-a-runtime/panorama-depth-384/cli",
+      "--pretrained",
+      "Ruicheng/moge-vitl",
+      "--device",
+      "cpu",
+      "--batch_size",
+      "1",
+      "--resolution_level",
+      "9",
+      "--threshold",
+      "0.03",
+      "--maps",
+      "--ply"
+    ],
+    "batch_size": 1,
+    "device": "cpu",
+    "entrypoint": "python -c moge.scripts.infer_panorama (patched default)",
+    "precision_note": "float32 on CPU; torch's CPU float16 autocast rejects the dtype and ran 366 s/view against 4.1 s/view at fp32",
+    "pretrained": "Ruicheng/moge-vitl",
+    "resolution_level": 9,
+    "threads": 12,
+    "threshold": 0.03,
+    "use_fp16": false
+  },
+  "elapsed_seconds": 69.3,
+  "error": null,
+  "input": {
+    "bytes": 200955,
+    "path": "godot_walk/source_library/sources/video-22909eb734e4d8e2/hunyuan/attempt-001/panorama/panorama.png",
+    "sha256": "cbcecb1e3c1d20b9d59e11b44a7fbc5082796798653e8d14ab06a4ba5b27e23d"
+  },
+  "label": "moge-vitl-canyon",
+  "outputs": {
+    "depth.exr": {
+      "bytes": 491209,
+      "path": "/mnt/sharedOs/backrooms-track-a-runtime/panorama-depth-384/cli/panorama/depth.exr",
+      "sha256": "a86cfeb5ef0bde3d1db5bcd13bec3286e388bdbbc40bbf4fddb8dbae5bb206d0"
+    },
+    "depth_vis.png": {
+      "bytes": 94320,
+      "path": "/mnt/sharedOs/backrooms-track-a-runtime/panorama-depth-384/cli/panorama/depth_vis.png",
+      "sha256": "db201cefba466dbe4e6feda14d944a9498358466864070816238691ce0ebf7fa"
+    },
+    "image.jpg": {
+      "bytes": 49245,
+      "path": "/mnt/sharedOs/backrooms-track-a-runtime/panorama-depth-384/cli/panorama/image.jpg",
+      "sha256": "73f3215126053de7b5176ccb2f36db971c66a440b70f04eef5f9362697e09a59"
+    },
+    "mask.png": {
+      "bytes": 1039,
+      "path": "/mnt/sharedOs/backrooms-track-a-runtime/panorama-depth-384/cli/panorama/mask.png",
+      "sha256": "0852e14f0055d29f0fa4ef6ba6d286204fa5bae317ddf177eaa474899d22c89d"
+    },
+    "mesh.ply": {
+      "bytes": 3895315,
+      "path": "/mnt/sharedOs/backrooms-track-a-runtime/panorama-depth-384/cli/panorama/mesh.ply",
+      "sha256": "7bf4b762a39fe048ccc32aafea7ed215a8fc1e323245fddfef48cb8d84665ed2"
+    },
+    "points.exr": {
+      "bytes": 1484673,
+      "path": "/mnt/sharedOs/backrooms-track-a-runtime/panorama-depth-384/cli/panorama/points.exr",
+      "sha256": "4e8959f8d1df8b7554c2b5372aa8073d15bfc6ea631238bfb4e6000e1659caca"
+    }
+  },
+  "peak_rss_bytes": 2986139648,
+  "schema_version": 1
+}
