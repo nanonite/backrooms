@@ -1,0 +1,365 @@
+{
+  "base_room": "godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-loft-v2",
+  "compositor": {
+    "color_levels": 24,
+    "pixel_size": 3
+  },
+  "determinism": "every value is a hash of (seed, layer, x, y); same seed and base sheet give the same bytes",
+  "generator": "scripts/splat_pipeline/pixel_detail.py",
+  "issue": 387,
+  "no_new_source_frames": true,
+  "no_super_resolution": true,
+  "purpose": "seeded procedural pixel-art detail over the unchanged measured-loft swatch sheets",
+  "schema_version": 1,
+  "sheets": {
+    "floor_sheet.png": {
+      "ao_profile": [],
+      "base_path": "godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-loft-v2/textures/floor_sheet.png",
+      "base_pixel_sha256": "692b614ee62ed95150959b7871caa5bb2965e9c9fc94cbf0ac1dd4ccc3e02bd6",
+      "base_sha256": "d96c883da2f0b582c6ac3204c36d035e19614a9a1ec423c689517e531c99f6b8",
+      "compositor": {
+        "color_levels": 24,
+        "pixel_size": 3
+      },
+      "density": {
+        "clamped_motifs": [],
+        "grit_across_m": 0.0156,
+        "grit_across_texels": 1.4,
+        "mark_px_per_m_u": 33.83,
+        "mark_px_per_m_v": 29.867,
+        "material_family": "sandstone",
+        "motifs": {
+          "crack_length": {
+            "declared_m": 1.8,
+            "effective_m": 1.8,
+            "texels": 182.68
+          },
+          "grit_cell": {
+            "declared_m": null,
+            "effective_m": 0.0156,
+            "texels": 1.4
+          },
+          "stain_cell": {
+            "declared_m": 0.8,
+            "effective_m": 0.8,
+            "texels": 71.68
+          },
+          "strata_tick_length": {
+            "declared_m": 0.8,
+            "effective_m": 0.8,
+            "texels": 81.19
+          }
+        },
+        "pixel_block_m": 0.0296,
+        "pixel_block_texels": 3,
+        "surface": "sandstone_floor",
+        "texel_anisotropy_u_over_v": 1.133,
+        "texel_density_px_per_m_u": 101.489,
+        "texel_density_px_per_m_v": 89.6
+      },
+      "grid": {
+        "height": 448,
+        "px_per_m_u": 101.489,
+        "px_per_m_v": 89.6,
+        "texel_mm_u": 9.85,
+        "texel_mm_v": 11.16,
+        "u_span_m": 20.1795,
+        "v_span_m": 5.0,
+        "width": 2048
+      },
+      "key": "canyon_floor",
+      "output_path": "godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-pixel-v1/textures/floor_sheet.png",
+      "output_pixel_sha256": "503cda9abbf594f8a91fc8c15562b0d00a57d902026ab93a5937b404a06b9fb4",
+      "output_sha256": "f284faad76091c9c8efc3e9558ddcd9fc93634b62d4badfabc7d1f5c0743d25e",
+      "recipe": {
+        "ao_strength": 0.25,
+        "band_axis": "horizontal",
+        "crack_amplitude": 0.22,
+        "crack_count": 3,
+        "crack_length_m": 1.8,
+        "detail_levels": 6,
+        "dither_size": 4,
+        "edge_wear_amplitude": 0.05,
+        "family": "sandstone",
+        "final_levels": 0,
+        "grit_amplitude": 0.022,
+        "grit_cell_px": 1.4,
+        "min_channel": 0.041666666666666664,
+        "name": "sandstone_floor",
+        "pixel_block": 3,
+        "seam_amplitude": 0.0,
+        "seam_horizontal_v": -1.0,
+        "seam_spacing_m": 0.0,
+        "stain_amplitude": 0.08,
+        "stain_cell_m": 0.8,
+        "streak_amplitude": 0.0,
+        "tick_amplitude": 0.09,
+        "tick_density": 0.36,
+        "tick_length_m": 0.8,
+        "tint": [
+          1.0,
+          0.92,
+          0.78
+        ],
+        "v_is_height": false
+      },
+      "room": "godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-pixel-v1",
+      "seed": 1387,
+      "sheet": "floor_sheet.png",
+      "stats": {
+        "base_gradient_isotropy": 0.6644,
+        "base_low_frequency_isotropy": 0.9384,
+        "base_mean_luminance": 0.247011,
+        "darkest_channel_255": 21,
+        "detail_abs_by_height_decile": [
+          0.023048,
+          0.024667,
+          0.018387,
+          0.027025,
+          0.021081,
+          0.022399,
+          0.026032,
+          0.022325,
+          0.025164,
+          0.025578
+        ],
+        "detail_band_correlation": 0.3267,
+        "detail_cavity_correlation": 0.0307,
+        "detail_grid": {
+          "height": 150,
+          "width": 683
+        },
+        "detail_levels": 6,
+        "detail_max_abs": 0.240374,
+        "detail_nonzero_fraction": 0.4682,
+        "detail_quantum": 0.040062,
+        "detail_stddev": 0.037922,
+        "detail_weight_correlation": 0.0,
+        "dither_size": 4,
+        "final_levels": 0,
+        "masks": {
+          "band_mean": 0.438119,
+          "cavity_mean": 0.201236,
+          "weight_max": 0.55,
+          "weight_mean": 0.55,
+          "weight_min": 0.55
+        },
+        "min_channel": 0.041666666666666664,
+        "motif_mean_abs": {
+          "cracks": 0.000237,
+          "edge_wear": 0.010426,
+          "grit": 0.005643,
+          "panel_seams": 0.0,
+          "runoff_streaks": 0.0,
+          "stains": 0.007142,
+          "strata_ticks": 0.014068
+        },
+        "output_gradient_isotropy": 0.6505,
+        "output_low_frequency_isotropy": 0.9007,
+        "output_mean_luminance": 0.247054,
+        "pixel_block": 3
+      },
+      "u_basis": "path length 20.18 m (floor u = arc length / arc span)"
+    },
+    "wall_section_sheet.png": {
+      "ao_profile": [
+        [
+          0.2,
+          0.1216
+        ],
+        [
+          0.6,
+          0.0513
+        ],
+        [
+          1.0,
+          0.0561
+        ],
+        [
+          1.4,
+          0.3006
+        ],
+        [
+          1.8,
+          0.9757
+        ],
+        [
+          2.2,
+          0.07
+        ],
+        [
+          2.6,
+          0.3969
+        ],
+        [
+          3.0,
+          0.2075
+        ],
+        [
+          3.4,
+          0.3838
+        ],
+        [
+          3.8,
+          0.3974
+        ],
+        [
+          4.2,
+          0.5528
+        ],
+        [
+          4.6,
+          0.4948
+        ]
+      ],
+      "base_path": "godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-loft-v2/textures/wall_section_sheet.png",
+      "base_pixel_sha256": "ddaa85b82021a8129316e26ca4f1ee5f2c36168d121f11c3482a19680f6b354f",
+      "base_sha256": "0eecf139385f29f1c4a5691d4dc63d0bcf443f026e626a23b5d6b1bca6942acb",
+      "compositor": {
+        "color_levels": 24,
+        "pixel_size": 3
+      },
+      "density": {
+        "clamped_motifs": [],
+        "grit_across_m": 0.015,
+        "grit_across_texels": 1.6,
+        "mark_px_per_m_u": 36.261,
+        "mark_px_per_m_v": 35.556,
+        "material_family": "sandstone",
+        "motifs": {
+          "crack_length": {
+            "declared_m": 2.2,
+            "effective_m": 2.2,
+            "texels": 239.33
+          },
+          "grit_cell": {
+            "declared_m": null,
+            "effective_m": 0.015,
+            "texels": 1.6
+          },
+          "stain_cell": {
+            "declared_m": 0.55,
+            "effective_m": 0.55,
+            "texels": 58.67
+          },
+          "strata_tick_length": {
+            "declared_m": 0.45,
+            "effective_m": 0.45,
+            "texels": 48.95
+          }
+        },
+        "pixel_block_m": 0.0276,
+        "pixel_block_texels": 3,
+        "surface": "sandstone_wall",
+        "texel_anisotropy_u_over_v": 1.02,
+        "texel_density_px_per_m_u": 108.784,
+        "texel_density_px_per_m_v": 106.667
+      },
+      "grid": {
+        "height": 512,
+        "px_per_m_u": 108.784,
+        "px_per_m_v": 106.667,
+        "texel_mm_u": 9.19,
+        "texel_mm_v": 9.38,
+        "u_span_m": 21.1795,
+        "v_span_m": 4.8,
+        "width": 2304
+      },
+      "key": "canyon_wall",
+      "output_path": "godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-pixel-v1/textures/wall_section_sheet.png",
+      "output_pixel_sha256": "06b54f54c61cc2e6ef2ba15e66add7d273f4bc75229e15ecd4e7f4f67b329150",
+      "output_sha256": "e13f6ea45c0597f4f2210d16bfadbeed48cff22f8e470e897a8bfe9c6afbcb99",
+      "recipe": {
+        "ao_strength": 0.55,
+        "band_axis": "horizontal",
+        "crack_amplitude": 0.28,
+        "crack_count": 4,
+        "crack_length_m": 2.2,
+        "detail_levels": 6,
+        "dither_size": 4,
+        "edge_wear_amplitude": 0.1,
+        "family": "sandstone",
+        "final_levels": 0,
+        "grit_amplitude": 0.018,
+        "grit_cell_px": 1.6,
+        "min_channel": 0.041666666666666664,
+        "name": "sandstone_wall",
+        "pixel_block": 3,
+        "seam_amplitude": 0.0,
+        "seam_horizontal_v": -1.0,
+        "seam_spacing_m": 0.0,
+        "stain_amplitude": 0.08,
+        "stain_cell_m": 0.55,
+        "streak_amplitude": 0.05,
+        "tick_amplitude": 0.16,
+        "tick_density": 0.3,
+        "tick_length_m": 0.45,
+        "tint": [
+          1.0,
+          0.9,
+          0.74
+        ],
+        "v_is_height": true
+      },
+      "room": "godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-pixel-v1",
+      "seed": 387,
+      "sheet": "wall_section_sheet.png",
+      "stats": {
+        "base_gradient_isotropy": 1.1568,
+        "base_low_frequency_isotropy": 1.9179,
+        "base_mean_luminance": 0.211411,
+        "darkest_channel_255": 14,
+        "detail_abs_by_height_decile": [
+          0.037373,
+          0.031785,
+          0.027427,
+          0.032292,
+          0.047325,
+          0.032631,
+          0.049491,
+          0.038545,
+          0.023516,
+          0.023912
+        ],
+        "detail_band_correlation": 0.3534,
+        "detail_cavity_correlation": 0.0202,
+        "detail_grid": {
+          "height": 171,
+          "width": 768
+        },
+        "detail_levels": 6,
+        "detail_max_abs": 0.336653,
+        "detail_nonzero_fraction": 0.4824,
+        "detail_quantum": 0.056109,
+        "detail_stddev": 0.056039,
+        "detail_weight_correlation": 0.0381,
+        "dither_size": 4,
+        "final_levels": 0,
+        "masks": {
+          "band_mean": 0.299437,
+          "cavity_mean": 0.218488,
+          "weight_max": 0.923412,
+          "weight_mean": 0.565427,
+          "weight_min": 0.238357
+        },
+        "min_channel": 0.041666666666666664,
+        "motif_mean_abs": {
+          "cracks": 0.000501,
+          "edge_wear": 0.015729,
+          "grit": 0.004591,
+          "panel_seams": 0.0,
+          "runoff_streaks": 0.0111,
+          "stains": 0.007697,
+          "strata_ticks": 0.014215
+        },
+        "output_gradient_isotropy": 0.9858,
+        "output_low_frequency_isotropy": 1.7139,
+        "output_mean_luminance": 0.211343,
+        "pixel_block": 3
+      },
+      "u_basis": "u_repeat_period_m (one wall-sheet run over 21.18 m)"
+    }
+  },
+  "spec": "godot_walk/evidence/2026-12-09-pixel-art-detail/pixel_detail_spec.json",
+  "spec_sha256": "eebcc8d8233cf412adb0b550cbe96148252ad20ae0d4d1774b6c08d525d14a26"
+}

@@ -1,0 +1,470 @@
+{
+  "base_room": "godot_walk/source_library/sources/video-ccf9722164a0bdc8/rooms/industrial-hall-loft-v1",
+  "compositor": {
+    "color_levels": 24,
+    "pixel_size": 3
+  },
+  "determinism": "every value is a hash of (seed, layer, x, y); same seed and base sheet give the same bytes",
+  "generator": "scripts/splat_pipeline/pixel_detail.py",
+  "issue": 387,
+  "no_new_source_frames": true,
+  "no_super_resolution": true,
+  "purpose": "seeded procedural pixel-art detail over the unchanged measured-loft swatch sheets",
+  "schema_version": 1,
+  "sheets": {
+    "ceiling_sheet.png": {
+      "ao_profile": [],
+      "base_path": "godot_walk/source_library/sources/video-ccf9722164a0bdc8/rooms/industrial-hall-loft-v1/textures/ceiling_sheet.png",
+      "base_pixel_sha256": "27bfb9e6a6a03129df8f9695768c7dc99fce7d73fb474940e9bcce75dbe2826d",
+      "base_sha256": "587fd716494dddd04f5cffbaedad2c4750103ad406eb2bf0d2a0082944e22a0c",
+      "compositor": {
+        "color_levels": 24,
+        "pixel_size": 3
+      },
+      "density": {
+        "clamped_motifs": [],
+        "grit_across_m": 0.0229,
+        "grit_across_texels": 1.4,
+        "mark_px_per_m_u": 20.407,
+        "mark_px_per_m_v": 4.444,
+        "material_family": "concrete",
+        "motifs": {
+          "crack_length": {
+            "declared_m": 1.4,
+            "effective_m": 1.4,
+            "texels": 85.71
+          },
+          "grit_cell": {
+            "declared_m": null,
+            "effective_m": 0.105,
+            "texels": 1.4
+          },
+          "stain_cell": {
+            "declared_m": 1.2,
+            "effective_m": 1.2,
+            "texels": 16.0
+          },
+          "strata_tick_length": {
+            "declared_m": 0.12,
+            "effective_m": 0.12,
+            "texels": 1.6
+          }
+        },
+        "pixel_block_m": 0.049,
+        "pixel_block_texels": 3,
+        "surface": "concrete_ceiling",
+        "texel_anisotropy_u_over_v": 4.592,
+        "texel_density_px_per_m_u": 61.22,
+        "texel_density_px_per_m_v": 13.333
+      },
+      "grid": {
+        "height": 160,
+        "px_per_m_u": 61.22,
+        "px_per_m_v": 13.333,
+        "texel_mm_u": 16.33,
+        "texel_mm_v": 75.0,
+        "u_span_m": 25.0898,
+        "v_span_m": 12.0,
+        "width": 1536
+      },
+      "key": "hall_ceiling",
+      "output_path": "godot_walk/source_library/sources/video-ccf9722164a0bdc8/rooms/industrial-hall-pixel-v1/textures/ceiling_sheet.png",
+      "output_pixel_sha256": "b5a3edf366d9555e317d42339810f039d416c893ea3422a556692fdca5ab09ec",
+      "output_sha256": "bc1f88ba281bc831450617471b3b12e43a03286be087f7aa92146ee769107a9a",
+      "recipe": {
+        "ao_strength": 0.0,
+        "band_axis": "vertical",
+        "crack_amplitude": 0.18,
+        "crack_count": 3,
+        "crack_length_m": 1.4,
+        "detail_levels": 6,
+        "dither_size": 4,
+        "edge_wear_amplitude": 0.04,
+        "family": "concrete",
+        "final_levels": 0,
+        "grit_amplitude": 0.012,
+        "grit_cell_px": 1.4,
+        "min_channel": 0.041666666666666664,
+        "name": "concrete_ceiling",
+        "pixel_block": 3,
+        "seam_amplitude": 0.0,
+        "seam_horizontal_v": -1.0,
+        "seam_spacing_m": 0.0,
+        "stain_amplitude": 0.05,
+        "stain_cell_m": 1.2,
+        "streak_amplitude": 0.05,
+        "tick_amplitude": 0.0,
+        "tick_density": 0.0,
+        "tick_length_m": 0.12,
+        "tint": [
+          0.96,
+          0.98,
+          1.0
+        ],
+        "v_is_height": false
+      },
+      "room": "godot_walk/source_library/sources/video-ccf9722164a0bdc8/rooms/industrial-hall-pixel-v1",
+      "seed": 4387,
+      "sheet": "ceiling_sheet.png",
+      "stats": {
+        "base_gradient_isotropy": 0.6902,
+        "base_low_frequency_isotropy": 0.79,
+        "base_mean_luminance": 0.394327,
+        "darkest_channel_255": 32,
+        "detail_abs_by_height_decile": [
+          0.018144,
+          0.017559,
+          0.01727,
+          0.01741,
+          0.018137,
+          0.018114,
+          0.017334,
+          0.017423,
+          0.017445,
+          0.017122
+        ],
+        "detail_band_correlation": 0.1102,
+        "detail_cavity_correlation": 0.0343,
+        "detail_grid": {
+          "height": 54,
+          "width": 512
+        },
+        "detail_levels": 6,
+        "detail_max_abs": 0.171328,
+        "detail_nonzero_fraction": 0.5574,
+        "detail_quantum": 0.028555,
+        "detail_stddev": 0.024764,
+        "detail_weight_correlation": 0.0,
+        "dither_size": 4,
+        "final_levels": 0,
+        "masks": {
+          "band_mean": 0.29543,
+          "cavity_mean": 0.217608,
+          "weight_max": 0.55,
+          "weight_mean": 0.55,
+          "weight_min": 0.55
+        },
+        "min_channel": 0.041666666666666664,
+        "motif_mean_abs": {
+          "cracks": 0.00039,
+          "edge_wear": 0.004674,
+          "grit": 0.003053,
+          "panel_seams": 0.0,
+          "runoff_streaks": 0.015387,
+          "stains": 0.004457,
+          "strata_ticks": 0.0
+        },
+        "output_gradient_isotropy": 0.7283,
+        "output_low_frequency_isotropy": 0.7984,
+        "output_mean_luminance": 0.394274,
+        "pixel_block": 3
+      },
+      "u_basis": "path length 25.09 m (u = arc length / arc span)"
+    },
+    "floor_sheet.png": {
+      "ao_profile": [],
+      "base_path": "godot_walk/source_library/sources/video-ccf9722164a0bdc8/rooms/industrial-hall-loft-v1/textures/floor_sheet.png",
+      "base_pixel_sha256": "0cdb830299efe0c6df2951f24c0c5b78981c7664181d512481e7cda9d2fc322d",
+      "base_sha256": "fd2bef74a808a283b4c66d6f6edae9308e54a412a6f044ae953a5c8719364163",
+      "compositor": {
+        "color_levels": 24,
+        "pixel_size": 3
+      },
+      "density": {
+        "clamped_motifs": [],
+        "grit_across_m": 0.0813,
+        "grit_across_texels": 1.3,
+        "mark_px_per_m_u": 20.407,
+        "mark_px_per_m_v": 5.333,
+        "material_family": "concrete",
+        "motifs": {
+          "crack_length": {
+            "declared_m": 2.6,
+            "effective_m": 2.6,
+            "texels": 159.17
+          },
+          "grit_cell": {
+            "declared_m": null,
+            "effective_m": 0.0813,
+            "texels": 1.3
+          },
+          "seam_spacing": {
+            "declared_m": 6.0,
+            "effective_m": 6.0,
+            "texels": 367.32
+          },
+          "stain_cell": {
+            "declared_m": 1.6,
+            "effective_m": 1.6,
+            "texels": 25.6
+          },
+          "strata_tick_length": {
+            "declared_m": 0.3,
+            "effective_m": 0.3,
+            "texels": 18.37
+          }
+        },
+        "pixel_block_m": 0.049,
+        "pixel_block_texels": 3,
+        "surface": "concrete_floor",
+        "texel_anisotropy_u_over_v": 3.826,
+        "texel_density_px_per_m_u": 61.22,
+        "texel_density_px_per_m_v": 16.0
+      },
+      "grid": {
+        "height": 192,
+        "px_per_m_u": 61.22,
+        "px_per_m_v": 16.0,
+        "texel_mm_u": 16.33,
+        "texel_mm_v": 62.5,
+        "u_span_m": 25.0898,
+        "v_span_m": 12.0,
+        "width": 1536
+      },
+      "key": "hall_floor",
+      "output_path": "godot_walk/source_library/sources/video-ccf9722164a0bdc8/rooms/industrial-hall-pixel-v1/textures/floor_sheet.png",
+      "output_pixel_sha256": "e949b808b67e458c2a14a08128d9864c14353a8af3f95ff9335506b9731b0d38",
+      "output_sha256": "e2d6901118072d9f62d62cf72b5dbf167ded40df19ccb1b4bc41c2054ad66964",
+      "recipe": {
+        "ao_strength": 0.0,
+        "band_axis": "horizontal",
+        "crack_amplitude": 0.26,
+        "crack_count": 6,
+        "crack_length_m": 2.6,
+        "detail_levels": 6,
+        "dither_size": 4,
+        "edge_wear_amplitude": 0.04,
+        "family": "concrete",
+        "final_levels": 0,
+        "grit_amplitude": 0.018,
+        "grit_cell_px": 1.3,
+        "min_channel": 0.041666666666666664,
+        "name": "concrete_floor",
+        "pixel_block": 3,
+        "seam_amplitude": 0.1,
+        "seam_horizontal_v": -1.0,
+        "seam_spacing_m": 6.0,
+        "stain_amplitude": 0.07,
+        "stain_cell_m": 1.6,
+        "streak_amplitude": 0.0,
+        "tick_amplitude": 0.0,
+        "tick_density": 0.0,
+        "tick_length_m": 0.3,
+        "tint": [
+          0.96,
+          0.98,
+          1.0
+        ],
+        "v_is_height": false
+      },
+      "room": "godot_walk/source_library/sources/video-ccf9722164a0bdc8/rooms/industrial-hall-pixel-v1",
+      "seed": 3387,
+      "sheet": "floor_sheet.png",
+      "stats": {
+        "base_gradient_isotropy": 1.2156,
+        "base_low_frequency_isotropy": 1.2558,
+        "base_mean_luminance": 0.395019,
+        "darkest_channel_255": 33,
+        "detail_abs_by_height_decile": [
+          0.016421,
+          0.01614,
+          0.010483,
+          0.015474,
+          0.01246,
+          0.011174,
+          0.013018,
+          0.012885,
+          0.01132,
+          0.016416
+        ],
+        "detail_band_correlation": 0.1041,
+        "detail_cavity_correlation": 0.0597,
+        "detail_grid": {
+          "height": 64,
+          "width": 512
+        },
+        "detail_levels": 6,
+        "detail_max_abs": 0.223631,
+        "detail_nonzero_fraction": 0.315,
+        "detail_quantum": 0.037272,
+        "detail_stddev": 0.027478,
+        "detail_weight_correlation": 0.0,
+        "dither_size": 4,
+        "final_levels": 0,
+        "masks": {
+          "band_mean": 0.43616,
+          "cavity_mean": 0.1676,
+          "weight_max": 0.55,
+          "weight_mean": 0.55,
+          "weight_min": 0.55
+        },
+        "min_channel": 0.041666666666666664,
+        "motif_mean_abs": {
+          "cracks": 0.001878,
+          "edge_wear": 0.008217,
+          "grit": 0.004652,
+          "panel_seams": 0.001265,
+          "runoff_streaks": 0.0,
+          "stains": 0.005427,
+          "strata_ticks": 0.0
+        },
+        "output_gradient_isotropy": 1.1427,
+        "output_low_frequency_isotropy": 1.2593,
+        "output_mean_luminance": 0.395023,
+        "pixel_block": 3
+      },
+      "u_basis": "path length 25.09 m (u = arc length / arc span)"
+    },
+    "wall_section_sheet.png": {
+      "ao_profile": [],
+      "base_path": "godot_walk/source_library/sources/video-ccf9722164a0bdc8/rooms/industrial-hall-loft-v1/textures/wall_section_sheet.png",
+      "base_pixel_sha256": "f1070642bd28bce2464ca11712d73ddd56e68a91ee9ce845e0ffd56f22b65de1",
+      "base_sha256": "4596fb7c951b2826fdde8c7c6d2bc8239376ae6cf5ac52a8bb989a01a238deb9",
+      "compositor": {
+        "color_levels": 24,
+        "pixel_size": 3
+      },
+      "density": {
+        "clamped_motifs": [],
+        "grit_across_m": 0.0184,
+        "grit_across_texels": 1.5,
+        "mark_px_per_m_u": 27.209,
+        "mark_px_per_m_v": 33.185,
+        "material_family": "concrete",
+        "motifs": {
+          "crack_length": {
+            "declared_m": 1.8,
+            "effective_m": 1.8,
+            "texels": 146.93
+          },
+          "grit_cell": {
+            "declared_m": null,
+            "effective_m": 0.0184,
+            "texels": 1.5
+          },
+          "stain_cell": {
+            "declared_m": 0.9,
+            "effective_m": 0.9,
+            "texels": 73.46
+          },
+          "strata_tick_length": {
+            "declared_m": 0.2,
+            "effective_m": 0.2,
+            "texels": 19.91
+          }
+        },
+        "pixel_block_m": 0.0368,
+        "pixel_block_texels": 3,
+        "surface": "concrete_wall",
+        "texel_anisotropy_u_over_v": 0.82,
+        "texel_density_px_per_m_u": 81.627,
+        "texel_density_px_per_m_v": 99.556
+      },
+      "grid": {
+        "height": 448,
+        "px_per_m_u": 81.627,
+        "px_per_m_v": 99.556,
+        "texel_mm_u": 12.25,
+        "texel_mm_v": 10.04,
+        "u_span_m": 25.0898,
+        "v_span_m": 4.5,
+        "width": 2048
+      },
+      "key": "hall_wall",
+      "output_path": "godot_walk/source_library/sources/video-ccf9722164a0bdc8/rooms/industrial-hall-pixel-v1/textures/wall_section_sheet.png",
+      "output_pixel_sha256": "f45d817be434d4b293a232fa581857a06031ec3d1b0611139ef7c021cc86a9c7",
+      "output_sha256": "a91e750ca9b3d05bf68456e34f433f0d102e151c4368a8fe06a99183271604cc",
+      "recipe": {
+        "ao_strength": 0.0,
+        "band_axis": "vertical",
+        "crack_amplitude": 0.24,
+        "crack_count": 5,
+        "crack_length_m": 1.8,
+        "detail_levels": 6,
+        "dither_size": 4,
+        "edge_wear_amplitude": 0.07,
+        "family": "concrete",
+        "final_levels": 0,
+        "grit_amplitude": 0.014,
+        "grit_cell_px": 1.5,
+        "min_channel": 0.041666666666666664,
+        "name": "concrete_wall",
+        "pixel_block": 3,
+        "seam_amplitude": 0.0,
+        "seam_horizontal_v": 0.6,
+        "seam_spacing_m": 0.0,
+        "stain_amplitude": 0.06,
+        "stain_cell_m": 0.9,
+        "streak_amplitude": 0.055,
+        "tick_amplitude": 0.09,
+        "tick_density": 0.26,
+        "tick_length_m": 0.2,
+        "tint": [
+          0.94,
+          0.97,
+          1.0
+        ],
+        "v_is_height": true
+      },
+      "room": "godot_walk/source_library/sources/video-ccf9722164a0bdc8/rooms/industrial-hall-pixel-v1",
+      "seed": 2387,
+      "sheet": "wall_section_sheet.png",
+      "stats": {
+        "base_gradient_isotropy": 1.4231,
+        "base_low_frequency_isotropy": 1.0911,
+        "base_mean_luminance": 0.423969,
+        "darkest_channel_255": 33,
+        "detail_abs_by_height_decile": [
+          0.02813,
+          0.019745,
+          0.019277,
+          0.017998,
+          0.019963,
+          0.022213,
+          0.023685,
+          0.023586,
+          0.023553,
+          0.024959
+        ],
+        "detail_band_correlation": 0.3233,
+        "detail_cavity_correlation": 0.0577,
+        "detail_grid": {
+          "height": 150,
+          "width": 683
+        },
+        "detail_levels": 6,
+        "detail_max_abs": 0.25276,
+        "detail_nonzero_fraction": 0.4582,
+        "detail_quantum": 0.042127,
+        "detail_stddev": 0.035654,
+        "detail_weight_correlation": -0.0193,
+        "dither_size": 4,
+        "final_levels": 0,
+        "masks": {
+          "band_mean": 0.277481,
+          "cavity_mean": 0.183034,
+          "weight_max": 1.0,
+          "weight_mean": 0.5,
+          "weight_min": 0.0
+        },
+        "min_channel": 0.041666666666666664,
+        "motif_mean_abs": {
+          "cracks": 0.000349,
+          "edge_wear": 0.009178,
+          "grit": 0.003623,
+          "panel_seams": 0.0,
+          "runoff_streaks": 0.012846,
+          "stains": 0.004904,
+          "strata_ticks": 0.006475
+        },
+        "output_gradient_isotropy": 1.408,
+        "output_low_frequency_isotropy": 1.1615,
+        "output_mean_luminance": 0.424034,
+        "pixel_block": 3
+      },
+      "u_basis": "path length 25.09 m (u = arc length / arc span)"
+    }
+  },
+  "spec": "godot_walk/evidence/2026-12-09-pixel-art-detail/pixel_detail_spec.json",
+  "spec_sha256": "eebcc8d8233cf412adb0b550cbe96148252ad20ae0d4d1774b6c08d525d14a26"
+}
