@@ -1,0 +1,251 @@
+extends Node3D
+
+# Lofted slot-canyon candidate with arc-length swatch UVs (issue 379). One
+# continuous triangle mesh is swept from the 20 #376 stations: rings are
+# Catmull-Rom interpolated along the authored centreline and stitched with
+# triangle strips. The ring is the measured slot profile (floor, waist, inward
+# overhang) with an open top. The same mesh is the collider. No box slabs, no
+# VGGT points, no frozen file.
+
+const PLAYER_SCENE := preload("res://scenes/player.tscn")
+const PSX_PRESET := preload("res://scripts/library_psx_preset.gd")
+const PSX_EFFECT := preload("res://scripts/psx/psx_post_effect.gd")
+const LOFT_MESH := preload("res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-loft-uv-v1/loft_mesh.gd")
+const PANORAMA_PATH := "res://source_library/sources/video-22909eb734e4d8e2/hunyuan/attempt-001/panorama/panorama.png"
+const TEXTURE_ROOT := "res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-loft-uv-v1/textures/"
+const GEOMETRY_SPEC_PATH := "res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-loft-uv-v1/geometry_spec.json"
+const EYE_HEIGHT_M := 1.10
+
+var player: CharacterBody3D
+var materials: Dictionary = {}
+var spec: Dictionary = {}
+var spawn_heading := 0.0
+var spawn_position := Vector3(0.0, 0.6, -7.0)
+
+
+func _ready() -> void:
+	spec = _load_spec()
+	if spec.is_empty() or not _build_environment() or not _build_materials():
+		return
+	_set_candidate_metadata()
+	_create_scene_groups()
+	_build_loft()
+	_build_safety_net()
+	_spawn_player()
+	_apply_psx_profile()
+
+
+func _load_spec() -> Dictionary:
+	var file := FileAccess.open(GEOMETRY_SPEC_PATH, FileAccess.READ)
+	if file == null:
+		push_error("Could not read geometry spec: %s" % GEOMETRY_SPEC_PATH)
+		return {}
+	var parsed: Variant = JSON.parse_string(file.get_as_text())
+	file.close()
+	if not parsed is Dictionary:
+		push_error("Could not parse geometry spec: %s" % GEOMETRY_SPEC_PATH)
+		return {}
+	return parsed as Dictionary
+
+
+func _create_scene_groups() -> void:
+	for group_name in ["AuthoredVisuals", "AuthoredBoundaries", "SafetyNet"]:
+		var group := Node3D.new()
+		group.name = group_name
+		add_child(group)
+
+
+func _set_candidate_metadata() -> void:
+	var summary: Dictionary = spec["summary"]
+	var path: Dictionary = spec["authored_path"]
+	var loft: Dictionary = spec["loft"]
+	var uv: Dictionary = loft["uv"]
+	var first: Dictionary = (spec["stations"] as Array)[0]
+	spawn_heading = float(first["heading_radians"])
+	spawn_position = Vector3(float((first["position"] as Array)[0]), 0.6, float((first["position"] as Array)[1]))
+	set_meta("room_id", "slot_canyon_loft_uv_v1")
+	set_meta("baseline_room_id", "slot_canyon_measured_v1")
+	set_meta("variant_of", "slot-canyon-loft-v1")
+	set_meta("candidate_status", "candidate_pending_review")
+	set_meta("registration_accepted", false)
+	set_meta("scale_calibrated", false)
+	set_meta("operator_approved", false)
+	set_meta("measurement_basis", "#376 VGGT 20-frame width, height and open-sky profile; A sampling, stations shared with #377")
+	set_meta("geometry_spec_path", GEOMETRY_SPEC_PATH)
+	set_meta("mesh_kind", "single lofted triangle mesh; no BoxMesh slabs")
+	set_meta("uv_mode", String(uv["mode"]))
+	set_meta("uv_wall_section_height_m", float(uv["wall_section_height_m"]))
+	set_meta("uv_floor_cross_section_m", float(uv["floor_cross_section_m"]))
+	set_meta("uv_wall_variants", int(uv["wall_variants"]))
+	set_meta("uv_floor_variants", int(uv["floor_variants"]))
+	set_meta("uv_texture_filter", String(uv["texture_filter"]))
+	set_meta("loft_ring_vertices", int(loft["ring_vertex_count"]))
+	set_meta("loft_ring_count", int(loft["ring_count"]))
+	set_meta("path_length_m", float(path["length_m"]))
+	set_meta("path_sinuosity", float(path["sinuosity"]))
+	set_meta("recorded_sinuosity", float((spec["measurement"] as Dictionary)["recorded_sinuosity"]))
+	set_meta("waist_median_m", float(summary["waist_median_m"]))
+	set_meta("upper_median_m", float(summary["upper_median_m"]))
+	set_meta("authored_wall_height_min_m", float(summary["authored_wall_height_min_m"]))
+	set_meta("visible_wall_height_lower_bound_m", 3.6)
+	set_meta("open_sky", true)
+	set_meta("ceiling", "none")
+	set_meta("eye_height_m", EYE_HEIGHT_M)
+	set_meta("footprint", "authored curved slot corridor; not representable by the frozen v3 orthogonal polygon contract")
+	set_meta("frozen_contract_compliance", "outside v3 by design; standalone walk candidate only")
+	set_meta("walk_floor_y", 0.0)
+	set_meta("safe_spawn", spawn_position)
+	set_meta("walk_envelope", _path_envelope())
+	set_meta("collision_source", "same loft mesh as a ConcavePolygonShape3D; no VGGT points")
+
+
+func _path_envelope() -> Rect2:
+	var stations: Array = spec["stations"]
+	var min_x := INF
+	var max_x := -INF
+	var min_z := INF
+	var max_z := -INF
+	for station: Dictionary in stations:
+		var position: Array = station["position"]
+		var waist := float(station["waist_width_m"])
+		min_x = minf(min_x, float(position[0]) - waist)
+		max_x = maxf(max_x, float(position[0]) + waist)
+		min_z = minf(min_z, float(position[1]) - waist)
+		max_z = maxf(max_z, float(position[1]) + waist)
+	return Rect2(min_x, min_z, max_x - min_x, max_z - min_z)
+
+
+func _build_environment() -> bool:
+	var panorama := _load_texture(PANORAMA_PATH)
+	if panorama == null:
+		return false
+	var environment := Environment.new()
+	environment.background_mode = Environment.BG_SKY
+	environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	environment.ambient_light_color = Color(0.58, 0.40, 0.31)
+	environment.ambient_light_energy = 0.85
+	var sky_material := PanoramaSkyMaterial.new()
+	sky_material.panorama = panorama
+	var sky := Sky.new()
+	sky.sky_material = sky_material
+	environment.sky = sky
+	var world := WorldEnvironment.new()
+	world.name = "PanoramaEnvironment"
+	world.environment = environment
+	add_child(world)
+	var key_light := DirectionalLight3D.new()
+	key_light.name = "SlotSunlight"
+	key_light.light_color = Color(1.0, 0.74, 0.45)
+	key_light.rotation = Vector3(deg_to_rad(-78.0), deg_to_rad(18.0), 0.0)
+	key_light.light_energy = 1.1
+	add_child(key_light)
+	return true
+
+
+func _build_materials() -> bool:
+	var wall_sheet := _load_texture(TEXTURE_ROOT + "wall_section_sheet.png")
+	var floor_sheet := _load_texture(TEXTURE_ROOT + "floor_sheet.png")
+	if wall_sheet == null or floor_sheet == null:
+		return false
+	materials.floor = _texture_material(floor_sheet)
+	materials.lower = _texture_material(wall_sheet)
+	materials.upper = materials.lower
+	return true
+
+
+func _build_loft() -> void:
+	var result := LOFT_MESH.build(spec["stations"], spec["loft"], materials)
+	var mesh: ArrayMesh = result["mesh"]
+	var metrics: Dictionary = result["metrics"]
+	var visual := MeshInstance3D.new()
+	visual.name = "LoftMesh"
+	visual.mesh = mesh
+	get_node("AuthoredVisuals").add_child(visual)
+	var body := StaticBody3D.new()
+	body.name = "LoftCollision"
+	body.set_meta("collision_source", "same loft mesh")
+	body.set_meta("triangle_count", int(metrics["triangle_count"]))
+	get_node("AuthoredBoundaries").add_child(body)
+	var collision := CollisionShape3D.new()
+	collision.name = "Collision"
+	var shape := ConcavePolygonShape3D.new()
+	shape.backface_collision = true
+	shape.set_faces(result["faces"])
+	collision.shape = shape
+	body.add_child(collision)
+	set_meta("mesh_triangle_count", int(metrics["triangle_count"]))
+	set_meta("mesh_corridor_triangle_count", int(metrics["corridor_triangle_count"]))
+	set_meta("mesh_cap_triangle_count", int(metrics["cap_triangle_count"]))
+	set_meta("mesh_max_dihedral_degrees", float(metrics["max_dihedral_degrees"]))
+	set_meta("mesh_max_wall_dihedral_degrees", float(metrics["max_dihedral_wall_degrees"]))
+	set_meta("mesh_max_longitudinal_dihedral_degrees", float(metrics["max_dihedral_longitudinal_degrees"]))
+	set_meta("mesh_max_cross_section_dihedral_degrees", float(metrics["max_dihedral_cross_section_degrees"]))
+	set_meta("mesh_max_floor_wall_dihedral_degrees", float(metrics["max_dihedral_floor_wall_degrees"]))
+	set_meta("mesh_surface_count", mesh.get_surface_count())
+	set_meta("mesh_max_height_m", float(metrics["max_ring_height_m"]))
+	set_meta("mesh_bounds", metrics["bounds"])
+	set_meta("collision_triangle_count", (shape.get_faces().size()) / 3)
+
+
+func _build_safety_net() -> void:
+	var envelope := _path_envelope()
+	var centre := Vector3(envelope.get_center().x, -3.1, envelope.get_center().y)
+	var size := Vector3(envelope.size.x + 4.0, 0.12, envelope.size.y + 4.0)
+	var body := StaticBody3D.new()
+	body.name = "SafetyNet"
+	body.position = centre
+	get_node("SafetyNet").add_child(body)
+	var collision := CollisionShape3D.new()
+	collision.name = "Collision"
+	var shape := BoxShape3D.new()
+	shape.size = size
+	collision.shape = shape
+	body.add_child(collision)
+	body.set_meta("collision_source", "safety net below the loft; not the walkable floor")
+
+
+func _spawn_player() -> void:
+	player = PLAYER_SCENE.instantiate() as CharacterBody3D
+	player.name = "Player"
+	player.position = spawn_position
+	player.rotation.y = spawn_heading + PI
+	add_child(player)
+
+
+func _apply_psx_profile() -> void:
+	var compositor := Compositor.new()
+	var effect = PSX_EFFECT.new()
+	effect.pixel_size = 3
+	effect.color_levels = 24
+	compositor.compositor_effects = [effect]
+	$PanoramaEnvironment.compositor = compositor
+	PSX_PRESET.new().configure(self)
+	set_meta("psx_profile_id", "library-psx-ursc-1.5-native-compositor")
+	set_meta("operator_approved", false)
+
+
+func _texture_material(texture: Texture2D) -> StandardMaterial3D:
+	var material := StandardMaterial3D.new()
+	material.albedo_texture = texture
+	material.uv1_scale = Vector3.ONE
+	material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	material.roughness = 1.0
+	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	return material
+
+
+func _load_texture(resource_path: String) -> Texture2D:
+	var image := Image.load_from_file(ProjectSettings.globalize_path(resource_path))
+	if image == null or image.is_empty():
+		push_error("Could not read candidate image resource: %s" % resource_path)
+		return null
+	return ImageTexture.create_from_image(image)
+
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_R:
+		player.global_position = spawn_position
+		player.velocity = Vector3.ZERO
+		player.rotation = Vector3(0.0, spawn_heading + PI, 0.0)
+		player.get_node("Head").rotation = Vector3.ZERO
+		print("Lofted slot canyon reset to safe spawn")

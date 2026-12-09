@@ -1,0 +1,204 @@
+{
+  "crops": {
+    "wall_strata_dark": {
+      "box_xyxy": [
+        190,
+        0,
+        290,
+        300
+      ],
+      "note": "teardrop-free upper-right band of the unchanged dark crop; the deep-shadow teardrop occupies approximately x=50-190, y=110-280 and the lower-right corner is a deep shadow, so the crop stops at y=300"
+    }
+  },
+  "filtering": "nearest at render; sheets are generated once with bilinear sampling",
+  "floor_section": {
+    "physical_cross_section_m": 5.0,
+    "variant_physical_width_m": null
+  },
+  "issue": 379,
+  "no_new_source_frames": true,
+  "no_synthetic_rock_detail": true,
+  "purpose": "non-repeating canyon swatch sheets for slot-canyon-loft-uv-v1; sources unchanged, derived pixels are tone-lifted crops, mirrors, vertical shifts and cross-fades only",
+  "schema_version": 1,
+  "sheets": {
+    "floor_sheet.png": {
+      "height": 448,
+      "min_channel": 31,
+      "path": "godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-loft-uv-v1/textures/floor_sheet.png",
+      "pure_black_pixels": 0,
+      "sha256": "41d0024643f3b11aea160dc60d6dfedf2d9f5b3a009fbda190642aaa439f2c1b",
+      "variants": 8,
+      "width": 2048
+    },
+    "wall_section_sheet.png": {
+      "height": 512,
+      "min_channel": 26,
+      "path": "godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-loft-uv-v1/textures/wall_section_sheet.png",
+      "pure_black_pixels": 0,
+      "sha256": "45967184785e39c0ee1ef80c77d948ae3a255ba29203a7f2b5c75a68a96546a7",
+      "variants": 9,
+      "width": 2304
+    }
+  },
+  "source_room": "godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-courtyard-v1",
+  "sources": [
+    {
+      "height": 390,
+      "name": "wall_strata_dark",
+      "path": "godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-courtyard-v1/textures/wall_strata_dark.png",
+      "sha256": "12faee7da0c2a95ddb7051bbb6a8061c669b44fba1b7cb7330f265e44cb2048c",
+      "width": 290
+    },
+    {
+      "height": 320,
+      "name": "wall_strata_warm",
+      "path": "godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-courtyard-v1/textures/wall_strata_warm.png",
+      "sha256": "560704094b4cc765b9fa3265fc0d2137a1df15df0402f87003defea3c81c3070",
+      "width": 190
+    },
+    {
+      "height": 180,
+      "name": "sandy_floor",
+      "path": "godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-courtyard-v1/textures/sandy_floor.png",
+      "sha256": "5a08e0e2f7f38eaa357567ca54a14410d150c4f3b7e2a01b470dd471e321f183",
+      "width": 270
+    }
+  ],
+  "tone_curves_srgb": {
+    "floor": {
+      "floor": 0.12,
+      "gain": 0.65
+    },
+    "wall_dark": {
+      "floor": 0.1,
+      "gain": 0.38
+    },
+    "wall_warm": {
+      "floor": 0.16,
+      "gain": 0.8
+    },
+    "wall_warm_darkened": {
+      "floor": 0.14,
+      "gain": 0.45
+    }
+  },
+  "variant_treatment": {
+    "floor_mirror": [
+      false,
+      true,
+      false,
+      true,
+      false,
+      true,
+      false,
+      true
+    ],
+    "floor_roll": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "floor_v_shift": [
+      0.0,
+      0.0,
+      0.12,
+      0.12,
+      0.24,
+      0.24,
+      0.36,
+      0.36
+    ],
+    "floor_variant_px": [
+      256,
+      448
+    ],
+    "floor_variants": 8,
+    "seam_crossfade": [
+      0.3,
+      0.7
+    ],
+    "wall_dark_roll": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "wall_dark_v_shift": [
+      0.0,
+      0.0,
+      0.12,
+      0.12,
+      0.24,
+      0.24,
+      0.36,
+      0.36,
+      0.48
+    ],
+    "wall_mirror": [
+      false,
+      true,
+      false,
+      true,
+      false,
+      true,
+      false,
+      true,
+      false
+    ],
+    "wall_variant_px": [
+      256,
+      512
+    ],
+    "wall_variants": 9,
+    "wall_warm_mix": [
+      0.0,
+      0.18,
+      0.08,
+      0.3,
+      0.12,
+      0.24,
+      0.05,
+      0.34,
+      0.15
+    ],
+    "wall_warm_roll": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "wall_warm_v_shift": [
+      0.0,
+      0.0,
+      0.08,
+      0.08,
+      0.16,
+      0.16,
+      0.24,
+      0.24,
+      0.32
+    ]
+  },
+  "wall_section": {
+    "dark_blend_end_m": 1.75,
+    "dark_blend_start_m": 1.35,
+    "physical_height_m": 4.8,
+    "variant_physical_width_m": null
+  },
+  "wrap_blend_fraction": 0.18
+}

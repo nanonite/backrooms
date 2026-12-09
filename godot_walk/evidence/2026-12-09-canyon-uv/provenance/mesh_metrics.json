@@ -1,0 +1,166 @@
+{
+	"bounds": {
+		"aabb_position": [
+			-1.80806052684784,
+			0.0,
+			-7.70443964004517
+		],
+		"aabb_size": [
+			14.6580944061279,
+			4.40210723876953,
+			16.3269786834717
+		],
+		"position": [
+			0.0,
+			0.0,
+			0.0
+		]
+	},
+	"collision": {
+		"backface_collision": true,
+		"body": "AuthoredBoundaries/LoftCollision",
+		"face_count": 6642,
+		"shape_class": "ConcavePolygonShape3D",
+		"triangle_count": 2214
+	},
+	"max_dihedral_corridor_degrees": 90.0,
+	"max_dihedral_edge_midpoint": [
+		-1.77854681015015,
+		0.0,
+		-7.04031562805176
+	],
+	"max_dihedral_edge_normals": [
+		[
+			0.0,
+			1.0,
+			0.0
+		],
+		[
+			0.993007004261017,
+			0.0,
+			-0.118055142462254
+		]
+	],
+	"mesh_class": "ArrayMesh",
+	"mesh_node": "AuthoredVisuals/LoftMesh",
+	"room_meta": {
+		"loft_ring_count": 79,
+		"loft_ring_vertices": 15,
+		"mesh_cap_triangle_count": 30,
+		"mesh_corridor_triangle_count": 2184,
+		"mesh_max_cross_section_dihedral_degrees": 59.3879487448708,
+		"mesh_max_dihedral_degrees": 90.0,
+		"mesh_max_floor_wall_dihedral_degrees": 90.0,
+		"mesh_max_longitudinal_dihedral_degrees": 23.0118030996896,
+		"mesh_max_wall_dihedral_degrees": 59.3879487448708,
+		"mesh_triangle_count": 2214,
+		"uv_floor_cross_section_m": 5.0,
+		"uv_floor_variants": 8,
+		"uv_mode": "u = path arc length over the whole mesh (one non-repeating run); v = ring cross-section (wall height above floor, floor lateral distance); no 2.4 m/3.0 m tile restart",
+		"uv_texture_filter": "nearest",
+		"uv_wall_section_height_m": 4.8,
+		"uv_wall_variants": 9
+	},
+	"scene": "res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-loft-uv-v1/room.tscn",
+	"shared_edges": 3184,
+	"surface_count": 4,
+	"surfaces": [
+		{
+			"albedo_texture_height": 448,
+			"albedo_texture_min_channel": 31,
+			"albedo_texture_present": true,
+			"albedo_texture_width": 2048,
+			"index": 0,
+			"indexed": false,
+			"material": "textured",
+			"max_dihedral_degrees": 0.0,
+			"min_normal_y": 1.0,
+			"name": "floor",
+			"texture_filter_nearest": true,
+			"triangle_count": 624,
+			"uv": {
+				"count": 1872,
+				"distinct_u": 79,
+				"max_u": 1.0,
+				"max_v": 0.982110023498535,
+				"min_u": 0.0,
+				"min_v": 0.0178899765014648
+			},
+			"uv_vertex_count": 1872,
+			"vertex_count": 1872
+		},
+		{
+			"albedo_texture_height": 512,
+			"albedo_texture_min_channel": 26,
+			"albedo_texture_present": true,
+			"albedo_texture_width": 2304,
+			"index": 1,
+			"indexed": false,
+			"material": "textured",
+			"max_dihedral_degrees": 23.0118030996896,
+			"min_normal_y": 0.0,
+			"name": "lower",
+			"texture_filter_nearest": true,
+			"triangle_count": 624,
+			"uv": {
+				"count": 1872,
+				"distinct_u": 79,
+				"max_u": 1.0,
+				"max_v": 0.3125,
+				"min_u": 0.0,
+				"min_v": 0.0
+			},
+			"uv_vertex_count": 1872,
+			"vertex_count": 1872
+		},
+		{
+			"albedo_texture_height": 512,
+			"albedo_texture_min_channel": 26,
+			"albedo_texture_present": true,
+			"albedo_texture_width": 2304,
+			"index": 2,
+			"indexed": false,
+			"material": "textured",
+			"max_dihedral_degrees": 59.3879487448708,
+			"min_normal_y": -0.830054819583893,
+			"name": "upper",
+			"texture_filter_nearest": true,
+			"triangle_count": 936,
+			"uv": {
+				"count": 2808,
+				"distinct_u": 79,
+				"max_u": 1.0,
+				"max_v": 0.917105674743652,
+				"min_u": 0.0,
+				"min_v": 0.3125
+			},
+			"uv_vertex_count": 2808,
+			"vertex_count": 2808
+		},
+		{
+			"albedo_texture_height": 512,
+			"albedo_texture_min_channel": 26,
+			"albedo_texture_present": true,
+			"albedo_texture_width": 2304,
+			"index": 3,
+			"indexed": false,
+			"material": "textured",
+			"max_dihedral_degrees": 0.0197823410294464,
+			"min_normal_y": -0.000000435165901535584,
+			"name": "cap",
+			"texture_filter_nearest": true,
+			"triangle_count": 30,
+			"uv": {
+				"count": 90,
+				"distinct_u": 21,
+				"max_u": 0.982110023498535,
+				"max_v": 0.861979126930237,
+				"min_u": 0.0178899765014648,
+				"min_v": 0.0
+			},
+			"uv_vertex_count": 90,
+			"vertex_count": 90
+		}
+	],
+	"triangle_count": 2214
+}
