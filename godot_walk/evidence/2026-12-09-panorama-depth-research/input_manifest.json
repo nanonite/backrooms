@@ -1,0 +1,62 @@
+{
+  "schema": "issue-382-input-manifest-v1",
+  "task": 382,
+  "date": "2026-12-09",
+  "hardware": {
+    "checked_at_utc": "2026-12-09T06:38:44Z",
+    "gpu": {
+      "name": "NVIDIA GeForce RTX 4070 Ti",
+      "memory_total_mib": 12282,
+      "memory_used_mib_at_check": 1302,
+      "utilization_percent_at_check": 0,
+      "driver": "595.99.02"
+    },
+    "ram": {
+      "total_bytes": 67058511872,
+      "available_bytes": 16257155072
+    },
+    "cpu_threads": 24,
+    "godot": "4.6.3.stable.official.7d41c59c3",
+    "user_authorization_for_models": false,
+    "models_run": [],
+    "renders_run": []
+  },
+  "inputs": {
+    "panorama": {
+      "path": "godot_walk/source_library/sources/video-22909eb734e4d8e2/hunyuan/attempt-001/panorama/panorama.png",
+      "width": 512,
+      "height": 256,
+      "bytes": 200955,
+      "sha256": "cbcecb1e3c1d20b9d59e11b44a7fbc5082796798653e8d14ab06a4ba5b27e23d",
+      "provenance": "#172 Hunyuan Panogen attempt-001, seed 42, 512x256, 262.738 s"
+    },
+    "loft_spec": {
+      "path": "godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-vertex-ao-v1/geometry_spec.json",
+      "sha256": "ef4476a8ebbf3fbca5ed1306fe6aebba3c9a32edb23d29a7bd546e0ac1f37811",
+      "triangles": 2882,
+      "ring_vertex_count": 25,
+      "ring_count": 60,
+      "stations": 20
+    },
+    "hunyuan_checkout": {
+      "path": "/mnt/sharedOs/backrooms-track-a-runtime/HunyuanWorld-1.0",
+      "commit": "57fa9f3a79eae1079c279968cdb9d82c75fa7c86",
+      "clean": true,
+      "pano_depth_utils_sha256": "de88a368c42f982fa367ca39b5d492b67eda634b266aea5b423ebf4c08aa62ae",
+      "world_composer_sha256": "1cd9d02d296a5c156ab1f8da91287449b504a1fce53f879430f694acfed0efdb",
+      "moge_version": "2.0.0",
+      "moge_git_rev": "0286b495230a074aadf1c76cc5c679e943e5d1c6"
+    },
+    "frozen_files_unchanged": {
+      "godot_walk/room_catalog/catalog.json": "fffa4e49157e0364986aa5551de338b67777be8167ab9528f55dcc07cbc45a3a",
+      "godot_walk/scripts/player.gd": "67746b987e8db645bb72bebd915d0ea263167c12d2e9fcb020ab72b07ab18c23",
+      "godot_walk/project.godot": "a84e5567df657859d4265f2f36a9f2a18d2fe69ebf39f05b36bb95eadf59ccf7",
+      "godot_walk/room_catalog/MATERIAL_LANGUAGE.md": "0e479479da8069ecbce0a56914517e43fbfa6ae564b173c76aba6390587fcc86",
+      "godot_walk/scenes/player.tscn": "2fc7064e58713029897facd54812886154f6661d8e4ba14c5f7a3d99bda5dbea"
+    }
+  },
+  "evidence_files": {
+    "REPORT.md": "fe5fb7b027dcaa617761b9704a1eb415b331af93a85efd4069bb4cfc9d695830",
+    "sources.json": "74d965597cca15454ee0c93038840da7a97728767b5cf243782cc4e6be7b0cb7"
+  }
+}
