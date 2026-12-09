@@ -1,0 +1,116 @@
+{
+	"bounds": {
+		"aabb_position": [
+			-1.80806052684784,
+			0.0,
+			-7.70443964004517
+		],
+		"aabb_size": [
+			14.6580944061279,
+			4.40210723876953,
+			16.3269786834717
+		],
+		"position": [
+			0.0,
+			0.0,
+			0.0
+		]
+	},
+	"collision": {
+		"backface_collision": true,
+		"body": "AuthoredBoundaries/LoftCollision",
+		"face_count": 6642,
+		"shape_class": "ConcavePolygonShape3D",
+		"triangle_count": 2214
+	},
+	"max_dihedral_corridor_degrees": 90.0,
+	"max_dihedral_edge_midpoint": [
+		-1.77854681015015,
+		0.0,
+		-7.04031562805176
+	],
+	"max_dihedral_edge_normals": [
+		[
+			0.0,
+			1.0,
+			0.0
+		],
+		[
+			0.993007004261017,
+			0.0,
+			-0.118055142462254
+		]
+	],
+	"mesh_class": "ArrayMesh",
+	"mesh_node": "AuthoredVisuals/LoftMesh",
+	"room_meta": {
+		"loft_ring_count": 79,
+		"loft_ring_vertices": 15,
+		"mesh_cap_triangle_count": 30,
+		"mesh_corridor_triangle_count": 2184,
+		"mesh_max_cross_section_dihedral_degrees": 59.3879487448708,
+		"mesh_max_dihedral_degrees": 90.0,
+		"mesh_max_floor_wall_dihedral_degrees": 90.0,
+		"mesh_max_longitudinal_dihedral_degrees": 23.0118030996896,
+		"mesh_max_wall_dihedral_degrees": 59.3879487448708,
+		"mesh_triangle_count": 2214
+	},
+	"scene": "res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-loft-v1/room.tscn",
+	"shared_edges": 3184,
+	"surface_count": 4,
+	"surfaces": [
+		{
+			"albedo_texture_present": true,
+			"index": 0,
+			"indexed": false,
+			"material": "textured",
+			"max_dihedral_degrees": 0.0,
+			"min_normal_y": 1.0,
+			"name": "floor",
+			"texture_filter_nearest": true,
+			"triangle_count": 624,
+			"uv_vertex_count": 1872,
+			"vertex_count": 1872
+		},
+		{
+			"albedo_texture_present": true,
+			"index": 1,
+			"indexed": false,
+			"material": "textured",
+			"max_dihedral_degrees": 23.0118030996896,
+			"min_normal_y": 0.0,
+			"name": "lower",
+			"texture_filter_nearest": true,
+			"triangle_count": 624,
+			"uv_vertex_count": 1872,
+			"vertex_count": 1872
+		},
+		{
+			"albedo_texture_present": true,
+			"index": 2,
+			"indexed": false,
+			"material": "textured",
+			"max_dihedral_degrees": 59.3879487448708,
+			"min_normal_y": -0.830054819583893,
+			"name": "upper",
+			"texture_filter_nearest": true,
+			"triangle_count": 936,
+			"uv_vertex_count": 2808,
+			"vertex_count": 2808
+		},
+		{
+			"albedo_texture_present": true,
+			"index": 3,
+			"indexed": false,
+			"material": "textured",
+			"max_dihedral_degrees": 0.0197823410294464,
+			"min_normal_y": -0.000000435165901535584,
+			"name": "cap",
+			"texture_filter_nearest": true,
+			"triangle_count": 30,
+			"uv_vertex_count": 90,
+			"vertex_count": 90
+		}
+	],
+	"triangle_count": 2214
+}
