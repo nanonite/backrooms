@@ -1,0 +1,127 @@
+{
+  "bands": {
+    "floor": {
+      "argmin_axis_deg": 8.0,
+      "argmin_left_m": 0.6986196101187865,
+      "argmin_right_m": 0.9237749985297035,
+      "axis_count": 90,
+      "azimuth_coverage_fraction": 1.0,
+      "height_band_m": [
+        0.0,
+        0.5
+      ],
+      "in_band_pixels": 28078,
+      "width_max_m": 2.8203921908275524,
+      "width_median_m": 2.601288680895239,
+      "width_min_m": 1.62239460864849,
+      "width_p05_m": 1.6407280510198383,
+      "width_p90_m": 2.809363352608013
+    },
+    "upper": {
+      "argmin_axis_deg": 156.0,
+      "argmin_left_m": 2.2459267193264236,
+      "argmin_right_m": 3.0300782856751605,
+      "axis_count": 90,
+      "azimuth_coverage_fraction": 1.0,
+      "height_band_m": [
+        1.5,
+        3.0
+      ],
+      "in_band_pixels": 20061,
+      "width_max_m": 8.955350232923454,
+      "width_median_m": 5.645933438785996,
+      "width_min_m": 5.2760050050015845,
+      "width_p05_m": 5.326745781904221,
+      "width_p90_m": 8.751002802707909
+    },
+    "waist": {
+      "argmin_axis_deg": 174.0,
+      "argmin_left_m": 2.0938566602964057,
+      "argmin_right_m": 1.9714820860511342,
+      "axis_count": 90,
+      "azimuth_coverage_fraction": 1.0,
+      "height_band_m": [
+        0.5,
+        1.5
+      ],
+      "in_band_pixels": 20700,
+      "width_max_m": 7.431762557676941,
+      "width_median_m": 4.492374394275698,
+      "width_min_m": 4.06533874634754,
+      "width_p05_m": 4.086921470703503,
+      "width_p90_m": 7.309967546913725
+    }
+  },
+  "comparison_376": {
+    "declared_eye_height_m": 1.6,
+    "eye_height_sensitivity_m": [
+      3.811255074700819,
+      4.319422417994261
+    ],
+    "moge_upper_axis_min_m": 5.2760050050015845,
+    "moge_upper_over_waist": 1.2567815910401843,
+    "moge_waist_axis_median_m": 4.492374394275698,
+    "moge_waist_axis_min_m": 4.06533874634754,
+    "ratio_moge_min_to_cohort": 1.161324965169192,
+    "ratio_moge_min_to_each_vggt_sampling": [
+      1.161324965169192,
+      1.1630808866102988
+    ],
+    "ratio_moge_min_to_station0": 1.1540374952845727,
+    "vggt_station0_waist_m": 3.522709411919994,
+    "vggt_upper_cohort_median_m": 1.3982520850472093,
+    "vggt_upper_over_waist": 0.39943167231122095,
+    "vggt_waist_cohort_median_m": 3.500603937981533,
+    "within_25_percent_band": true
+  },
+  "height": 256,
+  "point_extent": {
+    "height_max_m": 20.994230178051808,
+    "height_min_m": -0.8449548060880789,
+    "horizontal_max_m": 10.369076252883364,
+    "horizontal_p99_m": 7.413052934612384,
+    "points": 125971,
+    "x_max_m": 2.3196092576227496,
+    "x_min_m": -10.345466557294253,
+    "y_max_m": 3.403785190119064,
+    "y_min_m": -3.011640274795393
+  },
+  "scale": {
+    "eye_height_m": 1.6,
+    "floor_height_units": 0.5503990117704937,
+    "kept_count": 14068,
+    "metres_per_unit": 2.906981963599838,
+    "min_down_deg": 70.0,
+    "note": "declared from an assumed 1.6 m eye height, the same anchor #376 used; the panorama's generator-implied camera height is not known",
+    "p10_units": 0.5185034734553733,
+    "p90_units": 0.6320016259790626,
+    "pixel_count": 14336
+  },
+  "schema_version": 1,
+  "stats": {
+    "depth_max_units": 6.7385969161987305,
+    "depth_median_units": 0.8912894129753113,
+    "depth_min_units": 0.488970011472702,
+    "finite_and_masked_fraction": 0.9610824584960938,
+    "finite_fraction_all": 1.0,
+    "infinite_count": 0,
+    "mask_fraction": 0.9610824584960938,
+    "nan_count": 0
+  },
+  "upward": {
+    "elevation_at_least_deg": 60.0,
+    "median_depth_units": 2.1135551929473877,
+    "total_pixels": 22016,
+    "valid_fraction": 0.8211755087209303,
+    "valid_pixels": 18079
+  },
+  "wall_tops": {
+    "bins": 180,
+    "max_radius_m": 15.0,
+    "max_top_m": 20.994230178051804,
+    "median_top_m": 10.234560912629163,
+    "min_top_m": 6.002439040224273,
+    "p90_top_m": 17.655866880363032
+  },
+  "width": 512
+}

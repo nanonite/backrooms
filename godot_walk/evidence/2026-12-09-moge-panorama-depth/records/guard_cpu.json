@@ -1,0 +1,65 @@
+{
+  "command": [
+    "/mnt/sharedOs/backrooms-track-a-runtime/hunyuan-env/bin/python",
+    "-I",
+    "godot_walk/evidence/2026-12-09-moge-panorama-depth/scripts/run_cli_cpu.py",
+    "--input",
+    "godot_walk/source_library/sources/video-22909eb734e4d8e2/hunyuan/attempt-001/panorama/panorama.png",
+    "--output",
+    "/mnt/sharedOs/backrooms-track-a-runtime/panorama-depth-384/cli",
+    "--pretrained",
+    "Ruicheng/moge-vitl",
+    "--device",
+    "cpu",
+    "--batch-size",
+    "1",
+    "--threads",
+    "12",
+    "--label",
+    "moge-vitl-canyon",
+    "--record",
+    "godot_walk/evidence/2026-12-09-moge-panorama-depth/records/cli_run.json"
+  ],
+  "elapsed_seconds": 73.45,
+  "exit_code": 0,
+  "foreign_compute_pids_after": [
+    "1448451"
+  ],
+  "foreign_compute_pids_before": [
+    "1444480"
+  ],
+  "label": "moge-vitl-canyon",
+  "min_free_vram_bytes": 5034213376,
+  "peak_process_group_rss_bytes": 2951536640,
+  "peak_used_vram_bytes": 7412383744,
+  "policy": {
+    "max_execution_seconds": 2700,
+    "max_swap_growth_bytes": 68719476736,
+    "min_runtime_ram_bytes": 8589934592,
+    "min_runtime_swap_free_bytes": 17179869184,
+    "min_runtime_vram_bytes": 0,
+    "min_start_ram_bytes": 34359738368,
+    "min_start_swap_free_bytes": 17179869184,
+    "min_start_vram_bytes": 0,
+    "policy_version": "hunyuan-sequential-offload-3",
+    "sample_period_seconds": 1.0
+  },
+  "policy_note": "VRAM floors relaxed to zero because the command is CPU-only; RAM, swap and swap-growth limits unchanged from #346",
+  "policy_version": "hunyuan-sequential-offload-3",
+  "sample_count": 69,
+  "schema_version": 1,
+  "start_sample": {
+    "gpu_free_bytes": 6383730688,
+    "gpu_total_bytes": 12878610432,
+    "gpu_used_bytes": 6062866432,
+    "gpu_utilization_pct": 0,
+    "process_group_rss_bytes": 0,
+    "ram_available_bytes": 46419486232,
+    "ram_available_meminfo_bytes": 15096168448,
+    "swap_free_bytes": 82118893568,
+    "swap_total_bytes": 102546530304,
+    "timestamp_utc": "2026-12-09T17:01:35.231614+00:00",
+    "zfs_arc_reclaimable_bytes": 31323317784
+  },
+  "stop_reason": null
+}

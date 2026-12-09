@@ -1,0 +1,33 @@
+#384 checks, 2026-12-09
+=======================
+
+1) Evidence unit tests
+   command: python3 -m pytest -q godot_walk/evidence/2026-12-09-moge-panorama-depth/scripts
+   result:  10 passed in 0.12s
+
+2) Ruff
+   command: ruff check godot_walk/evidence/2026-12-09-moge-panorama-depth/scripts
+   result:  All checks passed!
+   command: ruff format --check godot_walk/evidence/2026-12-09-moge-panorama-depth/scripts
+   result:  6 files already formatted
+
+3) Godot scripts suite
+   command: python3 -m pytest -q godot_walk/scripts
+   result:  2071 passed, 5 skipped, 96 subtests passed in 465.95s
+   exit:    0
+
+4) Splat pipeline suite (nerfstudio env)
+   command: /home/goya/anaconda3/envs/nerfstudio/bin/python -m pytest -q scripts/splat_pipeline/tests
+   result:  937 passed in 157.80s
+   exit:    0
+
+5) Version checks
+   command: python3 godot_walk/scripts/version_table.py check
+   result:  exit 0, entries_checked 44, failures []
+   command: python3 godot_walk/scripts/module_chain_versions.py check
+   result:  exit 0, {"valid": true, "errors": []}
+   command: python3 godot_walk/scripts/library_upgrade.py postcheck
+   result:  exit 0, no problems
+
+All commands ran in /mnt/sharedOs/backrooms-workspace. No file listed as frozen
+was modified; the only working-tree change is this evidence directory.

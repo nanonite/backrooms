@@ -1,0 +1,30 @@
+Precision probe for #384, 2026-12-09
+====================================
+
+Host: Ryzen 9 7900X (12 torch threads), RTX 4070 Ti was NOT used.
+Env: /mnt/sharedOs/backrooms-track-a-runtime/hunyuan-env/bin/python
+     torch 2.5.0+cu124, numpy 1.24.1, moge 2.0.0
+Input tensor: torch.rand(1, 3, 512, 512), fov_x = [90] degrees
+Model: Ruicheng/moge-vitl (MoGe v1 ViT-L), CPU, eval()
+
+1) use_fp16=False
+   elapsed 4.10 s
+   (a second run of the same call: 4.1 s)
+
+2) use_fp16=True  (the official CLI default)
+   elapsed 365.91 s
+   torch emitted:
+     UserWarning: In CPU autocast, but the target dtype is not supported.
+     Disabling autocast.
+     CPU Autocast only supports dtype of torch.bfloat16, torch.float16 currently.
+
+Ratio: 365.91 / 4.10 = 89.2x slower.
+
+Conclusion: the official `moge infer_panorama` default (use_fp16=True) is a CUDA
+path. On CPU it is unusable, so run_cli_cpu.py patches only that default to
+False before calling the unmodified CLI click command. The CLI's split/merge
+and file writers are untouched.
+
+Sanity check from the real run: 12 real 512x512 views + merge + EXR/PNG/PLY
+writers completed in 69.3 s (guard wall time 73.45 s), consistent with
+~4.5 s/view under fp32 plus merge and I/O.
