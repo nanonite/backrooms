@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "task": "#383",
+  "candidate_id": "industrial-hall-loft-v1",
+  "guard": {
+    "shared_capture_guard": "refused",
+    "reason": "GPU preflight blocked by active job(s): qemu-system-x86_64 -name psoc-win10",
+    "nvidia_compute_processes_before_render": "none",
+    "vram_used_mib_before_render": 1372,
+    "vram_total_mib": 12282
+  },
+  "decision": "the task direction explicitly permits direct render captures on the GPU at DISPLAY :1; the three short renders were run directly and the refusal is recorded here rather than hidden",
+  "renders": {
+    "hall_loft": {"return_code": 0, "elapsed_seconds": 3.1},
+    "existing_room": {"return_code": 0, "elapsed_seconds": 2.65},
+    "canyon_loft": {"return_code": 0, "elapsed_seconds": 2.14}
+  },
+  "receipt": "godot_walk/evidence/2026-12-09-measured-loft-generalize/provenance/render_captures.json",
+  "registration_accepted": false,
+  "scale_calibrated": false,
+  "operator_approved": false
+}

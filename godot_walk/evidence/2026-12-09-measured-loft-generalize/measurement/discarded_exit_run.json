@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "task": "#383",
+  "status": "discarded",
+  "segment_frame_range": [
+    3045,
+    3405
+  ],
+  "why": "the original 12 s segment ran past the drone's right turn at about 109 s; VGGT's camera path diverged there: consecutive centre steps grew from about 2 m to 7-15 m, the footprint collapsed and the width profile stopped being stable. No measurement from this run is used.",
+  "samples": {
+    "A": {
+      "scale_m_per_unit": 41.137186604872504,
+      "path_horizontal_length_m": 180.6389440619699,
+      "path_sinuosity": 3.765772698105368,
+      "consecutive_centre_steps_m": [
+        2.09,
+        1.94,
+        2.38,
+        2.64,
+        2.88,
+        2.86,
+        3.2,
+        3.42,
+        3.46,
+        4.34,
+        8.59,
+        16.46,
+        17.35,
+        14.91,
+        3.44,
+        17.75,
+        22.87,
+        24.29,
+        26.84
+      ],
+      "footprint_area_m2": 163.6875,
+      "wall_height_median_m": 17.065106925939567
+    },
+    "B": {
+      "scale_m_per_unit": 40.655350423324826,
+      "path_horizontal_length_m": 170.8571937573912,
+      "path_sinuosity": 3.6412398456789052,
+      "consecutive_centre_steps_m": [
+        1.85,
+        2.04,
+        2.3,
+        2.55,
+        2.96,
+        2.79,
+        3.03,
+        3.57,
+        3.23,
+        4.29,
+        8.41,
+        15.73,
+        17.02,
+        14.86,
+        4.49,
+        12.51,
+        22.1,
+        23.41,
+        24.67
+      ],
+      "footprint_area_m2": 162.0,
+      "wall_height_median_m": 17.44337356166486
+    }
+  }
+}
