@@ -1,0 +1,420 @@
+{
+  "schema": "issue-382-sources-v1",
+  "task": 382,
+  "fetched_on": "2026-12-09",
+  "note": "URLs and claims used by docs/research/issue-382-panorama-depth-hunyuanworld.md. Null sha256 means the claim came from a JSON/HTML API response or a JS-rendered page; the URL and status are the binding record.",
+  "sources": [
+    {
+      "id": "hunyuanworld-1-readme",
+      "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/HunyuanWorld-1.0/main/README.md",
+      "fetched_at_utc": "2026-12-09T06:05:00Z",
+      "http_status": 200,
+      "sha256": "44653ef2ea8d7787d28bb85bb9698f0675d9aecec7e52ceb6f3a4241b3aecc2d",
+      "claims": [
+        "HunyuanWorld-1.0 released 2025-07-26; Lite 2025-08-15; Voyager 2025-09-02",
+        "PanoDiT and PanoInpaint LoRA sizes 478/478/478/120 MB",
+        "Lite supports consumer GPUs such as a 4090",
+        "FP8 GEMM/attention and DeepCache flags are the Lite path",
+        "Mesh export and layered 3D mesh representation"
+      ]
+    },
+    {
+      "id": "hunyuanworld-1-model-card",
+      "url": "https://huggingface.co/tencent/HunyuanWorld-1/raw/main/README.md",
+      "fetched_at_utc": "2026-12-09T06:05:00Z",
+      "http_status": 200,
+      "sha256": "5563d706033fe467c006218757c620776f1622be874af107e759b544a3e800be",
+      "claims": [
+        "Licence id tencent-hunyuanworld-1.0-community",
+        "image-to-3d pipeline tag"
+      ]
+    },
+    {
+      "id": "hunyuanworld-1-licence",
+      "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/HunyuanWorld-1.0/main/LICENSE",
+      "fetched_at_utc": "2026-12-09T06:05:00Z",
+      "http_status": 200,
+      "sha256": "64d895381aeff6bee0cc43c53767b24ff7807047fad4bee5fa9a350175d78e1a",
+      "claims": [
+        "Territory excludes EU, UK and South Korea",
+        "Separate grant needed above 1 M monthly active users",
+        "No use of outputs to improve another AI model",
+        "Tencent claims no rights in outputs"
+      ]
+    },
+    {
+      "id": "hy-world-2-readme",
+      "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/HY-World-2.0/main/README.md",
+      "fetched_at_utc": "2026-12-09T06:08:00Z",
+      "http_status": 200,
+      "sha256": "e1bf03337177e389c2ba33f1b0724252007167eefd500844f65a57f6df56d1c1",
+      "claims": [
+        "HY-World 2.0 released 2026-04-16 with WorldMirror-2 code/weights",
+        "HY-Pano-2 open-sourced 2026-05-11",
+        "WorldStereo-2 open-sourced 2026-05-18",
+        "HY-Pano-2 ~80 B; WorldStereo-2 ~17 B; WorldMirror-2 ~1.2 B",
+        "Full pipeline outputs meshes / 3DGS"
+      ]
+    },
+    {
+      "id": "hy-world-2-licence",
+      "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/HY-World-2.0/main/License.txt",
+      "fetched_at_utc": "2026-12-09T06:08:00Z",
+      "http_status": 200,
+      "sha256": "26a9f951e4097f7f965a4c3f93357beb3605246ba3663bf541593de75a1ecbd0",
+      "claims": [
+        "Tencent HY-WORLD 2.0 Community License, released 2026-04-15",
+        "Same Territory and 1 M MAU terms"
+      ]
+    },
+    {
+      "id": "hunyuanworld-mirror-readme",
+      "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/HunyuanWorld-Mirror/main/README.md",
+      "fetched_at_utc": "2026-12-09T06:08:00Z",
+      "http_status": 200,
+      "sha256": "fc8b5b96e0b64066efdaf0d7071fd7eaabee90cdf6595d625af2e801b072d216",
+      "claims": [
+        "1.1 / WorldMirror released 2025-10-22",
+        "Outputs point clouds, multi-view depths, cameras, normals, 3D Gaussians",
+        "Requires CUDA 12.4, torch 2.4.0",
+        "No mesh head in the inference output list"
+      ]
+    },
+    {
+      "id": "hunyuanworld-mirror-licence",
+      "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/HunyuanWorld-Mirror/main/License.txt",
+      "fetched_at_utc": "2026-12-09T06:08:00Z",
+      "http_status": 200,
+      "sha256": "5570ef846e6e560d8a57ed5aad5a6310e04b2f3f435bc9890d2b4f1eafb5ba72",
+      "claims": [
+        "Tencent HunyuanWorld-Mirror Community License, released 2025-10-22",
+        "Same Territory and 1 M MAU terms"
+      ]
+    },
+    {
+      "id": "hy-worldplay-readme",
+      "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/HY-WorldPlay/main/README.md",
+      "fetched_at_utc": "2026-12-09T06:10:00Z",
+      "http_status": 200,
+      "sha256": "868e2111930f50812ee56730728b345481960ee7a71e182f567b07faabe4cc6f",
+      "claims": [
+        "HY-World 1.5 / WorldPlay released 2025-12-18",
+        "Streaming video, next 16-frame chunk",
+        "AR distilled memory 28 GB at sp=8, 34 GB at sp=4, 72 GB at sp=1",
+        "WorldPlay-5B released 2026-01-06 as a small-VRAM WAN variant"
+      ]
+    },
+    {
+      "id": "voyager-readme",
+      "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/HunyuanWorld-Voyager/main/README.md",
+      "fetched_at_utc": "2026-12-09T06:10:00Z",
+      "http_status": 200,
+      "sha256": "090528fec8eceb0a128fb0f5e5d477376721552e586537fc8dc18a561974e3f9",
+      "claims": [
+        "Voyager released 2025-09-02",
+        "Generates RGB-D video and world-consistent point-cloud sequences",
+        "60 GB minimum peak memory at 540p"
+      ]
+    },
+    {
+      "id": "tencent-lite-announcement",
+      "url": "https://mp.weixin.qq.com/s/BzHIro5xbmPq6mGP1Sd1qA",
+      "fetched_at_utc": "2026-12-09T06:15:00Z",
+      "http_status": 200,
+      "sha256": null,
+      "note": "Official Tencent Hunyuan WeChat article, 2025-08-15. Body is JavaScript-rendered; the memory table was read from the indexed text and cross-checked against the IT Home and pconline reprints.",
+      "claims": [
+        "Original required 26 GB+ even with pipeline offloading",
+        "Dynamic FP8 reduced requirement to under 17 GB",
+        "Panorama proxy: 23.14 GB before, 13.80 GB after",
+        "World layering: 25.51 GB before, 16.17 GB after",
+        "Lite target is a 4090 (24 GB)"
+      ]
+    },
+    {
+      "id": "lite-reprint-ithome",
+      "url": "https://www.ithome.com/0/875/715.htm",
+      "fetched_at_utc": "2026-12-09T06:15:00Z",
+      "http_status": 200,
+      "sha256": null,
+      "claims": [
+        "Reprints the same 26 GB to under 17 GB claim",
+        "Reprints the official addresses and 4090 framing"
+      ]
+    },
+    {
+      "id": "moge-readme",
+      "url": "https://raw.githubusercontent.com/microsoft/moge/main/README.md",
+      "fetched_at_utc": "2026-12-09T06:20:00Z",
+      "http_status": 200,
+      "sha256": "b940dbb7c39bdc96cdd9a707b0ec7c19733c8ef92681b734ac4d9393adad5c21",
+      "claims": [
+        "MIT licence except DINOv2 Apache-2.0",
+        "moge infer_panorama is an experimental official extension",
+        "Flexible 2:1 to 1:2 aspect ratios",
+        "60 ms per image on A100/RTX3090 FP16 ViT-L",
+        "MoGe v1 314 M 1.26 GB; MoGe-2 326 M 1.31 GB / ViT-S 35 M 140.6 MB; MoGe-3 370 M/1.48 GB"
+      ]
+    },
+    {
+      "id": "moge-licence",
+      "url": "https://raw.githubusercontent.com/microsoft/moge/main/LICENSE",
+      "fetched_at_utc": "2026-12-09T06:20:00Z",
+      "http_status": 200,
+      "sha256": "ad7d951c80c5fc2b2bce035f2041bc0a0dbf9028c8ecc4c9a8e1fba8130b6b59",
+      "claims": [
+        "MIT License, Microsoft Corporation"
+      ]
+    },
+    {
+      "id": "moge-v1-weights",
+      "url": "https://huggingface.co/api/models/Ruicheng/moge-vitl?blobs=true",
+      "fetched_at_utc": "2026-12-09T06:20:00Z",
+      "http_status": 200,
+      "sha256": null,
+      "claims": [
+        "model.pt 1.26 GB",
+        "MIT"
+      ]
+    },
+    {
+      "id": "moge-2-vits-weights",
+      "url": "https://huggingface.co/api/models/Ruicheng/moge-2-vits-normal?blobs=true",
+      "fetched_at_utc": "2026-12-09T06:20:00Z",
+      "http_status": 200,
+      "sha256": null,
+      "claims": [
+        "140.6 MB total",
+        "MIT",
+        "35 M params per the model zoo"
+      ]
+    },
+    {
+      "id": "unik3d-readme",
+      "url": "https://raw.githubusercontent.com/lpiccinelli-eth/UniK3D/main/README.md",
+      "fetched_at_utc": "2026-12-09T06:22:00Z",
+      "http_status": 200,
+      "sha256": "eb16a548aeac0f77d2a1ffd95f4f2d8a76fec66d70c82d86293971339e24ffd2",
+      "claims": [
+        "CVPR 2025; code/weights 2025-03-19/20",
+        "Spherical camera model; equirectangular demo 612x277",
+        "Panoramic 3D F1 72.5 / 73.7 / 80.2 for S/B/L",
+        "CC BY-NC 4.0"
+      ]
+    },
+    {
+      "id": "unik3d-weights",
+      "url": "https://huggingface.co/api/models/lpiccinelli/unik3d-vitl?blobs=true",
+      "fetched_at_utc": "2026-12-09T06:22:00Z",
+      "http_status": 200,
+      "sha256": null,
+      "claims": [
+        "model.safetensors 1.4354 GB (ViT-L); ViT-S 141.8 MB and ViT-B 469.0 MB read from the same API on the same date"
+      ]
+    },
+    {
+      "id": "panda-readme",
+      "url": "https://raw.githubusercontent.com/caozidong/PanDA/main/README.md",
+      "fetched_at_utc": "2026-12-09T06:24:00Z",
+      "http_status": 200,
+      "sha256": "d5c9e6632173441b139719a3fdea7bc774014a27bfaf2625e9dc66ca2385e019",
+      "claims": [
+        "CVPR 2025; code 2025-03-18",
+        "PanDA-S/B/L 24.8 / 97.5 / 335.3 M, 99.5 MB / 390.6 MB / 1.343 GB",
+        "Default ERP height 504; 1008x2016 needs more than 40 GB",
+        "Relative depth 0-1; optional point cloud",
+        "Official repo ships only config/inference/panda_large.yaml"
+      ]
+    },
+    {
+      "id": "panda-weights",
+      "url": "https://huggingface.co/api/models/ZidongC/PanDA?blobs=true",
+      "fetched_at_utc": "2026-12-09T06:24:00Z",
+      "http_status": 200,
+      "sha256": null,
+      "claims": [
+        "Apache-2.0",
+        "panda_small.pth 99.5 MB; base 390.6 MB; large 1.343 GB"
+      ]
+    },
+    {
+      "id": "dap-readme",
+      "url": "https://raw.githubusercontent.com/Insta360-Research-Team/DAP/main/README.md",
+      "fetched_at_utc": "2026-12-09T06:26:00Z",
+      "http_status": 200,
+      "sha256": "32d17d0c000a0d523309651144d90067eceda7d9a6a25ff30427ac965e4845cb",
+      "claims": [
+        "CVPR 2026; arXiv 2512.16913; DINOv3-Large backbone"
+      ]
+    },
+    {
+      "id": "dap-licence",
+      "url": "https://raw.githubusercontent.com/Insta360-Research-Team/DAP/main/LICENSE",
+      "fetched_at_utc": "2026-12-09T06:26:00Z",
+      "http_status": 200,
+      "sha256": "9cd15dd726b69664dee6b2ef66b2fbd1079bc7c635119c5603d373076865b8d1",
+      "claims": [
+        "CC BY-NC 4.0"
+      ]
+    },
+    {
+      "id": "dap-paper",
+      "url": "https://arxiv.org/html/2512.16913",
+      "fetched_at_utc": "2026-12-09T06:28:00Z",
+      "http_status": 200,
+      "sha256": "d709dfb91f48556c0a4b723e709cd976d5465e063fe1491a6ea4e13b34e05c71",
+      "claims": [
+        "Training resolution 512x1024",
+        "S2D3D 0.0921 / 0.382 / 0.9135; MP3D 0.1186 / 0.751 / 0.8518; Deep360 0.0659 / 5.224 / 0.9525",
+        "MoGe 0.1581 / 0.1004 and PanDA 0.1648 / 0.0888 scale-invariant AbsRel in its comparison",
+        "DINOv3-Large backbone"
+      ]
+    },
+    {
+      "id": "dap-weights",
+      "url": "https://huggingface.co/api/models/Insta360-Research/DAP-weights?blobs=true",
+      "fetched_at_utc": "2026-12-09T06:26:00Z",
+      "http_status": 200,
+      "sha256": null,
+      "claims": [
+        "model.pth 1.4607 GB"
+      ]
+    },
+    {
+      "id": "depthmaster-readme",
+      "url": "https://raw.githubusercontent.com/PolyU-VCLab/DepthMaster/main/README.md",
+      "fetched_at_utc": "2026-12-09T06:30:00Z",
+      "http_status": 200,
+      "sha256": "e8fefc173da753b091bb72841bf622b3dac29a79eef458d97610b45bd674ff2d",
+      "claims": [
+        "NeurIPS 2026; arXiv 2606.12368; MIT",
+        "Unified perspective and equirectangular; ERP via 6x518 cubemap",
+        "Quick Start uses float16 autocast"
+      ]
+    },
+    {
+      "id": "depthmaster-paper",
+      "url": "https://arxiv.org/html/2606.12368",
+      "fetched_at_utc": "2026-12-09T06:32:00Z",
+      "http_status": 200,
+      "sha256": "2c8b1cec01b55fc70780ca6223e591685b0d84ac5289da5c1ddb354e822eacac",
+      "claims": [
+        "531 ms at 1024x2048 on A100 (DAP 427 ms)",
+        "MP3D AbsRel 5.79 vs UniK3D 8.14",
+        "Metric AbsRel 7.25 vs DAP 11.79",
+        "Claims SOTA over DAP and UniK3D on panoramic benchmarks"
+      ]
+    },
+    {
+      "id": "depthmaster-weights",
+      "url": "https://huggingface.co/api/models/VCLab-PolyU/DepthMaster?blobs=true",
+      "fetched_at_utc": "2026-12-09T06:32:00Z",
+      "http_status": 200,
+      "sha256": null,
+      "claims": [
+        "depthmaster.pt 1.541 GB",
+        "MIT"
+      ]
+    },
+    {
+      "id": "worldmirror-vram-issue",
+      "url": "https://api.github.com/repos/Tencent-Hunyuan/HunyuanWorld-Mirror/issues/4",
+      "fetched_at_utc": "2026-12-09T06:34:00Z",
+      "http_status": 200,
+      "sha256": null,
+      "claims": [
+        "Maintainer: peak GPU usage ~14 GB for 8 input images"
+      ]
+    },
+    {
+      "id": "worldmirror-oom-issue",
+      "url": "https://api.github.com/repos/Tencent-Hunyuan/HunyuanWorld-Mirror/issues/20",
+      "fetched_at_utc": "2026-12-09T06:34:00Z",
+      "http_status": 200,
+      "sha256": null,
+      "claims": [
+        "8 GB card OOM; comment points to >8 GB requirement"
+      ]
+    },
+    {
+      "id": "hy-world-2-vram-issue",
+      "url": "https://api.github.com/repos/Tencent-Hunyuan/HY-World-2.0/issues/2",
+      "fetched_at_utc": "2026-12-09T06:35:00Z",
+      "http_status": 200,
+      "sha256": null,
+      "claims": [
+        "Paper's ~10 min on a single H20 GPU quoted by a commenter"
+      ]
+    },
+    {
+      "id": "hy-world-2-memory-issue",
+      "url": "https://api.github.com/repos/Tencent-Hunyuan/HY-World-2.0/issues/37",
+      "fetched_at_utc": "2026-12-09T06:35:00Z",
+      "http_status": 200,
+      "sha256": null,
+      "claims": [
+        "32-frame 630x952 input produced 19.2 M Gaussians and OOM on a 32 GB card during video rendering",
+        "Reconstruction completed and wrote depth/normals/points/PLY"
+      ]
+    },
+    {
+      "id": "local-pano-depth-utils",
+      "url": "file:///mnt/sharedOs/backrooms-track-a-runtime/HunyuanWorld-1.0/hy3dworld/utils/pano_depth_utils.py",
+      "fetched_at_utc": "2026-12-09T06:36:00Z",
+      "http_status": null,
+      "sha256": "de88a368c42f982fa367ca39b5d492b67eda634b266aea5b423ebf4c08aa62ae",
+      "claims": [
+        "MoGeModel.from_pretrained('Ruicheng/moge-vitl')",
+        "12 panorama cameras at 512x512",
+        "ERP depth merge and south-pole smoothing"
+      ]
+    },
+    {
+      "id": "local-world-composer",
+      "url": "file:///mnt/sharedOs/backrooms-track-a-runtime/HunyuanWorld-1.0/hy3dworld/models/world_composer.py",
+      "fetched_at_utc": "2026-12-09T06:36:00Z",
+      "http_status": null,
+      "sha256": "1cd9d02d296a5c156ab1f8da91287449b504a1fce53f879430f694acfed0efdb",
+      "claims": [
+        "build_depth_model() in __init__",
+        "default resolution 3840x1920",
+        "world_type mesh path"
+      ]
+    },
+    {
+      "id": "local-demo-scenegen",
+      "url": "file:///mnt/sharedOs/backrooms-track-a-runtime/HunyuanWorld-1.0/demo_scenegen.py",
+      "fetched_at_utc": "2026-12-09T06:36:00Z",
+      "http_status": null,
+      "sha256": "bedbd1b4a0b2ed7ef7fc66388b77111b341df251c0d222e1f5b1c2d7b24c5c28",
+      "claims": [
+        "target_size = 3840; resolution=(3840, 1920)",
+        "writes mesh_layer{idx}.ply",
+        "FP8/cache flags"
+      ]
+    },
+    {
+      "id": "panda-config-listing",
+      "url": "https://api.github.com/repos/caozidong/PanDA/contents/config/inference",
+      "fetched_at_utc": "2026-12-09T06:24:00Z",
+      "http_status": 200,
+      "sha256": null,
+      "claims": [
+        "Only panda_large.yaml is present in the official inference config directory"
+      ]
+    },
+    {
+      "id": "lite-reprint-pconline",
+      "url": "https://www.pconline.com.cn/focus/1964/19643854.html",
+      "fetched_at_utc": "2026-12-09T06:15:00Z",
+      "http_status": 0,
+      "sha256": null,
+      "claims": [
+        "Per-stage Lite memory table: panorama proxy 23.14 GB to 13.80 GB",
+        "World layering 25.51 GB to 16.17 GB",
+        "4090 target"
+      ],
+      "note": "Direct curl returned HTTP 000 (empty reply, both HTTP/2 and HTTP/1.1); the per-stage table was read from the search-indexed page text on 2026-12-09."
+    }
+  ]
+}
