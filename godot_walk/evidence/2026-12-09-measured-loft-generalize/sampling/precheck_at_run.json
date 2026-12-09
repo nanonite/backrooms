@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "task": "#383",
+  "note": "Values printed by `run_vggt_gsplat_pilot.py precheck` immediately before the A sampling export, transcribed from the run log; the two exports then ran one at a time. The file `precheck_later_reprobe.json` is a later re-probe taken while the repository test suite was running; it reports ok=false because that suite held GPU memory, and it is kept for transparency rather than substituted for the run-time receipt.",
+  "guard": {
+    "ok": true,
+    "required_ram_gib": 32.0,
+    "required_vram_gib": 8.0,
+    "ram": {
+      "mem_available_gib": 34.03,
+      "total_available_gib": 42.41,
+      "zfs_arc_min_gib": 1.95,
+      "zfs_arc_reclaimable_gib": 8.37,
+      "zfs_arc_size_gib": 10.32
+    },
+    "gpu": {
+      "name": "NVIDIA GeForce RTX 4070 Ti",
+      "total_gib": 11.99,
+      "free_gib": 10.3
+    }
+  }
+}

@@ -1,0 +1,881 @@
+#!/usr/bin/env python3
+"""Generate the second-source spec for the generic measured-loft generator.
+
+The #378-#381 canyon candidate derived a ring sweep from VGGT stations.  This
+script tests whether the same method generalises: it reads the #383 VGGT
+measurement of the chosen GoPro hall segment, derives a closed-hall cross
+section from the measured floor/waist bands and a declared ceiling, lays the
+stations on the measured camera path, and writes one deterministic JSON spec.
+
+The generator is source-agnostic.  It takes a *profile template* and a *path
+rule* from the source spec:
+
+* ``closed_hall``: vertical walls at the measured waist half-width, a flat
+  ceiling at a declared height, floor and ceiling interior points.
+* ``path``: stations are the measured camera centres projected to XZ; the
+  measured path is only used when it is walkable (sinuosity and turn bounds),
+  which the #376 slot-canyon path was not.
+
+Every departure from the measurement is recorded in ``generation.hand_adjustments``
+so the generalisation verdict can be checked, not assumed.  The script never
+edits a frozen file or an existing room.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import math
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[4]
+EVIDENCE = ROOT / "godot_walk/evidence/2026-12-09-measured-loft-generalize"
+MEASUREMENT_A = EVIDENCE / "measurement/A.json"
+MEASUREMENT_B = EVIDENCE / "measurement/B.json"
+AGREEMENT = EVIDENCE / "measurement/agreement.json"
+SOURCE_MANIFEST = (
+    ROOT
+    / "godot_walk/source_library/sources/video-ccf9722164a0bdc8/source_manifest.json"
+)
+PANORAMA = (
+    ROOT
+    / "godot_walk/source_library/sources/video-ccf9722164a0bdc8"
+    / "hunyuan/attempt-005/panorama/panorama.png"
+)
+ROOM_DIR = (
+    ROOT
+    / "godot_walk/source_library/sources/video-ccf9722164a0bdc8/rooms"
+    / "industrial-hall-loft-v1"
+)
+SPEC_PATH = ROOM_DIR / "geometry_spec.json"
+SWATCH_MANIFEST = ROOM_DIR / "textures/swatch_atlas_manifest.json"
+
+CANDIDATE_ID = "industrial-hall-loft-v1"
+SOURCE_ID = "video-ccf9722164a0bdc8"
+STATION_COUNT = 20
+TRIANGLE_BUDGET = 3000
+SAMPLES_PER_STATION_INTERVAL = 3
+END_OVERLAP_M = 0.5
+
+# Segment chosen in step 0: continuous forward travel up one factory hall.
+SEGMENT = {
+    "start_frame": 3045,
+    "end_frame": 3219,
+    "start_seconds": 101.5,
+    "end_seconds": 107.3,
+    "cut_free_above_scene_score": 0.25,
+    "why_this_segment": (
+        "the only library source with real continuous camera travel: an FPV "
+        "drone flying up a straight factory hall with walls on both sides and a "
+        "roof overhead, 101.5-107.3 s (frames 3045-3219), no scene cut above the "
+        "0.25 score gate; later frames turn right and VGGT's camera path diverges"
+    ),
+}
+
+# Declared hall section.  Heights are ratios of the declared ceiling height so
+# the wall subdivision scales with the storey height instead of a canyon rim.
+CEILING_HEIGHT_M = 4.5
+WALL_HEIGHT_RATIOS = (0.0, 0.15, 0.30, 0.45, 0.60, 0.75, 0.90, 1.0)
+FLOOR_INTERIOR_FRACTIONS = (-0.5, 0.0, 0.5)
+CEILING_INTERIOR_FRACTION = 0.0
+LOWER_SURFACE_TOP_M = 2.25
+
+# Deterministic bounded strata displacement, mirrored in the GDScript builder.
+STRATA = {
+    "seed": 383,
+    "layer_spacing_m": 0.90,
+    "layer_amplitude_m": 0.090,
+    "grain_amplitude_m": 0.010,
+    "fine_amplitude_m": 0.002,
+    "phase_frequency_u": 4.0,
+    "phase_amplitude_m": 0.050,
+    "grain_frequency_u": 5.0,
+    "grain_frequency_v": 8.0,
+    "fine_frequency_u": 13.0,
+    "fine_frequency_v": 20.0,
+    "floor_blend_m": 0.18,
+    "ceiling_blend_m": 0.25,
+    "end_fade_fraction": 0.05,
+    "width_scale_fraction": 0.10,
+    "width_scale_minimum": 0.05,
+}
+PROBE_U = (0.1, 0.25, 0.5, 0.75, 0.9)
+PROBE_Y = (0.3, 0.9, 1.5, 2.4, 3.6)
+SCALE_BAND_FRACTION = 0.13
+MINIMUM_HORIZONTAL_GRADIENT_RATIO = 1.4
+
+# UV tiles.  The wall tile is the full declared section height so the vertical
+# run cannot wrap; the floor/ceiling tile exceeds the widest measured hall.
+WALL_SECTION_M = CEILING_HEIGHT_M
+FLOOR_CROSS_SECTION_M = 12.0
+CEILING_CROSS_SECTION_M = 12.0
+UV_TEXTURE_FILTER = "nearest"
+WALL_VARIANTS = 8
+FLOOR_VARIANTS = 6
+CEILING_VARIANTS = 6
+
+MATCHED_POSE_FRACTIONS = (
+    ("spawn_up_hall", 0.0, "forward"),
+    ("walk_01_forward", 0.18, "forward"),
+    ("east_wall_detail", 0.34, "side"),
+    ("roof_and_skylight", 0.55, "up"),
+    ("hall_exit", 0.75, "forward"),
+    ("walk_00_entry", 0.06, "forward"),
+    ("walk_01_mid", 0.28, "forward"),
+    ("walk_02_turn", 0.62, "forward"),
+    ("walk_03_exit", 0.90, "forward"),
+)
+EYE_HEIGHT_M = 1.10
+
+
+def parse(arguments: list[str] | None = None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", type=Path, default=SPEC_PATH)
+    parser.add_argument(
+        "--check",
+        action="store_true",
+        help="Compare the generated bytes with the committed spec instead of writing",
+    )
+    return parser.parse_args(arguments)
+
+
+def load_json(path: Path) -> dict:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def smoothstep(edge_zero: float, edge_one: float, value: float) -> float:
+    span = max(edge_one - edge_zero, 1e-9)
+    t = min(max((value - edge_zero) / span, 0.0), 1.0)
+    return t * t * (3.0 - 2.0 * t)
+
+
+def hash_unit(x: int, y: int, seed: int) -> float:
+    value = (x * 374761393 + y * 668265263 + seed * 2147483647) & 0xFFFFFFFF
+    value = (value ^ (value >> 13)) & 0xFFFFFFFF
+    value = (value * 1274126177) & 0xFFFFFFFF
+    value = (value ^ (value >> 16)) & 0xFFFFFFFF
+    return float(value & 0xFFFF) / 65535.0
+
+
+def value_noise(x: float, y: float, seed: int) -> float:
+    ix = math.floor(x)
+    iy = math.floor(y)
+    fx = x - ix
+    fy = y - iy
+    sx = fx * fx * (3.0 - 2.0 * fx)
+    sy = fy * fy * (3.0 - 2.0 * fy)
+    top = (
+        hash_unit(ix, iy, seed)
+        + (hash_unit(ix + 1, iy, seed) - hash_unit(ix, iy, seed)) * sx
+    )
+    bottom = (
+        hash_unit(ix, iy + 1, seed)
+        + (hash_unit(ix + 1, iy + 1, seed) - hash_unit(ix, iy + 1, seed)) * sx
+    )
+    return (top + (bottom - top) * sy) * 2.0 - 1.0
+
+
+def ledge_profile(base: float) -> float:
+    if base < 0.70:
+        return smoothstep(0.0, 0.70, base)
+    if base < 0.86:
+        return 1.0 - 2.0 * smoothstep(0.70, 0.86, base)
+    return -1.0 + smoothstep(0.86, 1.0, base)
+
+
+def strata_offset(u: float, y: float, strata: dict | None = None) -> float:
+    params = strata or STRATA
+    seed = int(params["seed"])
+    spacing = max(float(params["layer_spacing_m"]), 1e-9)
+    phase = value_noise(u * float(params["phase_frequency_u"]), 0.0, seed + 17) * float(
+        params["phase_amplitude_m"]
+    )
+    layer_t = (y + phase) / spacing
+    layer = ledge_profile(layer_t - math.floor(layer_t))
+    grain = value_noise(
+        u * float(params["grain_frequency_u"]),
+        y * float(params["grain_frequency_v"]),
+        seed + 31,
+    )
+    fine = value_noise(
+        u * float(params["fine_frequency_u"]),
+        y * float(params["fine_frequency_v"]),
+        seed + 43,
+    )
+    return (
+        layer * float(params["layer_amplitude_m"])
+        + grain * float(params["grain_amplitude_m"])
+        + fine * float(params["fine_amplitude_m"])
+    )
+
+
+def field_statistics() -> dict:
+    maximum = 0.0
+    samples = 0
+    vertical_gradient = 0.0
+    horizontal_gradient = 0.0
+    vertical_samples = 0
+    horizontal_samples = 0
+    step = 0.01
+    y = 0.0
+    while y <= CEILING_HEIGHT_M:
+        u = 0.0
+        while u <= 1.0:
+            value = strata_offset(u, y)
+            maximum = max(maximum, abs(value))
+            samples += 1
+            if u + step <= 1.0:
+                horizontal_gradient += abs(strata_offset(u + step, y) - value) / step
+                horizontal_samples += 1
+            if y + step <= CEILING_HEIGHT_M:
+                vertical_gradient += abs(strata_offset(u, y + step) - value) / step
+                vertical_samples += 1
+            u += step
+        y += step
+    horizontal_mean = horizontal_gradient / max(horizontal_samples, 1)
+    vertical_mean = vertical_gradient / max(vertical_samples, 1)
+    return {
+        "max_abs_raw_offset_m": round(maximum, 6),
+        "sample_count": samples,
+        "mean_abs_horizontal_gradient_per_m": round(horizontal_mean, 4),
+        "mean_abs_vertical_gradient_per_m": round(vertical_mean, 4),
+        "horizontal_gradient_ratio": round(
+            vertical_mean / max(horizontal_mean, 1e-9), 4
+        ),
+    }
+
+
+def probe_table() -> list[dict]:
+    return [
+        {"u": u, "height_m": y, "offset_m": round(strata_offset(u, y), 9)}
+        for u in PROBE_U
+        for y in PROBE_Y
+    ]
+
+
+def percentile98(values: list[float]) -> float:
+    ordered = sorted(values)
+    index = min(len(ordered) - 1, max(0, round(0.98 * (len(ordered) - 1))))
+    return ordered[index]
+
+
+def median(values: list[float]) -> float:
+    ordered = sorted(values)
+    middle = len(ordered) // 2
+    if len(ordered) % 2 == 1:
+        return ordered[middle]
+    return (ordered[middle - 1] + ordered[middle]) / 2.0
+
+
+def ring_layout() -> dict:
+    """Ring indices for the closed hall section."""
+    per_side = len(WALL_HEIGHT_RATIOS)
+    left_top = 0
+    left_floor_edge = per_side - 1
+    floor_interior_start = left_floor_edge + 1
+    floor_interior_count = len(FLOOR_INTERIOR_FRACTIONS)
+    right_floor_edge = floor_interior_start + floor_interior_count
+    right_top = right_floor_edge + per_side - 1
+    ceiling_interior = right_top + 1
+    return {
+        "left_top": left_top,
+        "left_floor_edge": left_floor_edge,
+        "floor_interior_start": floor_interior_start,
+        "floor_interior_count": floor_interior_count,
+        "right_floor_edge": right_floor_edge,
+        "right_top": right_top,
+        "ceiling_interior_start": ceiling_interior,
+        "ceiling_interior_count": 1,
+        "ring_vertex_count": ceiling_interior + 1,
+        "wall_vertices_per_side": per_side,
+    }
+
+
+def ring_segments() -> list[dict]:
+    """Ordered closed-ring segments: index, surface, and the two vertex kinds."""
+    layout = ring_layout()
+    count = int(layout["ring_vertex_count"])
+    segments: list[dict] = []
+    for index in range(count):
+        second = (index + 1) % count
+        first_y = _segment_vertex_height(index, layout)
+        second_y = _segment_vertex_height(second, layout)
+        if first_y <= 0.0 and second_y <= 0.0:
+            surface = "floor"
+        elif first_y >= CEILING_HEIGHT_M - 1e-9 and second_y >= CEILING_HEIGHT_M - 1e-9:
+            surface = "ceiling"
+        else:
+            surface = (
+                "lower"
+                if (first_y + second_y) / 2.0 <= LOWER_SURFACE_TOP_M
+                else "upper"
+            )
+        segments.append({"index": index, "surface": surface})
+    return segments
+
+
+def _segment_vertex_height(index: int, layout: dict) -> float:
+    per_side = int(layout["wall_vertices_per_side"])
+    if index < per_side:
+        return WALL_HEIGHT_RATIOS[per_side - 1 - index] * CEILING_HEIGHT_M
+    floor_start = int(layout["floor_interior_start"])
+    floor_count = int(layout["floor_interior_count"])
+    if index < floor_start + floor_count:
+        return 0.0
+    right_edge = int(layout["right_floor_edge"])
+    if index < right_edge + per_side:
+        return WALL_HEIGHT_RATIOS[index - right_edge] * CEILING_HEIGHT_M
+    return CEILING_HEIGHT_M
+
+
+def expected_ring_count() -> int:
+    return (STATION_COUNT - 1) * SAMPLES_PER_STATION_INTERVAL + 3
+
+
+def expected_triangle_count() -> int:
+    ring_vertices = int(ring_layout()["ring_vertex_count"])
+    intervals = expected_ring_count() - 1
+    corridor = intervals * ring_vertices * 2
+    caps = 2 * ring_vertices
+    return corridor + caps
+
+
+def check_measurement(a: dict, b: dict, agreement: dict) -> dict:
+    if a["frame_count"] != STATION_COUNT or b["frame_count"] != STATION_COUNT:
+        raise SystemExit("a sampling does not hold 20 frames")
+    width_median_ratio = agreement["width"]["paired"]["median_ratio_b_over_a"]
+    scale_difference = agreement["scale"]["relative_difference"]
+    sinuosity = a["path"]["sinuosity"]
+    length = a["path"]["horizontal_length_metres"]
+    if not 0.9 <= width_median_ratio <= 1.1:
+        raise SystemExit(f"samplings disagree on width: ratio {width_median_ratio}")
+    if scale_difference > 0.10:
+        raise SystemExit(f"samplings disagree on scale: {scale_difference}")
+    if sinuosity > 1.15:
+        raise SystemExit(
+            f"the measured path is not walkable: sinuosity {sinuosity:.3f}; the "
+            "spec only allows the measured path when it is near-straight"
+        )
+    if not 12.0 <= length <= 45.0:
+        raise SystemExit(f"measured path length {length} m is outside the design range")
+    return {
+        "width_median_ratio_b_over_a": width_median_ratio,
+        "scale_relative_difference": scale_difference,
+        "path_sinuosity_a": sinuosity,
+        "path_length_m_a": length,
+    }
+
+
+def station_records(measurement: dict) -> list[dict]:
+    scale = float(measurement["scale"]["metres_per_unit"])
+    band = measurement["width_bands"]["waist"]
+    upper_band = measurement["width_bands"]["upper"]
+    positions = [
+        (float(camera["centre_metres"][0]), float(camera["centre_metres"][2]))
+        for camera in measurement["cameras"]
+    ]
+    records: list[dict] = []
+    for index, camera in enumerate(measurement["cameras"]):
+        position = camera["centre_metres"]
+        forward = camera["forward"]
+        before = positions[max(index - 1, 0)]
+        after = positions[min(index + 1, len(positions) - 1)]
+        # The ring lateral must be perpendicular to the path tangent, not to the
+        # camera view direction: a banking drone can yaw while travelling.
+        heading = math.atan2(after[0] - before[0], after[1] - before[1])
+        waist = band["per_frame_width_metres"][index]
+        upper = upper_band["per_frame_width_metres"][index]
+        if waist is None:
+            raise SystemExit(f"station {index} has no measured waist width")
+        records.append(
+            {
+                "index": index,
+                "path_position_m": [
+                    round(float(position[0]), 4),
+                    round(float(position[2]), 4),
+                ],
+                "heading_radians": round(heading, 6),
+                "camera_forward_xz": [
+                    round(float(forward[0]), 6),
+                    round(float(forward[2]), 6),
+                ],
+                "waist_half_width_m": round(float(waist) / 2.0, 4),
+                "upper_half_width_m": round(float(upper) / 2.0, 4)
+                if upper is not None
+                else None,
+                "ceiling_height_m": CEILING_HEIGHT_M,
+                "camera_height_m": round(float(position[1]), 4),
+                "scale_m_per_unit": round(scale, 6),
+            }
+        )
+    return records
+
+
+def arc_lengths(stations: list[dict]) -> list[float]:
+    lengths = [0.0]
+    for index in range(1, len(stations)):
+        first = stations[index - 1]["path_position_m"]
+        second = stations[index]["path_position_m"]
+        lengths.append(lengths[-1] + math.dist(first, second))
+    return lengths
+
+
+def path_metrics(stations: list[dict], lengths: list[float]) -> dict:
+    span = math.dist(stations[0]["path_position_m"], stations[-1]["path_position_m"])
+    total = lengths[-1]
+    turns = []
+    for index in range(1, len(stations) - 1):
+        before = stations[index - 1]["path_position_m"]
+        middle = stations[index]["path_position_m"]
+        after = stations[index + 1]["path_position_m"]
+        first = (middle[0] - before[0], middle[1] - before[1])
+        second = (after[0] - middle[0], after[1] - middle[1])
+        a1 = math.degrees(math.atan2(first[0], first[1]))
+        a2 = math.degrees(math.atan2(second[0], second[1]))
+        turns.append((a2 - a1 + 180.0) % 360.0 - 180.0)
+    return {
+        "length_m": round(total, 4),
+        "span_m": round(span, 4),
+        "sinuosity": round(total / max(span, 1e-9), 6),
+        "total_absolute_turn_degrees": round(sum(abs(value) for value in turns), 3),
+        "net_turn_degrees": round(sum(turns), 3),
+        "minimum_nonadjacent_centre_distance_m": round(
+            min(
+                math.dist(
+                    stations[i]["path_position_m"], stations[j]["path_position_m"]
+                )
+                for i in range(len(stations))
+                for j in range(i + 1, len(stations))
+                if lengths[j] - lengths[i] >= 2.0
+            ),
+            4,
+        ),
+    }
+
+
+def matched_poses(stations: list[dict], lengths: list[float]) -> list[dict]:
+    poses: list[dict] = []
+    total = lengths[-1]
+    for name, fraction, kind in MATCHED_POSE_FRACTIONS:
+        distance = total * fraction
+        index = max(0, min(len(stations) - 1, _segment_index(lengths, distance)))
+        start = stations[index]
+        heading = float(start["heading_radians"])
+        x, z = start["path_position_m"]
+        direction = (math.sin(heading), math.cos(heading))
+        left = (math.cos(heading), -math.sin(heading))
+        if kind == "side":
+            target = (x + left[0] * 4.0, 1.4, z + left[1] * 4.0)
+        elif kind == "up":
+            target = (x + direction[0] * 2.0, CEILING_HEIGHT_M, z + direction[1] * 2.0)
+        else:
+            target = (x + direction[0] * 8.0, 1.5, z + direction[1] * 8.0)
+        poses.append(
+            {
+                "id": name,
+                "fraction": fraction,
+                "position": [round(x, 4), 0.6, round(z, 4)],
+                "eye_height_m": EYE_HEIGHT_M,
+                "target": [
+                    round(target[0], 4),
+                    round(target[1], 4),
+                    round(target[2], 4),
+                ],
+            }
+        )
+    return poses
+
+
+def _segment_index(lengths: list[float], distance: float) -> int:
+    for index in range(1, len(lengths)):
+        if lengths[index] >= distance:
+            return index - 1
+    return len(lengths) - 2
+
+
+def profile_block() -> dict:
+    layout = ring_layout()
+    segments = ring_segments()
+    return {
+        "mode": "closed_hall",
+        "description": (
+            "vertical walls at the measured waist half-width, a flat ceiling at "
+            "the declared height, three floor-interior points and one ceiling "
+            "interior point; the ring is closed"
+        ),
+        "closed_top": True,
+        "ceiling_height_m": CEILING_HEIGHT_M,
+        "wall_height_ratios": list(WALL_HEIGHT_RATIOS),
+        "floor_interior_width_fractions": list(FLOOR_INTERIOR_FRACTIONS),
+        "ceiling_interior_width_fraction": CEILING_INTERIOR_FRACTION,
+        "lower_surface_top_m": LOWER_SURFACE_TOP_M,
+        "ring_layout": layout,
+        "ring_segments": segments,
+        "wall_vertical": True,
+        "waist_band_used_for_walls": True,
+        "upper_band_role": (
+            "measurement reference only: the upper band is about 10 % wider than "
+            "the waist band on both samplings, which is not a physical widening "
+            "of a rectangular hall wall; representing it would create an outward "
+            "overhang the frames do not show"
+        ),
+        "floor_band_role": (
+            "measurement reference only: the 0-0.5 m floor band is narrower than "
+            "the waist band because debris and blur occlude the floor near the "
+            "camera; the walked floor uses the waist width"
+        ),
+    }
+
+
+def subdivision_block(triangles: int) -> dict:
+    return {
+        "mode": "vertical wall subdivision of the fixed hall section",
+        "wall_vertices_per_side": len(WALL_HEIGHT_RATIOS),
+        "wall_segments_per_side": len(WALL_HEIGHT_RATIOS) - 1,
+        "ring_vertex_count": int(ring_layout()["ring_vertex_count"]),
+        "ring_segment_count": int(ring_layout()["ring_vertex_count"]),
+        "triangle_budget": TRIANGLE_BUDGET,
+        "triangle_count": triangles,
+        "budget_fraction": round(triangles / TRIANGLE_BUDGET, 6),
+    }
+
+
+def strata_block(statistics: dict) -> dict:
+    applied_bound = round(
+        float(STRATA["layer_amplitude_m"])
+        + float(STRATA["grain_amplitude_m"])
+        + float(STRATA["fine_amplitude_m"]),
+        6,
+    )
+    return {
+        **{key: value for key, value in STRATA.items()},
+        "mode": (
+            "deterministic horizontal-layer lateral displacement of wall points; "
+            "floor and ceiling points do not move"
+        ),
+        "ceiling_height_m": CEILING_HEIGHT_M,
+        "layer_amplitude_total_m": applied_bound,
+        "scale_band_fraction": SCALE_BAND_FRACTION,
+        "applied_offset_bound_m": applied_bound,
+        "measured_max_abs_offset_m": statistics["max_abs_raw_offset_m"],
+        "horizontal_gradient_ratio": statistics["horizontal_gradient_ratio"],
+        "mean_abs_horizontal_gradient_per_m": statistics[
+            "mean_abs_horizontal_gradient_per_m"
+        ],
+        "mean_abs_vertical_gradient_per_m": statistics[
+            "mean_abs_vertical_gradient_per_m"
+        ],
+        "probe_count": len(probe_table()),
+        "probes": probe_table(),
+        "fade": (
+            "the lateral offset fades to zero over the lowest 0.18 m and the top "
+            "0.25 m of the wall, and over the first/last 5 % of the path, so the "
+            "walked floor, the floor-wall and wall-ceiling junctions and both caps "
+            "stay fixed"
+        ),
+        "width_protection": (
+            "the offset is scaled by clamp(0.10 * |x| / applied_bound, 0.05, 1.0), "
+            "so a wall point moves by at most 10 % of its own measured half-width, "
+            "inside the declared 13 % band"
+        ),
+    }
+
+
+def uv_block() -> dict:
+    return {
+        "mode": "continuous arc-length and section-distance UVs",
+        "u": "path arc length / total arc length",
+        "v_wall": "height above floor / wall section height",
+        "v_floor": "(lateral x + floor cross section / 2) / floor cross section",
+        "v_ceiling": "(lateral x + ceiling cross section / 2) / ceiling cross section",
+        "wall_section_height_m": WALL_SECTION_M,
+        "floor_cross_section_m": FLOOR_CROSS_SECTION_M,
+        "ceiling_cross_section_m": CEILING_CROSS_SECTION_M,
+        "wall_variants": WALL_VARIANTS,
+        "floor_variants": FLOOR_VARIANTS,
+        "ceiling_variants": CEILING_VARIANTS,
+        "texture_filter": UV_TEXTURE_FILTER,
+        "repeat": (
+            "the wall sheet covers the whole declared section so v never wraps; "
+            "the floor and ceiling sheets cover 12 m, wider than any measured "
+            "hall, so their cross runs never wrap either"
+        ),
+    }
+
+
+def material_block() -> dict:
+    return {
+        "floor": "floor_sheet.png",
+        "lower": "wall_section_sheet.png",
+        "upper": "wall_section_sheet.png",
+        "ceiling": "ceiling_sheet.png",
+        "cap": "wall_section_sheet.png",
+        "filter": UV_TEXTURE_FILTER,
+        "swatch_source": (
+            "direct crops of the source's own Hunyuan attempt-005 panorama "
+            "(512x256), lifted with a fixed sRGB black-point curve"
+        ),
+    }
+
+
+def build_spec() -> dict:
+    measurement = load_json(MEASUREMENT_A)
+    second = load_json(MEASUREMENT_B)
+    agreement = load_json(AGREEMENT)
+    source = load_json(SOURCE_MANIFEST)
+    checks = check_measurement(measurement, second, agreement)
+    statistics = field_statistics()
+    if STRATA["width_scale_fraction"] >= SCALE_BAND_FRACTION:
+        raise SystemExit("the width-scaled displacement can exceed the 13 % band")
+    if statistics["horizontal_gradient_ratio"] < MINIMUM_HORIZONTAL_GRADIENT_RATIO:
+        raise SystemExit("the displacement field is not measurably horizontal")
+    triangles = expected_triangle_count()
+    if triangles > TRIANGLE_BUDGET:
+        raise SystemExit(
+            f"the hall loft is {triangles} triangles, over the {TRIANGLE_BUDGET} budget"
+        )
+    if not PANORAMA.is_file():
+        raise SystemExit(f"missing Hunyuan panorama: {PANORAMA}")
+
+    stations = station_records(measurement)
+    lengths = arc_lengths(stations)
+    for index, station in enumerate(stations):
+        station["arc_length_m"] = round(lengths[index], 4)
+    path = path_metrics(stations, lengths)
+    profile = profile_block()
+    summary = {
+        "station_count": STATION_COUNT,
+        "waist_median_m": round(
+            median([float(item["waist_half_width_m"]) * 2.0 for item in stations]), 4
+        ),
+        "waist_min_m": min(
+            float(item["waist_half_width_m"]) * 2.0 for item in stations
+        ),
+        "waist_max_m": max(
+            float(item["waist_half_width_m"]) * 2.0 for item in stations
+        ),
+        "upper_median_m": round(
+            median([float(item["upper_half_width_m"]) * 2.0 for item in stations]), 4
+        ),
+        "ceiling_height_m": CEILING_HEIGHT_M,
+        "ring_vertex_count": int(ring_layout()["ring_vertex_count"]),
+        "ring_count": expected_ring_count(),
+        "triangle_count": triangles,
+        "triangle_budget": TRIANGLE_BUDGET,
+        "triangle_budget_fraction": round(triangles / TRIANGLE_BUDGET, 6),
+        "path_length_m": path["length_m"],
+        "path_sinuosity": path["sinuosity"],
+        "scale_m_per_unit": measurement["scale"]["metres_per_unit"],
+        "scale_band_fraction": SCALE_BAND_FRACTION,
+        "strata_max_abs_offset_m": statistics["max_abs_raw_offset_m"],
+        "strata_horizontal_gradient_ratio": statistics["horizontal_gradient_ratio"],
+        "open_sky": False,
+        "ceiling": "closed flat ceiling at the declared height",
+    }
+    spec = {
+        "schema_version": 1,
+        "candidate_id": CANDIDATE_ID,
+        "source_id": SOURCE_ID,
+        "derived_from": {
+            "measurement_a_path": str(MEASUREMENT_A.relative_to(ROOT)),
+            "measurement_a_sha256": sha256(MEASUREMENT_A),
+            "measurement_b_path": str(MEASUREMENT_B.relative_to(ROOT)),
+            "measurement_b_sha256": sha256(MEASUREMENT_B),
+            "agreement_path": str(AGREEMENT.relative_to(ROOT)),
+            "agreement_sha256": sha256(AGREEMENT),
+            "source_manifest_path": str(SOURCE_MANIFEST.relative_to(ROOT)),
+            "source_manifest_sha256": sha256(SOURCE_MANIFEST),
+            "panorama_path": str(PANORAMA.relative_to(ROOT)),
+            "panorama_sha256": sha256(PANORAMA),
+            "segment_frame_range": [SEGMENT["start_frame"], SEGMENT["end_frame"]],
+            "station_source": (
+                "the 20 sampled camera centres of measurement A, projected to XZ "
+                "and converted with the declared scale"
+            ),
+            "pose_source": "matched poses placed on the same measured path",
+        },
+        "generation": {
+            "pipeline": [
+                "step0 source probe and segment selection",
+                "two independent 20-frame VGGT samplings under the #346 guard",
+                "CPU measurement with the #376 geometry helpers",
+                "spec-driven closed-hall profile and measured-path stations",
+                "generic ring sweep with arc-length UVs and bounded strata displacement",
+            ],
+            "segment": SEGMENT,
+            "measurement_checks": checks,
+            "path_rule": (
+                "use the measured camera path when sinuosity <= 1.15 and the length "
+                "is inside the design range; the canyon source failed this test "
+                "(1.28 sinuosity over 3.1 m) and needed an authored path"
+            ),
+            "profile_rule": (
+                "closed_hall: vertical walls at the measured waist half-width and a "
+                "declared flat ceiling; the floor and upper measured bands are kept "
+                "as references"
+            ),
+            "hand_adjustments": [
+                {
+                    "change": "segment end moved from 113.5 s to 107.3 s",
+                    "reason": (
+                        "with frames past 108.8 s VGGT's camera path diverged: "
+                        "consecutive centre steps grew from about 2 m to 7-15 m and "
+                        "the height and footprint collapsed. The discarded run is "
+                        "recorded in measurement/discarded_exit_run.json"
+                    ),
+                },
+                {
+                    "change": "walls are vertical at the waist width",
+                    "reason": (
+                        "the measured upper band is 6.7-14.2 m wide against a "
+                        "9.3-9.5 m waist; a real hall wall does not widen with "
+                        "height, so the upper band is a reference, not geometry"
+                    ),
+                },
+                {
+                    "change": "floor uses the waist width instead of the 0-0.5 m floor band",
+                    "reason": (
+                        "the measured floor band is 4.4-4.8 m wide because debris, "
+                        "water and motion blur occlude the floor near the camera; "
+                        "using it would make the floor narrower than the walls"
+                    ),
+                },
+                {
+                    "change": "ceiling height declared at 4.5 m",
+                    "reason": (
+                        "the VGGT horizontal-plane probe finds no ceiling "
+                        "(inlier fraction 0.026) on a roof of trusses and "
+                        "skylights; 4.5 m is a declared industrial-hall clearance, "
+                        "consistent with the frames and the existing room envelope"
+                    ),
+                },
+                {
+                    "change": "scale keeps the 1.6 m eye-height anchor",
+                    "reason": (
+                        "a drone's altitude is not an eye height, so the declared "
+                        "scale carries a wider honest band than the canyon's 13 %: "
+                        "the report states the limitation instead of claiming metric "
+                        "accuracy"
+                    ),
+                },
+                {
+                    "change": "path is the measured camera path, lightly regularised",
+                    "reason": (
+                        "the measured path is walkable here (sinuosity 1.010, turn "
+                        "-0.9 deg), unlike the canyon, so no authored replacement "
+                        "was needed"
+                    ),
+                },
+            ],
+        },
+        "measurement": {
+            "source_kind": "video",
+            "source_video": (source.get("content") or {}).get("video", {}).get("path"),
+            "segment_seconds": [SEGMENT["start_seconds"], SEGMENT["end_seconds"]],
+            "band_definition": "0-0.5 m floor, 0.5-1.5 m waist, 1.5-3.0 m upper",
+            "waist_median_m": summary["waist_median_m"],
+            "upper_median_m": summary["upper_median_m"],
+            "scale_m_per_unit": measurement["scale"]["metres_per_unit"],
+            "declared_anchor": "1.6 m eye height; not a measured drone altitude",
+            "agreement": checks,
+            "recorded_sinuosity": measurement["path"]["sinuosity"],
+            "ceiling_probe": measurement["ceiling"],
+        },
+        "profile": profile,
+        "authored_path": {
+            **path,
+            "note": (
+                "the station positions are the measured camera centres, not a "
+                "hand-authored centreline; the loft smooths them with Catmull-Rom"
+            ),
+        },
+        "loft": {
+            "samples_per_station_interval": SAMPLES_PER_STATION_INTERVAL,
+            "end_overlap_m": END_OVERLAP_M,
+            "cap_start": True,
+            "cap_end": True,
+            "ring_vertex_count": int(ring_layout()["ring_vertex_count"]),
+            "ring_count": expected_ring_count(),
+            "triangle_count": triangles,
+            "profile": profile,
+            "uv": uv_block(),
+            "subdivision": subdivision_block(triangles),
+            "strata": strata_block(statistics),
+            "materials": material_block(),
+            "collision": {
+                "mode": "same loft mesh",
+                "shape": "one double-sided ConcavePolygonShape3D",
+                "note": "no VGGT point, mesh or depth map is used as a collider",
+            },
+        },
+        "stations": stations,
+        "matched_poses": matched_poses(stations, lengths),
+        "summary": summary,
+        "comparison_rooms": [
+            {
+                "room_id": "industrial-hall-panorama-v1",
+                "scene": (
+                    "res://source_library/sources/video-ccf9722164a0bdc8/rooms/"
+                    "industrial-hall-panorama-v1/room.tscn"
+                ),
+                "geometry": "the source's existing authored 16 x 13 m hall with posts",
+            },
+            {
+                "room_id": "slot-canyon-loft-uv-v1",
+                "scene": (
+                    "res://source_library/sources/video-22909eb734e4d8e2/rooms/"
+                    "slot-canyon-loft-uv-v1/room.tscn"
+                ),
+                "geometry": "the #379 canyon loft, the method's first output",
+            },
+            {
+                "room_id": "slot-canyon-displace-v1",
+                "scene": (
+                    "res://source_library/sources/video-22909eb734e4d8e2/rooms/"
+                    "slot-canyon-displace-v1/room.tscn"
+                ),
+                "geometry": "the #380 canyon loft with strata displacement",
+            },
+        ],
+    }
+    return spec
+
+
+def serialise(spec: dict) -> bytes:
+    return (json.dumps(spec, indent=2, sort_keys=True) + "\n").encode("utf-8")
+
+
+def main() -> int:
+    arguments = parse()
+    spec = build_spec()
+    payload = serialise(spec)
+    if arguments.check:
+        if not arguments.out.is_file():
+            print(f"MISSING {arguments.out}")
+            return 1
+        if arguments.out.read_bytes() != payload:
+            print(f"MISMATCH {arguments.out}")
+            return 1
+        print(f"MATCH {hashlib.sha256(payload).hexdigest()}")
+        return 0
+    arguments.out.parent.mkdir(parents=True, exist_ok=True)
+    arguments.out.write_bytes(payload)
+    summary = spec["summary"]
+    print(
+        f"Wrote {arguments.out.relative_to(ROOT)}: "
+        f"rings={summary['ring_count']} vertices={summary['ring_vertex_count']} "
+        f"triangles={summary['triangle_count']} "
+        f"({summary['triangle_budget_fraction']:.1%} of {TRIANGLE_BUDGET}) "
+        f"waist={summary['waist_median_m']} m ceiling={summary['ceiling_height_m']} m "
+        f"sha256={hashlib.sha256(payload).hexdigest()}"
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

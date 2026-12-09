@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "task": "#383 step 0",
+  "decision_method": "The whole-video 1 fps ORB probe ranks travel, but on an FPV film its top windows were whip-pans or fast wall fly-bys next to scene cuts (229-235 s, 226.5-232.5 s, 65.5-71.5 s). A 2 fps sliding-window probe located the continuous cut-free forward segments, and the contact sheets were inspected. The chosen window is the straight forward dolly up the factory hall at 101.5-107.3 s; it is not the highest-residual window, and that departure from the #376 rule is recorded.",
+  "videos": [
+    {
+      "source_id": "video-51abd379f94b8f84",
+      "title": "corridor_corner",
+      "path": "data/videos/corridor_corner.mp4",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "duration_seconds": 4.0,
+      "probe_pairs": 2,
+      "scene_cut_count": 0,
+      "median_homography_residual_px": 0.5245926901698112,
+      "median_homography_inlier_fraction": 0.8378191856452726,
+      "median_fundamental_inlier_fraction": 0.9366804692891649,
+      "decision": "reject: synthetic 4 s indoor corner test; already a library room source; not open-world and too short for a walkable sweep"
+    },
+    {
+      "source_id": "video-61b91dbeb9026dc7",
+      "title": "corridor_x",
+      "path": "data/videos/corridor_x.mp4",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "duration_seconds": 4.0,
+      "probe_pairs": 1,
+      "scene_cut_count": 0,
+      "median_homography_residual_px": 2.1261048316955566,
+      "median_homography_inlier_fraction": 0.48,
+      "median_fundamental_inlier_fraction": 0.88,
+      "decision": "reject: synthetic 4 s indoor T corridor; already a library room source; not open-world and too short"
+    },
+    {
+      "source_id": "video-b9161c467ed2d30a",
+      "title": "Bill Viola art film",
+      "path": "data/videos/Bill Viola 'The Sleep of Reason' 1988.mp4",
+      "resolution": [
+        1280,
+        720
+      ],
+      "duration_seconds": 182.02,
+      "probe_pairs": 11,
+      "scene_cut_count": 16,
+      "median_homography_residual_px": 0.8440721035003662,
+      "median_homography_inlier_fraction": 0.9,
+      "median_fundamental_inlier_fraction": 0.9892857142857143,
+      "decision": "reject: 16 cut events, static shots and slow zooms; no continuous camera travel"
+    },
+    {
+      "source_id": "video-c9115d943f6c3fe4",
+      "title": "Backrooms found footage",
+      "path": "data/videos/Backrooms - Found Footage #55 (Hills of Synthetic Verdure).mp4",
+      "resolution": [
+        1280,
+        720
+      ],
+      "duration_seconds": 581.38,
+      "probe_pairs": 7,
+      "scene_cut_count": 16,
+      "median_homography_residual_px": 1.135077953338623,
+      "median_homography_inlier_fraction": 0.7349397590361446,
+      "median_fundamental_inlier_fraction": 0.9257142857142857,
+      "decision": "reject: 16 cut events across a surreal edit of grass hills, staircases and holes; no continuous walk-through"
+    },
+    {
+      "source_id": "video-ccf9722164a0bdc8",
+      "title": "GoPro FPV abandoned factory",
+      "path": "data/videos/GoPro Awards_ Haunting FPV Drone Flight Through Abandoned Building.mp4",
+      "resolution": [
+        1280,
+        720
+      ],
+      "duration_seconds": 243.14,
+      "probe_pairs": 9,
+      "scene_cut_count": 4,
+      "median_homography_residual_px": 1.6284675598144531,
+      "median_homography_inlier_fraction": 0.6405228758169934,
+      "median_fundamental_inlier_fraction": 0.8165137614678899,
+      "decision": "SELECT: continuous forward drone travel up a factory hall with walls, floor and roof; the only remaining source with real parallax"
+    },
+    {
+      "source_id": "video-d857abe7a94da9d1",
+      "title": "Max Cooper music video",
+      "path": "data/videos/Max Cooper - Repetition (Official Video By Kevin McGloughlin).mp4",
+      "resolution": [
+        1280,
+        720
+      ],
+      "duration_seconds": 356.57,
+      "probe_pairs": 9,
+      "scene_cut_count": 39,
+      "median_homography_residual_px": 1.8547145128250122,
+      "median_homography_inlier_fraction": 0.553082191780822,
+      "median_fundamental_inlier_fraction": 0.875,
+      "decision": "reject: 39 cut events, edit collage; no stable feature matches between 1 s pairs"
+    },
+    {
+      "source_id": "video-ef0ec21cd4ae7b26",
+      "title": "room_large",
+      "path": "data/videos/room_large.mp4",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "duration_seconds": 4.0,
+      "probe_pairs": 1,
+      "scene_cut_count": 0,
+      "median_homography_residual_px": 2.523648977279663,
+      "median_homography_inlier_fraction": 0.5915492957746479,
+      "median_fundamental_inlier_fraction": 0.9295774647887324,
+      "decision": "reject: synthetic 4 s indoor room; already a library room source; not open-world"
+    },
+    {
+      "source_id": "video-f657e9bc27813df8",
+      "title": "dead_end",
+      "path": "data/videos/dead_end.mp4",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "duration_seconds": 4.0,
+      "probe_pairs": 1,
+      "scene_cut_count": 0,
+      "median_homography_residual_px": 1.8828566074371338,
+      "median_homography_inlier_fraction": 0.6235294117647059,
+      "median_fundamental_inlier_fraction": 0.8117647058823529,
+      "decision": "reject: synthetic 4 s indoor dead end; already a library room source; not open-world"
+    }
+  ],
+  "picture_sets": {
+    "picture-set-3f7997fe558284d3": {
+      "source_id": "picture-set-3f7997fe558284d3",
+      "source_kind": "picture_set",
+      "image_count": 12,
+      "images_with_camera_pose": 0,
+      "decision": "reject: independent photographs with no recorded camera pose and no continuous camera travel"
+    },
+    "picture-set-56ec8976ecfc3a22": {
+      "source_id": "picture-set-56ec8976ecfc3a22",
+      "source_kind": "picture_set",
+      "image_count": 18,
+      "images_with_camera_pose": 0,
+      "decision": "reject: independent photographs with no recorded camera pose and no continuous camera travel"
+    },
+    "picture-set-a4effead88352b11": {
+      "source_id": "picture-set-a4effead88352b11",
+      "source_kind": "picture_set",
+      "image_count": 8,
+      "images_with_camera_pose": 0,
+      "decision": "reject: independent photographs with no recorded camera pose and no continuous camera travel"
+    },
+    "picture-set-d160eaa3cc847d5c": {
+      "source_id": "picture-set-d160eaa3cc847d5c",
+      "source_kind": "picture_set",
+      "image_count": 57,
+      "images_with_camera_pose": 0,
+      "decision": "reject: independent photographs with no recorded camera pose and no continuous camera travel"
+    }
+  },
+  "ranked_fpv_windows_rejected": [
+    {
+      "window_seconds": [
+        229.0,
+        235.0
+      ],
+      "median_h_residual_px": 29.977,
+      "median_h_inlier_fraction": 0.335,
+      "reason": "whip-pan or fast wall fly-by next to a 0.25 scene cut (229.07 s); the contact sheet shows the wall filling the frame rather than a traversable hall"
+    },
+    {
+      "window_seconds": [
+        226.5,
+        232.5
+      ],
+      "median_h_residual_px": 28.352,
+      "median_h_inlier_fraction": 0.613,
+      "reason": "whip-pan or fast wall fly-by next to a 0.25 scene cut (229.07 s); the contact sheet shows the wall filling the frame rather than a traversable hall"
+    },
+    {
+      "window_seconds": [
+        65.5,
+        71.5
+      ],
+      "median_h_residual_px": 28.29,
+      "median_h_inlier_fraction": 0.326,
+      "reason": "whip-pan or fast wall fly-by next to a 0.25 scene cut (229.07 s); the contact sheet shows the wall filling the frame rather than a traversable hall"
+    }
+  ],
+  "selection": {
+    "source_id": "video-ccf9722164a0bdc8",
+    "segment_seconds": [
+      101.5,
+      107.3
+    ],
+    "segment_frames": [
+      3045,
+      3219
+    ],
+    "scene_cuts_above_0_25_seconds": [
+      71.067,
+      221.333,
+      229.067,
+      232.467
+    ],
+    "cut_inside_segment": false,
+    "chosen_window_probe": {
+      "pairs": 15,
+      "median_h_residual_px": 1.158,
+      "median_h_residual_p75_px": 2.21,
+      "median_h_inlier_fraction": 0.733,
+      "median_matches": 441
+    },
+    "motion": "continuous forward drone dolly up a straight factory hall; walls on both sides, floor below, truss roof above, no scene cut",
+    "why_not_longer": "past about 108.8 s the drone begins a right turn towards a graffiti wall; a VGGT run that included it diverged (consecutive camera-centre steps grew from about 2 m to 7-15 m). See measurement/discarded_exit_run.json."
+  }
+}
