@@ -1,0 +1,224 @@
+{
+  "after_manifest_sha256": "e53211294819c6ee589c56ba81ce1a3f7d58508d89703717009affb66066faba",
+  "before_manifest_sha256": "a6534f0a9f47598616ac18459b8b8666161178cb2081365c8d8aa0cd3e006f84",
+  "camera_identical": true,
+  "capture_note": "two renders on the shared GPU (DISPLAY=:1) are not bit-identical: the PSX ordered dither leaves about 1.3 % of pixels within 12/255 across runs",
+  "issue": 385,
+  "mean_abs_rgb": 25.34,
+  "pose_ids_identical": true,
+  "poses": [
+    {
+      "after_sha256": "39ff00a4eb541e9e7bbe61977779c08b02640416e4aa1b2b372eae8777d157ad",
+      "changed_pixel_fraction": 0.9873,
+      "detail_after": 23.0023,
+      "detail_before": 21.9977,
+      "id": "spawn_up_corridor",
+      "mean_abs_rgb": 21.14,
+      "near_black_after": 2512,
+      "near_black_before": 5719
+    },
+    {
+      "after_sha256": "2b38591c1974f0fee6b90187712695be1761ec08efc625d0205780a8cf3a8bf1",
+      "changed_pixel_fraction": 0.9819,
+      "detail_after": 22.7633,
+      "detail_before": 22.0464,
+      "id": "walk_01_forward",
+      "mean_abs_rgb": 21.715,
+      "near_black_after": 2161,
+      "near_black_before": 5664
+    },
+    {
+      "after_sha256": "6965ebdbf6dda99868e66d1d06793579988477b7dd348e59d312f56305fa1240",
+      "changed_pixel_fraction": 0.9878,
+      "detail_after": 22.3912,
+      "detail_before": 22.5439,
+      "id": "west_wall_strata",
+      "mean_abs_rgb": 13.303,
+      "near_black_after": 459,
+      "near_black_before": 83
+    },
+    {
+      "after_sha256": "9563232e8f2d0949cc46e0a7aa79ca29aebef808af1cb42ccd3895ad4c6f173f",
+      "changed_pixel_fraction": 0.9955,
+      "detail_after": 22.2486,
+      "detail_before": 23.104,
+      "id": "open_sky_slot",
+      "mean_abs_rgb": 48.966,
+      "near_black_after": 36,
+      "near_black_before": 1000
+    },
+    {
+      "after_sha256": "ac63121d601bf91c140dc0b1b2edb75f490027f2007a54ad3f0033e7b09e8aed",
+      "changed_pixel_fraction": 0.987,
+      "detail_after": 22.9557,
+      "detail_before": 23.593,
+      "id": "bend_exit",
+      "mean_abs_rgb": 31.277,
+      "near_black_after": 788,
+      "near_black_before": 14039
+    },
+    {
+      "after_sha256": "cd488c6a5fed158f599d39362608166253ec585ee2cd281470d5b65e7dc831a3",
+      "changed_pixel_fraction": 0.9841,
+      "detail_after": 22.863,
+      "detail_before": 24.2419,
+      "id": "walk_00_entry",
+      "mean_abs_rgb": 21.173,
+      "near_black_after": 4233,
+      "near_black_before": 9475
+    },
+    {
+      "after_sha256": "85f71792e53409a8d967c926eab062f367012db0cdcb73a0f0fec09358ec4f6b",
+      "changed_pixel_fraction": 0.9856,
+      "detail_after": 22.7258,
+      "detail_before": 21.2848,
+      "id": "walk_01_mid",
+      "mean_abs_rgb": 23.487,
+      "near_black_after": 620,
+      "near_black_before": 1575
+    },
+    {
+      "after_sha256": "d411ad390a132a70fde6d87221dc4c0a53f1e37e92f0cd8f3643a9b444214bcc",
+      "changed_pixel_fraction": 0.9881,
+      "detail_after": 22.4247,
+      "detail_before": 22.3961,
+      "id": "walk_02_turn",
+      "mean_abs_rgb": 30.97,
+      "near_black_after": 535,
+      "near_black_before": 13193
+    },
+    {
+      "after_sha256": "b3306fd46499898ce48b025cb4d45232a2843e51b2dda615c1408b5dac464be7",
+      "changed_pixel_fraction": 0.9868,
+      "detail_after": 22.9242,
+      "detail_before": 21.2837,
+      "id": "walk_03_exit",
+      "mean_abs_rgb": 16.027,
+      "near_black_after": 193,
+      "near_black_before": 297
+    }
+  ],
+  "poses_identical": true,
+  "regions": {
+    "spawn_right_wall": {
+      "after": {
+        "mean_luminance": 51.458,
+        "mean_rgb": [
+          82.01,
+          44.6,
+          29.38
+        ],
+        "mean_saturation": 0.616,
+        "near_black_pixels": 238
+      },
+      "before": {
+        "mean_luminance": 52.43,
+        "mean_rgb": [
+          73.46,
+          47.5,
+          39.31
+        ],
+        "mean_saturation": 0.437,
+        "near_black_pixels": 0
+      },
+      "box_y0_y1_x0_x1": [
+        150,
+        350,
+        650,
+        1100
+      ],
+      "pose": "spawn_up_corridor"
+    },
+    "spawn_wedge": {
+      "after": {
+        "mean_luminance": 128.202,
+        "mean_rgb": [
+          149.94,
+          123.24,
+          113.3
+        ],
+        "mean_saturation": 0.365,
+        "near_black_pixels": 1
+      },
+      "before": {
+        "mean_luminance": 38.118,
+        "mean_rgb": [
+          62.09,
+          32.29,
+          25.21
+        ],
+        "mean_saturation": 0.67,
+        "near_black_pixels": 4702
+      },
+      "box_y0_y1_x0_x1": [
+        0,
+        250,
+        340,
+        540
+      ],
+      "pose": "spawn_up_corridor"
+    },
+    "strata_wall": {
+      "after": {
+        "mean_luminance": 49.861,
+        "mean_rgb": [
+          78.81,
+          43.3,
+          29.61
+        ],
+        "mean_saturation": 0.604,
+        "near_black_pixels": 441
+      },
+      "before": {
+        "mean_luminance": 46.446,
+        "mean_rgb": [
+          62.27,
+          42.67,
+          37.28
+        ],
+        "mean_saturation": 0.375,
+        "near_black_pixels": 0
+      },
+      "box_y0_y1_x0_x1": [
+        0,
+        360,
+        0,
+        1152
+      ],
+      "pose": "west_wall_strata"
+    },
+    "turn_wedge": {
+      "after": {
+        "mean_luminance": 162.969,
+        "mean_rgb": [
+          183.3,
+          158.75,
+          144.9
+        ],
+        "mean_saturation": 0.292,
+        "near_black_pixels": 0
+      },
+      "before": {
+        "mean_luminance": 33.737,
+        "mean_rgb": [
+          54.33,
+          28.72,
+          22.85
+        ],
+        "mean_saturation": 0.716,
+        "near_black_pixels": 8932
+      },
+      "box_y0_y1_x0_x1": [
+        0,
+        150,
+        0,
+        320
+      ],
+      "pose": "walk_02_turn"
+    }
+  },
+  "renderer": "Godot Forward+ Vulkan with the project PSX compositor",
+  "schema_version": 1,
+  "total_near_black_after": 11537,
+  "total_near_black_before": 51045
+}
