@@ -1,0 +1,451 @@
+{
+  "detail_energy_definition": "mean absolute luminance gradient (vertical + horizontal)/2 over the 1152x648 frame; a coarse proxy for added high-frequency rock detail",
+  "eye_height_m": 1.1,
+  "issue": 381,
+  "near_black_threshold_max_channel": 24,
+  "pose_ids": [
+    "spawn_up_corridor",
+    "walk_01_forward",
+    "west_wall_strata",
+    "open_sky_slot",
+    "bend_exit",
+    "walk_00_entry",
+    "walk_01_mid",
+    "walk_02_turn",
+    "walk_03_exit"
+  ],
+  "pose_match": {
+    "errors": [],
+    "matched": true
+  },
+  "poses": [
+    {
+      "after": "godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-vertex-ao-v1/captures/spawn_up_corridor.png",
+      "after_sha256": "a9670b08fd0b1253a496f5834edfca74fcb8f3b5fb372171e18080549c5b0d25",
+      "before": "godot_walk/evidence/2026-12-09-canyon-vertex-ao/captures/before/spawn_up_corridor.png",
+      "before_sha256": "3d6df39d80bb996e63c5794843390762fdd811602fb6323d878d049c91e43a0c",
+      "detail_energy": {
+        "after": 5.654018,
+        "before": 5.805878,
+        "ratio": 0.9738
+      },
+      "difference": {
+        "available": true,
+        "changed_pixel_fraction": 0.75277,
+        "max_absolute_difference": 33,
+        "mean_absolute_difference": 5.235,
+        "same_size": true
+      },
+      "id": "spawn_up_corridor",
+      "near_black": {
+        "after": {
+          "count": 5691,
+          "fraction": 0.007624,
+          "pixels": 746496
+        },
+        "before": {
+          "count": 5426,
+          "fraction": 0.007269,
+          "pixels": 746496
+        },
+        "reference_measured_377": {
+          "count": 299578,
+          "fraction": 0.401312,
+          "pixels": 746496
+        }
+      },
+      "position": [
+        0.0,
+        0.6,
+        -7.0
+      ],
+      "target": [
+        0.338,
+        1.5,
+        -1.0095
+      ]
+    },
+    {
+      "after": "godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-vertex-ao-v1/captures/walk_01_forward.png",
+      "after_sha256": "cb869d4457101c94f815b7d53bf7ad5cb0442a52b439adfc78e2c0443f293113",
+      "before": "godot_walk/evidence/2026-12-09-canyon-vertex-ao/captures/before/walk_01_forward.png",
+      "before_sha256": "0d67323769b5a969adb8f0aff089c2f042a132553c95dac1226322410af29ba0",
+      "detail_energy": {
+        "after": 5.637521,
+        "before": 5.734117,
+        "ratio": 0.9832
+      },
+      "difference": {
+        "available": true,
+        "changed_pixel_fraction": 0.762208,
+        "max_absolute_difference": 23,
+        "mean_absolute_difference": 5.3088,
+        "same_size": true
+      },
+      "id": "walk_01_forward",
+      "near_black": {
+        "after": {
+          "count": 5647,
+          "fraction": 0.007565,
+          "pixels": 746496
+        },
+        "before": {
+          "count": 5555,
+          "fraction": 0.007441,
+          "pixels": 746496
+        },
+        "reference_measured_377": {
+          "count": 306608,
+          "fraction": 0.41073,
+          "pixels": 746496
+        }
+      },
+      "position": [
+        1.1631,
+        0.6,
+        -3.5981
+      ],
+      "target": [
+        4.0576,
+        1.5,
+        1.6576
+      ]
+    },
+    {
+      "after": "godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-vertex-ao-v1/captures/west_wall_strata.png",
+      "after_sha256": "83fbb45ab5294436a9e0a5d4d99b7a94ee92da1f35176110f6b68e5d7a28de25",
+      "before": "godot_walk/evidence/2026-12-09-canyon-vertex-ao/captures/before/west_wall_strata.png",
+      "before_sha256": "e7e530b361bfbbd33545591a83c0c9dbc2def05d6e525eabc1d8f211013c10cf",
+      "detail_energy": {
+        "after": 5.695098,
+        "before": 5.353424,
+        "ratio": 1.0638
+      },
+      "difference": {
+        "available": true,
+        "changed_pixel_fraction": 0.826903,
+        "max_absolute_difference": 23,
+        "mean_absolute_difference": 5.9152,
+        "same_size": true
+      },
+      "id": "west_wall_strata",
+      "near_black": {
+        "after": {
+          "count": 79,
+          "fraction": 0.000106,
+          "pixels": 746496
+        },
+        "before": {
+          "count": 0,
+          "fraction": 0.0,
+          "pixels": 746496
+        },
+        "reference_measured_377": {
+          "count": 407771,
+          "fraction": 0.546247,
+          "pixels": 746496
+        }
+      },
+      "position": [
+        2.7716,
+        0.6,
+        -0.7987
+      ],
+      "target": [
+        5.4109,
+        1.0,
+        -2.2249
+      ]
+    },
+    {
+      "after": "godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-vertex-ao-v1/captures/open_sky_slot.png",
+      "after_sha256": "470550de430fb6fd19f19738bbe6804c7126662323a90dd3942ef725718f3d7a",
+      "before": "godot_walk/evidence/2026-12-09-canyon-vertex-ao/captures/before/open_sky_slot.png",
+      "before_sha256": "2d10e6e40eb1e3f5e446bacc7d9ce01db44b38b4aaf502d1dfa5f43b0663198b",
+      "detail_energy": {
+        "after": 5.951105,
+        "before": 5.645384,
+        "ratio": 1.0542
+      },
+      "difference": {
+        "available": true,
+        "changed_pixel_fraction": 0.545998,
+        "max_absolute_difference": 23,
+        "mean_absolute_difference": 3.5627,
+        "same_size": true
+      },
+      "id": "open_sky_slot",
+      "near_black": {
+        "after": {
+          "count": 1003,
+          "fraction": 0.001344,
+          "pixels": 746496
+        },
+        "before": {
+          "count": 997,
+          "fraction": 0.001336,
+          "pixels": 746496
+        },
+        "reference_measured_377": {
+          "count": 280175,
+          "fraction": 0.37532,
+          "pixels": 746496
+        }
+      },
+      "position": [
+        4.006,
+        0.6,
+        3.2043
+      ],
+      "target": [
+        4.0766,
+        8.0,
+        4.2018
+      ]
+    },
+    {
+      "after": "godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-vertex-ao-v1/captures/bend_exit.png",
+      "after_sha256": "07fa2f3d82374e70cf12786b7e93e835702d05a2e821f9e4108b7e7b6dcb32c0",
+      "before": "godot_walk/evidence/2026-12-09-canyon-vertex-ao/captures/before/bend_exit.png",
+      "before_sha256": "7e9d4395fc174691bea62cb8c7edc4468e0bf2316f7a1993d0c3c489e97b3d4e",
+      "detail_energy": {
+        "after": 6.040818,
+        "before": 5.563513,
+        "ratio": 1.0858
+      },
+      "difference": {
+        "available": true,
+        "changed_pixel_fraction": 0.357095,
+        "max_absolute_difference": 23,
+        "mean_absolute_difference": 2.129,
+        "same_size": true
+      },
+      "id": "bend_exit",
+      "near_black": {
+        "after": {
+          "count": 14047,
+          "fraction": 0.018817,
+          "pixels": 746496
+        },
+        "before": {
+          "count": 14012,
+          "fraction": 0.01877,
+          "pixels": 746496
+        },
+        "reference_measured_377": {
+          "count": 202606,
+          "fraction": 0.271409,
+          "pixels": 746496
+        }
+      },
+      "position": [
+        6.2694,
+        0.6,
+        6.2765
+      ],
+      "target": [
+        11.8863,
+        1.5,
+        8.3862
+      ]
+    },
+    {
+      "after": "godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-vertex-ao-v1/captures/walk_00_entry.png",
+      "after_sha256": "ce46786657b42cd02f8689ef60af47bc9ebf866a815db344113588301067fefc",
+      "before": "godot_walk/evidence/2026-12-09-canyon-vertex-ao/captures/before/walk_00_entry.png",
+      "before_sha256": "d8ca308c8134374e376f3559b83bd327b4557822ddc9d1e42865dc520d1a0df1",
+      "detail_energy": {
+        "after": 6.221865,
+        "before": 5.371897,
+        "ratio": 1.1582
+      },
+      "difference": {
+        "available": true,
+        "changed_pixel_fraction": 0.742171,
+        "max_absolute_difference": 33,
+        "mean_absolute_difference": 4.9804,
+        "same_size": true
+      },
+      "id": "walk_00_entry",
+      "near_black": {
+        "after": {
+          "count": 9469,
+          "fraction": 0.012685,
+          "pixels": 746496
+        },
+        "before": {
+          "count": 7698,
+          "fraction": 0.010312,
+          "pixels": 746496
+        },
+        "reference_measured_377": {
+          "count": 280989,
+          "fraction": 0.376411,
+          "pixels": 746496
+        }
+      },
+      "position": [
+        0.4579,
+        0.6,
+        -5.0486
+      ],
+      "target": [
+        2.712,
+        1.2,
+        0.5119
+      ]
+    },
+    {
+      "after": "godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-vertex-ao-v1/captures/walk_01_mid.png",
+      "after_sha256": "839bba4b7c41e2b4afd4f108b0041c081da80ddf6fbd163c98d0f14c27259b45",
+      "before": "godot_walk/evidence/2026-12-09-canyon-vertex-ao/captures/before/walk_01_mid.png",
+      "before_sha256": "a5e500366dd27289f0ecf894e9909304b611ff71eaa5f2bcdff21d3f36d7a5ae",
+      "detail_energy": {
+        "after": 5.446162,
+        "before": 5.904105,
+        "ratio": 0.9224
+      },
+      "difference": {
+        "available": true,
+        "changed_pixel_fraction": 0.641622,
+        "max_absolute_difference": 23,
+        "mean_absolute_difference": 4.3336,
+        "same_size": true
+      },
+      "id": "walk_01_mid",
+      "near_black": {
+        "after": {
+          "count": 1581,
+          "fraction": 0.002118,
+          "pixels": 746496
+        },
+        "before": {
+          "count": 1415,
+          "fraction": 0.001896,
+          "pixels": 746496
+        },
+        "reference_measured_377": {
+          "count": 273649,
+          "fraction": 0.366578,
+          "pixels": 746496
+        }
+      },
+      "position": [
+        3.6662,
+        0.6,
+        1.2278
+      ],
+      "target": [
+        5.5095,
+        1.2,
+        6.9376
+      ]
+    },
+    {
+      "after": "godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-vertex-ao-v1/captures/walk_02_turn.png",
+      "after_sha256": "198d2b2ba093c1be4c86a95cd92c0791145b0fe20a6e725025c2ad5862f50248",
+      "before": "godot_walk/evidence/2026-12-09-canyon-vertex-ao/captures/before/walk_02_turn.png",
+      "before_sha256": "373cb52186b203e1a63667a2b454fab7cb8dedb108b89c8be661d6dff0eb7f37",
+      "detail_energy": {
+        "after": 5.736579,
+        "before": 5.51946,
+        "ratio": 1.0393
+      },
+      "difference": {
+        "available": true,
+        "changed_pixel_fraction": 0.421946,
+        "max_absolute_difference": 23,
+        "mean_absolute_difference": 2.5874,
+        "same_size": true
+      },
+      "id": "walk_02_turn",
+      "near_black": {
+        "after": {
+          "count": 13195,
+          "fraction": 0.017676,
+          "pixels": 746496
+        },
+        "before": {
+          "count": 13131,
+          "fraction": 0.01759,
+          "pixels": 746496
+        },
+        "reference_measured_377": {
+          "count": 226736,
+          "fraction": 0.303734,
+          "pixels": 746496
+        }
+      },
+      "position": [
+        4.711,
+        0.6,
+        5.0534
+      ],
+      "target": [
+        8.2699,
+        1.2,
+        9.884
+      ]
+    },
+    {
+      "after": "godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-vertex-ao-v1/captures/walk_03_exit.png",
+      "after_sha256": "c5d64f802c874e5817bb132eac14be1c2a72fcb11107c0768fda054fd0752e31",
+      "before": "godot_walk/evidence/2026-12-09-canyon-vertex-ao/captures/before/walk_03_exit.png",
+      "before_sha256": "8b54f13cb6accb84d0ede3d42e4be9c90149240acf69e97f0d76e1101ebdf3ca",
+      "detail_energy": {
+        "after": 5.424626,
+        "before": 5.353271,
+        "ratio": 1.0133
+      },
+      "difference": {
+        "available": true,
+        "changed_pixel_fraction": 0.266243,
+        "max_absolute_difference": 23,
+        "mean_absolute_difference": 1.5656,
+        "same_size": true
+      },
+      "id": "walk_03_exit",
+      "near_black": {
+        "after": {
+          "count": 297,
+          "fraction": 0.000398,
+          "pixels": 746496
+        },
+        "before": {
+          "count": 222,
+          "fraction": 0.000297,
+          "pixels": 746496
+        },
+        "reference_measured_377": {
+          "count": 182162,
+          "fraction": 0.244023,
+          "pixels": 746496
+        }
+      },
+      "position": [
+        9.187,
+        0.6,
+        6.0501
+      ],
+      "target": [
+        14.4364,
+        1.2,
+        3.1443
+      ]
+    }
+  ],
+  "schema_version": 1,
+  "summary": {
+    "detail_energy_ratio": 1.031,
+    "max_pose_mean_absolute_difference": 5.9152,
+    "mean_absolute_difference": 3.9575,
+    "mean_detail_energy_after": 5.756421,
+    "mean_detail_energy_before": 5.58345,
+    "near_black_delta": 2553,
+    "near_black_delta_from_377": -2409265,
+    "near_black_pixels_after": 51009,
+    "near_black_pixels_before": 48456,
+    "near_black_pixels_reference_377": 2460274,
+    "pose_count": 9
+  }
+}
