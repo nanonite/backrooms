@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "issue": 380,
+  "renderer": "Godot 4.6.3 Forward+ Vulkan, project PSX compositor",
+  "eye_height_m": 1.1,
+  "pose_source": "res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-displace-v1/geometry_spec.json",
+  "guard": {
+    "status": "blocked",
+    "reason": "GPU preflight blocked by active job(s): 2068647 2068623 qemu-system-x86 qemu-system-x86_64 -name psoc-win10 -machine q35,accel=kvm -cpu host -smp 4 -m 8192 -drive if=pflash,format=raw,unit=0,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd -drive if=pflash,format=raw,unit=1,file=/work/OVMF_VARS.fd -drive file=/work/windows.qcow2,format=qcow2,if=ide,index=0 -drive file=/media/windows.iso,media=cdrom,if=ide,index=2,readonly=on -drive file=/work/psoc-installer.iso,media=cdrom,if=ide,index=4,readonly=on -boot order=c -device qemu-xhci,id=xhci -device usb-tablet,bus=xhci.0 -vga std -display vnc=unix:/work/vnc.sock -monitor unix:/work/monitor.sock,server=on,wait=off -nic none"
+  },
+  "unguarded_fallback": true,
+  "operator_permission": "Task 380 operator direction: render captures allowed (GPU, DISPLAY :1).",
+  "started_at_utc": "2026-12-09T05:14:29.018457+00:00",
+  "runs": [
+    {
+      "label": "before_loft_uv_379",
+      "scene": "res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-loft-uv-v1/room.tscn",
+      "output": "res://evidence/2026-12-09-canyon-displace/captures/before",
+      "command": [
+        "godot4",
+        "--path",
+        "godot_walk",
+        "--script",
+        "res://evidence/2026-12-09-canyon-displace/fixture/displace_capture.gd",
+        "--",
+        "--scene=res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-loft-uv-v1/room.tscn",
+        "--spec=res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-displace-v1/geometry_spec.json",
+        "--out=res://evidence/2026-12-09-canyon-displace/captures/before"
+      ],
+      "return_code": 0,
+      "timed_out": false,
+      "error": null,
+      "elapsed_seconds": 4.169,
+      "peak_child_rss_kib": 533904,
+      "gpu_before": {
+        "memory_used_mib": 1308,
+        "memory_total_mib": 12282,
+        "utilization_percent": 0
+      },
+      "gpu_after": {
+        "memory_used_mib": 1308,
+        "memory_total_mib": 12282,
+        "utilization_percent": 1
+      }
+    },
+    {
+      "label": "after_displace_380",
+      "scene": "res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-displace-v1/room.tscn",
+      "output": "res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-displace-v1/captures",
+      "command": [
+        "godot4",
+        "--path",
+        "godot_walk",
+        "--script",
+        "res://evidence/2026-12-09-canyon-displace/fixture/displace_capture.gd",
+        "--",
+        "--scene=res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-displace-v1/room.tscn",
+        "--spec=res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-displace-v1/geometry_spec.json",
+        "--out=res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-displace-v1/captures"
+      ],
+      "return_code": 0,
+      "timed_out": false,
+      "error": null,
+      "elapsed_seconds": 2.768,
+      "peak_child_rss_kib": 536676,
+      "gpu_before": {
+        "memory_used_mib": 1308,
+        "memory_total_mib": 12282,
+        "utilization_percent": 1
+      },
+      "gpu_after": {
+        "memory_used_mib": 1308,
+        "memory_total_mib": 12282,
+        "utilization_percent": 6
+      }
+    }
+  ]
+}
