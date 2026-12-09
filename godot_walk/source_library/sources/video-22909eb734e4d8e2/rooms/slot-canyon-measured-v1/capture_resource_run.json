@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "label": "slot-canyon-measured-v1-paired-capture",
+  "issue": 377,
+  "eye_height_m": 1.1,
+  "views": 5,
+  "walk_steps": 4,
+  "resolution": "1152x648",
+  "guard": {
+    "status": "blocked",
+    "receipt": "godot_walk/evidence/2026-12-09-measured-canyon-room/resource/capture_candidate_resource.json",
+    "reason": "The shared capture guard named an unrelated qemu-system VM as an active job. The task-377 operator direction explicitly permits render captures on the GPU at DISPLAY :1."
+  },
+  "render_receipt": "godot_walk/evidence/2026-12-09-measured-canyon-room/provenance/render_pair.json",
+  "render_mode": "direct Godot 4.6.3 Forward+ Vulkan run; no concurrent GPU compute job observed",
+  "commands": [
+    "DISPLAY=:1 godot4 --path godot_walk --script res://evidence/2026-12-09-measured-canyon-room/fixture/paired_capture.gd -- --scene=res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-measured-v1/room.tscn --out=res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-measured-v1/captures",
+    "DISPLAY=:1 godot4 --path godot_walk --script res://evidence/2026-12-09-measured-canyon-room/fixture/paired_capture.gd -- --scene=res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-courtyard-v1/room.tscn --out=res://evidence/2026-12-09-measured-canyon-room/captures/courtyard"
+  ]
+}

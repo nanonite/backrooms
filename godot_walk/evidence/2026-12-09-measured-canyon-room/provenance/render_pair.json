@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "issue": 377,
+  "renderer": "Godot 4.6.3 Forward+ Vulkan, project PSX compositor",
+  "eye_height_m": 1.1,
+  "guard": {
+    "status": "blocked",
+    "reason": "GPU preflight blocked by active job(s): 2068647 2068623 qemu-system-x86 qemu-system-x86_64 -name psoc-win10 -machine q35,accel=kvm -cpu host -smp 4 -m 8192 -drive if=pflash,format=raw,unit=0,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd -drive if=pflash,format=raw,unit=1,file=/work/OVMF_VARS.fd -drive file=/work/windows.qcow2,format=qcow2,if=ide,index=0 -drive file=/media/windows.iso,media=cdrom,if=ide,index=2,readonly=on -drive file=/work/psoc-installer.iso,media=cdrom,if=ide,index=4,readonly=on -boot order=c -device qemu-xhci,id=xhci -device usb-tablet,bus=xhci.0 -vga std -display vnc=unix:/work/vnc.sock -monitor unix:/work/monitor.sock,server=on,wait=off -nic none"
+  },
+  "unguarded_fallback": true,
+  "operator_permission": "Task 377 operator direction: render captures allowed (GPU, DISPLAY :1).",
+  "started_at_utc": "2026-12-09T00:12:32.242158+00:00",
+  "runs": [
+    {
+      "label": "candidate",
+      "scene": "res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-measured-v1/room.tscn",
+      "output": "res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-measured-v1/captures",
+      "command": [
+        "godot4",
+        "--path",
+        "godot_walk",
+        "--script",
+        "res://evidence/2026-12-09-measured-canyon-room/fixture/paired_capture.gd",
+        "--",
+        "--scene=res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-measured-v1/room.tscn",
+        "--out=res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-measured-v1/captures"
+      ],
+      "return_code": 0,
+      "timed_out": false,
+      "error": null,
+      "elapsed_seconds": 3.118,
+      "peak_child_rss_kib": 543200,
+      "gpu_before": {
+        "memory_used_mib": 1243,
+        "memory_total_mib": 12282,
+        "utilization_percent": 0
+      },
+      "gpu_after": {
+        "memory_used_mib": 1242,
+        "memory_total_mib": 12282,
+        "utilization_percent": 0
+      }
+    },
+    {
+      "label": "courtyard",
+      "scene": "res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-courtyard-v1/room.tscn",
+      "output": "res://evidence/2026-12-09-measured-canyon-room/captures/courtyard",
+      "command": [
+        "godot4",
+        "--path",
+        "godot_walk",
+        "--script",
+        "res://evidence/2026-12-09-measured-canyon-room/fixture/paired_capture.gd",
+        "--",
+        "--scene=res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-courtyard-v1/room.tscn",
+        "--out=res://evidence/2026-12-09-measured-canyon-room/captures/courtyard"
+      ],
+      "return_code": 0,
+      "timed_out": false,
+      "error": null,
+      "elapsed_seconds": 2.668,
+      "peak_child_rss_kib": 543200,
+      "gpu_before": {
+        "memory_used_mib": 1242,
+        "memory_total_mib": 12282,
+        "utilization_percent": 0
+      },
+      "gpu_after": {
+        "memory_used_mib": 1246,
+        "memory_total_mib": 12282,
+        "utilization_percent": 7
+      }
+    }
+  ]
+}
