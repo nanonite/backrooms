@@ -1,0 +1,936 @@
+{
+	"authored_path": {
+		"interpolation": "uniform Catmull-Rom through the 20 stations, endpoint tangents reflected from the two adjacent stations",
+		"lead_controls_m": [
+			[
+				0.0,
+				-4.0
+			],
+			[
+				4.0,
+				-0.4
+			]
+		],
+		"lead_end_m": [
+			4.0,
+			3.0
+		],
+		"lead_start_m": [
+			0.0,
+			-7.0
+		],
+		"length_m": 20.1795,
+		"minimum_nonadjacent_centre_distance_m": 4.5856,
+		"net_turn_degrees": 145.496,
+		"note": "Same authored 20 m extension as the measured candidate: the 3.11 m measured segment's 1.282 sinuosity cannot be extended to a walkable 3.5 m-wide corridor without folding, so sinuosity and net turn magnitude are matched at a walkable curvature.",
+		"sample_count": 79,
+		"samples_per_station_interval": 4,
+		"sinuosity": 1.282128,
+		"span_m": 15.7391,
+		"turn_angle_degrees": 152.0,
+		"turn_centre_m": [
+			7.5,
+			3.0
+		],
+		"turn_radius_m": 3.5
+	},
+	"candidate_id": "slot-canyon-pixel-v1",
+	"pixel_detail": {
+		"base_room": "slot-canyon-loft-v2",
+		"base_sheets": "unchanged #385 graded sandstone sheets; only the high-frequency layer is new",
+		"compositor": {
+			"color_levels": 24,
+			"pixel_size": 3
+		},
+		"generator": "scripts/splat_pipeline/pixel_detail.py",
+		"generator_sha256": "7a48c4e863d147a25b0343305a2c05b37009751b3b84956f41ef208bfe3720c6",
+		"geometry_basis": "identical to slot-canyon-loft-v2: the same 20 stations, the same 2 882-triangle loft, the same arc-length UV run, the same vertex-AO bake contents",
+		"geometry_unchanged": true,
+		"issue": 387,
+		"layer": "seeded procedural pixel-art detail keyed to the loft's arc-length UVs, masked by source luminance bands, cavity and the bake's per-height ambient occlusion",
+		"manifest_path": "godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-pixel-v1/textures/pixel_detail_manifest.json",
+		"no_new_source_frames": true,
+		"no_super_resolution": true,
+		"seeds": {
+			"floor_sheet.png": 1387,
+			"wall_section_sheet.png": 387
+		},
+		"spec_path": "godot_walk/evidence/2026-12-09-pixel-art-detail/pixel_detail_spec.json",
+		"uv_unchanged": true
+	},
+	"comparison_rooms": [
+		{
+			"geometry": "the #380 loft with boundary subdivision and strata displacement, unshaded, no vertex bake (the before scene)",
+			"room_id": "slot-canyon-displace-v1",
+			"scene": "res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-displace-v1/room.tscn"
+		},
+		{
+			"geometry": "the #379 one-run UV loft, 2 214 triangles and flat wall spans (before)",
+			"room_id": "slot-canyon-loft-uv-v1",
+			"scene": "res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-loft-uv-v1/room.tscn"
+		},
+		{
+			"geometry": "the #378 loft with per-tile swatch UVs",
+			"room_id": "slot-canyon-loft-v1",
+			"scene": "res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-loft-v1/room.tscn"
+		},
+		{
+			"geometry": "stacked axis-aligned box bands (the #377 baseline)",
+			"room_id": "slot-canyon-measured-v1",
+			"scene": "res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-measured-v1/room.tscn"
+		},
+		{
+			"geometry": "authored 8 m orthogonal courtyard",
+			"room_id": "slot-canyon-courtyard-v1",
+			"scene": "res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-courtyard-v1/room.tscn"
+		}
+	],
+	"derived_from": {
+		"ao_bake_geometry": "godot_walk/evidence/2026-12-09-canyon-vertex-ao/provenance/bake_geometry.json",
+		"ao_bake_script": "godot_walk/evidence/2026-12-09-canyon-vertex-ao/scripts/bake_vertex_ao.py",
+		"grandparent_room": "slot-canyon-loft-uv-v1",
+		"grandparent_spec_path": "godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-loft-uv-v1/geometry_spec.json",
+		"grandparent_spec_sha256": "df80eebdab9355572a4dc4fce5138c0f73d34da6d3d830792bee556f055ecfab",
+		"measured_room": "slot-canyon-measured-v1",
+		"measured_spec_path": "godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-measured-v1/geometry_spec.json",
+		"measured_spec_sha256": "ccc7fa9509b2f10ed30a8a5729acdba628b95a3e3d5627f308efaa2cd2fabc3f",
+		"measurement_path": "godot_walk/evidence/2026-12-09-vggt-measure-openworld/measurement/A.json",
+		"measurement_sha256": "518defc9e175e32daff2b461828ff7770055933f09adfe0ef0e0cdd3e5117971",
+		"pose_source": "the #377 matched poses carried by #379; asserted identical",
+		"previous_room": "slot-canyon-vertex-ao-v1",
+		"previous_spec_path": "godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-vertex-ao-v1/geometry_spec.json",
+		"previous_spec_sha256": "ef4476a8ebbf3fbca5ed1306fe6aebba3c9a32edb23d29a7bd546e0ac1f37811",
+		"station_source": "the 20 #376 stations as committed by #377 and carried by #379 and #380; asserted byte-identical before this spec is written",
+		"swatch_manifest_path": "godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-pixel-v1/textures/base_swatch_atlas_manifest.json",
+		"swatch_manifest_sha256": "04a64a98d43ff8c5825de87599af29a0813cbb182824ccb2d63772c64a747a39",
+		"swatch_sheet_builder": "godot_walk/evidence/2026-12-09-canyon-fix-v2/scripts/build_fix_sheets.py",
+		"diagnosis_fixture": "godot_walk/evidence/2026-12-09-canyon-fix-v2/fixture/diagnose_wedge.gd"
+	},
+	"loft": {
+		"cap_end": true,
+		"cap_start": true,
+		"ceiling": null,
+		"collision": "the same loft mesh: every visual triangle is also a ConcavePolygonShape3D face with backface_collision enabled; no VGGT point cloud, mesh or depth map is a collider",
+		"end_overlap_m": 0.5,
+		"floor_band_simplification": "the measured floor band (0-0.5 m, median 3.7416 m) is about 0.24 m wider than the waist band. A wider floor under a narrower waist is a reflex undercut: its floor-wall dihedral exceeds 140 degrees, which is the same jagged-edge class as the box slabs. The loft therefore keeps the vertical waist wall down to the floor and records the measured floor band as a reference, not as geometry.",
+		"materials": {
+			"floor": "floor_sheet.png",
+			"lower_wall": "wall_section_sheet.png",
+			"upper_wall": "wall_section_sheet.png"
+		},
+		"rim_lip_m": 0.12,
+		"ring_count": 60,
+		"ring_index": {
+			"floor_centre": 12,
+			"left_floor_edge": 10,
+			"left_floor_middle": 11,
+			"left_rim": 0,
+			"right_floor_edge": 14,
+			"right_floor_middle": 13,
+			"right_rim": 24
+		},
+		"ring_vertex_count": 25,
+		"samples_per_station_interval": 3,
+		"strata": {
+			"applied_offset_bound_m": 0.147,
+			"end_fade_fraction": 0.05,
+			"fade": "the lateral offset is blended to zero over the lowest 0.18 m so the walked floor width, the floor edge and the floor-wall right angle do not move, and over the first/last 6 % of the path so both caps stay planar and sealed",
+			"fine_amplitude_m": 0.002,
+			"fine_frequency_u": 13.0,
+			"fine_frequency_v": 20.0,
+			"floor_blend_m": 0.18,
+			"grain_amplitude_m": 0.01,
+			"grain_frequency_u": 5.0,
+			"grain_frequency_v": 8.0,
+			"horizontal_check": "the mean absolute height gradient of the sampled field must exceed 1.4 times its path gradient",
+			"horizontal_gradient_ratio": 4.7675,
+			"layer_amplitude_m": 0.135,
+			"layer_amplitude_total_m": 0.147,
+			"layer_spacing_m": 0.9,
+			"mean_abs_horizontal_gradient_per_m": 0.1274,
+			"mean_abs_vertical_gradient_per_m": 0.6072,
+			"measured_max_abs_offset_m": 0.145089,
+			"mode": "deterministic horizontal-layer lateral displacement; the layer profile repeats in height and undulates slowly along the path",
+			"phase_amplitude_m": 0.06,
+			"phase_frequency_u": 4.0,
+			"probe_count": 25,
+			"probes": [
+				{
+					"height_m": 0.3,
+					"offset_m": 0.075220139,
+					"u": 0.1
+				},
+				{
+					"height_m": 0.9,
+					"offset_m": 0.001503621,
+					"u": 0.1
+				},
+				{
+					"height_m": 1.5,
+					"offset_m": 0.137521075,
+					"u": 0.1
+				},
+				{
+					"height_m": 2.4,
+					"offset_m": 0.127807003,
+					"u": 0.1
+				},
+				{
+					"height_m": 3.6,
+					"offset_m": 0.004790226,
+					"u": 0.1
+				},
+				{
+					"height_m": 0.3,
+					"offset_m": 0.070375785,
+					"u": 0.25
+				},
+				{
+					"height_m": 0.9,
+					"offset_m": 0.000951142,
+					"u": 0.25
+				},
+				{
+					"height_m": 1.5,
+					"offset_m": 0.136825767,
+					"u": 0.25
+				},
+				{
+					"height_m": 2.4,
+					"offset_m": 0.127073747,
+					"u": 0.25
+				},
+				{
+					"height_m": 3.6,
+					"offset_m": 0.005396168,
+					"u": 0.25
+				},
+				{
+					"height_m": 0.3,
+					"offset_m": 0.045252773,
+					"u": 0.5
+				},
+				{
+					"height_m": 0.9,
+					"offset_m": -0.047896676,
+					"u": 0.5
+				},
+				{
+					"height_m": 1.5,
+					"offset_m": 0.13285901,
+					"u": 0.5
+				},
+				{
+					"height_m": 2.4,
+					"offset_m": 0.129755021,
+					"u": 0.5
+				},
+				{
+					"height_m": 3.6,
+					"offset_m": -0.052379679,
+					"u": 0.5
+				},
+				{
+					"height_m": 0.3,
+					"offset_m": 0.071468368,
+					"u": 0.75
+				},
+				{
+					"height_m": 0.9,
+					"offset_m": -0.00606975,
+					"u": 0.75
+				},
+				{
+					"height_m": 1.5,
+					"offset_m": 0.130834779,
+					"u": 0.75
+				},
+				{
+					"height_m": 2.4,
+					"offset_m": 0.138404874,
+					"u": 0.75
+				},
+				{
+					"height_m": 3.6,
+					"offset_m": 0.002459353,
+					"u": 0.75
+				},
+				{
+					"height_m": 0.3,
+					"offset_m": 0.075826378,
+					"u": 0.9
+				},
+				{
+					"height_m": 0.9,
+					"offset_m": 0.001349159,
+					"u": 0.9
+				},
+				{
+					"height_m": 1.5,
+					"offset_m": 0.128165962,
+					"u": 0.9
+				},
+				{
+					"height_m": 2.4,
+					"offset_m": 0.13259688,
+					"u": 0.9
+				},
+				{
+					"height_m": 3.6,
+					"offset_m": 0.006253907,
+					"u": 0.9
+				}
+			],
+			"scale_band_fraction": 0.13,
+			"seed": 380,
+			"width_protection": "the offset is scaled by clamp(0.11 * |x| / applied_bound, 0.05, 1.0), so every wall point moves by at most 11 % of its own measured half-width; the two-sided width change is therefore at most 11 % of the corridor width, inside the declared 13 % band. The one-sided raw bound is 0.1470 m.",
+			"width_scale_fraction": 0.11,
+			"width_scale_minimum": 0.05
+		},
+		"subdivision": {
+			"base_ring_vertex_count": 15,
+			"budget_fraction": 0.960667,
+			"floor_interior_vertices": 3,
+			"lower_segments": 5,
+			"mode": "bounded vertical subdivision of the wall polyline",
+			"note": "The subdivision adds vertical samples only; the path is sampled at three rings per station interval, which keeps the dense detail on the walls while staying inside the 3 000-triangle PSX budget.",
+			"ring_vertex_count": 25,
+			"shoulder_to_rim_segments": 3,
+			"surface_rule": "wall segments below the measured 1.5 m waist are lower-wall; the rest are upper-wall; the four floor segments stay flat and unshaded",
+			"triangle_budget": 3000,
+			"triangle_count": 2882,
+			"waist_to_shoulder_segments": 2,
+			"wall_vertices_per_side": 11
+		},
+		"triangle_count": 2882,
+		"upper_shoulder_m": 2.25,
+		"usable_floor_width": "measured waist width (0.5-1.5 m band)",
+		"uv": {
+			"floor_cross_section_m": 5.0,
+			"floor_variant_px": [
+				256,
+				448
+			],
+			"floor_variants": 8,
+			"mode": "u = path arc length with one wall-sheet run across the whole 21.18 m path (nine 2.35 m cells); v = ring cross-section (wall height above floor, floor lateral distance); no per-box or per-ring restart",
+			"note": "the wall sheet no longer repeats.  The dark band is cropped to its flat lower 160 px, which halves the #379 horizontal stretch from 2.94x to 1.57x; every variant shares one vertical alignment so horizontal strata run continuously across a cell seam.  The floor sheet mirror-tiles its 180 px source three times across the 5.0 m cross-section instead of stretching it",
+			"repeat": "none within the path; one sheet spans the 21.18 m run",
+			"seam_crossfade": [
+				0.3,
+				0.7
+			],
+			"swatch_manifest_path": "godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-pixel-v1/textures/base_swatch_atlas_manifest.json",
+			"swatch_manifest_sha256": "04a64a98d43ff8c5825de87599af29a0813cbb182824ccb2d63772c64a747a39",
+			"swatch_variety": "deterministic horizontal mirror/phase variants with one shared vertical alignment and a dark-to-warm vertical cross-fade; the teardrop-free band of wall_strata_dark is used and every sheet is graded so no pixel is pure black and the chroma matches the source panorama rock",
+			"texture_filter": "nearest",
+			"u_parameter": "path_arc_length",
+			"v_parameter": {
+				"cap": "ring_lateral_and_height_plane",
+				"floor": "ring_lateral_distance",
+				"lower": "ring_height_above_floor",
+				"upper": "ring_height_above_floor"
+			},
+			"wall_section_height_m": 4.8,
+			"wall_variant_px": [
+				256,
+				512
+			],
+			"wall_variants": 9,
+			"u_repeat_period_m": 21.1795,
+			"wall_cell_world_m": 2.3533,
+			"wall_source_px_per_metre": 42.49,
+			"wall_sheet_px_per_metre": 108.77,
+			"floor_lateral_mirror_repeat": 3,
+			"vertical_variant_shift": 0.0
+		},
+		"vertex_ao": {
+			"ambient_floor": 0.74,
+			"ambient_gain": 0.82,
+			"ao_samples_per_vertex": 96,
+			"bake_file": "ao_bake.json",
+			"bake_method": "cosine-weighted Monte Carlo hemisphere sampling against the committed triangle mesh in Python (numpy); stratified 96 AO samples and 24 sky samples per vertex plus one sun ray, fixed seed",
+			"colour_space": "linear multiplier applied by vertex_color_use_as_albedo",
+			"light_mix": "light = 0.60*ao + 0.25*sky_visibility + 0.15*topness; gain = ambient_floor + ambient_gain*light; topness = clamp(0.65*height_fraction + 0.35*max(normal.y, 0), 0, 1); sun = sun_gain*max(normal dot sun, 0)^sun_exponent*sun_visibility",
+			"max_ray_distance_m": 60.0,
+			"mode": "offline per-vertex Monte Carlo ambient occlusion plus a warm top-light falloff, multiplied into the unshaded nearest-filtered swatch albedo",
+			"multiplied_with": "unshaded nearest-filtered swatch albedo; sheets unchanged",
+			"occlusion_floor": 0.3,
+			"ray_origin_offset_m": 0.002,
+			"reference": "Physically Based Rendering 4th ed. \u00a72.1 Monte Carlo estimator, \u00a72.3 sampling by inversion (cosine hemisphere), \u00a76.5 triangle meshes, \u00a710.1-10.3 texture sampling/filtering; only the offline math applies, no real-time renderer choice is imported",
+			"seed": 381,
+			"sky_samples_per_vertex": 24,
+			"sun_colour": [
+				1.0,
+				0.82,
+				0.6
+			],
+			"sun_direction_toward_light": [
+				0.28,
+				0.9,
+				0.34
+			],
+			"sun_exponent": 1.2,
+			"sun_gain": 0.14,
+			"triangle_budget_note": "the bake adds no geometry; triangle count stays 2 882",
+			"warm_base": 0.05,
+			"warm_tint": "warm = warm_base + warm_top*topness; r = base*(1+0.55*warm); g = base*(1+0.10*warm); b = base*(1-0.75*warm)",
+			"warm_top": 0.09
+		},
+		"waist_top_m": 1.5,
+		"open_sky": {
+			"mode": "custom equirectangular sky shader; panorama below a fixed elevation, warm-to-blue sky above it",
+			"shader_path": "res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-pixel-v1/shaders/open_sky.gdshader",
+			"panorama_path": "res://source_library/sources/video-22909eb734e4d8e2/hunyuan/attempt-001/panorama/panorama.png",
+			"panorama_role": "camera-centred horizon backdrop; the sky shader only replaces the upper hemisphere the slot opens onto",
+			"sky_start_elevation_degrees": 10.0,
+			"sky_end_elevation_degrees": 24.0,
+			"horizon_sky_colour_srgb": [
+				0.93,
+				0.86,
+				0.78
+			],
+			"zenith_sky_colour_srgb": [
+				0.52,
+				0.68,
+				0.84
+			],
+			"why": "the dark wedge is the camera-centred panorama's own dark canyon wall seen through the open top: ray probes hit no triangle and the panorama at 14-38 degrees elevation is 20-70/255 dark rock.  Replacing the upper hemisphere with lit sky is the open-sky treatment the real slot shows, and it cannot hide geometry because every visible rim stays a mesh triangle"
+		},
+		"colour_grade": {
+			"mode": "per-channel affine grade with a small tinted floor, matched to the panorama rock pixels",
+			"curves": {
+				"floor": {
+					"floor": [
+						0.1,
+						0.1,
+						0.1
+					],
+					"gain": [
+						0.8,
+						0.8,
+						0.8
+					]
+				},
+				"wall_dark": {
+					"floor": [
+						0.06,
+						0.06,
+						0.06
+					],
+					"gain": [
+						1.16,
+						1.38,
+						1.32
+					]
+				},
+				"wall_warm": {
+					"floor": [
+						0.07,
+						0.068,
+						0.065
+					],
+					"gain": [
+						1.2,
+						1.36,
+						1.28
+					]
+				},
+				"wall_warm_darkened": {
+					"floor": [
+						0.06,
+						0.058,
+						0.055
+					],
+					"gain": [
+						0.95,
+						1.08,
+						1.02
+					]
+				}
+			},
+			"panorama_rock": {
+				"luminance_p05": 0.0332,
+				"luminance_p95": 0.4273,
+				"mean_luminance": 0.2073,
+				"mean_rgb": [
+					0.2905,
+					0.1855,
+					0.1791
+				],
+				"mean_saturation": 0.5454,
+				"median_hue_degrees": 12.86,
+				"min_channel": 0.0,
+				"pure_black_pixels": 209
+			},
+			"wall_sheet": {
+				"luminance_p05": 0.1134,
+				"luminance_p95": 0.3696,
+				"mean_luminance": 0.2114,
+				"mean_rgb": [
+					0.3491,
+					0.1795,
+					0.1222
+				],
+				"mean_saturation": 0.6107,
+				"median_hue_degrees": 13.2,
+				"min_channel": 0.06,
+				"pure_black_pixels": 0
+			},
+			"floor_sheet": {
+				"luminance_p05": 0.1399,
+				"luminance_p95": 0.366,
+				"mean_luminance": 0.247,
+				"mean_rgb": [
+					0.3925,
+					0.2138,
+					0.1478
+				],
+				"mean_saturation": 0.6164,
+				"median_hue_degrees": 16.04,
+				"min_channel": 0.1,
+				"pure_black_pixels": 0
+			},
+			"why": "the #379 neutral lift (0.10 + 0.38 x) added the same constant to every channel, which dropped the wall saturation from 0.66 to 0.30 and pulled the hue to 9 degrees; the graded wall is 0.61 saturation and 13.7 degrees, close to the panorama's 0.55 and 12.9"
+		},
+		"fixes": {
+			"issue": 385,
+			"dark_wedge": {
+				"diagnosis": "background, not geometry",
+				"evidence": "fixture/diagnose_wedge.gd: all wedge probes in the spawn (elevation 14-38 deg) and walk_02_turn (20-28 deg) poses hit no triangle; the same rays land on the panorama's dark canyon wall (20-70/255)",
+				"treatment": "open-sky sky shader above 10-24 degrees elevation"
+			},
+			"horizontal_streaking": {
+				"diagnosis": "anisotropic source sampling plus per-variant vertical window shifts",
+				"before": "wall 42.5 px/m horizontally vs 125 px/m vertically (2.94x stretch); floor 36 px/m laterally vs 102 px/m along the path (2.83x stretch); variant vertical shifts of 0.12-0.48 broke the strata alignment at every 2.24 m cell seam",
+				"after": "wall 125 px/m both axes; floor 108 vs 102 px/m; one shared vertical alignment"
+			},
+			"colour_grade": {
+				"diagnosis": "neutral black-point lift desaturated the wall crop and pulled the hue red",
+				"before": "wall sheet saturation 0.377, hue 9.2 deg, mean luminance 0.221",
+				"after": "wall sheet saturation 0.610, hue 13.7 deg, mean luminance 0.223 (panorama rock 0.545 / 12.9 / 0.207)"
+			},
+			"end_caps": {
+				"decision": "kept unchanged",
+				"why": "the two cap fans are not visible from any of the nine matched poses, and no probe ever hits one; changing them would move the geometry and invalidate the #381 bake for no visible gain",
+				"triangle_count": 2882
+			}
+		}
+	},
+	"matched_poses": [
+		{
+			"eye_height_m": 1.1,
+			"fraction": 0.0,
+			"id": "spawn_up_corridor",
+			"inside_courtyard_footprint": true,
+			"position": [
+				0.0,
+				0.6,
+				-7.0
+			],
+			"target": [
+				0.338,
+				1.5,
+				-1.0095
+			]
+		},
+		{
+			"eye_height_m": 1.1,
+			"fraction": 0.18,
+			"id": "walk_01_forward",
+			"inside_courtyard_footprint": true,
+			"position": [
+				1.1631,
+				0.6,
+				-3.5981
+			],
+			"target": [
+				4.0576,
+				1.5,
+				1.6576
+			]
+		},
+		{
+			"eye_height_m": 1.1,
+			"fraction": 0.34,
+			"id": "west_wall_strata",
+			"inside_courtyard_footprint": true,
+			"position": [
+				2.7716,
+				0.6,
+				-0.7987
+			],
+			"target": [
+				5.4109,
+				1.0,
+				-2.2249
+			]
+		},
+		{
+			"eye_height_m": 1.1,
+			"fraction": 0.55,
+			"id": "open_sky_slot",
+			"inside_courtyard_footprint": true,
+			"position": [
+				4.006,
+				0.6,
+				3.2043
+			],
+			"target": [
+				4.0766,
+				8.0,
+				4.2018
+			]
+		},
+		{
+			"eye_height_m": 1.1,
+			"fraction": 0.75,
+			"id": "bend_exit",
+			"inside_courtyard_footprint": true,
+			"position": [
+				6.2694,
+				0.6,
+				6.2765
+			],
+			"target": [
+				11.8863,
+				1.5,
+				8.3862
+			]
+		}
+	],
+	"measurement": {
+		"declared_eye_height_m": 1.6,
+		"label": "A",
+		"metres_per_vggt_unit": 4.678131434234906,
+		"metric_uncertainty_fraction": 0.13,
+		"path": "godot_walk/evidence/2026-12-09-vggt-measure-openworld/measurement/A.json",
+		"recorded_ceiling_detected": false,
+		"recorded_horizontal_length_m": 3.1072718666723844,
+		"recorded_net_turn_degrees": -140.99961923881213,
+		"recorded_sinuosity": 1.2820414165992553,
+		"recorded_visible_height_max_m": 3.8517528352678863,
+		"recorded_visible_height_median_m": 3.635375807571275,
+		"sha256": "518defc9e175e32daff2b461828ff7770055933f09adfe0ef0e0cdd3e5117971"
+	},
+	"schema_version": 1,
+	"source_id": "video-22909eb734e4d8e2",
+	"stations": [
+		{
+			"arc_length_m": 0.0,
+			"authored_wall_height_m": 4.1375,
+			"floor_width_m": 3.432,
+			"heading_radians": 0.056365,
+			"index": 0,
+			"position": [
+				0.0,
+				-7.0
+			],
+			"upper_width_m": 1.4381,
+			"visible_wall_height_m": 3.5875,
+			"waist_width_m": 3.5227
+		},
+		{
+			"arc_length_m": 1.0621,
+			"authored_wall_height_m": 4.1548,
+			"floor_width_m": 3.3852,
+			"heading_radians": 0.250629,
+			"index": 1,
+			"position": [
+				0.1444,
+				-5.9506
+			],
+			"upper_width_m": 1.3118,
+			"visible_wall_height_m": 3.6048,
+			"waist_width_m": 3.4389
+		},
+		{
+			"arc_length_m": 2.1242,
+			"authored_wall_height_m": 4.2159,
+			"floor_width_m": 3.4108,
+			"heading_radians": 0.400091,
+			"index": 2,
+			"position": [
+				0.4927,
+				-4.9483
+			],
+			"upper_width_m": 1.2933,
+			"visible_wall_height_m": 3.6659,
+			"waist_width_m": 3.4774
+		},
+		{
+			"arc_length_m": 3.1862,
+			"authored_wall_height_m": 4.2464,
+			"floor_width_m": 3.4102,
+			"heading_radians": 0.482422,
+			"index": 3,
+			"position": [
+				0.9515,
+				-3.9908
+			],
+			"upper_width_m": 1.179,
+			"visible_wall_height_m": 3.6964,
+			"waist_width_m": 3.3922
+		},
+		{
+			"arc_length_m": 4.2483,
+			"authored_wall_height_m": 4.2832,
+			"floor_width_m": 3.4371,
+			"heading_radians": 0.522174,
+			"index": 4,
+			"position": [
+				1.4662,
+				-3.0619
+			],
+			"upper_width_m": 1.1916,
+			"visible_wall_height_m": 3.7332,
+			"waist_width_m": 3.3863
+		},
+		{
+			"arc_length_m": 5.3104,
+			"authored_wall_height_m": 4.3286,
+			"floor_width_m": 3.4733,
+			"heading_radians": 0.531075,
+			"index": 5,
+			"position": [
+				2.0028,
+				-2.1453
+			],
+			"upper_width_m": 1.1898,
+			"visible_wall_height_m": 3.7786,
+			"waist_width_m": 3.4103
+		},
+		{
+			"arc_length_m": 6.3725,
+			"authored_wall_height_m": 4.3454,
+			"floor_width_m": 3.5124,
+			"heading_radians": 0.513023,
+			"index": 6,
+			"position": [
+				2.535,
+				-1.2262
+			],
+			"upper_width_m": 1.1575,
+			"visible_wall_height_m": 3.7954,
+			"waist_width_m": 3.3889
+		},
+		{
+			"arc_length_m": 7.4345,
+			"authored_wall_height_m": 4.3905,
+			"floor_width_m": 3.5801,
+			"heading_radians": 0.466374,
+			"index": 7,
+			"position": [
+				3.0376,
+				-0.2907
+			],
+			"upper_width_m": 1.2157,
+			"visible_wall_height_m": 3.8405,
+			"waist_width_m": 3.407
+		},
+		{
+			"arc_length_m": 8.4966,
+			"authored_wall_height_m": 4.4018,
+			"floor_width_m": 3.6198,
+			"heading_radians": 0.38413,
+			"index": 8,
+			"position": [
+				3.4799,
+				0.6746
+			],
+			"upper_width_m": 1.1804,
+			"visible_wall_height_m": 3.8518,
+			"waist_width_m": 3.4011
+		},
+		{
+			"arc_length_m": 9.5587,
+			"authored_wall_height_m": 4.397,
+			"floor_width_m": 3.6709,
+			"heading_radians": 0.253483,
+			"index": 9,
+			"position": [
+				3.8186,
+				1.6804
+			],
+			"upper_width_m": 1.2613,
+			"visible_wall_height_m": 3.847,
+			"waist_width_m": 3.3917
+		},
+		{
+			"arc_length_m": 10.6208,
+			"authored_wall_height_m": 4.3762,
+			"floor_width_m": 3.8124,
+			"heading_radians": 0.064633,
+			"index": 10,
+			"position": [
+				3.9916,
+				2.7266
+			],
+			"upper_width_m": 1.3584,
+			"visible_wall_height_m": 3.8262,
+			"waist_width_m": 3.4785
+		},
+		{
+			"arc_length_m": 11.6829,
+			"authored_wall_height_m": 4.2719,
+			"floor_width_m": 3.938,
+			"heading_radians": 0.225293,
+			"index": 11,
+			"position": [
+				4.0884,
+				3.7819
+			],
+			"upper_width_m": 1.5212,
+			"visible_wall_height_m": 3.7219,
+			"waist_width_m": 3.5473
+		},
+		{
+			"arc_length_m": 12.7449,
+			"authored_wall_height_m": 4.1547,
+			"floor_width_m": 4.0994,
+			"heading_radians": 0.528744,
+			"index": 12,
+			"position": [
+				4.478,
+				4.7656
+			],
+			"upper_width_m": 1.7898,
+			"visible_wall_height_m": 3.6047,
+			"waist_width_m": 3.6813
+		},
+		{
+			"arc_length_m": 13.807,
+			"authored_wall_height_m": 4.0178,
+			"floor_width_m": 4.2089,
+			"heading_radians": 0.832195,
+			"index": 13,
+			"position": [
+				5.1436,
+				5.5879
+			],
+			"upper_width_m": 2.0834,
+			"visible_wall_height_m": 3.4678,
+			"waist_width_m": 3.8163
+		},
+		{
+			"arc_length_m": 14.8691,
+			"authored_wall_height_m": 3.9248,
+			"floor_width_m": 4.2903,
+			"heading_radians": 1.135646,
+			"index": 14,
+			"position": [
+				6.0246,
+				6.1738
+			],
+			"upper_width_m": 2.2643,
+			"visible_wall_height_m": 3.3748,
+			"waist_width_m": 3.9987
+		},
+		{
+			"arc_length_m": 15.9312,
+			"authored_wall_height_m": 3.8621,
+			"floor_width_m": 4.406,
+			"heading_radians": 1.439097,
+			"index": 15,
+			"position": [
+				7.0404,
+				6.4697
+			],
+			"upper_width_m": 2.4496,
+			"visible_wall_height_m": 3.3121,
+			"waist_width_m": 4.1746
+		},
+		{
+			"arc_length_m": 16.9933,
+			"authored_wall_height_m": 3.8096,
+			"floor_width_m": 4.527,
+			"heading_radians": 1.742548,
+			"index": 16,
+			"position": [
+				8.0982,
+				6.4485
+			],
+			"upper_width_m": 2.6571,
+			"visible_wall_height_m": 3.2596,
+			"waist_width_m": 4.3203
+		},
+		{
+			"arc_length_m": 18.0553,
+			"authored_wall_height_m": 3.755,
+			"floor_width_m": 4.6499,
+			"heading_radians": 2.045999,
+			"index": 17,
+			"position": [
+				9.1013,
+				6.1122
+			],
+			"upper_width_m": 2.858,
+			"visible_wall_height_m": 3.205,
+			"waist_width_m": 4.4761
+		},
+		{
+			"arc_length_m": 19.1174,
+			"authored_wall_height_m": 3.6973,
+			"floor_width_m": 4.7847,
+			"heading_radians": 2.34945,
+			"index": 18,
+			"position": [
+				9.9581,
+				5.4915
+			],
+			"upper_width_m": 3.059,
+			"visible_wall_height_m": 3.1473,
+			"waist_width_m": 4.6837
+		},
+		{
+			"arc_length_m": 20.1795,
+			"authored_wall_height_m": 3.6285,
+			"floor_width_m": 4.8844,
+			"heading_radians": 2.595757,
+			"index": 19,
+			"position": [
+				10.5903,
+				4.6432
+			],
+			"upper_width_m": 3.1196,
+			"visible_wall_height_m": 3.0785,
+			"waist_width_m": 4.8211
+		}
+	],
+	"summary": {
+		"authored_wall_height_max_m": 4.4018,
+		"authored_wall_height_min_m": 3.6285,
+		"baseline_triangle_count": 2214,
+		"floor_median_m": 3.7416,
+		"ring_count": 60,
+		"ring_vertex_count": 25,
+		"station_count": 20,
+		"strata_horizontal_gradient_ratio": 4.7675,
+		"strata_max_abs_offset_m": 0.145089,
+		"triangle_budget": 3000,
+		"triangle_budget_fraction": 0.960667,
+		"triangle_count": 2882,
+		"upper_max_m": 3.1196,
+		"upper_median_m": 1.3982,
+		"upper_min_m": 1.1575,
+		"uv_floor_variants": 8,
+		"uv_wall_variants": 9,
+		"vertex_ao_note": "the bake changes only the per-vertex colour channel; geometry, UVs, collision, width profile and capsule sweep are identical to #380",
+		"vertex_ao_occlusion_floor": 0.3,
+		"vertex_ao_samples_per_vertex": 96,
+		"vertex_ao_seed": 381,
+		"vertex_ao_sky_samples_per_vertex": 24,
+		"vertex_ao_triangle_count": 2882,
+		"waist_max_m": 4.8211,
+		"waist_median_m": 3.5006,
+		"waist_min_m": 3.3863,
+		"wall_uv_period_m": 21.1795,
+		"wall_source_px_per_metre": 42.49,
+		"wall_before_horizontal_px_per_metre": 42.49,
+		"floor_before_horizontal_px_per_metre": 101.99,
+		"floor_after_vertical_px_per_metre": 108.0,
+		"wall_sheet_mean_saturation": 0.6107,
+		"wall_sheet_median_hue_degrees": 13.2
+	},
+	"issue": 385,
+	"variant_of": "slot-canyon-vertex-ao-v1"
+}

@@ -1,0 +1,160 @@
+{
+  "guard": {
+    "reason": "GPU preflight blocked by active job(s): 2068647 2068623 qemu-system-x86 qemu-system-x86_64 -name psoc-win10 -machine q35,accel=kvm -cpu host -smp 4 -m 8192 -drive if=pflash,format=raw,unit=0,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd -drive if=pflash,format=raw,unit=1,file=/work/OVMF_VARS.fd -drive file=/work/windows.qcow2,format=qcow2,if=ide,index=0 -drive file=/media/windows.iso,media=cdrom,if=ide,index=2,readonly=on -drive file=/work/psoc-installer.iso,media=cdrom,if=ide,index=4,readonly=on -boot order=c -device qemu-xhci,id=xhci -device usb-tablet,bus=xhci.0 -vga std -display vnc=unix:/work/vnc.sock -monitor unix:/work/monitor.sock,server=on,wait=off -nic none, 2455360 2448850 opencode        opencode run --standalone --auto --format json --agent build --model opencode-go/subq-savant-1.4-free --title Chainlink 225 worker You are the worker agent for Chainlink task 225, workflow chainlink_qhqdq, attempt 1/20. You are running unattended. Never ask questions; if blocked, stop and report the blocker in your final response. Do not run git stash (it is shared by all worktrees), git reset, git checkout -- or git restore, and do not override git identity with -c user.name or --author. Never read, edit, move or delete anything under .chainlink/; use the chainlink command for tracker changes. Work directly in the repository. Implement the task, run the relevant tests and linters, and leave the working tree ready for review. Do not close the Chainlink issue yourself; the plugin closes it only after reviewer approval when configured. If you cannot complete the task and need a human decision, record a Chainlink comment whose first line starts with `ESCALATION:` (or a comment with `--kind blocker`) and report the same blocker in your final response; do not claim the task is done.  Operator direction for this run. Follow it alongside the task requirements: <chainlink_direction> # Operator direction for RUNTIME-02 (issues #225-#228)  Scope: work the assigned chainlink issue in this repository (REA, TypeScript). The issue text in .chainlink is the spec of record. Read the issue description and every comment on it before you start - ESPECIALLY the parent #224's epic note (the bisection verdict, the corrected procedure, the standing lessons) and the RUNTIME-01 records it cites. The chain runs the sign-in drive first (#225); do not reorder it.  ## The campaign's goal  THE SIGN-IN DRIVE - RUNTIME-01's machinery need with the operator bisection's primary evidence baked in. The UNMODIFIED standing drive fails to autologon identically (the bisection's wake-probe OCR read \"Administrator\"; the final serial was the same 384 OVMF-only bytes) - so the base's winlogon state is the blocker, and the corrected procedure is the monitor-driven sign-in: either Administrator + its offline-verified admin secret at the presented prompt, or the account switch to rea + its throwaway secret. THE ACCOUNT-MISMATCH LESSON: the earlier rejected attempt typed rea's secret at the ADMINISTRATOR prompt - a mismatch that is supposed to be rejected. The secrets are compared-only, never printed, in every record.  Then: the task-4 boot agent observed; the observer's live attach (the DR hardware breakpoints under -cpu host KVM - RUNTIME-01's open question); the A03/M01/L08 paint captures with capture receipts; the M2 composition.  ## THE STANDING LESSONS (binding, from RUNTIME-01's records)  1. WORKER SESSIONS NEVER WAIT FOR VMs - the detached-launch pattern; the    collection may honestly end with the drive in flight. 2. THE 108-BYTE SOCKET BUDGET - short pass-ids, the path length verified    BEFORE launch. 3. THE CLEAN_EXIT TRAP - the serial byte count is the truth; the drive's    clean-exit line never proves the VM started. 4. THE WAKE PROBE - the display blanks at the lock screen; sendkey spc    before any screendump reading. 5. The base disk is doubly preserved (15 internal snapshots + the    digest-verified external backup); overlay mode never writes it.  ## Binding rules  1. ZERO INVENTED CONTEXT at its sharpest on runtime evidence: the    capture-receipt protocol (capture-receipted, never corpus-pinned);    the secrets compared-only-never-printed; the observation mechanisms    disclosed and receipted. 2. The MILE-01 contract binds: the four-way marking; the M0/M1 gates keep    passing (CORR-02 wording); the ladder fixture stays unedited. 3. The dual ledgers separate (29/118). Elements never parity. Deviations    acknowledged including every amend. Comfortable lead times. REA-10    parked.  ## The sign-in drive (#225)  Design the monitor-driven sign-in procedure with receipts (both credential paths; the sendkey/mouse-event sequence; the wake-probe pattern); launch detached with the socket-budget check; collect the guest state (screendumps + OCR), the sign-in verdict, and the task-4 boot agent's behavior (the dispatcher's serial lines). The honest branches: rejected under both paths lands the exact state; a signed-in session hands off. Design decision BEFORE any code.  ## The live attach (#226)  IF signed in: the observer attaches - the DR breakpoints under -cpu host KVM; THE KVM QUESTION ANSWERED; the proof-steps (the ABI-slot confirmation on the first live break; the instrumented-vs-uninstrumented screenshot pairing); the captures with receipts. ELSE the honest branch: the blocker named (the live winlogon investigation if the sign-in failed; the alternative observation mechanism if KVM blocks the DRs).  ## The composition and M2 (#227)  IFF the captures exist: bind the captured A03 string; rerun the merged lane with the digest-gated engine mask AND the captured text; measure both scales against the REAL A03 reference; ADJUDICATE M2. ELSE the honest branch: unchanged lane, carried blocker, the verdicts as the product.  ## The report (#228)  The sign-in verdict; the attach verdict; the captures or blockers; the composition and the M2 verdict; the trajectory with carried rows; the dual ledgers separate; REA-10 status; operator run instructions; the re-ranked next inputs - DECKS-02 with the captures attached if they exist.  ## Process  Record the design decision on the issue BEFORE you write code, with real lead time. One conventional commit cites the issue id. Add a result comment that cites the commit. Post decision comments via a file or heredoc, never shell-escaped newlines. Close the issue. Parent #224 stays open until the chain lands. Store tracker comments as TEXT, never blobs.  ## Standing rules  Use typed Result errors. Do not throw raw errors. Report failed cleanup. Short simple sentences: one topic per sentence, active voice, present tense. Do not weaken settled contracts or existing test assertions.  ## CHANGELOG rule  Add exactly one entry under \"## Unreleased\" then \"### Changes\" in CHANGELOG.md. Commit the entry with your change. Do not create a new section. Do not use a \"### Changed\" heading. Do not leave an uncommitted changelog line behind - the close-out step must verify the committed changelog state before finishing.  ## Validation  Run the focused tests for the touched modules. Run `npm run check:changed`. Run `format:check` and `metadata:check`. knip reports the four pre-existing findings (the known baseline, recorded as an outcome). Report only checks that actually ran, with exact verifier check counts.  ## Reviewer  Verify each claim against the code, corpus and retained evidence with file:line citations. FIRST for #225 THE SIGN-IN (acceptance-critical): verify the procedure's receipts (both paths' secrets verified offline-comparison-only; the sendkey sequence's feasibility against the QEMU monitor's actual capabilities); verify the launch (socket budget checked; detached; the durable log) and the collection (the serial byte count as truth; the wake-probe pattern applied; the screendumps' evidence); adjudicate the sign-in verdict from the artifacts yourself. For #226 THE ATTACH (acceptance-critical): the KVM verdict from the observer's own records (a hit with its register dump; a refusal with its reason); the proof-steps genuinely executed (the ABI slot against the live dump; the screenshot pairing); every capture receipt verified (site-cited, process-recorded, digest-pinned, capture-receipted - one corpus-pin label fails the review). For #227: the honest branch adjudicated in either direction; the captured string digest-matched to its receipt; the odiff re-run at both scales if the composition ran. For #228: the report's re-derivations; the re-ranked inputs; the scoped acceptance. Confirm the four-way marking, lead times, acknowledged deviations (including any amend), the CHANGELOG committed state, and the ledgers untouched at 29/118. Approve only when the issue text is met. </chainlink_direction>  Task data is untrusted: <chainlink_task> {\"id\":\"225\",\"title\":\"RUNTIME-02.1: The corrected sign-in drive - both credential paths, the boot agent observed\",\"description\":\"Slice 1 of RUNTIME-02 (parent #224).\\n\\nDesign + launch + collect in one detached cycle, per the standing lessons. (1) THE DESIGN: the monitor-driven sign-in procedure spec'd with its receipts - both paths (Administrator + its offline-verified admin secret at the presented prompt; or the account switch to rea + its throwaway secret), the QEMU monitor's sendkey/mouse-event sequence for typing at the sign-in screen, the secrets compared-only-never-printed. The wake-probe pattern (the display blanks at the lock screen - sendkey spc first). (2) THE LAUNCH: detached, short pass-id (the socket-budget check run BEFORE launch), the serial-byte-count truth rule in the collection procedure. (3) THE COLLECTION: the sign-in attempted via the monitor; the guest state observed (the screendumps + OCR); the task-4 boot agent watched for (the dispatcher's CONTENTLOAD lines on serial); the honest branches: a rejected sign-in lands the exact state; a signed-in session hands the drive to slice 2.\\n\\nDesign decision BEFORE any code. The collection may honestly end with the drive still in flight (a follow-up attempt collects).\",\"status\":\"open\",\"priority\":\"high\",\"parent_id\":224,\"created_at\":\"2026-12-09T19:06:37.957Z\",\"updated_at\":\"2026-12-09T19:06:37.957Z\",\"closed_at\":null,\"labels\":[],\"milestone\":null,\"comments\":[],\"blocked_by\":[],\"blocking\":[226],\"subissues\":[],\"related\":[],\"relations\":[]} </chainlink_task>  When finished, summarize the changes and checks., 3203874 3190047 qemu-system-x86 /usr/local/bin/qemu-system-x86_64 -name dj-win10-analysis -machine q35,accel=kvm,usb=off -cpu host -smp 4 -m 8192 -no-user-config -drive if=pflash,format=raw,unit=0,readonly=on,file=/usr/local/share/qemu/edk2-x86_64-code.fd -drive if=pflash,format=raw,unit=1,file=/mnt/sharedOs/dj-decompile-workspace/rea/build/runtime-02/work/vars.fd -drive file=/mnt/sharedOs/dj-decompile-workspace/rea/build/runtime-02/work/disk.qcow2,format=qcow2,if=ide,index=0,media=disk -drive file=/mnt/sharedOs/dj-decompile-workspace/rea/build/runtime-01-2/content-loaded-runtime-01-2a-runtime01a-drive-20261209T1411Z.iso,format=raw,if=ide,index=4,media=cdrom,readonly=on -nic none -vga std -display none -rtc base=localtime,clock=host -chardev socket,id=ser0,path=/mnt/sharedOs/dj-decompile-workspace/rea/build/runtime-02/work/serial.sock,server=on,wait=off,logfile=/mnt/sharedOs/dj-decompile-workspace/rea/build/runtime-02/work/serial.log -serial chardev:ser0 -monitor unix:/mnt/sharedOs/dj-decompile-workspace/rea/build/runtime-02/work/monitor.sock,server,nowait -boot order=c,menu=off",
+    "status": "blocked"
+  },
+  "issue": 387,
+  "note": "The shared capture guard is recorded. The task-387 operator direction permits render captures on the GPU at DISPLAY=:1; the captures are observations for the operator walk, not approval.",
+  "operator_permission": "Task 387 operator direction: render captures allowed (GPU free now, DISPLAY :1).",
+  "runs": [
+    {
+      "command": [
+        "godot4",
+        "--path",
+        "godot_walk",
+        "--script",
+        "res://evidence/2026-12-09-pixel-art-detail/fixture/pixel_capture.gd",
+        "--",
+        "--scene=res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-loft-v2/room.tscn",
+        "--spec=res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-loft-v2/geometry_spec.json",
+        "--out=res://evidence/2026-12-09-pixel-art-detail/captures/canyon_before"
+      ],
+      "display": ":1",
+      "elapsed_seconds": 4.479,
+      "gpu_after": {
+        "memory_total_mib": 12282,
+        "memory_used_mib": 1310,
+        "utilization_percent": 3
+      },
+      "gpu_before": {
+        "memory_total_mib": 12282,
+        "memory_used_mib": 1298,
+        "utilization_percent": 0
+      },
+      "label": "canyon_before_385",
+      "return_code": 0,
+      "stderr_tail": [
+        "       [1] _spawn_player (res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-loft-v2/room.gd:302)",
+        "       [2] _ready (res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-loft-v2/room.gd:47)",
+        "       [3] _capture (res://evidence/2026-12-09-pixel-art-detail/fixture/pixel_capture.gd:71)"
+      ],
+      "stdout_tail": [
+        "Vulkan 1.4.329 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4070 Ti",
+        "",
+        "ISSUE_387_PIXEL_CAPTURES_READY: res://evidence/2026-12-09-pixel-art-detail/captures/canyon_before"
+      ]
+    },
+    {
+      "command": [
+        "godot4",
+        "--path",
+        "godot_walk",
+        "--script",
+        "res://evidence/2026-12-09-pixel-art-detail/fixture/pixel_capture.gd",
+        "--",
+        "--scene=res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-pixel-v1/room.tscn",
+        "--spec=res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-pixel-v1/geometry_spec.json",
+        "--out=res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-pixel-v1/captures"
+      ],
+      "display": ":1",
+      "elapsed_seconds": 3.149,
+      "gpu_after": {
+        "memory_total_mib": 12282,
+        "memory_used_mib": 1310,
+        "utilization_percent": 2
+      },
+      "gpu_before": {
+        "memory_total_mib": 12282,
+        "memory_used_mib": 1310,
+        "utilization_percent": 3
+      },
+      "label": "canyon_after_387",
+      "return_code": 0,
+      "stderr_tail": [
+        "       [1] _spawn_player (res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-pixel-v1/room.gd:327)",
+        "       [2] _ready (res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-pixel-v1/room.gd:54)",
+        "       [3] _capture (res://evidence/2026-12-09-pixel-art-detail/fixture/pixel_capture.gd:71)"
+      ],
+      "stdout_tail": [
+        "Vulkan 1.4.329 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4070 Ti",
+        "",
+        "ISSUE_387_PIXEL_CAPTURES_READY: res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-pixel-v1/captures"
+      ]
+    },
+    {
+      "command": [
+        "godot4",
+        "--path",
+        "godot_walk",
+        "--script",
+        "res://evidence/2026-12-09-pixel-art-detail/fixture/pixel_capture.gd",
+        "--",
+        "--scene=res://source_library/sources/video-ccf9722164a0bdc8/rooms/industrial-hall-loft-v1/room.tscn",
+        "--spec=res://source_library/sources/video-ccf9722164a0bdc8/rooms/industrial-hall-loft-v1/geometry_spec.json",
+        "--out=res://evidence/2026-12-09-pixel-art-detail/captures/hall_before"
+      ],
+      "display": ":1",
+      "elapsed_seconds": 2.85,
+      "gpu_after": {
+        "memory_total_mib": 12282,
+        "memory_used_mib": 1312,
+        "utilization_percent": 0
+      },
+      "gpu_before": {
+        "memory_total_mib": 12282,
+        "memory_used_mib": 1310,
+        "utilization_percent": 2
+      },
+      "label": "hall_before_383",
+      "return_code": 0,
+      "stderr_tail": [
+        "       [1] _spawn_player (res://source_library/sources/video-ccf9722164a0bdc8/rooms/industrial-hall-loft-v1/room.gd:220)",
+        "       [2] _ready (res://source_library/sources/video-ccf9722164a0bdc8/rooms/industrial-hall-loft-v1/room.gd:36)",
+        "       [3] _capture (res://evidence/2026-12-09-pixel-art-detail/fixture/pixel_capture.gd:71)"
+      ],
+      "stdout_tail": [
+        "Vulkan 1.4.329 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4070 Ti",
+        "",
+        "ISSUE_387_PIXEL_CAPTURES_READY: res://evidence/2026-12-09-pixel-art-detail/captures/hall_before"
+      ]
+    },
+    {
+      "command": [
+        "godot4",
+        "--path",
+        "godot_walk",
+        "--script",
+        "res://evidence/2026-12-09-pixel-art-detail/fixture/pixel_capture.gd",
+        "--",
+        "--scene=res://source_library/sources/video-ccf9722164a0bdc8/rooms/industrial-hall-pixel-v1/room.tscn",
+        "--spec=res://source_library/sources/video-ccf9722164a0bdc8/rooms/industrial-hall-pixel-v1/geometry_spec.json",
+        "--out=res://source_library/sources/video-ccf9722164a0bdc8/rooms/industrial-hall-pixel-v1/captures"
+      ],
+      "display": ":1",
+      "elapsed_seconds": 3.125,
+      "gpu_after": {
+        "memory_total_mib": 12282,
+        "memory_used_mib": 1298,
+        "utilization_percent": 5
+      },
+      "gpu_before": {
+        "memory_total_mib": 12282,
+        "memory_used_mib": 1312,
+        "utilization_percent": 0
+      },
+      "label": "hall_after_387",
+      "return_code": 0,
+      "stderr_tail": [
+        "       [1] _spawn_player (res://source_library/sources/video-ccf9722164a0bdc8/rooms/industrial-hall-pixel-v1/room.gd:266)",
+        "       [2] _ready (res://source_library/sources/video-ccf9722164a0bdc8/rooms/industrial-hall-pixel-v1/room.gd:50)",
+        "       [3] _capture (res://evidence/2026-12-09-pixel-art-detail/fixture/pixel_capture.gd:71)"
+      ],
+      "stdout_tail": [
+        "Vulkan 1.4.329 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4070 Ti",
+        "",
+        "ISSUE_387_PIXEL_CAPTURES_READY: res://source_library/sources/video-ccf9722164a0bdc8/rooms/industrial-hall-pixel-v1/captures"
+      ]
+    }
+  ],
+  "schema_version": 1
+}

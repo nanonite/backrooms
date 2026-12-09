@@ -1,0 +1,293 @@
+{
+  "anisotropy": {
+    "floor_after": {
+      "horizontal_source_px_per_m": 101.99,
+      "ratio_h_to_v": 0.944,
+      "vertical_source_px_per_m": 108.0
+    },
+    "floor_before": {
+      "horizontal_source_px_per_m": 101.99,
+      "ratio_h_to_v": 2.833,
+      "vertical_source_px_per_m": 36.0
+    },
+    "wall_dark_after": {
+      "horizontal_source_px_per_m": 42.49,
+      "ratio_h_to_v": 0.637,
+      "vertical_source_px_per_m": 66.67
+    },
+    "wall_dark_before": {
+      "horizontal_source_px_per_m": 42.49,
+      "ratio_h_to_v": 0.34,
+      "vertical_source_px_per_m": 125.0
+    }
+  },
+  "colour_match": {
+    "floor_sheet": {
+      "luminance_p05": 0.1399,
+      "luminance_p95": 0.366,
+      "mean_luminance": 0.247,
+      "mean_rgb": [
+        0.3925,
+        0.2138,
+        0.1478
+      ],
+      "mean_saturation": 0.6164,
+      "median_hue_degrees": 16.04,
+      "min_channel": 0.1,
+      "pure_black_pixels": 0
+    },
+    "note": "the #379 neutral lift (0.10 + 0.38x) reduced wall saturation to ~0.30 and shifted hue to ~9 degrees; the graded walls are matched to the panorama rock pixels",
+    "panorama_rock": {
+      "luminance_p05": 0.0332,
+      "luminance_p95": 0.4273,
+      "mean_luminance": 0.2073,
+      "mean_rgb": [
+        0.2905,
+        0.1855,
+        0.1791
+      ],
+      "mean_saturation": 0.5454,
+      "median_hue_degrees": 12.86,
+      "min_channel": 0.0,
+      "pure_black_pixels": 209
+    },
+    "wall_sheet": {
+      "luminance_p05": 0.1134,
+      "luminance_p95": 0.3696,
+      "mean_luminance": 0.2114,
+      "mean_rgb": [
+        0.3491,
+        0.1795,
+        0.1222
+      ],
+      "mean_saturation": 0.6107,
+      "median_hue_degrees": 13.2,
+      "min_channel": 0.06,
+      "pure_black_pixels": 0
+    }
+  },
+  "crops": {
+    "wall_strata_dark": {
+      "box_xyxy": [
+        190,
+        140,
+        290,
+        300
+      ],
+      "note": "teardrop-free right band; unchanged from #379"
+    }
+  },
+  "filtering": "nearest at render; sheets are generated once with bilinear sampling",
+  "isotropic_sampling": {
+    "floor_y_repeat_inside_cell": 3.0,
+    "note": "the wall sheet is not tiled inside its cells; one sheet spans the whole 21.18 m UV run.  The flat 160 px dark crop cuts the #379 horizontal stretch from 2.94x to 1.57x.  The floor tiles its low-resolution lateral axis inside the cell because the sand profile has to span the whole walked width.  Every variant keeps one vertical alignment so strata bands are continuous across its seam.",
+    "vertical_variant_shift": 0.0,
+    "wall_uv_period_m": 21.1795,
+    "wall_warm_x_repeat_inside_cell": 1.0,
+    "wall_x_repeat_inside_cell": 1.0
+  },
+  "issue": 385,
+  "no_new_source_frames": true,
+  "no_synthetic_rock_detail": true,
+  "purpose": "lower-stretch, continuously-banded canyon swatch sheets for slot-canyon-loft-v2; sources unchanged",
+  "schema_version": 2,
+  "sheets": {
+    "floor_sheet.png": {
+      "height": 448,
+      "luminance_p05": 0.1399,
+      "luminance_p95": 0.366,
+      "mean_luminance": 0.247,
+      "mean_rgb": [
+        0.3925,
+        0.2138,
+        0.1478
+      ],
+      "mean_saturation": 0.6164,
+      "median_hue_degrees": 16.04,
+      "min_channel": 0.1,
+      "pure_black_pixels": 0,
+      "sha256": "d96c883da2f0b582c6ac3204c36d035e19614a9a1ec423c689517e531c99f6b8",
+      "variants": 8,
+      "width": 2048
+    },
+    "wall_section_sheet.png": {
+      "height": 512,
+      "luminance_p05": 0.1134,
+      "luminance_p95": 0.3696,
+      "mean_luminance": 0.2114,
+      "mean_rgb": [
+        0.3491,
+        0.1795,
+        0.1222
+      ],
+      "mean_saturation": 0.6107,
+      "median_hue_degrees": 13.2,
+      "min_channel": 0.06,
+      "pure_black_pixels": 0,
+      "sha256": "0eecf139385f29f1c4a5691d4dc63d0bcf443f026e626a23b5d6b1bca6942acb",
+      "variants": 9,
+      "width": 2304
+    }
+  },
+  "source_room": "godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-courtyard-v1",
+  "sources": [
+    {
+      "height": 390,
+      "name": "wall_strata_dark",
+      "path": "godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-courtyard-v1/textures/wall_strata_dark.png",
+      "sha256": "12faee7da0c2a95ddb7051bbb6a8061c669b44fba1b7cb7330f265e44cb2048c",
+      "width": 290
+    },
+    {
+      "height": 320,
+      "name": "wall_strata_warm",
+      "path": "godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-courtyard-v1/textures/wall_strata_warm.png",
+      "sha256": "560704094b4cc765b9fa3265fc0d2137a1df15df0402f87003defea3c81c3070",
+      "width": 190
+    },
+    {
+      "height": 180,
+      "name": "sandy_floor",
+      "path": "godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-courtyard-v1/textures/sandy_floor.png",
+      "sha256": "5a08e0e2f7f38eaa357567ca54a14410d150c4f3b7e2a01b470dd471e321f183",
+      "width": 270
+    }
+  ],
+  "tone_curves_srgb": {
+    "floor": {
+      "floor": [
+        0.1,
+        0.1,
+        0.1
+      ],
+      "gain": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    "wall_dark": {
+      "floor": [
+        0.06,
+        0.06,
+        0.06
+      ],
+      "gain": [
+        1.16,
+        1.38,
+        1.32
+      ]
+    },
+    "wall_warm": {
+      "floor": [
+        0.07,
+        0.068,
+        0.065
+      ],
+      "gain": [
+        1.2,
+        1.36,
+        1.28
+      ]
+    },
+    "wall_warm_darkened": {
+      "floor": [
+        0.06,
+        0.058,
+        0.055
+      ],
+      "gain": [
+        0.95,
+        1.08,
+        1.02
+      ]
+    }
+  },
+  "variant_treatment": {
+    "floor_mirror": [
+      false,
+      true,
+      false,
+      true,
+      false,
+      true,
+      false,
+      true
+    ],
+    "floor_roll": [
+      0.0,
+      0.31,
+      0.62,
+      0.13,
+      0.44,
+      0.75,
+      0.25,
+      0.56
+    ],
+    "floor_variants": 8,
+    "floor_y_mirror": true,
+    "floor_y_phase": 0.0,
+    "seam_crossfade": [
+      0.3,
+      0.7
+    ],
+    "wall_mirror": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "wall_roll": [
+      0.0,
+      0.37,
+      0.13,
+      0.61,
+      0.29,
+      0.83,
+      0.47,
+      0.07,
+      0.71
+    ],
+    "wall_variants": 9,
+    "wall_warm_mix": [
+      0.0,
+      0.18,
+      0.08,
+      0.3,
+      0.12,
+      0.24,
+      0.05,
+      0.34,
+      0.15
+    ],
+    "wall_warm_roll": [
+      0.0,
+      0.22,
+      0.55,
+      0.11,
+      0.44,
+      0.77,
+      0.33,
+      0.66,
+      0.88
+    ],
+    "wrap_blend_fraction": 0.18
+  },
+  "world_mapping": {
+    "floor_cell_world_m": 2.6474,
+    "floor_cross_section_m": 5.0,
+    "floor_sheet_px_per_m_x": 96.7,
+    "floor_sheet_px_per_m_y": 89.6,
+    "uv_arc_span_m": 21.1795,
+    "wall_cell_world_m": 2.3533,
+    "wall_section_height_m": 4.8,
+    "wall_sheet_px_per_m_x": 108.78,
+    "wall_sheet_px_per_m_y": 106.67,
+    "wall_uv_period_m": 21.1795
+  }
+}
