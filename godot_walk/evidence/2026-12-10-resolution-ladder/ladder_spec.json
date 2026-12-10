@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "issue": 386,
+  "date": "2026-12-10",
+  "non_commercial_research_only": true,
+  "purpose": "Controlled resolution ladder on authorized CC0 8K texture ceilings, plus the pipeline-equivalent effective rung derived from the measured #385/#383 source densities.",
+  "declared_patch_m": 4.8,
+  "output_px": 512,
+  "jpeg_quality": 85,
+  "rung_semantics": {
+    "2160": "2160 px over the 4.8 m patch = 450 source px/m, 4.2x the output sheet density (a very-high-res close-range delivery)",
+    "1080": "1080 px over 4.8 m = 225 source px/m, 2.1x the output density (the authorized 1080p video mid rung at full-frame coverage)",
+    "720": "720 px over 4.8 m = 150 source px/m, 1.4x the output density (the library videos at full-frame coverage; already enough for a 512 px sheet)",
+    "480": "480 px over 4.8 m = 100 source px/m, 0.94x the output density (the first genuinely under-resolved standard rung)",
+    "204": "the canyon wall's measured unique source density, 42.49 px/m x 4.8 m = 204 px; the pipeline's effective resolution, below 480p",
+    "98": "the hall wall's measured unique panorama-crop density, about 20.4 px/m x 4.8 m = 98 px; the Hunyuan 512x256 panorama bottleneck expressed as a source height"
+  },
+  "arm_semantics": {
+    "nearest": "no interpolation (control; shows the block floor)",
+    "bicubic": "PIL bicubic upscale, the conservative commercial baseline",
+    "lanczos": "PIL Lanczos upscale, the requested baseline",
+    "lanczos_sharp": "Lanczos plus a fixed unsharp mask (the cheapest classical enhancement)",
+    "procedural": "the #387 seeded procedural detail layer over the Lanczos upscale (third arm)"
+  },
+  "no_super_resolution_model": "No open-licence SR weights are installed and weight downloads were not authorized. The Lanczos/bicubic/sharpened baselines and the #387 procedural layer are the local arms; an SR model is listed as an authorization request in the report.",
+  "material_licences": {
+    "red_sandstone_wall": "CC0 (Poly Haven)",
+    "concrete_layers": "CC0 (Poly Haven)"
+  },
+  "procedural": {
+    "spec": "godot_walk/evidence/2026-12-09-pixel-art-detail/pixel_detail_spec.json",
+    "patch_m": 4.8,
+    "seeds": {
+      "sandstone": 386001,
+      "concrete": 386002
+    }
+  },
+  "inpainting": {
+    "rungs": [720, 204, 98],
+    "masks": {
+      "object": [0.35, 0.35, 0.65, 0.65],
+      "strip": [0.62, 0.0, 0.88, 1.0]
+    },
+    "arms": ["lanczos", "telea", "ns", "telea_procedural"],
+    "note": "The masked source pixels are replaced with mid-grey before upscaling, so the Lanczos row is the un-repaired hole and the other rows measure classical fill and a procedural detail fill. No diffusion model is available locally or authorized for weights."
+  },
+  "materials": [
+    {
+      "key": "sandstone",
+      "polyhaven_name": "red_sandstone_wall",
+      "path": "polyhaven/red_sandstone_wall_diff_8k.jpg",
+      "licence": "CC0",
+      "recipe": "sandstone_wall",
+      "pipeline_equivalent_px": 204,
+      "rungs": [2160, 1080, 720, 480, 204]
+    },
+    {
+      "key": "concrete",
+      "polyhaven_name": "concrete_layers",
+      "path": "polyhaven/concrete_layers_diff_8k.jpg",
+      "licence": "CC0",
+      "recipe": "concrete_wall",
+      "pipeline_equivalent_px": 98,
+      "rungs": [2160, 1080, 720, 480, 98]
+    }
+  ],
+  "arms": ["nearest", "bicubic", "lanczos", "lanczos_sharp", "procedural"]
+}

@@ -1,0 +1,535 @@
+{
+  "guard": {
+    "full_guard_error": "Inference preflight blocked: available host RAM is 15201217208 bytes; needs 34359738368 bytes",
+    "full_guard_passed": false,
+    "note": "The full #346 policy is written for memory-offloaded model inference and blocked on the 32 GiB host-RAM floor; the render gate enforced here is its 8 GiB free-VRAM floor.  A Godot capture allocates no model.",
+    "sample": {
+      "gpu_free_bytes": 11407458304,
+      "gpu_total_bytes": 12878610432,
+      "gpu_used_bytes": 1039138816,
+      "gpu_utilization_pct": 0,
+      "process_group_rss_bytes": 0,
+      "ram_available_bytes": 15201217208,
+      "ram_available_meminfo_bytes": 3068698624,
+      "swap_free_bytes": 88496336896,
+      "swap_total_bytes": 102546530304,
+      "timestamp_utc": "2026-12-10T06:02:12.888002+00:00",
+      "zfs_arc_reclaimable_bytes": 12132518584
+    },
+    "vram_floor_bytes": 8589934592,
+    "vram_floor_passed": true
+  },
+  "runs": [
+    {
+      "arm": "gt8k",
+      "command": "DISPLAY=:1 godot4 --path godot_walk --script res://evidence/2026-12-10-resolution-ladder/fixture/ladder_capture.gd -- --scene=res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-resladder-gt8k/room.tscn --spec=res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-resladder-gt8k/geometry_spec.json --out=res://evidence/2026-12-10-resolution-ladder/captures/gt8k",
+      "images": [
+        [
+          "bend_exit.png",
+          {
+            "bytes": 398724,
+            "sha256": "cf5275e619094627d927fa73d0d6d8a20637dbfcaa235ee0a5fb908882cc35cb"
+          }
+        ],
+        [
+          "open_sky_slot.png",
+          {
+            "bytes": 339161,
+            "sha256": "a8c54e59a5e2fb9ce63fba3f93a9bfc2a33f897cee9848edfa20ab67a643444d"
+          }
+        ],
+        [
+          "spawn_up_corridor.png",
+          {
+            "bytes": 415392,
+            "sha256": "03efde8fda8ea2210f736df4939c64607b69319490b9418687b7bdb30b38123c"
+          }
+        ],
+        [
+          "walk_00_entry.png",
+          {
+            "bytes": 414229,
+            "sha256": "e2f38468134fd05cfec6caf55d38c41872f77add42242b885eb647ed33981e94"
+          }
+        ],
+        [
+          "walk_01_forward.png",
+          {
+            "bytes": 418959,
+            "sha256": "585b1a4ff6af141ff14f59f8084d0b5a2eafee360b38082a1be0ddeedec873ec"
+          }
+        ],
+        [
+          "walk_01_mid.png",
+          {
+            "bytes": 413550,
+            "sha256": "31f6cd6969c78efaf9d52c700972c015ab9bb3a1c1ed840985b83eb4479cfc82"
+          }
+        ],
+        [
+          "walk_02_turn.png",
+          {
+            "bytes": 407737,
+            "sha256": "83b9b68d6b04498ebe5fa05b140a782ac8e33a94989f361ff494ab441a5e6ea0"
+          }
+        ],
+        [
+          "walk_03_exit.png",
+          {
+            "bytes": 407577,
+            "sha256": "36d43453e2048640bb380a41b6351e64d09e5d8f00d6f2dd9ce8356abaf4384c"
+          }
+        ],
+        [
+          "west_wall_strata.png",
+          {
+            "bytes": 401161,
+            "sha256": "e6728f4c70ef1091949f54b7f8cabc6924e3754e71f94edf47b5e9a5af80189e"
+          }
+        ]
+      ],
+      "output": "godot_walk/evidence/2026-12-10-resolution-ladder/captures/gt8k",
+      "scene": "godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-resladder-gt8k/room.tscn",
+      "spec": "godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-resladder-gt8k/geometry_spec.json",
+      "stdout": "Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org\nVulkan 1.4.329 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4070 Ti\n\nISSUE_386_LADDER_CAPTURES_READY: res://evidence/2026-12-10-resolution-ladder/captures/gt8k"
+    },
+    {
+      "arm": "r1080",
+      "command": "DISPLAY=:1 godot4 --path godot_walk --script res://evidence/2026-12-10-resolution-ladder/fixture/ladder_capture.gd -- --scene=res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-resladder-r1080/room.tscn --spec=res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-resladder-r1080/geometry_spec.json --out=res://evidence/2026-12-10-resolution-ladder/captures/r1080",
+      "images": [
+        [
+          "bend_exit.png",
+          {
+            "bytes": 395821,
+            "sha256": "700d0b192378902492b5658cd6dc52485b260f9374fb3fb01ffea725262b1d37"
+          }
+        ],
+        [
+          "open_sky_slot.png",
+          {
+            "bytes": 340165,
+            "sha256": "ef88167ecc0c0ffbc33392e2ae31be49887a8d3e559e5894a86a2bc6ccbd6519"
+          }
+        ],
+        [
+          "spawn_up_corridor.png",
+          {
+            "bytes": 413208,
+            "sha256": "ec822187e039f58ebc2c996607a6812e5f13a2ce6161a6285d9cfaa6af5a52e5"
+          }
+        ],
+        [
+          "walk_00_entry.png",
+          {
+            "bytes": 408346,
+            "sha256": "93ba5c29e1c6d457dcf75a714b60afeb1f00f4f153e318428e2499818e7a4d92"
+          }
+        ],
+        [
+          "walk_01_forward.png",
+          {
+            "bytes": 415270,
+            "sha256": "5daffa4667218baa4cd1fc16addd0e6c0c3c1f0a8f6331dec21bfad57a3f06ce"
+          }
+        ],
+        [
+          "walk_01_mid.png",
+          {
+            "bytes": 408850,
+            "sha256": "2bc54a4ce31f03a23179c792453d637f7b88690c1209efc5d1d04670bb425602"
+          }
+        ],
+        [
+          "walk_02_turn.png",
+          {
+            "bytes": 407486,
+            "sha256": "ae5ebbeb22efd23a9639a3031f765f54b745923c7116b6d2df890690ffbdd116"
+          }
+        ],
+        [
+          "walk_03_exit.png",
+          {
+            "bytes": 408196,
+            "sha256": "b8e76136c7e39b4f251e3ce6c66a4b1f5d0209fe4fc91db05de8ca81a2859934"
+          }
+        ],
+        [
+          "west_wall_strata.png",
+          {
+            "bytes": 400964,
+            "sha256": "2b0f77746754bbd689ea78688e9406765bdb245733d77ce9082c9850346eb50f"
+          }
+        ]
+      ],
+      "output": "godot_walk/evidence/2026-12-10-resolution-ladder/captures/r1080",
+      "scene": "godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-resladder-r1080/room.tscn",
+      "spec": "godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-resladder-r1080/geometry_spec.json",
+      "stdout": "Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org\nVulkan 1.4.329 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4070 Ti\n\nISSUE_386_LADDER_CAPTURES_READY: res://evidence/2026-12-10-resolution-ladder/captures/r1080"
+    },
+    {
+      "arm": "r720",
+      "command": "DISPLAY=:1 godot4 --path godot_walk --script res://evidence/2026-12-10-resolution-ladder/fixture/ladder_capture.gd -- --scene=res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-resladder-r720/room.tscn --spec=res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-resladder-r720/geometry_spec.json --out=res://evidence/2026-12-10-resolution-ladder/captures/r720",
+      "images": [
+        [
+          "bend_exit.png",
+          {
+            "bytes": 393464,
+            "sha256": "4680cfbd41f12fdce15d503578eff4a9703f690a0a1f368a1bdfe5e8a1d2e22c"
+          }
+        ],
+        [
+          "open_sky_slot.png",
+          {
+            "bytes": 338108,
+            "sha256": "8f0120484ca592aae07baf982199cb1dec0361c86e2e342d0684043c4e006bc7"
+          }
+        ],
+        [
+          "spawn_up_corridor.png",
+          {
+            "bytes": 412528,
+            "sha256": "dafb27dd14362cc0b99efe946e0b5fd88b1a39b2ed9b41996a9a0fcc87ee452a"
+          }
+        ],
+        [
+          "walk_00_entry.png",
+          {
+            "bytes": 405083,
+            "sha256": "8b50bcfaaff50368d68ed1495830984b56cfaeceafe55dc22c4a69ef500b4a0d"
+          }
+        ],
+        [
+          "walk_01_forward.png",
+          {
+            "bytes": 415527,
+            "sha256": "f42dd2fe7d25ac7407f98ded4b5ced203877d7a3e27497ed46261e8654789aba"
+          }
+        ],
+        [
+          "walk_01_mid.png",
+          {
+            "bytes": 409746,
+            "sha256": "5525d28179b1b8717b0bc8d2f41867198b2b37fba9c1c618bbd7d83cbbce1c2e"
+          }
+        ],
+        [
+          "walk_02_turn.png",
+          {
+            "bytes": 406027,
+            "sha256": "f2dd9325eaf859b38e41673695728c22cc224f926fafed53552726a8a7738fe1"
+          }
+        ],
+        [
+          "walk_03_exit.png",
+          {
+            "bytes": 404724,
+            "sha256": "1a5e35d1590f8621d08e2748de900061c0f373e67fb7f2ced9942785d20d7ec4"
+          }
+        ],
+        [
+          "west_wall_strata.png",
+          {
+            "bytes": 399288,
+            "sha256": "0357cbf9957fc10d6faea0583d968ccc0b509734130e7657fd1329000965a9ed"
+          }
+        ]
+      ],
+      "output": "godot_walk/evidence/2026-12-10-resolution-ladder/captures/r720",
+      "scene": "godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-resladder-r720/room.tscn",
+      "spec": "godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-resladder-r720/geometry_spec.json",
+      "stdout": "Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org\nVulkan 1.4.329 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4070 Ti\n\nISSUE_386_LADDER_CAPTURES_READY: res://evidence/2026-12-10-resolution-ladder/captures/r720"
+    },
+    {
+      "arm": "r480",
+      "command": "DISPLAY=:1 godot4 --path godot_walk --script res://evidence/2026-12-10-resolution-ladder/fixture/ladder_capture.gd -- --scene=res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-resladder-r480/room.tscn --spec=res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-resladder-r480/geometry_spec.json --out=res://evidence/2026-12-10-resolution-ladder/captures/r480",
+      "images": [
+        [
+          "bend_exit.png",
+          {
+            "bytes": 393242,
+            "sha256": "ac33c5dbc1dba52ed85ac8cdc8457049e3200260fb0c18de3fcaa56e4ec69edc"
+          }
+        ],
+        [
+          "open_sky_slot.png",
+          {
+            "bytes": 335619,
+            "sha256": "f4790016897d0d581a7c93844dc39b940aa70b17bb226e250f8add0a2dc3cf1b"
+          }
+        ],
+        [
+          "spawn_up_corridor.png",
+          {
+            "bytes": 408781,
+            "sha256": "2b6f71abd7e4d6ce48a43c9db6886011dfcbaabd28786711d1da01f8d98d3d92"
+          }
+        ],
+        [
+          "walk_00_entry.png",
+          {
+            "bytes": 405583,
+            "sha256": "882d89ae067f28428fec47a6263a1e0c508b9aa895e09f223d8787dc98011abb"
+          }
+        ],
+        [
+          "walk_01_forward.png",
+          {
+            "bytes": 412238,
+            "sha256": "8d777cd67faffd8738d1b605a5cbdaf09015d0639e24056ffd85969487e798aa"
+          }
+        ],
+        [
+          "walk_01_mid.png",
+          {
+            "bytes": 400952,
+            "sha256": "38d7e44f90e09907a54c966feebab8f9169b626ca830e9340d2cfdac8b4b3ee2"
+          }
+        ],
+        [
+          "walk_02_turn.png",
+          {
+            "bytes": 400825,
+            "sha256": "f8df4b085210e208b928aac7d9148ddaa99c5fe96dc35adf9a7cbc18bc099d3f"
+          }
+        ],
+        [
+          "walk_03_exit.png",
+          {
+            "bytes": 400035,
+            "sha256": "c83637a16400e4cebbc17b4524280c088158cc412722eaf75676939e7afc8ed6"
+          }
+        ],
+        [
+          "west_wall_strata.png",
+          {
+            "bytes": 392662,
+            "sha256": "d2bd5c4aef970d68d3d11ce63634c925e96c0e29b9129bae37fc910877481476"
+          }
+        ]
+      ],
+      "output": "godot_walk/evidence/2026-12-10-resolution-ladder/captures/r480",
+      "scene": "godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-resladder-r480/room.tscn",
+      "spec": "godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-resladder-r480/geometry_spec.json",
+      "stdout": "Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org\nVulkan 1.4.329 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4070 Ti\n\nISSUE_386_LADDER_CAPTURES_READY: res://evidence/2026-12-10-resolution-ladder/captures/r480"
+    },
+    {
+      "arm": "r204",
+      "command": "DISPLAY=:1 godot4 --path godot_walk --script res://evidence/2026-12-10-resolution-ladder/fixture/ladder_capture.gd -- --scene=res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-resladder-r204/room.tscn --spec=res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-resladder-r204/geometry_spec.json --out=res://evidence/2026-12-10-resolution-ladder/captures/r204",
+      "images": [
+        [
+          "bend_exit.png",
+          {
+            "bytes": 371164,
+            "sha256": "37131e86467f10b3111801cdad0b29171845248f3ec9e7c96d017d189c50ebb6"
+          }
+        ],
+        [
+          "open_sky_slot.png",
+          {
+            "bytes": 306000,
+            "sha256": "8f9f6ef7a1ce80f0242f1a2ac50ed003080c2a497b0809c659294e51d3825457"
+          }
+        ],
+        [
+          "spawn_up_corridor.png",
+          {
+            "bytes": 390715,
+            "sha256": "d48c7371d7ee489516aefe726a9d65d17fd5d048bd991b86daa574c686bc6ca6"
+          }
+        ],
+        [
+          "walk_00_entry.png",
+          {
+            "bytes": 384247,
+            "sha256": "1597e077a7401d1343e96da46247f61c87ae45b11ea277bed8acc82f6ef7c5af"
+          }
+        ],
+        [
+          "walk_01_forward.png",
+          {
+            "bytes": 391745,
+            "sha256": "d590c9246a6de1fb8fe0ef02c90fb78d02f49932a50b9f9f325903aec58eea83"
+          }
+        ],
+        [
+          "walk_01_mid.png",
+          {
+            "bytes": 382719,
+            "sha256": "0e5812ad106f052bf0551a3e15bd60a0448e121cd7384cffadf1061b249f724d"
+          }
+        ],
+        [
+          "walk_02_turn.png",
+          {
+            "bytes": 379933,
+            "sha256": "02fa8964cd32a0041a7ae0ddebe256df7026572e9da8e7955b4788c9c9985212"
+          }
+        ],
+        [
+          "walk_03_exit.png",
+          {
+            "bytes": 377225,
+            "sha256": "f03fc443029e345596cc666afa1a252d2fe91b3af9be9b195cfa6cacd439f4d9"
+          }
+        ],
+        [
+          "west_wall_strata.png",
+          {
+            "bytes": 354090,
+            "sha256": "6baecf7d6373bc7e82f69567f5dfe12727063cdd8804d395228277b3ce02c84e"
+          }
+        ]
+      ],
+      "output": "godot_walk/evidence/2026-12-10-resolution-ladder/captures/r204",
+      "scene": "godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-resladder-r204/room.tscn",
+      "spec": "godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-resladder-r204/geometry_spec.json",
+      "stdout": "Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org\nVulkan 1.4.329 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4070 Ti\n\nISSUE_386_LADDER_CAPTURES_READY: res://evidence/2026-12-10-resolution-ladder/captures/r204"
+    },
+    {
+      "arm": "r204-pixel",
+      "command": "DISPLAY=:1 godot4 --path godot_walk --script res://evidence/2026-12-10-resolution-ladder/fixture/ladder_capture.gd -- --scene=res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-resladder-r204-pixel/room.tscn --spec=res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-resladder-r204-pixel/geometry_spec.json --out=res://evidence/2026-12-10-resolution-ladder/captures/r204-pixel",
+      "images": [
+        [
+          "bend_exit.png",
+          {
+            "bytes": 386720,
+            "sha256": "92c1666c911677504de0f402687b329c730d3914042f6aa37108847a24cb2273"
+          }
+        ],
+        [
+          "open_sky_slot.png",
+          {
+            "bytes": 328647,
+            "sha256": "b31686edbb6987c34b4bd14269a113b5fd6b18d560ae5bf5375312489d85799b"
+          }
+        ],
+        [
+          "spawn_up_corridor.png",
+          {
+            "bytes": 403742,
+            "sha256": "2a923e6b6c4d46305b840172f73b9f00965dbee9b9a88946cbc7854d1033262d"
+          }
+        ],
+        [
+          "walk_00_entry.png",
+          {
+            "bytes": 396735,
+            "sha256": "a6377f9e7fbd661dad29b63d74bba790334ac18210fac9a32afc540e8936726a"
+          }
+        ],
+        [
+          "walk_01_forward.png",
+          {
+            "bytes": 402089,
+            "sha256": "32c5f14a18715caed0e305245fb47025f8cc76774b71748d9b91d514e10003ef"
+          }
+        ],
+        [
+          "walk_01_mid.png",
+          {
+            "bytes": 395569,
+            "sha256": "266700ce67052f3b0f979f0d88db944d687bf8a521ea1591b2a74e6fd79f8445"
+          }
+        ],
+        [
+          "walk_02_turn.png",
+          {
+            "bytes": 393312,
+            "sha256": "49dced681cdc089f2b9460172b583960086f800451a1e03cae27ddabd8bb7e5a"
+          }
+        ],
+        [
+          "walk_03_exit.png",
+          {
+            "bytes": 394527,
+            "sha256": "62e7da471f5f73ee9328c8249df0d9d6eb7dfb581014053e39b49f125ff235be"
+          }
+        ],
+        [
+          "west_wall_strata.png",
+          {
+            "bytes": 377272,
+            "sha256": "2adfa038271c54d1c695f9e5d33c1b8b6ac27b4a2f73cae3c7185e1ab5ac6a48"
+          }
+        ]
+      ],
+      "output": "godot_walk/evidence/2026-12-10-resolution-ladder/captures/r204-pixel",
+      "scene": "godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-resladder-r204-pixel/room.tscn",
+      "spec": "godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-resladder-r204-pixel/geometry_spec.json",
+      "stdout": "Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org\nVulkan 1.4.329 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4070 Ti\n\nISSUE_386_LADDER_CAPTURES_READY: res://evidence/2026-12-10-resolution-ladder/captures/r204-pixel"
+    },
+    {
+      "arm": "r720-pixel",
+      "command": "DISPLAY=:1 godot4 --path godot_walk --script res://evidence/2026-12-10-resolution-ladder/fixture/ladder_capture.gd -- --scene=res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-resladder-r720-pixel/room.tscn --spec=res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-resladder-r720-pixel/geometry_spec.json --out=res://evidence/2026-12-10-resolution-ladder/captures/r720-pixel",
+      "images": [
+        [
+          "bend_exit.png",
+          {
+            "bytes": 408260,
+            "sha256": "c95a22944dc9478c8f8a6be6d8228dc7de703b0cb23f112468298fdda43eb58f"
+          }
+        ],
+        [
+          "open_sky_slot.png",
+          {
+            "bytes": 347831,
+            "sha256": "e890d5b13a3366834587dc5d5bebca2020439dfe3bf4f773e7f9829853bfed4c"
+          }
+        ],
+        [
+          "spawn_up_corridor.png",
+          {
+            "bytes": 419601,
+            "sha256": "4316ef1fca9ed7c66fd3f0187f79364d270994eb624684002365c4269b6d8091"
+          }
+        ],
+        [
+          "walk_00_entry.png",
+          {
+            "bytes": 418080,
+            "sha256": "a9b5ce85034d5aa0b241e87b5abe60a8f92265eaf6cccfee1890b9614913dbc3"
+          }
+        ],
+        [
+          "walk_01_forward.png",
+          {
+            "bytes": 423566,
+            "sha256": "3c17436713b7f0764836b3d8313418dbd5b76ca340f0d38d0e29f0f1c70acbed"
+          }
+        ],
+        [
+          "walk_01_mid.png",
+          {
+            "bytes": 419285,
+            "sha256": "b71bebd0e8bf0b2d92f3a2d1a7ef869118fa14b957785875636ddf1650bfb615"
+          }
+        ],
+        [
+          "walk_02_turn.png",
+          {
+            "bytes": 411590,
+            "sha256": "32d6e8d6d54694d3b936b04ca9d69cfa08acdbcd681e63d4d13fee6241d8ec66"
+          }
+        ],
+        [
+          "walk_03_exit.png",
+          {
+            "bytes": 420980,
+            "sha256": "266de1f4424975d8eae3490d0d6342318cd098dba18c8d83b8c6bb008a2db887"
+          }
+        ],
+        [
+          "west_wall_strata.png",
+          {
+            "bytes": 413464,
+            "sha256": "f31e5de0264b213042a391051fd034c45305ed87761ac8d48eea8f11aba5d80b"
+          }
+        ]
+      ],
+      "output": "godot_walk/evidence/2026-12-10-resolution-ladder/captures/r720-pixel",
+      "scene": "godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-resladder-r720-pixel/room.tscn",
+      "spec": "godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-resladder-r720-pixel/geometry_spec.json",
+      "stdout": "Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org\nVulkan 1.4.329 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4070 Ti\n\nISSUE_386_LADDER_CAPTURES_READY: res://evidence/2026-12-10-resolution-ladder/captures/r720-pixel"
+    }
+  ]
+}
