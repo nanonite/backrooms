@@ -1,0 +1,179 @@
+{
+  "arm": "C-half",
+  "base_room": "godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-loft-v2",
+  "compositor": {
+    "color_levels": 24,
+    "pixel_size": 3
+  },
+  "config": {
+    "amplitude": 0.414534,
+    "band_center_chance": 0.95,
+    "band_threshold": 0.6,
+    "cavity_center_chance": 0.03,
+    "cavity_share": 0.12,
+    "cavity_threshold": 0.7,
+    "detail_levels": 6,
+    "dither_size": 4,
+    "glint_chance": 0.05,
+    "highlight_chance": 0.18,
+    "highlight_level": 0.32,
+    "length_cells": [
+      8,
+      20
+    ],
+    "mask_recipe": "sandstone_wall",
+    "min_channel": 0.054901960784313725,
+    "min_distance_cells": 11,
+    "min_weight": 0.15,
+    "name": "canyon_wall_sparse_marks",
+    "pixel_block": 3,
+    "seed": 393,
+    "step_chance": 0.38,
+    "thick_chance": 0.55,
+    "thickness_cells": 1,
+    "tint": [
+      1.0,
+      0.9,
+      0.74
+    ],
+    "tone_levels": [
+      1.0,
+      0.7,
+      0.45
+    ]
+  },
+  "density": {
+    "authoring_grid_px_per_m_u": 36.261,
+    "authoring_grid_px_per_m_v": 35.556,
+    "mark_length_compositor_px_at_2_5_m": [
+      22.06,
+      55.15
+    ],
+    "mark_length_m": [
+      0.2206,
+      0.5515
+    ],
+    "mark_thickness_compositor_px_at_2_5_m": 2.81,
+    "mark_thickness_m": 0.0281,
+    "min_distance_m": 0.3034,
+    "pixel_block_m_u": 0.0276,
+    "pixel_block_texels": 3,
+    "sheet_px_per_m_u": 108.784,
+    "sheet_px_per_m_v": 106.667
+  },
+  "detail_budget": {
+    "history": [
+      {
+        "amplitude": 0.3,
+        "mean_abs_rgb_diff": 0.633
+      },
+      {
+        "amplitude": 0.414534,
+        "mean_abs_rgb_diff": 0.873
+      },
+      {
+        "amplitude": 0.414534,
+        "mean_abs_rgb_diff": 0.873
+      }
+    ],
+    "match_fraction": 0.99809,
+    "matched_mean_abs_rgb_diff_255": 0.873,
+    "target_mean_abs_rgb_diff_255": 0.875
+  },
+  "detail_stats": {
+    "amplitude": 0.414534,
+    "band_cluster_count": 411,
+    "base_gradient_isotropy": 1.1568,
+    "base_low_frequency_isotropy": 1.9179,
+    "base_mean_luminance": 0.211411,
+    "cavity_cluster_count": 89,
+    "cluster_count": 500,
+    "cluster_lengths_cells": {
+      "max": 20.0,
+      "mean": 12.128,
+      "min": 2.0
+    },
+    "cluster_thickness_cells": {
+      "max": 2.0,
+      "mean": 1.588,
+      "min": 1.0
+    },
+    "cluster_tone_histogram": {
+      "+0.32": 23,
+      "+0.45": 70,
+      "+0.70": 76,
+      "+1.00": 85,
+      "-0.32": 52,
+      "-0.45": 30,
+      "-0.70": 38,
+      "-1.00": 126
+    },
+    "covered_band_mean": 0.7047,
+    "covered_cavity_mean": 0.2423,
+    "covered_cells": 7942,
+    "darkest_channel_255": 14,
+    "detail_abs_by_height_decile": [
+      0.024239,
+      0.020585,
+      0.002635,
+      0.016362,
+      0.028284,
+      0.018071,
+      0.030009,
+      0.025326,
+      0.002032,
+      0.003207
+    ],
+    "detail_band_correlation": 0.3041,
+    "detail_band_correlation_covered": -0.1246,
+    "detail_cavity_correlation": 0.0252,
+    "detail_levels": 6,
+    "detail_max_abs": 0.414534,
+    "detail_mean": 0.00395,
+    "detail_nonzero_fraction": 0.0605,
+    "detail_stddev": 0.074781,
+    "detail_weight_correlation": 0.0437,
+    "dither_size": 4,
+    "global_band_mean": 0.2994,
+    "global_cavity_mean": 0.2185,
+    "masks": {
+      "band_mean": 0.299437,
+      "cavity_mean": 0.218488,
+      "weight_max": 0.923412,
+      "weight_mean": 0.565427,
+      "weight_min": 0.238357
+    },
+    "mean_abs_rgb_diff_255": 0.873,
+    "min_channel": 0.054902,
+    "min_distance_cells": 11,
+    "output_gradient_isotropy": 1.0001,
+    "output_low_frequency_isotropy": 1.6776,
+    "output_mean_luminance": 0.21216,
+    "pixel_block": 3,
+    "target_mean_abs_rgb_diff_255": 0.873
+  },
+  "floor_role": "arm B's floor, copied unchanged so B -> C isolates the wall",
+  "floor_sheet_sha256": "f284faad76091c9c8efc3e9558ddcd9fc93634b62d4badfabc7d1f5c0743d25e",
+  "generator": "scripts/splat_pipeline/sparse_marks.py",
+  "generator_sha256": "e3240db2ba63e7aa85d01faccc3ac75887fcf6e5c9008fffa806735e8b48b3a7",
+  "geometry_unchanged": true,
+  "grain_arm_room": "godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-pixel-v1",
+  "issue": 393,
+  "mean_abs_rgb_diff_255": 0.873,
+  "near_black_pixels": 425,
+  "no_model_run": true,
+  "no_new_source_frames": true,
+  "operator_approved": false,
+  "purpose": "sparse marks at half of the #387 mean absolute detail budget",
+  "registration_accepted": false,
+  "scale_calibrated": false,
+  "schema_version": 1,
+  "sheet": "wall_section_sheet.png",
+  "sheet_pixel_sha256": "1a2234e5afaf3bf20165c831abc683048dcd1515cc95ba4efb85d4bdab669c28",
+  "sheet_sha256": "ec5a1e61477e5cba2b519a65f7d71617f056a7d3d3819ff302c1643019d4e009",
+  "smoothing": "none; nearest sampling, composite left continuous",
+  "source_sheet": "wall_section_sheet_half.png",
+  "spec": "godot_walk/evidence/2026-12-10-sparse-marks/sparse_marks_spec.json",
+  "spec_sha256": "6c104772948dbd7c313924ed0394e3011d7ca84351fe7e794fbb8f4af236d8c9",
+  "uv_unchanged": true
+}

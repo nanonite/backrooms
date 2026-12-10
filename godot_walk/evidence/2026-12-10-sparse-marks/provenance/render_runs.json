@@ -1,0 +1,294 @@
+{
+  "guard": {
+    "detail": {
+      "compute_apps": [],
+      "free_vram_bytes": 11359223808,
+      "guard_policy_version": "2.1.0",
+      "ram_after_headroom_bytes": 9515950080,
+      "ram_available_bytes": 12687933440,
+      "ram_headroom_fraction": 0.25,
+      "total_vram_bytes": 12878610432,
+      "utilization_pct": 0,
+      "vram_after_headroom_bytes": 9087379046,
+      "vram_headroom_fraction": 0.2
+    },
+    "status": "passed"
+  },
+  "issue": 393,
+  "note": "The shared capture guard is recorded. The task-393 operator direction permits render captures on the GPU at DISPLAY=:1 with the #346 VRAM guard read; the captures are observations for the operator walk, not approval.",
+  "operator_permission": "Task 393 operator direction: render captures allowed (GPU, DISPLAY :1; another process may share the GPU and is never touched).",
+  "poses": [
+    "west_wall_strata",
+    "walk_01_mid",
+    "bend_exit"
+  ],
+  "runs": [
+    {
+      "command": [
+        "godot4",
+        "--path",
+        "godot_walk",
+        "--script",
+        "res://evidence/2026-12-10-sparse-marks/fixture/sparse_capture.gd",
+        "--",
+        "--scene=res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-loft-v2/room.tscn",
+        "--spec=res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-loft-v2/geometry_spec.json",
+        "--out=res://evidence/2026-12-10-sparse-marks/captures/arm_a_base",
+        "--poses=west_wall_strata,walk_01_mid,bend_exit",
+        "--tag=A base #385 swatch"
+      ],
+      "display": ":1",
+      "elapsed_seconds": 2.203,
+      "gpu_after": {
+        "memory_total_mib": 12282,
+        "memory_used_mib": 1034,
+        "utilization_percent": 9
+      },
+      "gpu_before": {
+        "memory_total_mib": 12282,
+        "memory_used_mib": 1037,
+        "utilization_percent": 0
+      },
+      "label": "arm_a_base",
+      "output": "godot_walk/evidence/2026-12-10-sparse-marks/captures/arm_a_base",
+      "return_code": 0,
+      "room": "godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-loft-v2",
+      "stderr_tail": [],
+      "stdout_tail": [
+        "Vulkan 1.4.329 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4070 Ti",
+        "",
+        "ISSUE_393_SPARSE_CAPTURES_READY: res://evidence/2026-12-10-sparse-marks/captures/arm_a_base"
+      ],
+      "tag": "A base #385 swatch"
+    },
+    {
+      "command": [
+        "godot4",
+        "--path",
+        "godot_walk",
+        "--script",
+        "res://evidence/2026-12-10-sparse-marks/fixture/sparse_capture.gd",
+        "--",
+        "--scene=res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-pixel-v1/room.tscn",
+        "--spec=res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-pixel-v1/geometry_spec.json",
+        "--out=res://evidence/2026-12-10-sparse-marks/captures/arm_b_grain",
+        "--poses=west_wall_strata,walk_01_mid,bend_exit",
+        "--tag=B #387 grain"
+      ],
+      "display": ":1",
+      "elapsed_seconds": 1.967,
+      "gpu_after": {
+        "memory_total_mib": 12282,
+        "memory_used_mib": 1037,
+        "utilization_percent": 7
+      },
+      "gpu_before": {
+        "memory_total_mib": 12282,
+        "memory_used_mib": 1034,
+        "utilization_percent": 9
+      },
+      "label": "arm_b_grain",
+      "output": "godot_walk/evidence/2026-12-10-sparse-marks/captures/arm_b_grain",
+      "return_code": 0,
+      "room": "godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-pixel-v1",
+      "stderr_tail": [],
+      "stdout_tail": [
+        "Vulkan 1.4.329 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4070 Ti",
+        "",
+        "ISSUE_393_SPARSE_CAPTURES_READY: res://evidence/2026-12-10-sparse-marks/captures/arm_b_grain"
+      ],
+      "tag": "B #387 grain"
+    },
+    {
+      "command": [
+        "godot4",
+        "--path",
+        "godot_walk",
+        "--script",
+        "res://evidence/2026-12-10-sparse-marks/fixture/sparse_capture.gd",
+        "--",
+        "--scene=res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-sparse-marks-v1/room.tscn",
+        "--spec=res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-sparse-marks-v1/geometry_spec.json",
+        "--out=res://evidence/2026-12-10-sparse-marks/captures/arm_c_sparse",
+        "--poses=west_wall_strata,walk_01_mid,bend_exit",
+        "--tag=C sparse connected strata clusters"
+      ],
+      "display": ":1",
+      "elapsed_seconds": 1.886,
+      "gpu_after": {
+        "memory_total_mib": 12282,
+        "memory_used_mib": 1043,
+        "utilization_percent": 3
+      },
+      "gpu_before": {
+        "memory_total_mib": 12282,
+        "memory_used_mib": 1036,
+        "utilization_percent": 7
+      },
+      "label": "arm_c_sparse",
+      "output": "godot_walk/evidence/2026-12-10-sparse-marks/captures/arm_c_sparse",
+      "return_code": 0,
+      "room": "godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-sparse-marks-v1",
+      "stderr_tail": [],
+      "stdout_tail": [
+        "Vulkan 1.4.329 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4070 Ti",
+        "",
+        "ISSUE_393_SPARSE_CAPTURES_READY: res://evidence/2026-12-10-sparse-marks/captures/arm_c_sparse"
+      ],
+      "tag": "C sparse connected strata clusters"
+    },
+    {
+      "command": [
+        "godot4",
+        "--path",
+        "godot_walk",
+        "--script",
+        "res://evidence/2026-12-10-sparse-marks/fixture/sparse_capture.gd",
+        "--",
+        "--scene=res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-sparse-marks-half-v1/room.tscn",
+        "--spec=res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-sparse-marks-half-v1/geometry_spec.json",
+        "--out=res://evidence/2026-12-10-sparse-marks/captures/arm_c_half",
+        "--poses=west_wall_strata,walk_01_mid,bend_exit",
+        "--tag=C-half sparse marks at half the budget"
+      ],
+      "display": ":1",
+      "elapsed_seconds": 1.914,
+      "gpu_after": {
+        "memory_total_mib": 12282,
+        "memory_used_mib": 1049,
+        "utilization_percent": 5
+      },
+      "gpu_before": {
+        "memory_total_mib": 12282,
+        "memory_used_mib": 1043,
+        "utilization_percent": 3
+      },
+      "label": "arm_c_half",
+      "output": "godot_walk/evidence/2026-12-10-sparse-marks/captures/arm_c_half",
+      "return_code": 0,
+      "room": "godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-sparse-marks-half-v1",
+      "stderr_tail": [],
+      "stdout_tail": [
+        "Vulkan 1.4.329 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4070 Ti",
+        "",
+        "ISSUE_393_SPARSE_CAPTURES_READY: res://evidence/2026-12-10-sparse-marks/captures/arm_c_half"
+      ],
+      "tag": "C-half sparse marks at half the budget"
+    },
+    {
+      "command": [
+        "godot4",
+        "--path",
+        "godot_walk",
+        "--script",
+        "res://evidence/2026-12-10-sparse-marks/fixture/sparse_capture.gd",
+        "--",
+        "--scene=res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-sparse-palette-v1/room.tscn",
+        "--spec=res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-sparse-palette-v1/geometry_spec.json",
+        "--out=res://evidence/2026-12-10-sparse-marks/captures/arm_c_palette16",
+        "--poses=west_wall_strata,walk_01_mid,bend_exit",
+        "--tag=C + 16-entry per-surface palette"
+      ],
+      "display": ":1",
+      "elapsed_seconds": 1.675,
+      "gpu_after": {
+        "memory_total_mib": 12282,
+        "memory_used_mib": 1049,
+        "utilization_percent": 8
+      },
+      "gpu_before": {
+        "memory_total_mib": 12282,
+        "memory_used_mib": 1049,
+        "utilization_percent": 5
+      },
+      "label": "arm_c_palette16",
+      "output": "godot_walk/evidence/2026-12-10-sparse-marks/captures/arm_c_palette16",
+      "return_code": 0,
+      "room": "godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-sparse-palette-v1",
+      "stderr_tail": [],
+      "stdout_tail": [
+        "Vulkan 1.4.329 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4070 Ti",
+        "",
+        "ISSUE_393_SPARSE_CAPTURES_READY: res://evidence/2026-12-10-sparse-marks/captures/arm_c_palette16"
+      ],
+      "tag": "C + 16-entry per-surface palette"
+    },
+    {
+      "command": [
+        "godot4",
+        "--path",
+        "godot_walk",
+        "--script",
+        "res://evidence/2026-12-10-sparse-marks/fixture/sparse_capture.gd",
+        "--",
+        "--scene=res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-sparse-rgb555-v1/room.tscn",
+        "--spec=res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-sparse-rgb555-v1/geometry_spec.json",
+        "--out=res://evidence/2026-12-10-sparse-marks/captures/arm_c_rgb555",
+        "--poses=west_wall_strata,walk_01_mid,bend_exit",
+        "--tag=C + RGB555 framebuffer approximation"
+      ],
+      "display": ":1",
+      "elapsed_seconds": 1.882,
+      "gpu_after": {
+        "memory_total_mib": 12282,
+        "memory_used_mib": 1043,
+        "utilization_percent": 9
+      },
+      "gpu_before": {
+        "memory_total_mib": 12282,
+        "memory_used_mib": 1049,
+        "utilization_percent": 8
+      },
+      "label": "arm_c_rgb555",
+      "output": "godot_walk/evidence/2026-12-10-sparse-marks/captures/arm_c_rgb555",
+      "return_code": 0,
+      "room": "godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-sparse-rgb555-v1",
+      "stderr_tail": [],
+      "stdout_tail": [
+        "Vulkan 1.4.329 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4070 Ti",
+        "",
+        "ISSUE_393_SPARSE_CAPTURES_READY: res://evidence/2026-12-10-sparse-marks/captures/arm_c_rgb555"
+      ],
+      "tag": "C + RGB555 framebuffer approximation"
+    },
+    {
+      "command": [
+        "godot4",
+        "--path",
+        "godot_walk",
+        "--script",
+        "res://evidence/2026-12-10-sparse-marks/fixture/sparse_capture.gd",
+        "--",
+        "--scene=res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-sparse-marks-v1/room.tscn",
+        "--spec=res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-sparse-marks-v1/geometry_spec.json",
+        "--out=res://evidence/2026-12-10-sparse-marks/captures/arm_c_sparse_repeat",
+        "--poses=west_wall_strata,walk_01_mid,bend_exit",
+        "--tag=C repeat, same room and seed"
+      ],
+      "display": ":1",
+      "elapsed_seconds": 1.888,
+      "gpu_after": {
+        "memory_total_mib": 12282,
+        "memory_used_mib": 1050,
+        "utilization_percent": 7
+      },
+      "gpu_before": {
+        "memory_total_mib": 12282,
+        "memory_used_mib": 1043,
+        "utilization_percent": 9
+      },
+      "label": "arm_c_sparse_repeat",
+      "output": "godot_walk/evidence/2026-12-10-sparse-marks/captures/arm_c_sparse_repeat",
+      "return_code": 0,
+      "room": "godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-sparse-marks-v1",
+      "stderr_tail": [],
+      "stdout_tail": [
+        "Vulkan 1.4.329 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4070 Ti",
+        "",
+        "ISSUE_393_SPARSE_CAPTURES_READY: res://evidence/2026-12-10-sparse-marks/captures/arm_c_sparse_repeat"
+      ],
+      "tag": "C repeat, same room and seed"
+    }
+  ],
+  "schema_version": 1
+}

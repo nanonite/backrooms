@@ -1,0 +1,57 @@
+{
+  "base_room": "slot-canyon-loft-v2",
+  "budget": {
+    "method": "scale the mark amplitude by fixed point until the composited sheet's mean absolute RGB change equals the #387 canyon-wall sheet's change against the same #385 base",
+    "target": "measured at generation time; recorded in the receipt"
+  },
+  "compositor": {
+    "color_levels": 24,
+    "note": "the compositor settings are unchanged from #387; the composite sheet stays continuous and the project compositor is the single 24-level pass",
+    "pixel_size": 3
+  },
+  "determinism": {
+    "guarantee": "same seed + same base sheet + same grid + same config => identical RGB bytes",
+    "method": "splitmix64 hash of (seed, layer, x, y) from pixel_detail; no RNG stream, no transcendental call"
+  },
+  "grain_arm_room": "slot-canyon-pixel-v1",
+  "issue": 393,
+  "marks": {
+    "amplitude": 0.3,
+    "band_center_chance": 0.95,
+    "band_threshold": 0.6,
+    "cavity_center_chance": 0.03,
+    "cavity_share": 0.12,
+    "cavity_threshold": 0.7,
+    "detail_levels": 6,
+    "dither_size": 4,
+    "glint_chance": 0.05,
+    "highlight_chance": 0.18,
+    "highlight_level": 0.32,
+    "length_cells": [
+      8,
+      20
+    ],
+    "mask_recipe": "sandstone_wall",
+    "min_channel": 0.054901960784313725,
+    "min_distance_cells": 11,
+    "min_weight": 0.15,
+    "name": "canyon_wall_sparse_marks",
+    "pixel_block": 3,
+    "seed": 393,
+    "step_chance": 0.38,
+    "thick_chance": 0.55,
+    "thickness_cells": 1,
+    "tint": [
+      1.0,
+      0.9,
+      0.74
+    ],
+    "tone_levels": [
+      1.0,
+      0.7,
+      0.45
+    ]
+  },
+  "schema_version": 1,
+  "surface": "canyon wall"
+}
