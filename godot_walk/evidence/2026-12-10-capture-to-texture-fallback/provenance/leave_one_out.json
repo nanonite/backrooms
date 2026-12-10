@@ -1,0 +1,126 @@
+{
+  "caveat": "absolute correlation carries the cross-canyon error because the mesh is the Antelope-derived loft. The gain compares fused and single-view arms on the same mask and the same mesh, so it isolates fusion.",
+  "issue": 394,
+  "method": {
+    "fused_arm": "top-4 per-face views, robust per-texel mean",
+    "held_out_frames": [
+      "f_006.jpg",
+      "f_012.jpg",
+      "f_018.jpg",
+      "f_023.jpg"
+    ],
+    "mask": "rendered wall coverage eroded by 3 px",
+    "metric": "#386 ladder_common high-pass, explained fraction on the mask",
+    "render": "loft wall mesh rendered from the held-out frame's bridged pose",
+    "single_arm": "top-1 per-face view (Waechter-style view selection)"
+  },
+  "operator_approved": false,
+  "records": [
+    {
+      "explained_gain": 0.0,
+      "fused": {
+        "hf_correlation": 0.000686,
+        "hf_energy_ratio": 1.249437,
+        "hf_energy_reference": 4.69129,
+        "hf_energy_test": 5.861471,
+        "hf_explained_fraction": 0.0,
+        "hf_invented_fraction": 1.0,
+        "pixels": 1670589
+      },
+      "gate_pass": false,
+      "held_out": "f_006.jpg",
+      "mesh_visible_fraction_of_frame": 0.805647,
+      "single_view_per_face": {
+        "hf_correlation": -0.000473,
+        "hf_energy_ratio": 1.827751,
+        "hf_energy_reference": 4.69129,
+        "hf_energy_test": 8.574508,
+        "hf_explained_fraction": 0.0,
+        "hf_invented_fraction": 1.0,
+        "pixels": 1670589
+      }
+    },
+    {
+      "explained_gain": 0.0,
+      "fused": {
+        "hf_correlation": 0.002465,
+        "hf_energy_ratio": 0.291436,
+        "hf_energy_reference": 7.876841,
+        "hf_energy_test": 2.295594,
+        "hf_explained_fraction": 6e-06,
+        "hf_invented_fraction": 0.999994,
+        "pixels": 1666165
+      },
+      "gate_pass": false,
+      "held_out": "f_012.jpg",
+      "mesh_visible_fraction_of_frame": 0.803513,
+      "single_view_per_face": {
+        "hf_correlation": -9.3e-05,
+        "hf_energy_ratio": 0.353835,
+        "hf_energy_reference": 7.876841,
+        "hf_energy_test": 2.787099,
+        "hf_explained_fraction": 0.0,
+        "hf_invented_fraction": 1.0,
+        "pixels": 1666165
+      }
+    },
+    {
+      "explained_gain": 0.0,
+      "fused": {
+        "hf_correlation": 0.000312,
+        "hf_energy_ratio": 0.414512,
+        "hf_energy_reference": 2.693052,
+        "hf_energy_test": 1.116303,
+        "hf_explained_fraction": 0.0,
+        "hf_invented_fraction": 1.0,
+        "pixels": 1125149
+      },
+      "gate_pass": false,
+      "held_out": "f_018.jpg",
+      "mesh_visible_fraction_of_frame": 0.542607,
+      "single_view_per_face": {
+        "hf_correlation": 0.001718,
+        "hf_energy_ratio": 0.529057,
+        "hf_energy_reference": 2.693052,
+        "hf_energy_test": 1.424777,
+        "hf_explained_fraction": 3e-06,
+        "hf_invented_fraction": 0.999997,
+        "pixels": 1125149
+      }
+    },
+    {
+      "explained_gain": 0.0,
+      "fused": {
+        "hf_correlation": 0.0,
+        "hf_energy_ratio": 0.0,
+        "hf_energy_reference": NaN,
+        "hf_energy_test": NaN,
+        "hf_explained_fraction": 0.0,
+        "hf_invented_fraction": 1.0,
+        "pixels": 0
+      },
+      "gate_pass": false,
+      "held_out": "f_023.jpg",
+      "mesh_visible_fraction_of_frame": 0.0,
+      "single_view_per_face": {
+        "hf_correlation": 0.0,
+        "hf_energy_ratio": 0.0,
+        "hf_energy_reference": NaN,
+        "hf_energy_test": NaN,
+        "hf_explained_fraction": 0.0,
+        "hf_invented_fraction": 1.0,
+        "pixels": 0
+      }
+    }
+  ],
+  "schema_version": 1,
+  "status": "leave-one-view-out completed",
+  "summary": {
+    "gate_g7_pass": false,
+    "gate_g7_required_gain": 2.0,
+    "max_explained_gain": 0.0,
+    "mean_explained_gain": 0.0,
+    "median_explained_gain": 0.0,
+    "min_explained_gain": 0.0
+  }
+}

@@ -1,0 +1,243 @@
+{
+  "guard": {
+    "full_guard_error": null,
+    "full_guard_passed": true,
+    "note": "the full #346 policy is the 32 GiB host-RAM inference floor and is not a render policy; the enforced render gate is its 8 GiB free-VRAM floor. A Godot capture allocates no model.",
+    "sample": {
+      "gpu_free_bytes": 9203351552,
+      "gpu_total_bytes": 12878610432,
+      "gpu_used_bytes": 3243245568,
+      "gpu_utilization_pct": 0,
+      "process_group_rss_bytes": 0,
+      "ram_available_bytes": 46489491584,
+      "ram_available_meminfo_bytes": 23107244032,
+      "swap_free_bytes": 93385256960,
+      "swap_total_bytes": 102546530304,
+      "timestamp_utc": "2026-12-10T22:23:57.426049+00:00",
+      "zfs_arc_reclaimable_bytes": 23382247552
+    },
+    "vram_floor_bytes": 8589934592,
+    "vram_floor_passed": true
+  },
+  "issue": 394,
+  "note": "captures live in the runtime directory; only these metrics/hashes are committed",
+  "runs": [
+    {
+      "arm": "loft-v2",
+      "command": "DISPLAY=:1 godot4 --path godot_walk --script res://evidence/2026-12-10-capture-to-texture-fallback/fixture/capture_run.gd -- --scene=res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-loft-v2/room.tscn --spec=res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-loft-v2/geometry_spec.json --out=res://evidence/2026-12-10-capture-to-texture-fallback/captures/loft-v2",
+      "images": [
+        {
+          "bytes": 405033,
+          "name": "bend_exit.png",
+          "sha256": "e0072c1d852245b5b05213348133b2a0f4e9a5b0819881fd65b7a4f5f21b1c99"
+        },
+        {
+          "bytes": 293918,
+          "name": "open_sky_slot.png",
+          "sha256": "723b443c2191f8b00486df1194fa3b64863c1d4b8eef2c53122a02cd5ab9e80f"
+        },
+        {
+          "bytes": 389503,
+          "name": "spawn_up_corridor.png",
+          "sha256": "94a7223cf90b54dcaad5371a2703000ec39e7c8bc87ebc6bd15533611b8368a2"
+        },
+        {
+          "bytes": 383745,
+          "name": "walk_00_entry.png",
+          "sha256": "152b78a89cf9d6236715bb2b29f7d2238a5a1f567d68fceebe8c657b3e9bb4a2"
+        },
+        {
+          "bytes": 382464,
+          "name": "walk_01_forward.png",
+          "sha256": "6cae0fba8ce9df61f5224b648f300344e92d3ee31fe4150cd604b2751cc8f53e"
+        },
+        {
+          "bytes": 364375,
+          "name": "walk_01_mid.png",
+          "sha256": "ee40af6aada3b671621aa4c98b4100ae52e5af8d7f3b41695f55cc600af3f23d"
+        },
+        {
+          "bytes": 381858,
+          "name": "walk_02_turn.png",
+          "sha256": "45396cf5589d9825e77e25a3e14f3c389369de824b3240c2412a46140c283303"
+        },
+        {
+          "bytes": 466378,
+          "name": "walk_03_exit.png",
+          "sha256": "ed4c16b9c9be0f2ba914757064bc7466841a86302b6563b3fbb61e71cf6c4311"
+        },
+        {
+          "bytes": 328763,
+          "name": "west_wall_strata.png",
+          "sha256": "fe94067bb744a560126f8c5db62b597164f37d785248518e7333f7a7ddb12947"
+        }
+      ],
+      "room": "res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-loft-v2",
+      "runtime_output": "/mnt/sharedOs/backrooms-track-a-runtime/resolution-ladder/derived/capture-fallback/captures/loft-v2",
+      "stdout": "ISSUE_394_CAPTURE_RUN_READY: res://evidence/2026-12-10-capture-to-texture-fallback/captures/loft-v2"
+    },
+    {
+      "arm": "pixel-v1",
+      "command": "DISPLAY=:1 godot4 --path godot_walk --script res://evidence/2026-12-10-capture-to-texture-fallback/fixture/capture_run.gd -- --scene=res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-pixel-v1/room.tscn --spec=res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-pixel-v1/geometry_spec.json --out=res://evidence/2026-12-10-capture-to-texture-fallback/captures/pixel-v1",
+      "images": [
+        {
+          "bytes": 405586,
+          "name": "bend_exit.png",
+          "sha256": "c13fa408560a5b504d3730fee9fdd1e1e936da7f597a104a93381867be394411"
+        },
+        {
+          "bytes": 314220,
+          "name": "open_sky_slot.png",
+          "sha256": "ab11bffe8cced1303706f6f9cf597510c02b54879f617a859afd668a9abad1df"
+        },
+        {
+          "bytes": 401256,
+          "name": "spawn_up_corridor.png",
+          "sha256": "d12aac1c59a602b3cf27f3e21e3bc62efde895a1d183e3bfbfc8276e77886b7b"
+        },
+        {
+          "bytes": 396952,
+          "name": "walk_00_entry.png",
+          "sha256": "103bdf6ec5588baefe63c7384c5536976ca2a0ccb6b29a67532b84e7874c9619"
+        },
+        {
+          "bytes": 400680,
+          "name": "walk_01_forward.png",
+          "sha256": "bcffafd59a414ff06310db8d98a4365f932b8c969a83f1d529729f7cc2807075"
+        },
+        {
+          "bytes": 387011,
+          "name": "walk_01_mid.png",
+          "sha256": "6fa4261089788390921885f981e0083b357fea5f164671362da94cbdcbb1cd0c"
+        },
+        {
+          "bytes": 397542,
+          "name": "walk_02_turn.png",
+          "sha256": "c7fea5447135c32b0f4059049a5c6faecb8a0f101a6c7fcffd7ad8d4689d8c59"
+        },
+        {
+          "bytes": 477207,
+          "name": "walk_03_exit.png",
+          "sha256": "e253aa6cec244a00583f4db311afdd0c6fbaa979c876bd141bc4d04f3c2f1392"
+        },
+        {
+          "bytes": 350935,
+          "name": "west_wall_strata.png",
+          "sha256": "91801b6c565e9b269d3db529e462e3f21bdef5461424dbefdc2889edd4bd9b13"
+        }
+      ],
+      "room": "res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-pixel-v1",
+      "runtime_output": "/mnt/sharedOs/backrooms-track-a-runtime/resolution-ladder/derived/capture-fallback/captures/pixel-v1",
+      "stdout": "ISSUE_394_CAPTURE_RUN_READY: res://evidence/2026-12-10-capture-to-texture-fallback/captures/pixel-v1"
+    },
+    {
+      "arm": "fusion-v1",
+      "command": "DISPLAY=:1 godot4 --path godot_walk --script res://evidence/2026-12-10-capture-to-texture-fallback/fixture/capture_run.gd -- --scene=res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-capture-fusion-v1/room.tscn --spec=res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-capture-fusion-v1/geometry_spec.json --out=res://evidence/2026-12-10-capture-to-texture-fallback/captures/fusion-v1",
+      "images": [
+        {
+          "bytes": 430018,
+          "name": "bend_exit.png",
+          "sha256": "92d8696b69719ac69e03ed926a955c47e91992efab7d8e07a5cd8a8e82010590"
+        },
+        {
+          "bytes": 381013,
+          "name": "open_sky_slot.png",
+          "sha256": "d3b2e286642a429abc9c4d40e31b3343e63b3fc53ec730789d6886bbdf7ab701"
+        },
+        {
+          "bytes": 427999,
+          "name": "spawn_up_corridor.png",
+          "sha256": "aefe9b6138774b3a970c647b59107713ce5f61fd08c07c19ab15b53a3330c020"
+        },
+        {
+          "bytes": 441169,
+          "name": "walk_00_entry.png",
+          "sha256": "5147951bf7cd9fd02ba738cc8a318ae28e4db80368366aac52ea1dadf12041ff"
+        },
+        {
+          "bytes": 450150,
+          "name": "walk_01_forward.png",
+          "sha256": "68ab371965b1f58cbb8ae9e012269e79bb0d2c4f43736c4398ae305b0055c696"
+        },
+        {
+          "bytes": 415767,
+          "name": "walk_01_mid.png",
+          "sha256": "69684da017e85b3876cd9f3aa34e7be22f107c3d26b0059c11152c32223e521a"
+        },
+        {
+          "bytes": 390061,
+          "name": "walk_02_turn.png",
+          "sha256": "f1f78a8e9e946377b7f1ba50b0ad36543b765ca1a1f68bcc9f9ef08603fad8ae"
+        },
+        {
+          "bytes": 528156,
+          "name": "walk_03_exit.png",
+          "sha256": "e2ffde6bbe7291555b3e2b6747dc53bfc63a22b51366259adbb31591a78378f2"
+        },
+        {
+          "bytes": 448305,
+          "name": "west_wall_strata.png",
+          "sha256": "be6eddb110dc6b7fa4d7552a9b8c0b9a313f445e1e60e91a1ce478d2f8298a91"
+        }
+      ],
+      "room": "res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-capture-fusion-v1",
+      "runtime_output": "/mnt/sharedOs/backrooms-track-a-runtime/resolution-ladder/derived/capture-fallback/captures/fusion-v1",
+      "stdout": "ISSUE_394_CAPTURE_RUN_READY: res://evidence/2026-12-10-capture-to-texture-fallback/captures/fusion-v1"
+    },
+    {
+      "arm": "fusion-palette-v1",
+      "command": "DISPLAY=:1 godot4 --path godot_walk --script res://evidence/2026-12-10-capture-to-texture-fallback/fixture/capture_run.gd -- --scene=res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-capture-fusion-palette-v1/room.tscn --spec=res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-capture-fusion-palette-v1/geometry_spec.json --out=res://evidence/2026-12-10-capture-to-texture-fallback/captures/fusion-palette-v1",
+      "images": [
+        {
+          "bytes": 246094,
+          "name": "bend_exit.png",
+          "sha256": "8179cde4cb6899e48fb60c91b671e3b33c9f4e546d6bde182a2bc38f5b244c65"
+        },
+        {
+          "bytes": 246124,
+          "name": "open_sky_slot.png",
+          "sha256": "8e697dd28407b821ed5dd14a530da3abdb19918fedc182a1c526a99eec7677e0"
+        },
+        {
+          "bytes": 281200,
+          "name": "spawn_up_corridor.png",
+          "sha256": "2ec4c270d31d46a2b9c6605f83fa76b7fde624311655eadb9a3ee6bb97323de8"
+        },
+        {
+          "bytes": 297861,
+          "name": "walk_00_entry.png",
+          "sha256": "1268cf8d706fd4c15ef39dcd66ea57f574811519f266e6b821b847546469363b"
+        },
+        {
+          "bytes": 308013,
+          "name": "walk_01_forward.png",
+          "sha256": "2f7d8f3175025122051e5eb911dcba9530a703443e4fdf617ae36fb1a81a5e38"
+        },
+        {
+          "bytes": 266734,
+          "name": "walk_01_mid.png",
+          "sha256": "318413ef3625b305bdd00387c6b826fd60f5cd5dd4bc6a152fc12d07890ca04b"
+        },
+        {
+          "bytes": 221505,
+          "name": "walk_02_turn.png",
+          "sha256": "8b7d9c6d7ed651030ec9d17ba241557c4d0745ea3cfff152c92ca79a24dfec12"
+        },
+        {
+          "bytes": 305815,
+          "name": "walk_03_exit.png",
+          "sha256": "3e603af92695684d1c3e891ddf8365bfaee8944f3914d3776785263834b44b59"
+        },
+        {
+          "bytes": 264530,
+          "name": "west_wall_strata.png",
+          "sha256": "ddd22350f02707256fa897e824e245fb3b8f2d993e7ad2e424a1d9904ae80534"
+        }
+      ],
+      "room": "res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-capture-fusion-palette-v1",
+      "runtime_output": "/mnt/sharedOs/backrooms-track-a-runtime/resolution-ladder/derived/capture-fallback/captures/fusion-palette-v1",
+      "stdout": "ISSUE_394_CAPTURE_RUN_READY: res://evidence/2026-12-10-capture-to-texture-fallback/captures/fusion-palette-v1"
+    }
+  ],
+  "schema_version": 1
+}

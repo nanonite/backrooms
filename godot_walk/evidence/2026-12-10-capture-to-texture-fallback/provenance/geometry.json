@@ -1,0 +1,51 @@
+{
+  "base_receipt": {
+    "capsule_walkability": "measured for this geometry in #385 (0.3 x 1.2 m capsule clear at every ring); the candidate moves no vertex",
+    "collision": "the same triangle mesh; unchanged",
+    "dihedral_receipt": "measured in #380/#383/#385; geometry unchanged",
+    "ring_count": 60,
+    "ring_vertex_count": 25,
+    "strata_max_abs_offset_m": 0.145089,
+    "triangle_count": 2882,
+    "wall_uv_period_m": 21.1795
+  },
+  "base_room": "slot-canyon-loft-v2",
+  "candidate_room": "slot-canyon-capture-fusion-v1",
+  "gate_g4": {
+    "geometry_unchanged_pass": true,
+    "pass": true,
+    "requirements": "<=3000 triangles, no self-fold, capsule-clear, dihedral bounds, deterministic rebuild",
+    "triangle_budget_pass": true
+  },
+  "geometry_identical": true,
+  "issue": 394,
+  "operator_approved": false,
+  "schema_version": 1,
+  "status": "candidate geometry is byte-identical to the measured base",
+  "surface_triangles": {
+    "cap": 50,
+    "floor": 472,
+    "lower": 1180,
+    "upper": 1180
+  },
+  "triangle_budget": 3000,
+  "triangle_budget_pass": true,
+  "triangle_count": 2882,
+  "uv_change": {
+    "left_wall_u": [
+      0.0,
+      0.5
+    ],
+    "note": "candidate-only; the base UV shares u between both walls",
+    "right_wall_u": [
+      0.5,
+      1.0
+    ],
+    "sheet_px": [
+      4608,
+      512
+    ],
+    "v": "height / 4.8 m, unchanged"
+  },
+  "uv_changed": true
+}
