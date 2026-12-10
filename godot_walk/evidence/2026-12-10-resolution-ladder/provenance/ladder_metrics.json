@@ -1,0 +1,1228 @@
+{
+  "arms": [
+    "nearest",
+    "bicubic",
+    "lanczos",
+    "lanczos_sharp",
+    "procedural"
+  ],
+  "contact_sheets": [
+    {
+      "columns": [
+        "nearest",
+        "bicubic",
+        "lanczos",
+        "procedural"
+      ],
+      "material": "sandstone",
+      "path": "godot_walk/evidence/2026-12-10-resolution-ladder/crops/ladder_sandstone.jpg",
+      "rows": [
+        "gt8k",
+        "r2160",
+        "r1080",
+        "r720",
+        "r480",
+        "r204"
+      ],
+      "sha256": "ffaef79fafb2e39ab45c2db41c8818c0fb7ad2f615babd9aef4fcb7134b81447",
+      "tile_px": 160
+    },
+    {
+      "columns": [
+        "nearest",
+        "bicubic",
+        "lanczos",
+        "procedural"
+      ],
+      "material": "concrete",
+      "path": "godot_walk/evidence/2026-12-10-resolution-ladder/crops/ladder_concrete.jpg",
+      "rows": [
+        "gt8k",
+        "r2160",
+        "r1080",
+        "r720",
+        "r480",
+        "r98"
+      ],
+      "sha256": "e0eb7e4a1e187fdae8a56b42a9ddb014d680948a887a2e99d779dadbe59ea237",
+      "tile_px": 160
+    }
+  ],
+  "declared_patch_m": 4.8,
+  "inpainting": [
+    {
+      "arm": "lanczos",
+      "mae": 14.8367,
+      "mask": "object",
+      "mask_box_normalized": [
+        0.35,
+        0.35,
+        0.65,
+        0.65
+      ],
+      "mask_fraction": 0.090469,
+      "material": "sandstone",
+      "outside_mae": 1.569,
+      "psnr_db": 22.9923,
+      "rung_px": 720
+    },
+    {
+      "arm": "telea",
+      "mae": 10.4495,
+      "mask": "object",
+      "mask_box_normalized": [
+        0.35,
+        0.35,
+        0.65,
+        0.65
+      ],
+      "mask_fraction": 0.090469,
+      "material": "sandstone",
+      "outside_mae": 1.569,
+      "psnr_db": 25.5536,
+      "rung_px": 720
+    },
+    {
+      "arm": "ns",
+      "mae": 10.1653,
+      "mask": "object",
+      "mask_box_normalized": [
+        0.35,
+        0.35,
+        0.65,
+        0.65
+      ],
+      "mask_fraction": 0.090469,
+      "material": "sandstone",
+      "outside_mae": 1.569,
+      "psnr_db": 25.6807,
+      "rung_px": 720
+    },
+    {
+      "arm": "telea_procedural",
+      "mae": 11.2682,
+      "mask": "object",
+      "mask_box_normalized": [
+        0.35,
+        0.35,
+        0.65,
+        0.65
+      ],
+      "mask_fraction": 0.090469,
+      "material": "sandstone",
+      "outside_mae": 1.569,
+      "psnr_db": 24.9728,
+      "rung_px": 720
+    },
+    {
+      "arm": "lanczos",
+      "mae": 14.7989,
+      "mask": "strip",
+      "mask_box_normalized": [
+        0.62,
+        0.0,
+        0.88,
+        1.0
+      ],
+      "mask_fraction": 0.261719,
+      "material": "sandstone",
+      "outside_mae": 1.5786,
+      "psnr_db": 23.0389,
+      "rung_px": 720
+    },
+    {
+      "arm": "telea",
+      "mae": 10.2556,
+      "mask": "strip",
+      "mask_box_normalized": [
+        0.62,
+        0.0,
+        0.88,
+        1.0
+      ],
+      "mask_fraction": 0.261719,
+      "material": "sandstone",
+      "outside_mae": 1.5786,
+      "psnr_db": 25.4954,
+      "rung_px": 720
+    },
+    {
+      "arm": "ns",
+      "mae": 9.1141,
+      "mask": "strip",
+      "mask_box_normalized": [
+        0.62,
+        0.0,
+        0.88,
+        1.0
+      ],
+      "mask_fraction": 0.261719,
+      "material": "sandstone",
+      "outside_mae": 1.5786,
+      "psnr_db": 26.6505,
+      "rung_px": 720
+    },
+    {
+      "arm": "telea_procedural",
+      "mae": 11.0373,
+      "mask": "strip",
+      "mask_box_normalized": [
+        0.62,
+        0.0,
+        0.88,
+        1.0
+      ],
+      "mask_fraction": 0.261719,
+      "material": "sandstone",
+      "outside_mae": 1.5786,
+      "psnr_db": 24.9507,
+      "rung_px": 720
+    },
+    {
+      "arm": "lanczos",
+      "mae": 14.818,
+      "mask": "object",
+      "mask_box_normalized": [
+        0.35,
+        0.35,
+        0.65,
+        0.65
+      ],
+      "mask_fraction": 0.092834,
+      "material": "sandstone",
+      "outside_mae": 4.2112,
+      "psnr_db": 22.9864,
+      "rung_px": 204
+    },
+    {
+      "arm": "telea",
+      "mae": 10.3284,
+      "mask": "object",
+      "mask_box_normalized": [
+        0.35,
+        0.35,
+        0.65,
+        0.65
+      ],
+      "mask_fraction": 0.092834,
+      "material": "sandstone",
+      "outside_mae": 4.2112,
+      "psnr_db": 25.7867,
+      "rung_px": 204
+    },
+    {
+      "arm": "ns",
+      "mae": 9.6258,
+      "mask": "object",
+      "mask_box_normalized": [
+        0.35,
+        0.35,
+        0.65,
+        0.65
+      ],
+      "mask_fraction": 0.092834,
+      "material": "sandstone",
+      "outside_mae": 4.2112,
+      "psnr_db": 26.4298,
+      "rung_px": 204
+    },
+    {
+      "arm": "telea_procedural",
+      "mae": 11.152,
+      "mask": "object",
+      "mask_box_normalized": [
+        0.35,
+        0.35,
+        0.65,
+        0.65
+      ],
+      "mask_fraction": 0.092834,
+      "material": "sandstone",
+      "outside_mae": 4.2112,
+      "psnr_db": 25.1616,
+      "rung_px": 204
+    },
+    {
+      "arm": "lanczos",
+      "mae": 14.7657,
+      "mask": "strip",
+      "mask_box_normalized": [
+        0.62,
+        0.0,
+        0.88,
+        1.0
+      ],
+      "mask_fraction": 0.265625,
+      "material": "sandstone",
+      "outside_mae": 4.2628,
+      "psnr_db": 23.0523,
+      "rung_px": 204
+    },
+    {
+      "arm": "telea",
+      "mae": 10.7278,
+      "mask": "strip",
+      "mask_box_normalized": [
+        0.62,
+        0.0,
+        0.88,
+        1.0
+      ],
+      "mask_fraction": 0.265625,
+      "material": "sandstone",
+      "outside_mae": 4.2628,
+      "psnr_db": 25.1437,
+      "rung_px": 204
+    },
+    {
+      "arm": "ns",
+      "mae": 9.3747,
+      "mask": "strip",
+      "mask_box_normalized": [
+        0.62,
+        0.0,
+        0.88,
+        1.0
+      ],
+      "mask_fraction": 0.265625,
+      "material": "sandstone",
+      "outside_mae": 4.2628,
+      "psnr_db": 26.4504,
+      "rung_px": 204
+    },
+    {
+      "arm": "telea_procedural",
+      "mae": 11.4511,
+      "mask": "strip",
+      "mask_box_normalized": [
+        0.62,
+        0.0,
+        0.88,
+        1.0
+      ],
+      "mask_fraction": 0.265625,
+      "material": "sandstone",
+      "outside_mae": 4.2628,
+      "psnr_db": 24.6956,
+      "rung_px": 204
+    },
+    {
+      "arm": "lanczos",
+      "mae": 27.8143,
+      "mask": "object",
+      "mask_box_normalized": [
+        0.35,
+        0.35,
+        0.65,
+        0.65
+      ],
+      "mask_fraction": 0.090469,
+      "material": "concrete",
+      "outside_mae": 1.4173,
+      "psnr_db": 18.6115,
+      "rung_px": 720
+    },
+    {
+      "arm": "telea",
+      "mae": 6.7868,
+      "mask": "object",
+      "mask_box_normalized": [
+        0.35,
+        0.35,
+        0.65,
+        0.65
+      ],
+      "mask_fraction": 0.090469,
+      "material": "concrete",
+      "outside_mae": 1.4173,
+      "psnr_db": 28.869,
+      "rung_px": 720
+    },
+    {
+      "arm": "ns",
+      "mae": 6.9182,
+      "mask": "object",
+      "mask_box_normalized": [
+        0.35,
+        0.35,
+        0.65,
+        0.65
+      ],
+      "mask_fraction": 0.090469,
+      "material": "concrete",
+      "outside_mae": 1.4173,
+      "psnr_db": 28.9873,
+      "rung_px": 720
+    },
+    {
+      "arm": "telea_procedural",
+      "mae": 7.1552,
+      "mask": "object",
+      "mask_box_normalized": [
+        0.35,
+        0.35,
+        0.65,
+        0.65
+      ],
+      "mask_fraction": 0.090469,
+      "material": "concrete",
+      "outside_mae": 1.4173,
+      "psnr_db": 28.5062,
+      "rung_px": 720
+    },
+    {
+      "arm": "lanczos",
+      "mae": 26.8341,
+      "mask": "strip",
+      "mask_box_normalized": [
+        0.62,
+        0.0,
+        0.88,
+        1.0
+      ],
+      "mask_fraction": 0.261719,
+      "material": "concrete",
+      "outside_mae": 1.4285,
+      "psnr_db": 18.9916,
+      "rung_px": 720
+    },
+    {
+      "arm": "telea",
+      "mae": 6.7093,
+      "mask": "strip",
+      "mask_box_normalized": [
+        0.62,
+        0.0,
+        0.88,
+        1.0
+      ],
+      "mask_fraction": 0.261719,
+      "material": "concrete",
+      "outside_mae": 1.4285,
+      "psnr_db": 29.3903,
+      "rung_px": 720
+    },
+    {
+      "arm": "ns",
+      "mae": 6.3119,
+      "mask": "strip",
+      "mask_box_normalized": [
+        0.62,
+        0.0,
+        0.88,
+        1.0
+      ],
+      "mask_fraction": 0.261719,
+      "material": "concrete",
+      "outside_mae": 1.4285,
+      "psnr_db": 29.6985,
+      "rung_px": 720
+    },
+    {
+      "arm": "telea_procedural",
+      "mae": 7.0652,
+      "mask": "strip",
+      "mask_box_normalized": [
+        0.62,
+        0.0,
+        0.88,
+        1.0
+      ],
+      "mask_fraction": 0.261719,
+      "material": "concrete",
+      "outside_mae": 1.4285,
+      "psnr_db": 28.9449,
+      "rung_px": 720
+    },
+    {
+      "arm": "lanczos",
+      "mae": 27.8795,
+      "mask": "object",
+      "mask_box_normalized": [
+        0.35,
+        0.35,
+        0.65,
+        0.65
+      ],
+      "mask_fraction": 0.092834,
+      "material": "concrete",
+      "outside_mae": 3.8404,
+      "psnr_db": 18.5816,
+      "rung_px": 98
+    },
+    {
+      "arm": "telea",
+      "mae": 15.5884,
+      "mask": "object",
+      "mask_box_normalized": [
+        0.35,
+        0.35,
+        0.65,
+        0.65
+      ],
+      "mask_fraction": 0.092834,
+      "material": "concrete",
+      "outside_mae": 3.8404,
+      "psnr_db": 23.1986,
+      "rung_px": 98
+    },
+    {
+      "arm": "ns",
+      "mae": 12.6211,
+      "mask": "object",
+      "mask_box_normalized": [
+        0.35,
+        0.35,
+        0.65,
+        0.65
+      ],
+      "mask_fraction": 0.092834,
+      "material": "concrete",
+      "outside_mae": 3.8404,
+      "psnr_db": 24.6334,
+      "rung_px": 98
+    },
+    {
+      "arm": "telea_procedural",
+      "mae": 16.2354,
+      "mask": "object",
+      "mask_box_normalized": [
+        0.35,
+        0.35,
+        0.65,
+        0.65
+      ],
+      "mask_fraction": 0.092834,
+      "material": "concrete",
+      "outside_mae": 3.8404,
+      "psnr_db": 22.7994,
+      "rung_px": 98
+    },
+    {
+      "arm": "lanczos",
+      "mae": 26.789,
+      "mask": "strip",
+      "mask_box_normalized": [
+        0.62,
+        0.0,
+        0.88,
+        1.0
+      ],
+      "mask_fraction": 0.253906,
+      "material": "concrete",
+      "outside_mae": 3.9867,
+      "psnr_db": 18.9959,
+      "rung_px": 98
+    },
+    {
+      "arm": "telea",
+      "mae": 15.0417,
+      "mask": "strip",
+      "mask_box_normalized": [
+        0.62,
+        0.0,
+        0.88,
+        1.0
+      ],
+      "mask_fraction": 0.253906,
+      "material": "concrete",
+      "outside_mae": 3.9867,
+      "psnr_db": 23.6573,
+      "rung_px": 98
+    },
+    {
+      "arm": "ns",
+      "mae": 11.1997,
+      "mask": "strip",
+      "mask_box_normalized": [
+        0.62,
+        0.0,
+        0.88,
+        1.0
+      ],
+      "mask_fraction": 0.253906,
+      "material": "concrete",
+      "outside_mae": 3.9867,
+      "psnr_db": 25.8499,
+      "rung_px": 98
+    },
+    {
+      "arm": "telea_procedural",
+      "mae": 15.037,
+      "mask": "strip",
+      "mask_box_normalized": [
+        0.62,
+        0.0,
+        0.88,
+        1.0
+      ],
+      "mask_fraction": 0.253906,
+      "material": "concrete",
+      "outside_mae": 3.9867,
+      "psnr_db": 23.4578,
+      "rung_px": 98
+    }
+  ],
+  "issue": 386,
+  "jpeg_quality": 85,
+  "materials": [
+    {
+      "ground_truth_sheet_sha256": "f5b81179c2e3fac708aaeb3c98effab613682f00ec931ffadb4383f7d0534d16",
+      "key": "sandstone",
+      "licence": "CC0",
+      "patch_density_px_per_m": 106.667,
+      "patch_px": 512,
+      "polyhaven_name": "red_sandstone_wall",
+      "recipe": "sandstone_wall",
+      "rungs": [
+        {
+          "arms": {
+            "bicubic": {
+              "hf_correlation": 0.991894,
+              "hf_energy_ratio": 0.845072,
+              "hf_energy_reference": 15.482898,
+              "hf_energy_test": 13.08416,
+              "hf_explained_fraction": 0.983854,
+              "hf_invented_fraction": 0.016146,
+              "psnr_db": 47.6861,
+              "ssim": 0.992768
+            },
+            "lanczos": {
+              "hf_correlation": 0.995179,
+              "hf_energy_ratio": 1.00174,
+              "hf_energy_reference": 15.482898,
+              "hf_energy_test": 15.50983,
+              "hf_explained_fraction": 0.990381,
+              "hf_invented_fraction": 0.009619,
+              "psnr_db": 48.4088,
+              "ssim": 0.993775
+            },
+            "lanczos_sharp": {
+              "hf_correlation": 0.986274,
+              "hf_energy_ratio": 2.568079,
+              "hf_energy_reference": 15.482898,
+              "hf_energy_test": 39.761299,
+              "hf_explained_fraction": 0.972737,
+              "hf_invented_fraction": 0.027263,
+              "psnr_db": 37.225,
+              "ssim": 0.950358
+            },
+            "nearest": {
+              "hf_correlation": 0.781302,
+              "hf_energy_ratio": 1.978359,
+              "hf_energy_reference": 15.482898,
+              "hf_energy_test": 30.630738,
+              "hf_explained_fraction": 0.610433,
+              "hf_invented_fraction": 0.389567,
+              "psnr_db": 35.7267,
+              "ssim": 0.902619
+            },
+            "procedural": {
+              "hf_correlation": 0.811553,
+              "hf_energy_ratio": 1.481728,
+              "hf_energy_reference": 15.482898,
+              "hf_energy_test": 22.941446,
+              "hf_explained_fraction": 0.658619,
+              "hf_invented_fraction": 0.341381,
+              "psnr_db": 32.1393,
+              "ssim": 0.880513
+            }
+          },
+          "rung_jpeg_bytes": 746860,
+          "rung_jpeg_quality": 85,
+          "rung_jpeg_sha256": "14edbe6c6cab3eb5f9e9d0c0f75753054b4058f11ebc9a52d8b231a183832b69",
+          "rung_kind": "standard",
+          "rung_px": 2160,
+          "scale_to_output": 0.237,
+          "source_px_per_m": 450.0
+        },
+        {
+          "arms": {
+            "bicubic": {
+              "hf_correlation": 0.981736,
+              "hf_energy_ratio": 0.855652,
+              "hf_energy_reference": 15.482898,
+              "hf_energy_test": 13.247976,
+              "hf_explained_fraction": 0.963806,
+              "hf_invented_fraction": 0.036194,
+              "psnr_db": 44.7085,
+              "ssim": 0.986125
+            },
+            "lanczos": {
+              "hf_correlation": 0.984048,
+              "hf_energy_ratio": 1.017896,
+              "hf_energy_reference": 15.482898,
+              "hf_energy_test": 15.759976,
+              "hf_explained_fraction": 0.968351,
+              "hf_invented_fraction": 0.031649,
+              "psnr_db": 44.8334,
+              "ssim": 0.986482
+            },
+            "lanczos_sharp": {
+              "hf_correlation": 0.974881,
+              "hf_energy_ratio": 2.616209,
+              "hf_energy_reference": 15.482898,
+              "hf_energy_test": 40.506502,
+              "hf_explained_fraction": 0.950393,
+              "hf_invented_fraction": 0.049607,
+              "psnr_db": 36.5787,
+              "ssim": 0.940166
+            },
+            "nearest": {
+              "hf_correlation": 0.854495,
+              "hf_energy_ratio": 1.50987,
+              "hf_energy_reference": 15.482898,
+              "hf_energy_test": 23.377156,
+              "hf_explained_fraction": 0.730162,
+              "hf_invented_fraction": 0.269838,
+              "psnr_db": 38.05,
+              "ssim": 0.943397
+            },
+            "procedural": {
+              "hf_correlation": 0.804849,
+              "hf_energy_ratio": 1.495852,
+              "hf_energy_reference": 15.482898,
+              "hf_energy_test": 23.16013,
+              "hf_explained_fraction": 0.647782,
+              "hf_invented_fraction": 0.352218,
+              "psnr_db": 32.0162,
+              "ssim": 0.87501
+            }
+          },
+          "rung_jpeg_bytes": 189002,
+          "rung_jpeg_quality": 85,
+          "rung_jpeg_sha256": "3edc013ba549793b794d1ee4edbe561eed2fe6b75124ef5adc4abd4fc2d83960",
+          "rung_kind": "standard",
+          "rung_px": 1080,
+          "scale_to_output": 0.4741,
+          "source_px_per_m": 225.0
+        },
+        {
+          "arms": {
+            "bicubic": {
+              "hf_correlation": 0.935915,
+              "hf_energy_ratio": 0.827337,
+              "hf_energy_reference": 15.482898,
+              "hf_energy_test": 12.809578,
+              "hf_explained_fraction": 0.875936,
+              "hf_invented_fraction": 0.124064,
+              "psnr_db": 41.861,
+              "ssim": 0.973058
+            },
+            "lanczos": {
+              "hf_correlation": 0.936521,
+              "hf_energy_ratio": 0.981256,
+              "hf_energy_reference": 15.482898,
+              "hf_energy_test": 15.192683,
+              "hf_explained_fraction": 0.877072,
+              "hf_invented_fraction": 0.122928,
+              "psnr_db": 41.7726,
+              "ssim": 0.972661
+            },
+            "lanczos_sharp": {
+              "hf_correlation": 0.927335,
+              "hf_energy_ratio": 2.501782,
+              "hf_energy_reference": 15.482898,
+              "hf_energy_test": 38.734835,
+              "hf_explained_fraction": 0.85995,
+              "hf_invented_fraction": 0.14005,
+              "psnr_db": 35.8718,
+              "ssim": 0.926683
+            },
+            "nearest": {
+              "hf_correlation": 0.8451,
+              "hf_energy_ratio": 1.168632,
+              "hf_energy_reference": 15.482898,
+              "hf_energy_test": 18.093815,
+              "hf_explained_fraction": 0.714194,
+              "hf_invented_fraction": 0.285806,
+              "psnr_db": 37.9355,
+              "ssim": 0.942917
+            },
+            "procedural": {
+              "hf_correlation": 0.760809,
+              "hf_energy_ratio": 1.461156,
+              "hf_energy_reference": 15.482898,
+              "hf_energy_test": 22.622933,
+              "hf_explained_fraction": 0.578831,
+              "hf_invented_fraction": 0.421169,
+              "psnr_db": 31.7833,
+              "ssim": 0.862824
+            }
+          },
+          "rung_jpeg_bytes": 87638,
+          "rung_jpeg_quality": 85,
+          "rung_jpeg_sha256": "0e23534245d818f6ec41ad42ed8c3a5cb3c209dca6fdf7024949504d753c6c09",
+          "rung_kind": "standard",
+          "rung_px": 720,
+          "scale_to_output": 0.7111,
+          "source_px_per_m": 150.0
+        },
+        {
+          "arms": {
+            "bicubic": {
+              "hf_correlation": 0.792999,
+              "hf_energy_ratio": 0.672854,
+              "hf_energy_reference": 15.482898,
+              "hf_energy_test": 10.417727,
+              "hf_explained_fraction": 0.628847,
+              "hf_invented_fraction": 0.371153,
+              "psnr_db": 38.3241,
+              "ssim": 0.939728
+            },
+            "lanczos": {
+              "hf_correlation": 0.799481,
+              "hf_energy_ratio": 0.777068,
+              "hf_energy_reference": 15.482898,
+              "hf_energy_test": 12.031267,
+              "hf_explained_fraction": 0.63917,
+              "hf_invented_fraction": 0.36083,
+              "psnr_db": 38.3249,
+              "ssim": 0.93992
+            },
+            "lanczos_sharp": {
+              "hf_correlation": 0.791772,
+              "hf_energy_ratio": 1.87938,
+              "hf_energy_reference": 15.482898,
+              "hf_energy_test": 29.098252,
+              "hf_explained_fraction": 0.626904,
+              "hf_invented_fraction": 0.373096,
+              "psnr_db": 35.0585,
+              "ssim": 0.902759
+            },
+            "nearest": {
+              "hf_correlation": 0.679978,
+              "hf_energy_ratio": 0.869021,
+              "hf_energy_reference": 15.482898,
+              "hf_energy_test": 13.454958,
+              "hf_explained_fraction": 0.46237,
+              "hf_invented_fraction": 0.53763,
+              "psnr_db": 36.0452,
+              "ssim": 0.908968
+            },
+            "procedural": {
+              "hf_correlation": 0.621199,
+              "hf_energy_ratio": 1.259871,
+              "hf_energy_reference": 15.482898,
+              "hf_energy_test": 19.506462,
+              "hf_explained_fraction": 0.385888,
+              "hf_invented_fraction": 0.614112,
+              "psnr_db": 31.3006,
+              "ssim": 0.833217
+            }
+          },
+          "rung_jpeg_bytes": 41817,
+          "rung_jpeg_quality": 85,
+          "rung_jpeg_sha256": "c3ade7ece094c8b44570eafee89abcd230f2167af4683e515b02e981397226c4",
+          "rung_kind": "standard",
+          "rung_px": 480,
+          "scale_to_output": 1.0667,
+          "source_px_per_m": 100.0
+        },
+        {
+          "arms": {
+            "bicubic": {
+              "hf_correlation": 0.312303,
+              "hf_energy_ratio": 0.112374,
+              "hf_energy_reference": 15.482898,
+              "hf_energy_test": 1.739872,
+              "hf_explained_fraction": 0.097533,
+              "hf_invented_fraction": 0.902467,
+              "psnr_db": 33.1936,
+              "ssim": 0.808022
+            },
+            "lanczos": {
+              "hf_correlation": 0.32404,
+              "hf_energy_ratio": 0.120847,
+              "hf_energy_reference": 15.482898,
+              "hf_energy_test": 1.871058,
+              "hf_explained_fraction": 0.105002,
+              "hf_invented_fraction": 0.894998,
+              "psnr_db": 33.2105,
+              "ssim": 0.810078
+            },
+            "lanczos_sharp": {
+              "hf_correlation": 0.320226,
+              "hf_energy_ratio": 0.173821,
+              "hf_energy_reference": 15.482898,
+              "hf_energy_test": 2.691252,
+              "hf_explained_fraction": 0.102545,
+              "hf_invented_fraction": 0.897455,
+              "psnr_db": 33.1056,
+              "ssim": 0.809829
+            },
+            "nearest": {
+              "hf_correlation": 0.165542,
+              "hf_energy_ratio": 0.471804,
+              "hf_energy_reference": 15.482898,
+              "hf_energy_test": 7.304896,
+              "hf_explained_fraction": 0.027404,
+              "hf_invented_fraction": 0.972596,
+              "psnr_db": 32.2193,
+              "ssim": 0.771971
+            },
+            "procedural": {
+              "hf_correlation": 0.137261,
+              "hf_energy_ratio": 0.624403,
+              "hf_energy_reference": 15.482898,
+              "hf_energy_test": 9.667572,
+              "hf_explained_fraction": 0.018841,
+              "hf_invented_fraction": 0.981159,
+              "psnr_db": 29.6391,
+              "ssim": 0.709683
+            }
+          },
+          "rung_jpeg_bytes": 9118,
+          "rung_jpeg_quality": 85,
+          "rung_jpeg_sha256": "e1d59b6753a78ea7d3067a36e0edd1abfb1a9d76dd689e36b3e5636b58937d54",
+          "rung_kind": "pipeline_equivalent",
+          "rung_px": 204,
+          "scale_to_output": 2.5098,
+          "source_px_per_m": 42.5
+        }
+      ],
+      "source_path": "/mnt/sharedOs/backrooms-track-a-runtime/resolution-ladder/polyhaven/red_sandstone_wall_diff_8k.jpg",
+      "source_pixels": [
+        8192,
+        8192
+      ],
+      "source_sha256": "61cc5760edd7c6a1e8905b67939f09faa1b6f294d5ce31d4f464b177b9f18cba"
+    },
+    {
+      "ground_truth_sheet_sha256": "5f520883ede458f2e0bb93191ba41bb64c5a5edd2c131fb24a0f68dce60f5831",
+      "key": "concrete",
+      "licence": "CC0",
+      "patch_density_px_per_m": 106.667,
+      "patch_px": 512,
+      "polyhaven_name": "concrete_layers",
+      "recipe": "concrete_wall",
+      "rungs": [
+        {
+          "arms": {
+            "bicubic": {
+              "hf_correlation": 0.986602,
+              "hf_energy_ratio": 0.83314,
+              "hf_energy_reference": 10.443523,
+              "hf_energy_test": 8.700921,
+              "hf_explained_fraction": 0.973383,
+              "hf_invented_fraction": 0.026617,
+              "psnr_db": 48.8379,
+              "ssim": 0.992802
+            },
+            "lanczos": {
+              "hf_correlation": 0.992385,
+              "hf_energy_ratio": 1.017296,
+              "hf_energy_reference": 10.443523,
+              "hf_energy_test": 10.624156,
+              "hf_explained_fraction": 0.984828,
+              "hf_invented_fraction": 0.015172,
+              "psnr_db": 49.815,
+              "ssim": 0.994427
+            },
+            "lanczos_sharp": {
+              "hf_correlation": 0.981418,
+              "hf_energy_ratio": 2.589471,
+              "hf_energy_reference": 10.443523,
+              "hf_energy_test": 27.043202,
+              "hf_explained_fraction": 0.963182,
+              "hf_invented_fraction": 0.036818,
+              "psnr_db": 39.5612,
+              "ssim": 0.953018
+            },
+            "nearest": {
+              "hf_correlation": 0.553207,
+              "hf_energy_ratio": 4.607979,
+              "hf_energy_reference": 10.443523,
+              "hf_energy_test": 48.123534,
+              "hf_explained_fraction": 0.306038,
+              "hf_invented_fraction": 0.693962,
+              "psnr_db": 31.5587,
+              "ssim": 0.726471
+            },
+            "procedural": {
+              "hf_correlation": 0.871132,
+              "hf_energy_ratio": 1.327991,
+              "hf_energy_reference": 10.443523,
+              "hf_energy_test": 13.868902,
+              "hf_explained_fraction": 0.758871,
+              "hf_invented_fraction": 0.241129,
+              "psnr_db": 35.6493,
+              "ssim": 0.904656
+            }
+          },
+          "rung_jpeg_bytes": 967541,
+          "rung_jpeg_quality": 85,
+          "rung_jpeg_sha256": "5bac0268dd0f1a937190025d6770ba302b6881dd94613b799c9c5f9f9b877340",
+          "rung_kind": "standard",
+          "rung_px": 2160,
+          "scale_to_output": 0.237,
+          "source_px_per_m": 450.0
+        },
+        {
+          "arms": {
+            "bicubic": {
+              "hf_correlation": 0.969745,
+              "hf_energy_ratio": 0.866723,
+              "hf_energy_reference": 10.443523,
+              "hf_energy_test": 9.051638,
+              "hf_explained_fraction": 0.940406,
+              "hf_invented_fraction": 0.059594,
+              "psnr_db": 46.8138,
+              "ssim": 0.988505
+            },
+            "lanczos": {
+              "hf_correlation": 0.974528,
+              "hf_energy_ratio": 1.062679,
+              "hf_energy_reference": 10.443523,
+              "hf_energy_test": 11.098113,
+              "hf_explained_fraction": 0.949705,
+              "hf_invented_fraction": 0.050295,
+              "psnr_db": 47.0239,
+              "ssim": 0.989193
+            },
+            "lanczos_sharp": {
+              "hf_correlation": 0.963785,
+              "hf_energy_ratio": 2.725035,
+              "hf_energy_reference": 10.443523,
+              "hf_energy_test": 28.458965,
+              "hf_explained_fraction": 0.928881,
+              "hf_invented_fraction": 0.071119,
+              "psnr_db": 38.7203,
+              "ssim": 0.942369
+            },
+            "nearest": {
+              "hf_correlation": 0.735048,
+              "hf_energy_ratio": 2.358956,
+              "hf_energy_reference": 10.443523,
+              "hf_energy_test": 24.635817,
+              "hf_explained_fraction": 0.540296,
+              "hf_invented_fraction": 0.459704,
+              "psnr_db": 36.3679,
+              "ssim": 0.88657
+            },
+            "procedural": {
+              "hf_correlation": 0.863657,
+              "hf_energy_ratio": 1.360763,
+              "hf_energy_reference": 10.443523,
+              "hf_energy_test": 14.211161,
+              "hf_explained_fraction": 0.745903,
+              "hf_invented_fraction": 0.254097,
+              "psnr_db": 35.6588,
+              "ssim": 0.903525
+            }
+          },
+          "rung_jpeg_bytes": 205419,
+          "rung_jpeg_quality": 85,
+          "rung_jpeg_sha256": "569c76eb7b3e067c9c29a7d4eee969323780bdf047bce405736485794d6b94b6",
+          "rung_kind": "standard",
+          "rung_px": 1080,
+          "scale_to_output": 0.4741,
+          "source_px_per_m": 225.0
+        },
+        {
+          "arms": {
+            "bicubic": {
+              "hf_correlation": 0.884011,
+              "hf_energy_ratio": 0.82055,
+              "hf_energy_reference": 10.443523,
+              "hf_energy_test": 8.569429,
+              "hf_explained_fraction": 0.781476,
+              "hf_invented_fraction": 0.218524,
+              "psnr_db": 43.024,
+              "ssim": 0.970406
+            },
+            "lanczos": {
+              "hf_correlation": 0.884084,
+              "hf_energy_ratio": 1.00819,
+              "hf_energy_reference": 10.443523,
+              "hf_energy_test": 10.529055,
+              "hf_explained_fraction": 0.781604,
+              "hf_invented_fraction": 0.218396,
+              "psnr_db": 42.7811,
+              "ssim": 0.969173
+            },
+            "lanczos_sharp": {
+              "hf_correlation": 0.872976,
+              "hf_energy_ratio": 2.558958,
+              "hf_energy_reference": 10.443523,
+              "hf_energy_test": 26.724533,
+              "hf_explained_fraction": 0.762088,
+              "hf_invented_fraction": 0.237912,
+              "psnr_db": 37.5246,
+              "ssim": 0.921233
+            },
+            "nearest": {
+              "hf_correlation": 0.774094,
+              "hf_energy_ratio": 1.301406,
+              "hf_energy_reference": 10.443523,
+              "hf_energy_test": 13.591263,
+              "hf_explained_fraction": 0.599221,
+              "hf_invented_fraction": 0.400779,
+              "psnr_db": 38.75,
+              "ssim": 0.929463
+            },
+            "procedural": {
+              "hf_correlation": 0.7771,
+              "hf_energy_ratio": 1.31151,
+              "hf_energy_reference": 10.443523,
+              "hf_energy_test": 13.69679,
+              "hf_explained_fraction": 0.603885,
+              "hf_invented_fraction": 0.396115,
+              "psnr_db": 35.0946,
+              "ssim": 0.882877
+            }
+          },
+          "rung_jpeg_bytes": 82961,
+          "rung_jpeg_quality": 85,
+          "rung_jpeg_sha256": "74a573ddf7925773ad3d68afdd81de348df4776b6ec1a28bd06034f4dc50a278",
+          "rung_kind": "standard",
+          "rung_px": 720,
+          "scale_to_output": 0.7111,
+          "source_px_per_m": 150.0
+        },
+        {
+          "arms": {
+            "bicubic": {
+              "hf_correlation": 0.648261,
+              "hf_energy_ratio": 0.540771,
+              "hf_energy_reference": 10.443523,
+              "hf_energy_test": 5.647554,
+              "hf_explained_fraction": 0.420242,
+              "hf_invented_fraction": 0.579758,
+              "psnr_db": 39.0921,
+              "ssim": 0.924192
+            },
+            "lanczos": {
+              "hf_correlation": 0.652617,
+              "hf_energy_ratio": 0.629107,
+              "hf_energy_reference": 10.443523,
+              "hf_energy_test": 6.570089,
+              "hf_explained_fraction": 0.42591,
+              "hf_invented_fraction": 0.57409,
+              "psnr_db": 39.0203,
+              "ssim": 0.923758
+            },
+            "lanczos_sharp": {
+              "hf_correlation": 0.641461,
+              "hf_energy_ratio": 1.448328,
+              "hf_energy_reference": 10.443523,
+              "hf_energy_test": 15.12565,
+              "hf_explained_fraction": 0.411472,
+              "hf_invented_fraction": 0.588528,
+              "psnr_db": 36.7818,
+              "ssim": 0.894805
+            },
+            "nearest": {
+              "hf_correlation": 0.560122,
+              "hf_energy_ratio": 0.699795,
+              "hf_energy_reference": 10.443523,
+              "hf_energy_test": 7.308328,
+              "hf_explained_fraction": 0.313737,
+              "hf_invented_fraction": 0.686263,
+              "psnr_db": 37.7109,
+              "ssim": 0.901124
+            },
+            "procedural": {
+              "hf_correlation": 0.543173,
+              "hf_energy_ratio": 0.916694,
+              "hf_energy_reference": 10.443523,
+              "hf_energy_test": 9.573519,
+              "hf_explained_fraction": 0.295037,
+              "hf_invented_fraction": 0.704963,
+              "psnr_db": 34.3228,
+              "ssim": 0.843202
+            }
+          },
+          "rung_jpeg_bytes": 34689,
+          "rung_jpeg_quality": 85,
+          "rung_jpeg_sha256": "cf29e58a8e1ac2a9d6675ab0cca17b66d20a195985e281b3a726068509c608d4",
+          "rung_kind": "standard",
+          "rung_px": 480,
+          "scale_to_output": 1.0667,
+          "source_px_per_m": 100.0
+        },
+        {
+          "arms": {
+            "bicubic": {
+              "hf_correlation": 0.018938,
+              "hf_energy_ratio": 0.009849,
+              "hf_energy_reference": 10.443523,
+              "hf_energy_test": 0.102863,
+              "hf_explained_fraction": 0.000359,
+              "hf_invented_fraction": 0.999641,
+              "psnr_db": 33.9518,
+              "ssim": 0.754548
+            },
+            "lanczos": {
+              "hf_correlation": 0.021844,
+              "hf_energy_ratio": 0.010233,
+              "hf_energy_reference": 10.443523,
+              "hf_energy_test": 0.106867,
+              "hf_explained_fraction": 0.000477,
+              "hf_invented_fraction": 0.999523,
+              "psnr_db": 33.9359,
+              "ssim": 0.754946
+            },
+            "lanczos_sharp": {
+              "hf_correlation": 0.021844,
+              "hf_energy_ratio": 0.010233,
+              "hf_energy_reference": 10.443523,
+              "hf_energy_test": 0.106867,
+              "hf_explained_fraction": 0.000477,
+              "hf_invented_fraction": 0.999523,
+              "psnr_db": 33.9359,
+              "ssim": 0.754946
+            },
+            "nearest": {
+              "hf_correlation": 0.005969,
+              "hf_energy_ratio": 0.085998,
+              "hf_energy_reference": 10.443523,
+              "hf_energy_test": 0.898122,
+              "hf_explained_fraction": 3.6e-05,
+              "hf_invented_fraction": 0.999964,
+              "psnr_db": 33.6315,
+              "ssim": 0.738965
+            },
+            "procedural": {
+              "hf_correlation": 0.009388,
+              "hf_energy_ratio": 0.25203,
+              "hf_energy_reference": 10.443523,
+              "hf_energy_test": 2.632082,
+              "hf_explained_fraction": 8.8e-05,
+              "hf_invented_fraction": 0.999912,
+              "psnr_db": 32.0753,
+              "ssim": 0.692015
+            }
+          },
+          "rung_jpeg_bytes": 2098,
+          "rung_jpeg_quality": 85,
+          "rung_jpeg_sha256": "19b1e6ad854065b6c0913c5c14e190b551c6da598c540f135bba40571ec1651e",
+          "rung_kind": "pipeline_equivalent",
+          "rung_px": 98,
+          "scale_to_output": 5.2245,
+          "source_px_per_m": 20.417
+        }
+      ],
+      "source_path": "/mnt/sharedOs/backrooms-track-a-runtime/resolution-ladder/polyhaven/concrete_layers_diff_8k.jpg",
+      "source_pixels": [
+        8192,
+        8192
+      ],
+      "source_sha256": "d46e1c4212d95ae3cf8b0d51cc9720e50862ae4fdb969a94405e5073676954ff"
+    }
+  ],
+  "no_model_weights_downloaded": true,
+  "non_commercial_research_only": true,
+  "output_density_px_per_m": 106.667,
+  "output_px": 512,
+  "purpose": "resolution ladder: recovered vs invented detail",
+  "rung_semantics": {
+    "1080": "1080 px over 4.8 m = 225 source px/m, 2.1x the output density (the authorized 1080p video mid rung at full-frame coverage)",
+    "204": "the canyon wall's measured unique source density, 42.49 px/m x 4.8 m = 204 px; the pipeline's effective resolution, below 480p",
+    "2160": "2160 px over the 4.8 m patch = 450 source px/m, 4.2x the output sheet density (a very-high-res close-range delivery)",
+    "480": "480 px over 4.8 m = 100 source px/m, 0.94x the output density (the first genuinely under-resolved standard rung)",
+    "720": "720 px over 4.8 m = 150 source px/m, 1.4x the output density (the library videos at full-frame coverage; already enough for a 512 px sheet)",
+    "98": "the hall wall's measured unique panorama-crop density, about 20.4 px/m x 4.8 m = 98 px; the Hunyuan 512x256 panorama bottleneck expressed as a source height"
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,324 @@
+{
+  "hunyuan_panorama": {
+    "degrees_per_pixel": [
+      0.7031,
+      0.7031
+    ],
+    "millimetres_per_pixel_at_2m": 24.54,
+    "millimetres_per_pixel_at_5m": 61.36,
+    "note": "The hall swatches are crops of this generated 512x256 panorama; #382 measured the panorama generator at 1.56 GiB / 262.7 s and #384 showed its depth is internally consistent but not a measurement of the filmed slot.",
+    "path": "godot_walk/source_library/sources/video-ccf9722164a0bdc8/hunyuan/attempt-005/panorama/panorama.png",
+    "sha256": "ab6ed18a33d959d53612f63d5bbc0700fd6ff89220d4a4cfb0bccdccdaca5213",
+    "size_px": [
+      512,
+      256
+    ]
+  },
+  "issue": 386,
+  "method": "unique crop pixels divided by the physical span each crop covers; repeat/tiling excluded from the information density",
+  "purpose": "measured source texel density of the existing measured-loft swatches",
+  "schema_version": 1,
+  "source_videos": [
+    {
+      "path": "data/videos/Antelope Canyon in 4K - World's Most Iconic Slot Canyon - UHD 4K.mp4",
+      "sha256": "22909eb734e4d8e2feede084e0305ae0aecefcc6dd5b46ca7ef884277e2a274a",
+      "size_px": [
+        1280,
+        720
+      ],
+      "source": "video-22909eb734e4d8e2"
+    },
+    {
+      "path": "data/videos/GoPro Awards_ Haunting FPV Drone Flight Through Abandoned Building.mp4",
+      "sha256": "ccf9722164a0bdc8aa0497e8f4ca16b30fcdc6b752192859fd8fef537ba5a0bb",
+      "size_px": [
+        1280,
+        720
+      ],
+      "source": "video-ccf9722164a0bdc8"
+    }
+  ],
+  "surfaces": [
+    {
+      "equivalent_source_height_px_for_4p8m": 204.0,
+      "equivalent_source_height_px_for_4p8m_by_axis": [
+        204.0,
+        320.0
+      ],
+      "manifest": "godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-loft-v2/textures/swatch_atlas_manifest.json",
+      "manifest_sha256": "04a64a98d43ff8c5825de87599af29a0813cbb182824ccb2d63772c64a747a39",
+      "output_density_px_per_m": [
+        108.784,
+        106.667
+      ],
+      "projected_density_same_crop": {
+        "1080p": [
+          63.74,
+          100.0
+        ],
+        "2160p": [
+          127.481,
+          200.0
+        ]
+      },
+      "room": "slot-canyon-loft-v2",
+      "sheet": "wall_section_sheet.png",
+      "sheet_px": [
+        2304,
+        512
+      ],
+      "source": "direct 720p frame crop wall_strata_dark, flat lower 160 px",
+      "source_crop_px": [
+        100,
+        160
+      ],
+      "source_density_px_per_m": [
+        42.494,
+        66.667
+      ],
+      "source_physical_m": [
+        2.3533,
+        2.4
+      ],
+      "source_shortfall_factor": [
+        2.56,
+        1.6
+      ],
+      "span_m": [
+        21.1795,
+        4.8
+      ],
+      "surface": "canyon wall",
+      "unique_source_px_per_output_texel": [
+        0.3906,
+        0.625
+      ]
+    },
+    {
+      "equivalent_source_height_px_for_4p8m": 172.8,
+      "equivalent_source_height_px_for_4p8m_by_axis": [
+        514.3,
+        172.8
+      ],
+      "manifest": "godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-loft-v2/textures/swatch_atlas_manifest.json",
+      "manifest_sha256": "04a64a98d43ff8c5825de87599af29a0813cbb182824ccb2d63772c64a747a39",
+      "output_density_px_per_m": [
+        101.489,
+        89.6
+      ],
+      "projected_density_same_crop": {
+        "1080p": [
+          160.714,
+          54.0
+        ],
+        "2160p": [
+          321.429,
+          108.0
+        ]
+      },
+      "realised_density_with_repeat_px_per_m": [
+        321.429,
+        36.0
+      ],
+      "repeat_adds_information": false,
+      "room": "slot-canyon-loft-v2",
+      "sheet": "floor_sheet.png",
+      "sheet_px": [
+        2048,
+        448
+      ],
+      "source": "direct 720p frame crop sandy_floor, mirror-tiled 3x laterally",
+      "source_crop_px": [
+        270,
+        180
+      ],
+      "source_density_px_per_m": [
+        107.143,
+        36.0
+      ],
+      "source_physical_m": [
+        2.52,
+        5.0
+      ],
+      "source_shortfall_factor": [
+        0.947,
+        2.489
+      ],
+      "span_m": [
+        20.1795,
+        5.0
+      ],
+      "surface": "canyon floor",
+      "tiled_repeat": 3.0,
+      "unique_source_px_per_output_texel": [
+        1.0557,
+        0.4018
+      ]
+    },
+    {
+      "equivalent_source_height_px_for_4p8m": 68.3,
+      "equivalent_source_height_px_for_4p8m_by_axis": [
+        98.0,
+        68.3
+      ],
+      "manifest": "godot_walk/source_library/sources/video-ccf9722164a0bdc8/rooms/industrial-hall-loft-v1/textures/swatch_atlas_manifest.json",
+      "manifest_sha256": "e5f12199a0602f200559a4f6c042189db2b15c9ae86746299063177c7769efb5",
+      "output_density_px_per_m": [
+        81.627,
+        99.556
+      ],
+      "projected_density_same_crop": {
+        "1080p": [
+          30.61,
+          21.333
+        ],
+        "2160p": [
+          61.22,
+          42.667
+        ]
+      },
+      "room": "industrial-hall-loft-v1",
+      "sheet": "wall_section_sheet.png",
+      "sheet_px": [
+        2048,
+        448
+      ],
+      "source": "64x64 crop of the 512x256 Hunyuan panorama, 8 variants",
+      "source_crop_px": [
+        64,
+        64
+      ],
+      "source_density_px_per_m": [
+        20.407,
+        14.222
+      ],
+      "source_physical_m": [
+        3.1362,
+        4.5
+      ],
+      "source_shortfall_factor": [
+        4.0,
+        7.0
+      ],
+      "span_m": [
+        25.0898,
+        4.5
+      ],
+      "surface": "hall wall",
+      "unique_source_px_per_output_texel": [
+        0.25,
+        0.1429
+      ]
+    },
+    {
+      "equivalent_source_height_px_for_4p8m": 29.6,
+      "equivalent_source_height_px_for_4p8m_by_axis": [
+        192.8,
+        29.6
+      ],
+      "manifest": "godot_walk/source_library/sources/video-ccf9722164a0bdc8/rooms/industrial-hall-loft-v1/textures/swatch_atlas_manifest.json",
+      "manifest_sha256": "e5f12199a0602f200559a4f6c042189db2b15c9ae86746299063177c7769efb5",
+      "output_density_px_per_m": [
+        61.22,
+        16.0
+      ],
+      "projected_density_same_crop": {
+        "1080p": [
+          60.264,
+          9.25
+        ],
+        "2160p": [
+          120.527,
+          18.5
+        ]
+      },
+      "room": "industrial-hall-loft-v1",
+      "sheet": "floor_sheet.png",
+      "sheet_px": [
+        1536,
+        192
+      ],
+      "source": "168x74 crop of the 512x256 Hunyuan panorama, 6 variants",
+      "source_crop_px": [
+        168,
+        74
+      ],
+      "source_density_px_per_m": [
+        40.176,
+        6.167
+      ],
+      "source_physical_m": [
+        4.1816,
+        12.0
+      ],
+      "source_shortfall_factor": [
+        1.524,
+        2.595
+      ],
+      "span_m": [
+        25.0898,
+        12.0
+      ],
+      "surface": "hall floor",
+      "unique_source_px_per_output_texel": [
+        0.6562,
+        0.3854
+      ]
+    },
+    {
+      "equivalent_source_height_px_for_4p8m": 28.8,
+      "equivalent_source_height_px_for_4p8m_by_axis": [
+        202.0,
+        28.8
+      ],
+      "manifest": "godot_walk/source_library/sources/video-ccf9722164a0bdc8/rooms/industrial-hall-loft-v1/textures/swatch_atlas_manifest.json",
+      "manifest_sha256": "e5f12199a0602f200559a4f6c042189db2b15c9ae86746299063177c7769efb5",
+      "output_density_px_per_m": [
+        61.22,
+        13.333
+      ],
+      "projected_density_same_crop": {
+        "1080p": [
+          63.133,
+          9.0
+        ],
+        "2160p": [
+          126.266,
+          18.0
+        ]
+      },
+      "room": "industrial-hall-loft-v1",
+      "sheet": "ceiling_sheet.png",
+      "sheet_px": [
+        1536,
+        160
+      ],
+      "source": "176x72 crop of the 512x256 Hunyuan panorama, 6 variants",
+      "source_crop_px": [
+        176,
+        72
+      ],
+      "source_density_px_per_m": [
+        42.089,
+        6.0
+      ],
+      "source_physical_m": [
+        4.1816,
+        12.0
+      ],
+      "source_shortfall_factor": [
+        1.455,
+        2.222
+      ],
+      "span_m": [
+        25.0898,
+        12.0
+      ],
+      "surface": "hall ceiling",
+      "unique_source_px_per_output_texel": [
+        0.6875,
+        0.45
+      ]
+    }
+  ]
+}
