@@ -1,0 +1,51 @@
+{
+  "held_out_frame": "frame_08_idx1068.png",
+  "interpretation": "explained rises with atlas density but stays far below 1 even when the atlas holds the exact frame; the remaining loss is the mesh, not the sheet or the fusion",
+  "issue": 397,
+  "method": "the held-out frame alone textures the atlas at each size; the mesh is rendered from the held-out pose and scored against the frame on the texels the oracle genuinely sourced",
+  "operator_approved": false,
+  "records": [
+    {
+      "coverage_fraction": 0.129554,
+      "hf_energy_ratio": 0.129571,
+      "hf_explained_fraction": 0.086389,
+      "sheet_px": [
+        3520,
+        384
+      ],
+      "valid_pixels": 833042
+    },
+    {
+      "coverage_fraction": 0.129217,
+      "hf_energy_ratio": 0.182465,
+      "hf_explained_fraction": 0.148585,
+      "sheet_px": [
+        4608,
+        512
+      ],
+      "valid_pixels": 834030
+    },
+    {
+      "coverage_fraction": 0.129035,
+      "hf_energy_ratio": 0.221381,
+      "hf_explained_fraction": 0.196653,
+      "sheet_px": [
+        5632,
+        608
+      ],
+      "valid_pixels": 834098
+    },
+    {
+      "coverage_fraction": 0.128762,
+      "hf_energy_ratio": 0.274215,
+      "hf_explained_fraction": 0.270786,
+      "sheet_px": [
+        7040,
+        768
+      ],
+      "valid_pixels": 834621
+    }
+  ],
+  "schema_version": 1,
+  "status": "oracle instrument ceiling versus atlas density"
+}

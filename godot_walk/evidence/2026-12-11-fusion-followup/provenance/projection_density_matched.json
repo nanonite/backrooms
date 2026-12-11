@@ -1,0 +1,284 @@
+{
+  "arm": "cathedral",
+  "comparison_to_396": {
+    "this_wall_density_ratio_to_source": 0.997335,
+    "this_wall_output_px_per_m_median": 132.342,
+    "wall_density_ratio_to_source": 1.3056,
+    "wall_output_px_per_m_median": 173.249,
+    "wall_sheet_px": [
+      4608,
+      512
+    ],
+    "wall_source_px_per_m_median": 132.696
+  },
+  "floor": {
+    "coverage_fraction": 0.246386,
+    "density": {
+      "covered_area_m2": 19.5416,
+      "covered_faces": 390,
+      "density_match_median_ratio": 0.982451,
+      "gate_g5_interpretation": "every source-sampled face supplies at least one source pixel per output texel on both axes (G5's both-axis rule); faces the source cannot support are masked to the swatch and counted, not painted",
+      "gate_g5_sampled_pass": true,
+      "masked": {
+        "area_fraction": 0.62597,
+        "area_m2": 17.0227,
+        "faces": 282,
+        "reasons": {
+          "below_density": 200,
+          "grazing": 0,
+          "unseen": 82
+        }
+      },
+      "output_px_per_m": {
+        "texel_area_median": 131.907,
+        "worst_axis_median": 140.103
+      },
+      "sampled": {
+        "area_m2": 10.1714,
+        "faces": 190,
+        "output_px_per_m_median": 138.71,
+        "source_over_output_texel_area": {
+          "median": 1.244121,
+          "min": 1.043399
+        },
+        "source_over_output_worst_axis": {
+          "median": 1.14846,
+          "min": 1.00231
+        },
+        "source_px_per_m_median": 164.555
+      },
+      "source_px_per_m": {
+        "median": 142.605,
+        "quantiles": {
+          "0.0": 53.445,
+          "0.05": 71.598,
+          "0.25": 119.086,
+          "0.5": 142.605,
+          "0.75": 164.057,
+          "0.95": 194.917,
+          "1.0": 231.983
+        }
+      }
+    },
+    "faces": {
+      "face_count": 472,
+      "masked_area_fraction": 0.62597,
+      "masked_area_m2": 17.0227,
+      "masked_faces": 282,
+      "output_px_per_m": {
+        "median_sampled": 138.71,
+        "median_seen": 140.103
+      },
+      "reasons": {
+        "below_density": {
+          "area_fraction": 0.344567,
+          "area_m2": 9.3702,
+          "faces": 200
+        },
+        "excluded": {
+          "area_fraction": 0.0,
+          "area_m2": 0.0,
+          "faces": 0
+        },
+        "grazing": {
+          "area_fraction": 0.0,
+          "area_m2": 0.0,
+          "faces": 0
+        },
+        "unseen": {
+          "area_fraction": 0.281403,
+          "area_m2": 7.6525,
+          "faces": 82
+        }
+      },
+      "sampled_area_fraction": 0.37403,
+      "sampled_area_m2": 10.1714,
+      "sampled_faces": 190
+    },
+    "holes": {
+      "hole_fraction": 0.756488,
+      "method": "committed #395 swatch sheet fallback"
+    },
+    "mean_hits_per_covered_texel": 1.2254,
+    "sheet_path": "/mnt/sharedOs/backrooms-track-a-runtime/fusion-followup/derived/sheets/floor_matched_1792x384.png",
+    "sheet_px": [
+      1792,
+      384
+    ],
+    "sheet_sha256": "c21a02cc2adb8b912ab56adea84e8cadd415d1405a3faebce974378fe7ea4dbd"
+  },
+  "gate_g5": {
+    "fallback_note": "masked faces carry the committed #395 swatch, not upsampled source; their area fraction is reported under faces.reasons",
+    "floor_sampled_area_fraction": 0.37403,
+    "interpretation": "every source-sampled face supplies at least one source pixel per output texel on both axes (G5's both-axis rule); faces the source cannot support are masked to the swatch and counted, not painted",
+    "sampled_pass": true,
+    "wall_sampled_area_fraction": 0.386092
+  },
+  "issue": 397,
+  "mesh": {
+    "floor_faces": 472,
+    "path": "/mnt/sharedOs/backrooms-track-a-runtime/matched-source-fusion/derived/fields/cathedral_colmap_mesh.json",
+    "sha256": "edf398af257e44253e1577b94173effc29d47db22863458309afafcb0c442606",
+    "triangle_count": 2832,
+    "wall_faces": 2360
+  },
+  "operator_approved": false,
+  "parameters": {
+    "fusion": "per-texel robust weighted mean; weight = (source px/m / 100)^2 * (0.2 + source gradient / 80) * (0.25 + cos^2) * frame sharpness; samples over 42 RGB from the view median are rejected",
+    "max_views_per_face": 4,
+    "min_sampling_cos": 0.25,
+    "no_upsample": "a view is used only when source px/m >= output px/m",
+    "sharpness": {
+      "definition": "clipped Laplacian-variance ratio to the set median",
+      "values": {
+        "frame_00_idx1005.png": 1.0726,
+        "frame_01_idx1013.png": 1.3812,
+        "frame_02_idx1021.png": 0.7936,
+        "frame_03_idx1029.png": 1.0793,
+        "frame_04_idx1037.png": 1.0841,
+        "frame_05_idx1044.png": 0.9994,
+        "frame_06_idx1052.png": 1.2716,
+        "frame_07_idx1060.png": 1.2935,
+        "frame_08_idx1068.png": 1.2005,
+        "frame_09_idx1076.png": 0.7098,
+        "frame_10_idx1084.png": 0.6478,
+        "frame_11_idx1092.png": 0.7196,
+        "frame_12_idx1100.png": 2.0,
+        "frame_13_idx1108.png": 1.4974,
+        "frame_14_idx1116.png": 1.0006,
+        "frame_15_idx1123.png": 0.5,
+        "frame_16_idx1131.png": 0.5882,
+        "frame_17_idx1139.png": 0.5207,
+        "frame_18_idx1147.png": 0.5,
+        "frame_19_idx1155.png": 0.5
+      }
+    },
+    "supersample": 2
+  },
+  "registration_accepted": false,
+  "scale_calibrated": false,
+  "schema_version": 1,
+  "source": {
+    "clip": "/mnt/sharedOs/backrooms-track-a-runtime/resolution-ladder/peertube/slot-canyon-cathedral-gorge.mp4",
+    "clip_sha256": "c0cf28224e8110e947e55109a1a52ce3e1ca900715bac234db3deba41f0f6961",
+    "licence": "CC BY-SA 4.0; fused sheets stay in the runtime tree"
+  },
+  "status": "density-matched projection and masked fusion",
+  "wall": {
+    "chosen_histogram": {
+      "frame_00_idx1005.png": 97,
+      "frame_01_idx1013.png": 91,
+      "frame_02_idx1021.png": 93,
+      "frame_03_idx1029.png": 94,
+      "frame_04_idx1037.png": 80,
+      "frame_05_idx1044.png": 56,
+      "frame_06_idx1052.png": 96,
+      "frame_07_idx1060.png": 107,
+      "frame_08_idx1068.png": 114,
+      "frame_09_idx1076.png": 100,
+      "frame_10_idx1084.png": 101,
+      "frame_11_idx1092.png": 111,
+      "frame_12_idx1100.png": 97,
+      "frame_13_idx1108.png": 65,
+      "frame_14_idx1116.png": 49,
+      "frame_15_idx1123.png": 54,
+      "frame_16_idx1131.png": 56,
+      "frame_17_idx1139.png": 25,
+      "frame_18_idx1147.png": 5
+    },
+    "coverage_fraction": 0.316817,
+    "density": {
+      "covered_area_m2": 70.4649,
+      "covered_faces": 1725,
+      "density_match_median_ratio": 0.997335,
+      "gate_g5_interpretation": "every source-sampled face supplies at least one source pixel per output texel on both axes (G5's both-axis rule); faces the source cannot support are masked to the swatch and counted, not painted",
+      "gate_g5_sampled_pass": true,
+      "masked": {
+        "area_fraction": 0.614032,
+        "area_m2": 62.4037,
+        "faces": 1532,
+        "reasons": {
+          "below_density": 543,
+          "grazing": 354,
+          "unseen": 635
+        }
+      },
+      "output_px_per_m": {
+        "texel_area_median": 105.675,
+        "worst_axis_median": 132.342
+      },
+      "sampled": {
+        "area_m2": 39.2257,
+        "faces": 828,
+        "output_px_per_m_median": 132.406,
+        "source_over_output_texel_area": {
+          "median": 2.068997,
+          "min": 1.253975
+        },
+        "source_over_output_worst_axis": {
+          "median": 1.641507,
+          "min": 1.00132
+        },
+        "source_px_per_m_median": 218.492
+      },
+      "source_px_per_m": {
+        "median": 132.696,
+        "quantiles": {
+          "0.0": 15.598,
+          "0.05": 38.017,
+          "0.25": 75.814,
+          "0.5": 132.696,
+          "0.75": 214.985,
+          "0.95": 418.771,
+          "1.0": 856.796
+        }
+      }
+    },
+    "faces": {
+      "face_count": 2360,
+      "masked_area_fraction": 0.613908,
+      "masked_area_m2": 62.3911,
+      "masked_faces": 1529,
+      "output_px_per_m": {
+        "median_sampled": 132.407,
+        "median_seen": 132.342
+      },
+      "reasons": {
+        "below_density": {
+          "area_fraction": 0.200303,
+          "area_m2": 20.3566,
+          "faces": 577
+        },
+        "excluded": {
+          "area_fraction": 0.0,
+          "area_m2": 0.0,
+          "faces": 0
+        },
+        "grazing": {
+          "area_fraction": 0.106958,
+          "area_m2": 10.87,
+          "faces": 317
+        },
+        "unseen": {
+          "area_fraction": 0.306648,
+          "area_m2": 31.1645,
+          "faces": 635
+        }
+      },
+      "sampled_area_fraction": 0.386092,
+      "sampled_area_m2": 39.2382,
+      "sampled_faces": 831
+    },
+    "holes": {
+      "hole_fraction": 0.68814,
+      "method": "committed #395 swatch sheet fallback"
+    },
+    "mean_hits_per_covered_texel": 1.9035,
+    "sheet_path": "/mnt/sharedOs/backrooms-track-a-runtime/fusion-followup/derived/sheets/wall_matched_3520x384.png",
+    "sheet_px": [
+      3520,
+      384
+    ],
+    "sheet_sha256": "3c26a10427ccc826e03e02e463c25de25c6aad57578b946de84f259ff340e3cb"
+  }
+}

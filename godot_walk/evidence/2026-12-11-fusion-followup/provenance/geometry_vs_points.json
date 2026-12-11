@@ -1,0 +1,78 @@
+{
+  "bridge_reprojection": {
+    "mean_px": 2.0399,
+    "median_px": 1.3586,
+    "note": "pinhole bridge ignores the COLMAP SIMPLE_RADIAL k1=0.0118, so part of this residual is lens distortion at the frame edge",
+    "p95_px": 6.837,
+    "samples": 8000
+  },
+  "camera_height_above_mesh_floor_m": {
+    "declared_eye_height_m": 1.6,
+    "max": 2.6935,
+    "median": 2.4588,
+    "median_offset_m": 0.8588,
+    "min": 1.9446
+  },
+  "high_frequency_implication": {
+    "median_plan_error_px": 55.26,
+    "note": "the #386 high-pass splits at sigma 1.0 px; a plan error of this size puts the same wall point tens of pixels apart in two views, which decorrelates the high-pass content regardless of texture",
+    "p75_plan_error_px": 108.66,
+    "wall_source_px_per_m": 132.696
+  },
+  "inputs": {
+    "bridge": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-10-matched-source-fusion/provenance/bridge_cathedral_colmap.json",
+    "colmap_mean_reprojection_error_px": 0.548,
+    "colmap_points": 8550,
+    "mesh": "/mnt/sharedOs/backrooms-track-a-runtime/matched-source-fusion/derived/fields/cathedral_colmap_mesh.json",
+    "sfm": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-10-matched-source-fusion/provenance/sfm_cathedral_A.json",
+    "sparse_model": "/mnt/sharedOs/backrooms-track-a-runtime/matched-source-fusion/derived/work/colmap_cathedral_A/sparse/0"
+  },
+  "interpretation": "camera registration is tight (COLMAP 0.548 px) but the measured loft is a smooth approximation of the real wall, not a reconstruction; G7's rendered high-pass comparison is therefore geometry-limited",
+  "issue": 397,
+  "operator_approved": false,
+  "point_to_mesh_surface_m": {
+    "faces": 2832,
+    "max_m": 3.8135,
+    "median_m": 0.3993,
+    "p25_m": 0.1785,
+    "p75_m": 0.8557,
+    "p95_m": 2.107
+  },
+  "point_to_mesh_surface_with_eye_lift_m": {
+    "faces": 2832,
+    "max_m": 4.2419,
+    "median_m": 1.0178,
+    "p25_m": 0.7352,
+    "p75_m": 1.291,
+    "p95_m": 2.1139
+  },
+  "point_to_wall_plan_m": {
+    "median_m": 0.4165,
+    "p25_m": 0.1842,
+    "p75_m": 0.8189,
+    "p95_m": 1.7866
+  },
+  "point_to_wall_surface_m": {
+    "faces": 2360,
+    "max_m": 3.8135,
+    "median_m": 0.4858,
+    "p25_m": 0.213,
+    "p75_m": 0.9389,
+    "p95_m": 2.107
+  },
+  "points_inside_mesh_range": {
+    "count": 4213,
+    "total": 8550,
+    "z_range_m": [
+      0.5656,
+      13.3548
+    ]
+  },
+  "schema_version": 1,
+  "similarity": {
+    "note": "re-fit from the saved SFM centres to the bridge centres",
+    "rms_m": 5.1e-07,
+    "scale": 1.02538209
+  },
+  "status": "candidate mesh compared with the COLMAP points"
+}
