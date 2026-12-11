@@ -1,0 +1,59 @@
+{
+  "frame": {
+    "camera_centres_y_m": {
+      "max": 2.6935,
+      "median": 2.4588,
+      "min": 1.9446
+    },
+    "camera_forward_tilt_from_plan_degrees": 3.296,
+    "camera_height_above_mesh_floor_m": 2.4588,
+    "declared_eye_height_m": 1.6,
+    "interpretation": "the camera-only similarity leaves a large roll about the nearly straight path; the room frame's y is not the COLMAP vertical. The mesh is authored in that same rolled frame, so the plan metric is measured perpendicular to room y, not to gravity. This is a frame ambiguity, not a projection error.",
+    "median_camera_forward": [
+      0.34505,
+      0.05747,
+      0.93652
+    ],
+    "path_climb_degrees": -0.275,
+    "path_plan_direction": [
+      0.22268,
+      0.97489
+    ],
+    "sfm_vertical_angle_from_room_y_degrees": 67.169,
+    "sfm_vertical_in_room": [
+      0.85805,
+      0.38802,
+      -0.33643
+    ],
+    "similarity_rms_m": 5.1e-07
+  },
+  "implementation_px": {
+    "max": 0.000693,
+    "meaning": "bridge pinhole vs COLMAP's distortion-free projection of the same point; tests the similarity, pose convention and centring",
+    "median": 0.000139,
+    "p95": 0.000361,
+    "pass": true,
+    "target_p95": 0.1
+  },
+  "issue": 398,
+  "observation_residual_px": {
+    "against_raw": {
+      "median": 1.2751,
+      "p95": 5.6076
+    },
+    "against_undistorted": {
+      "median": 0.481,
+      "p95": 1.5186
+    },
+    "distortion_shift": {
+      "meaning": "raw observed pixel minus COLMAP-undistorted pixel",
+      "median": 0.9795,
+      "p95": 5.5599
+    },
+    "note": "the bridge drops SIMPLE_RADIAL k1; in the undistorted pixel domain the pinhole bridge agrees with the COLMAP solve"
+  },
+  "operator_approved": false,
+  "samples": 2666,
+  "schema_version": 1,
+  "status": "projection loop and frame audit"
+}

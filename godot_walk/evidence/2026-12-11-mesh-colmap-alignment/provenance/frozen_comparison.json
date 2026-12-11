@@ -1,0 +1,214 @@
+{
+  "baseline_reproduction": {
+    "expected": {
+      "median_energy": 0.1078,
+      "median_explained": 0.070802
+    },
+    "matches": true,
+    "observed": {
+      "median_energy": 0.1078,
+      "median_explained": 0.070802
+    }
+  },
+  "frozen_parameters": {
+    "floor_atlas_px": [
+      1792,
+      384
+    ],
+    "frames": [
+      "frame_07_idx1060.png",
+      "frame_08_idx1068.png",
+      "frame_09_idx1076.png",
+      "frame_10_idx1084.png",
+      "frame_11_idx1092.png",
+      "frame_12_idx1100.png"
+    ],
+    "fusion_weights": "density^2 * (0.2 + gradient) * (0.25 + cos^2) * sharpness",
+    "projector": "fusion_match (the #397 projector)",
+    "scorer": "masked high-pass, sigma 1.0 px (#386)",
+    "uv_layout": "unique_two_sided",
+    "wall_atlas_px": [
+      3520,
+      384
+    ]
+  },
+  "issue": 398,
+  "operator_approved": false,
+  "per_frame": [
+    {
+      "geometric": {
+        "fused_energy": 0.310611,
+        "fused_explained": 2e-06,
+        "oracle_energy": 0.313201,
+        "oracle_explained": 0.029488,
+        "pixels": 1075252,
+        "single_explained": 0.0
+      },
+      "held_out": "frame_07_idx1060.png",
+      "joint_valid": {
+        "fused_energy": 0.162041,
+        "fused_explained": 4.2e-05,
+        "oracle_energy": 0.136592,
+        "oracle_explained": 0.040167,
+        "pixels": 502604,
+        "single_explained": 2e-06
+      },
+      "oracle_coverage_fraction": 0.156462,
+      "oracle_valid": {
+        "fused_energy": 0.248877,
+        "fused_explained": 6e-06,
+        "oracle_energy": 0.135319,
+        "oracle_explained": 0.090869,
+        "pixels": 865105,
+        "single_explained": 0.0
+      }
+    },
+    {
+      "geometric": {
+        "fused_energy": 0.295299,
+        "fused_explained": 2.1e-05,
+        "oracle_energy": 0.324429,
+        "oracle_explained": 0.028112,
+        "pixels": 1009317,
+        "single_explained": 7e-06
+      },
+      "held_out": "frame_08_idx1068.png",
+      "joint_valid": {
+        "fused_energy": 0.118716,
+        "fused_explained": 6.1e-05,
+        "oracle_energy": 0.129964,
+        "oracle_explained": 0.030857,
+        "pixels": 588298,
+        "single_explained": 8.2e-05
+      },
+      "oracle_coverage_fraction": 0.129554,
+      "oracle_valid": {
+        "fused_energy": 0.21364,
+        "fused_explained": 3.2e-05,
+        "oracle_energy": 0.129571,
+        "oracle_explained": 0.086389,
+        "pixels": 833042,
+        "single_explained": 1.8e-05
+      }
+    },
+    {
+      "geometric": {
+        "fused_energy": 0.403293,
+        "fused_explained": 6e-06,
+        "oracle_energy": 0.353079,
+        "oracle_explained": 0.020111,
+        "pixels": 990743,
+        "single_explained": 0.0
+      },
+      "held_out": "frame_09_idx1076.png",
+      "joint_valid": {
+        "fused_energy": 0.164248,
+        "fused_explained": 1.3e-05,
+        "oracle_energy": 0.141731,
+        "oracle_explained": 0.022697,
+        "pixels": 648572,
+        "single_explained": 2e-06
+      },
+      "oracle_coverage_fraction": 0.097368,
+      "oracle_valid": {
+        "fused_energy": 0.291353,
+        "fused_explained": 2.7e-05,
+        "oracle_energy": 0.109228,
+        "oracle_explained": 0.077033,
+        "pixels": 832006,
+        "single_explained": 3e-06
+      }
+    },
+    {
+      "geometric": {
+        "fused_energy": 0.468579,
+        "fused_explained": 4e-06,
+        "oracle_energy": 0.309641,
+        "oracle_explained": 0.017504,
+        "pixels": 1017632,
+        "single_explained": 7e-06
+      },
+      "held_out": "frame_10_idx1084.png",
+      "joint_valid": {
+        "fused_energy": 0.181779,
+        "fused_explained": 0.0,
+        "oracle_energy": 0.147263,
+        "oracle_explained": 0.018118,
+        "pixels": 705037,
+        "single_explained": 1e-06
+      },
+      "oracle_coverage_fraction": 0.078652,
+      "oracle_valid": {
+        "fused_energy": 0.331398,
+        "fused_explained": 1e-06,
+        "oracle_energy": 0.104271,
+        "oracle_explained": 0.06457,
+        "pixels": 829807,
+        "single_explained": 7e-06
+      }
+    },
+    {
+      "geometric": {
+        "fused_energy": 0.433648,
+        "fused_explained": 3e-06,
+        "oracle_energy": 0.326234,
+        "oracle_explained": 0.015295,
+        "pixels": 1077974,
+        "single_explained": 6e-06
+      },
+      "held_out": "frame_11_idx1092.png",
+      "joint_valid": {
+        "fused_energy": 0.177154,
+        "fused_explained": 2.4e-05,
+        "oracle_energy": 0.192042,
+        "oracle_explained": 0.014065,
+        "pixels": 717585,
+        "single_explained": 5e-06
+      },
+      "oracle_coverage_fraction": 0.074609,
+      "oracle_valid": {
+        "fused_energy": 0.310837,
+        "fused_explained": 2.1e-05,
+        "oracle_energy": 0.106281,
+        "oracle_explained": 0.062043,
+        "pixels": 858207,
+        "single_explained": 2.3e-05
+      }
+    },
+    {
+      "geometric": {
+        "fused_energy": 0.17998,
+        "fused_explained": 3e-06,
+        "oracle_energy": 0.282976,
+        "oracle_explained": 0.00848,
+        "pixels": 1095624,
+        "single_explained": 0.0
+      },
+      "held_out": "frame_12_idx1100.png",
+      "joint_valid": {
+        "fused_energy": 0.064264,
+        "fused_explained": 1.6e-05,
+        "oracle_energy": 0.158218,
+        "oracle_explained": 0.009047,
+        "pixels": 793121,
+        "single_explained": 1.2e-05
+      },
+      "oracle_coverage_fraction": 0.058819,
+      "oracle_valid": {
+        "fused_energy": 0.092678,
+        "fused_explained": 9e-06,
+        "oracle_energy": 0.090262,
+        "oracle_explained": 0.036171,
+        "pixels": 846491,
+        "single_explained": 0.0
+      }
+    }
+  ],
+  "schema_version": 1,
+  "source_area": {
+    "floor_sampled_area_fraction": 0.37403,
+    "note": "carried unchanged from #397; the arms re-measure it for their own mesh",
+    "wall_sampled_area_fraction": 0.386092
+  },
+  "status": "frozen #397 comparison for the alignment arms"
+}

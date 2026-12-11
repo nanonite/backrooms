@@ -1,0 +1,282 @@
+{
+  "chosen_sheets_px": {
+    "floor": [
+      1792,
+      384
+    ],
+    "wall": [
+      3520,
+      384
+    ]
+  },
+  "floor": {
+    "choice": {
+      "achieved_median_px_per_m": 140.103,
+      "achieved_over_target": 0.982453,
+      "chosen_px": [
+        1792,
+        384
+      ],
+      "reference_median_px_per_m": 160.99,
+      "reference_px": [
+        2048,
+        448
+      ],
+      "scale": 0.885802,
+      "target_px_per_m": 142.605
+    },
+    "reference_px": [
+      2048,
+      448
+    ],
+    "source_median_px_per_m": 142.605,
+    "surface": "floor",
+    "sweep": [
+      {
+        "achieved_median_px_per_m": 61.915,
+        "chosen_px": [
+          800,
+          160
+        ],
+        "masked_reasons": {
+          "below_density": 6,
+          "grazing": 0,
+          "unseen": 82
+        },
+        "sampled_area_fraction": 0.7058815529348418,
+        "sampled_gate_pass": true,
+        "target_px_per_m": 64.0
+      },
+      {
+        "achieved_median_px_per_m": 76.572,
+        "chosen_px": [
+          992,
+          192
+        ],
+        "masked_reasons": {
+          "below_density": 35,
+          "grazing": 0,
+          "unseen": 82
+        },
+        "sampled_area_fraction": 0.6507592632751595,
+        "sampled_gate_pass": true,
+        "target_px_per_m": 80.0
+      },
+      {
+        "achieved_median_px_per_m": 96.857,
+        "chosen_px": [
+          1248,
+          256
+        ],
+        "masked_reasons": {
+          "below_density": 70,
+          "grazing": 0,
+          "unseen": 82
+        },
+        "sampled_area_fraction": 0.5899408811082827,
+        "sampled_gate_pass": true,
+        "target_px_per_m": 100.0
+      },
+      {
+        "achieved_median_px_per_m": 113.782,
+        "chosen_px": [
+          1440,
+          320
+        ],
+        "masked_reasons": {
+          "below_density": 94,
+          "grazing": 0,
+          "unseen": 82
+        },
+        "sampled_area_fraction": 0.549516642934241,
+        "sampled_gate_pass": true,
+        "target_px_per_m": 115.0
+      },
+      {
+        "achieved_median_px_per_m": 129.756,
+        "chosen_px": [
+          1664,
+          352
+        ],
+        "masked_reasons": {
+          "below_density": 142,
+          "grazing": 0,
+          "unseen": 82
+        },
+        "sampled_area_fraction": 0.47365086855339344,
+        "sampled_gate_pass": true,
+        "target_px_per_m": 132.696
+      },
+      {
+        "achieved_median_px_per_m": 148.746,
+        "chosen_px": [
+          1888,
+          416
+        ],
+        "masked_reasons": {
+          "below_density": 243,
+          "grazing": 0,
+          "unseen": 82
+        },
+        "sampled_area_fraction": 0.2947222247734857,
+        "sampled_gate_pass": true,
+        "target_px_per_m": 150.0
+      },
+      {
+        "achieved_median_px_per_m": 173.266,
+        "chosen_px": [
+          2208,
+          480
+        ],
+        "masked_reasons": {
+          "below_density": 329,
+          "grazing": 0,
+          "unseen": 82
+        },
+        "sampled_area_fraction": 0.13360260359676945,
+        "sampled_gate_pass": true,
+        "target_px_per_m": 175.0
+      }
+    ]
+  },
+  "issue": 397,
+  "method": {
+    "choice": "scale the reference atlas so the covered-face median output density equals the measured source median",
+    "mask": "a face is source-sampled only when its best view supplies at least one source pixel per output texel on the worst axis and its incidence cosine is at least the sampling floor; other faces fall back to the committed #395 swatch and are counted",
+    "min_sampling_cos": 0.25,
+    "source_density": "per-face best-view projected px/m from the 20 #396 COLMAP cameras on the Cathedral loft, occlusion and incidence tested"
+  },
+  "operator_approved": false,
+  "schema_version": 1,
+  "status": "atlas resolution chosen from measured source density",
+  "wall": {
+    "choice": {
+      "achieved_median_px_per_m": 132.342,
+      "achieved_over_target": 0.997335,
+      "chosen_px": [
+        3520,
+        384
+      ],
+      "reference_median_px_per_m": 173.249,
+      "reference_px": [
+        4608,
+        512
+      ],
+      "scale": 0.765926,
+      "target_px_per_m": 132.696
+    },
+    "reference_px": [
+      4608,
+      512
+    ],
+    "source_median_px_per_m": 132.696,
+    "surface": "wall",
+    "sweep": [
+      {
+        "achieved_median_px_per_m": 63.763,
+        "chosen_px": [
+          1696,
+          160
+        ],
+        "masked_reasons": {
+          "below_density": 91,
+          "grazing": 354,
+          "unseen": 635
+        },
+        "sampled_area_fraction": 0.5554527861538759,
+        "sampled_gate_pass": true,
+        "target_px_per_m": 64.0
+      },
+      {
+        "achieved_median_px_per_m": 79.405,
+        "chosen_px": [
+          2112,
+          224
+        ],
+        "masked_reasons": {
+          "below_density": 204,
+          "grazing": 354,
+          "unseen": 635
+        },
+        "sampled_area_fraction": 0.5211398603434586,
+        "sampled_gate_pass": true,
+        "target_px_per_m": 80.0
+      },
+      {
+        "achieved_median_px_per_m": 99.858,
+        "chosen_px": [
+          2656,
+          288
+        ],
+        "masked_reasons": {
+          "below_density": 350,
+          "grazing": 354,
+          "unseen": 635
+        },
+        "sampled_area_fraction": 0.4719178541281481,
+        "sampled_gate_pass": true,
+        "target_px_per_m": 100.0
+      },
+      {
+        "achieved_median_px_per_m": 114.295,
+        "chosen_px": [
+          3040,
+          320
+        ],
+        "masked_reasons": {
+          "below_density": 436,
+          "grazing": 354,
+          "unseen": 635
+        },
+        "sampled_area_fraction": 0.43435291467344805,
+        "sampled_gate_pass": true,
+        "target_px_per_m": 115.0
+      },
+      {
+        "achieved_median_px_per_m": 132.342,
+        "chosen_px": [
+          3520,
+          384
+        ],
+        "masked_reasons": {
+          "below_density": 543,
+          "grazing": 354,
+          "unseen": 635
+        },
+        "sampled_area_fraction": 0.38596826507274706,
+        "sampled_gate_pass": true,
+        "target_px_per_m": 132.696
+      },
+      {
+        "achieved_median_px_per_m": 149.184,
+        "chosen_px": [
+          3968,
+          416
+        ],
+        "masked_reasons": {
+          "below_density": 652,
+          "grazing": 354,
+          "unseen": 635
+        },
+        "sampled_area_fraction": 0.3352880185485628,
+        "sampled_gate_pass": true,
+        "target_px_per_m": 150.0
+      },
+      {
+        "achieved_median_px_per_m": 174.452,
+        "chosen_px": [
+          4640,
+          512
+        ],
+        "masked_reasons": {
+          "below_density": 786,
+          "grazing": 354,
+          "unseen": 635
+        },
+        "sampled_area_fraction": 0.2798502876158742,
+        "sampled_gate_pass": true,
+        "target_px_per_m": 175.0
+      }
+    ]
+  }
+}

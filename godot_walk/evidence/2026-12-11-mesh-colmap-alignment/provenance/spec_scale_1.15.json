@@ -1,0 +1,535 @@
+{
+  "authored_path": {
+    "interpolation": "uniform Catmull-Rom through the 20 COLMAP camera centres",
+    "length_m": 11.995,
+    "minimum_nonadjacent_centre_distance_m": 0.0,
+    "net_turn_degrees": 2.5,
+    "note": "stations are COLMAP camera centres in the VGGT metric frame; the path is not re-authored",
+    "sample_count": 58,
+    "samples_per_station_interval": 3,
+    "sinuosity": 1.0053,
+    "span_m": 11.9321,
+    "turn_angle_degrees": 71.51
+  },
+  "candidate_id": "scale-1.15",
+  "generation": {
+    "generator": "slot-canyon spec-driven sweep (the #378-#385 builder family, #395 UV layer)",
+    "hand_adjustments": [
+      {
+        "change": "COLMAP camera path used for the stations instead of the raw VGGT path",
+        "reason": "VGGT frame-to-frame headings swing by up to 80 degrees over a 0.5-1.0 m step; the swept ring folds and the bridged cameras lose point-to-point alignment. COLMAP solves all 20 frames at 0.55 px and its path has 1.005 sinuosity"
+      },
+      {
+        "change": "VGGT still supplies the declared 1.6 m scale, width and height",
+        "reason": "COLMAP scale is arbitrary; a 3-D similarity to the VGGT centres gives 1.025x with 0.85 m RMS residual, which is the VGGT path noise, not a metric claim"
+      },
+      {
+        "change": "upper band clamped to 0.78 of the measured waist",
+        "reason": "the VGGT upper band is noisy (0.19-2.37 m) and a slot canyon narrows with height"
+      },
+      {
+        "change": "wall section height declared 3.8 m",
+        "reason": "the measured visible wall height is 3.76 m median and is a lower bound"
+      },
+      {
+        "change": "window 1005-1155 (33.5-38.5 s) instead of #394's 44.0-48.0 s",
+        "reason": "the ORB/RANSAC probe ranks 33.5-38.5 s as the highest-residual lit slot with both walls and the floor in frame; 44-48 s is dark and VGGT's two samplings disagreed 25 % there"
+      }
+    ],
+    "uv_layout": "unique_two_sided"
+  },
+  "issue": 396,
+  "loft": {
+    "cap_end": false,
+    "cap_start": false,
+    "collision": "the same loft mesh as a ConcavePolygonShape3D; no VGGT point cloud",
+    "end_overlap_m": 0.5,
+    "materials": {
+      "floor": "floor_sheet.png",
+      "lower_wall": "wall_section_sheet.png",
+      "upper_wall": "wall_section_sheet.png"
+    },
+    "open_sky": {
+      "ceiling": "none",
+      "horizon_sky_colour_srgb": [
+        0.68,
+        0.52,
+        0.4
+      ],
+      "sky_end_elevation_degrees": 24.0,
+      "sky_start_elevation_degrees": 10.0,
+      "zenith_sky_colour_srgb": [
+        0.34,
+        0.55,
+        0.78
+      ]
+    },
+    "rim_lip_m": 0.1,
+    "ring_count": 60,
+    "samples_per_station_interval": 3,
+    "strata": {
+      "applied_offset_bound_m": 0.1,
+      "end_fade_fraction": 0.05,
+      "fine_amplitude_m": 0.002,
+      "fine_frequency_u": 13.0,
+      "fine_frequency_v": 20.0,
+      "floor_blend_m": 0.16,
+      "grain_amplitude_m": 0.008,
+      "grain_frequency_u": 5.0,
+      "grain_frequency_v": 8.0,
+      "layer_amplitude_m": 0.085,
+      "layer_spacing_m": 0.82,
+      "mode": "deterministic horizontal-layer lateral displacement",
+      "phase_amplitude_m": 0.04,
+      "phase_frequency_u": 4.0,
+      "seed": 396,
+      "width_scale_fraction": 0.55,
+      "width_scale_minimum": 0.25
+    },
+    "subdivision": {
+      "lower_segments": 6,
+      "mode": "bounded subdivision of the measured slot profile",
+      "shoulder_to_rim_segments": 2,
+      "triangle_budget": 3000,
+      "waist_to_shoulder_segments": 2,
+      "wall_vertices_per_side": 11
+    },
+    "upper_shoulder_m": 2.7,
+    "uv": {
+      "floor_cross_section_m": 3.0,
+      "floor_lateral_mirror_repeat": 1,
+      "floor_sheet_px": [
+        2048,
+        448
+      ],
+      "floor_variants": 6,
+      "mode": "unique two-sided atlas",
+      "side_ranges": {
+        "left": [
+          0.0,
+          0.5
+        ],
+        "right": [
+          0.5,
+          1.0
+        ]
+      },
+      "texture_filter": "nearest",
+      "u_repeat_period_m": 7.2,
+      "uv_layout": "unique_two_sided",
+      "vertical_variant_shift": 0.0,
+      "wall_cell_world_m": 0.8,
+      "wall_section_height_m": 3.8,
+      "wall_sheet_px": [
+        4608,
+        512
+      ],
+      "wall_source_px_per_metre": 320.0,
+      "wall_variants": 9
+    },
+    "waist_top_m": 1.5
+  },
+  "matched_poses": [
+    {
+      "eye_height_m": 1.1,
+      "fraction": 0.0,
+      "id": "spawn_up_corridor",
+      "position": [
+        -0.79385,
+        0.6,
+        1.16053
+      ],
+      "target": [
+        -0.18621,
+        1.1,
+        7.12968
+      ]
+    },
+    {
+      "eye_height_m": 1.1,
+      "fraction": 0.25,
+      "id": "west_wall_strata",
+      "position": [
+        -0.14141,
+        0.6,
+        4.07376
+      ],
+      "target": [
+        0.83992,
+        1.1,
+        9.99296
+      ]
+    },
+    {
+      "eye_height_m": 1.1,
+      "fraction": 0.5,
+      "id": "bend_mid",
+      "position": [
+        0.32962,
+        0.6,
+        7.02855
+      ],
+      "target": [
+        1.95611,
+        1.1,
+        12.80129
+      ]
+    },
+    {
+      "eye_height_m": 1.1,
+      "fraction": 0.75,
+      "id": "east_wall_strata",
+      "position": [
+        0.90624,
+        0.6,
+        9.96339
+      ],
+      "target": [
+        1.55572,
+        1.1,
+        12.89096
+      ]
+    },
+    {
+      "eye_height_m": 1.1,
+      "fraction": 1.0,
+      "id": "bend_exit",
+      "position": [
+        1.86318,
+        0.6,
+        12.79302
+      ],
+      "target": [
+        2.15216,
+        1.1,
+        14.77203
+      ]
+    }
+  ],
+  "measurement": {
+    "ceiling_detected": false,
+    "colmap_to_vggt_scale": 1.0253821,
+    "colmap_to_vggt_similarity_rms_m": 0.850361,
+    "declared_eye_height_m": 1.6,
+    "label": "cathedral_A_vggt_scale_colmap_pose",
+    "metres_per_vggt_unit": 12.137258896914943,
+    "recorded_horizontal_length_m": 11.995,
+    "recorded_net_turn_degrees": 2.5,
+    "recorded_sinuosity": 1.0053,
+    "recorded_visible_height_median_m": 3.7630585457192836,
+    "sample_b_metres_per_vggt_unit": 10.633394914048893,
+    "scale_relative_difference": 0.13208790536721046,
+    "wall_height_median_m": 3.7630585457192836,
+    "width_correlation_a_vs_b": 0.9508557514930422,
+    "width_median_m": 2.0085940582377053
+  },
+  "schema_version": 1,
+  "source": {
+    "clip": "/mnt/sharedOs/backrooms-track-a-runtime/resolution-ladder/peertube/slot-canyon-cathedral-gorge.mp4",
+    "clip_sha256": "c0cf28224e8110e947e55109a1a52ce3e1ca900715bac234db3deba41f0f6961",
+    "licence": "CC BY-SA 4.0; derivative sheets and frames stay in runtime",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "window_frames": [
+      1005,
+      1155
+    ],
+    "window_seconds": [
+      33.5,
+      38.5
+    ]
+  },
+  "source_id": "peertube-slot-canyon-cathedral-gorge-1080p",
+  "stations": [
+    {
+      "arc_length_m": 0.0,
+      "authored_wall_height_m": 4.4,
+      "floor_width_m": 2.99,
+      "heading_radians": 0.101447,
+      "index": 0,
+      "position": [
+        -0.79385,
+        1.16053
+      ],
+      "upper_width_m": 2.3322,
+      "visible_wall_height_m": 4.4,
+      "waist_width_m": 2.99
+    },
+    {
+      "arc_length_m": 0.751,
+      "authored_wall_height_m": 4.4,
+      "floor_width_m": 2.99,
+      "heading_radians": 0.218265,
+      "index": 1,
+      "position": [
+        -0.7178,
+        1.90764
+      ],
+      "upper_width_m": 2.1828,
+      "visible_wall_height_m": 4.4,
+      "waist_width_m": 2.99
+    },
+    {
+      "arc_length_m": 1.5792,
+      "authored_wall_height_m": 4.4,
+      "floor_width_m": 2.99,
+      "heading_radians": 0.294621,
+      "index": 2,
+      "position": [
+        -0.45401,
+        2.69276
+      ],
+      "upper_width_m": 2.0979,
+      "visible_wall_height_m": 4.4,
+      "waist_width_m": 2.99
+    },
+    {
+      "arc_length_m": 2.5626,
+      "authored_wall_height_m": 4.2617,
+      "floor_width_m": 2.7716,
+      "heading_radians": 0.200182,
+      "index": 3,
+      "position": [
+        -0.19194,
+        3.64056
+      ],
+      "upper_width_m": 1.9827,
+      "visible_wall_height_m": 4.2617,
+      "waist_width_m": 2.7716
+    },
+    {
+      "arc_length_m": 3.3768,
+      "authored_wall_height_m": 4.0789,
+      "floor_width_m": 2.4345,
+      "heading_radians": 0.133188,
+      "index": 4,
+      "position": [
+        -0.09762,
+        4.44925
+      ],
+      "upper_width_m": 1.5976,
+      "visible_wall_height_m": 4.0789,
+      "waist_width_m": 2.4345
+    },
+    {
+      "arc_length_m": 3.9657,
+      "authored_wall_height_m": 4.0036,
+      "floor_width_m": 2.3396,
+      "heading_radians": 0.136705,
+      "index": 5,
+      "position": [
+        -0.00565,
+        5.03099
+      ],
+      "upper_width_m": 1.5837,
+      "visible_wall_height_m": 4.0036,
+      "waist_width_m": 2.3396
+    },
+    {
+      "arc_length_m": 4.668,
+      "authored_wall_height_m": 4.0678,
+      "floor_width_m": 2.2354,
+      "heading_radians": 0.108182,
+      "index": 6,
+      "position": [
+        0.07832,
+        5.72819
+      ],
+      "upper_width_m": 1.5609,
+      "visible_wall_height_m": 4.0678,
+      "waist_width_m": 2.2354
+    },
+    {
+      "arc_length_m": 5.2652,
+      "authored_wall_height_m": 3.9877,
+      "floor_width_m": 2.1857,
+      "heading_radians": 0.176752,
+      "index": 7,
+      "position": [
+        0.13464,
+        6.32275
+      ],
+      "upper_width_m": 1.4979,
+      "visible_wall_height_m": 3.9877,
+      "waist_width_m": 2.1857
+    },
+    {
+      "arc_length_m": 5.8493,
+      "authored_wall_height_m": 3.9305,
+      "floor_width_m": 2.1857,
+      "heading_radians": 0.284403,
+      "index": 8,
+      "position": [
+        0.28532,
+        6.88713
+      ],
+      "upper_width_m": 1.5609,
+      "visible_wall_height_m": 3.9305,
+      "waist_width_m": 2.1857
+    },
+    {
+      "arc_length_m": 6.5668,
+      "authored_wall_height_m": 3.864,
+      "floor_width_m": 2.7191,
+      "heading_radians": 0.237109,
+      "index": 9,
+      "position": [
+        0.49978,
+        7.57182
+      ],
+      "upper_width_m": 1.7482,
+      "visible_wall_height_m": 3.864,
+      "waist_width_m": 2.7191
+    },
+    {
+      "arc_length_m": 7.2297,
+      "authored_wall_height_m": 3.6621,
+      "floor_width_m": 2.7191,
+      "heading_radians": 0.124759,
+      "index": 10,
+      "position": [
+        0.60878,
+        8.22565
+      ],
+      "upper_width_m": 1.922,
+      "visible_wall_height_m": 3.6621,
+      "waist_width_m": 2.7191
+    },
+    {
+      "arc_length_m": 7.7863,
+      "authored_wall_height_m": 3.5113,
+      "floor_width_m": 2.5806,
+      "heading_radians": 0.14407,
+      "index": 11,
+      "position": [
+        0.65138,
+        8.78066
+      ],
+      "upper_width_m": 1.922,
+      "visible_wall_height_m": 3.5113,
+      "waist_width_m": 2.5806
+    },
+    {
+      "arc_length_m": 8.3514,
+      "authored_wall_height_m": 3.4032,
+      "floor_width_m": 2.4144,
+      "heading_radians": 0.212134,
+      "index": 12,
+      "position": [
+        0.76947,
+        9.33324
+      ],
+      "upper_width_m": 1.5317,
+      "visible_wall_height_m": 3.4032,
+      "waist_width_m": 2.4144
+    },
+    {
+      "arc_length_m": 8.9812,
+      "authored_wall_height_m": 3.2339,
+      "floor_width_m": 2.2802,
+      "heading_radians": 0.216544,
+      "index": 13,
+      "position": [
+        0.90295,
+        9.9487
+      ],
+      "upper_width_m": 1.1723,
+      "visible_wall_height_m": 3.2339,
+      "waist_width_m": 2.2802
+    },
+    {
+      "arc_length_m": 9.4753,
+      "authored_wall_height_m": 3.2121,
+      "floor_width_m": 2.2282,
+      "heading_radians": 0.274653,
+      "index": 14,
+      "position": [
+        1.01095,
+        10.43091
+      ],
+      "upper_width_m": 0.8968,
+      "visible_wall_height_m": 3.2121,
+      "waist_width_m": 2.2282
+    },
+    {
+      "arc_length_m": 9.8859,
+      "authored_wall_height_m": 3.1252,
+      "floor_width_m": 2.1114,
+      "heading_radians": 0.350092,
+      "index": 15,
+      "position": [
+        1.14788,
+        10.81796
+      ],
+      "upper_width_m": 0.805,
+      "visible_wall_height_m": 3.1252,
+      "waist_width_m": 2.1114
+    },
+    {
+      "arc_length_m": 10.4128,
+      "authored_wall_height_m": 2.9724,
+      "floor_width_m": 1.89,
+      "heading_radians": 0.38561,
+      "index": 16,
+      "position": [
+        1.33249,
+        11.31151
+      ],
+      "upper_width_m": 0.5482,
+      "visible_wall_height_m": 2.9724,
+      "waist_width_m": 1.89
+    },
+    {
+      "arc_length_m": 11.0475,
+      "authored_wall_height_m": 2.8335,
+      "floor_width_m": 1.7153,
+      "heading_radians": 0.397706,
+      "index": 17,
+      "position": [
+        1.58465,
+        11.89391
+      ],
+      "upper_width_m": 0.5222,
+      "visible_wall_height_m": 2.8335,
+      "waist_width_m": 1.7153
+    },
+    {
+      "arc_length_m": 11.657,
+      "authored_wall_height_m": 2.8,
+      "floor_width_m": 1.6167,
+      "heading_radians": 0.300417,
+      "index": 18,
+      "position": [
+        1.81434,
+        12.45854
+      ],
+      "upper_width_m": 0.5175,
+      "visible_wall_height_m": 2.8,
+      "waist_width_m": 1.6167
+    },
+    {
+      "arc_length_m": 11.995,
+      "authored_wall_height_m": 2.8,
+      "floor_width_m": 1.5864,
+      "heading_radians": 0.144998,
+      "index": 19,
+      "position": [
+        1.86318,
+        12.79302
+      ],
+      "upper_width_m": 0.5175,
+      "visible_wall_height_m": 2.8,
+      "waist_width_m": 1.5864
+    }
+  ],
+  "summary": {
+    "authored_wall_height_max_m": 4.4,
+    "authored_wall_height_min_m": 2.8,
+    "open_sky": true,
+    "triangle_budget": 3000,
+    "upper_median_m": 1.3573,
+    "waist_median_m": 2.0086
+  }
+}
