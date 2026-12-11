@@ -1,0 +1,418 @@
+{
+	"schema_version": 1,
+	"issue": 395,
+	"unit": "texels per metre (geometric mean of the u and v axes)",
+	"target_max_over_min": 2.0,
+	"unique_two_sided": {
+		"sheet_px": {
+			"wall": [
+				4608,
+				512
+			],
+			"floor": [
+				2048,
+				448
+			]
+		},
+		"surfaces": {
+			"floor": {
+				"density": {
+					"count": 472,
+					"min": 77.301018,
+					"p05": 81.898408,
+					"median": 83.75999,
+					"p95": 86.080643,
+					"max": 100.369109,
+					"ratio": 1.298419
+				},
+				"u_axis": {
+					"count": 928,
+					"min": 78.288113,
+					"p05": 78.288437,
+					"median": 78.288885,
+					"p95": 131.412328,
+					"max": 138.140705,
+					"ratio": 1.764517
+				},
+				"v_axis": {
+					"count": 488,
+					"min": 79.179869,
+					"p05": 80.823353,
+					"median": 89.599992,
+					"p95": 89.600029,
+					"max": 89.600069,
+					"ratio": 1.131602
+				}
+			},
+			"lower": {
+				"density": {
+					"count": 1180,
+					"min": 91.566102,
+					"p05": 92.994687,
+					"median": 106.171394,
+					"p95": 112.255839,
+					"max": 118.814468,
+					"ratio": 1.297581
+				},
+				"u_axis": {
+					"count": 1922,
+					"min": 58.682616,
+					"p05": 72.911288,
+					"median": 86.953468,
+					"p95": 126.2385,
+					"max": 144.358066,
+					"ratio": 2.45998
+				},
+				"v_axis": {
+					"count": 1618,
+					"min": 51.191068,
+					"p05": 67.376464,
+					"median": 99.497535,
+					"p95": 99.497576,
+					"max": 105.168144,
+					"ratio": 2.054424
+				}
+			},
+			"upper": {
+				"density": {
+					"count": 1180,
+					"min": 83.567523,
+					"p05": 92.535376,
+					"median": 108.631681,
+					"p95": 113.06804,
+					"max": 133.602691,
+					"ratio": 1.598739
+				},
+				"u_axis": {
+					"count": 1399,
+					"min": 71.910136,
+					"p05": 86.953239,
+					"median": 104.126779,
+					"p95": 126.238581,
+					"max": 195.537642,
+					"ratio": 2.719194
+				},
+				"v_axis": {
+					"count": 2141,
+					"min": 61.405576,
+					"p05": 75.876957,
+					"median": 99.497512,
+					"p95": 99.497573,
+					"max": 101.342258,
+					"ratio": 1.650375
+				}
+			},
+			"cap": {
+				"density": {
+					"count": 50,
+					"min": 99.148243,
+					"p05": 99.148337,
+					"median": 99.148377,
+					"p95": 99.148418,
+					"max": 99.14846,
+					"ratio": 1.000002
+				},
+				"u_axis": {
+					"count": 78,
+					"min": 70.780333,
+					"p05": 70.780335,
+					"median": 86.17053,
+					"p95": 92.160008,
+					"max": 92.160042,
+					"ratio": 1.302057
+				},
+				"v_axis": {
+					"count": 72,
+					"min": 70.537904,
+					"p05": 70.538027,
+					"median": 106.264779,
+					"p95": 106.666684,
+					"max": 106.666684,
+					"ratio": 1.51219
+				}
+			}
+		},
+		"wall_combined": {
+			"count": 2360,
+			"min": 83.567523,
+			"p05": 92.807431,
+			"median": 106.171394,
+			"p95": 112.680203,
+			"max": 133.602691,
+			"ratio": 1.598739
+		},
+		"corridor_combined": {
+			"count": 2832,
+			"min": 77.301018,
+			"p05": 83.572086,
+			"median": 93.15062,
+			"p95": 112.564991,
+			"max": 133.602691,
+			"ratio": 1.728343
+		},
+		"worst_faces": [
+			{
+				"surface": "floor",
+				"triangle": 278,
+				"density": 77.301018
+			},
+			{
+				"surface": "floor",
+				"triangle": 286,
+				"density": 77.958981
+			},
+			{
+				"surface": "floor",
+				"triangle": 294,
+				"density": 78.063206
+			},
+			{
+				"surface": "floor",
+				"triangle": 270,
+				"density": 78.531013
+			},
+			{
+				"surface": "floor",
+				"triangle": 302,
+				"density": 79.199285
+			},
+			{
+				"surface": "upper",
+				"triangle": 50,
+				"density": 124.911839
+			},
+			{
+				"surface": "upper",
+				"triangle": 1113,
+				"density": 126.120851
+			},
+			{
+				"surface": "upper",
+				"triangle": 1110,
+				"density": 128.797383
+			},
+			{
+				"surface": "upper",
+				"triangle": 1130,
+				"density": 129.387709
+			},
+			{
+				"surface": "upper",
+				"triangle": 1111,
+				"density": 133.602691
+			}
+		],
+		"target_met": true
+	},
+	"swatch_baseline": {
+		"sheet_px": {
+			"wall": [
+				2304,
+				512
+			],
+			"floor": [
+				2048,
+				448
+			]
+		},
+		"surfaces": {
+			"floor": {
+				"density": {
+					"count": 472,
+					"min": 69.53491,
+					"p05": 78.689172,
+					"median": 93.114635,
+					"p95": 120.582367,
+					"max": 210.962147,
+					"ratio": 3.033903
+				},
+				"u_axis": {
+					"count": 472,
+					"min": 53.720889,
+					"p05": 69.080929,
+					"median": 96.752924,
+					"p95": 161.121644,
+					"max": 447.67536,
+					"ratio": 8.333357
+				},
+				"v_axis": {
+					"count": 944,
+					"min": 77.479886,
+					"p05": 80.470603,
+					"median": 89.599964,
+					"p95": 89.600022,
+					"max": 89.600069,
+					"ratio": 1.15643
+				}
+			},
+			"lower": {
+				"density": {
+					"count": 1180,
+					"min": 75.849933,
+					"p05": 81.999588,
+					"median": 107.196772,
+					"p95": 176.084713,
+					"max": 270.245206,
+					"ratio": 3.562893
+				},
+				"u_axis": {
+					"count": 2360,
+					"min": 53.211007,
+					"p05": 59.446704,
+					"median": 91.943902,
+					"p95": 271.545053,
+					"max": 694.855684,
+					"ratio": 13.058495
+				},
+				"v_axis": {
+					"count": 1180,
+					"min": 91.228499,
+					"p05": 95.556384,
+					"median": 103.800805,
+					"p95": 106.666641,
+					"max": 106.666684,
+					"ratio": 1.169225
+				}
+			},
+			"upper": {
+				"density": {
+					"count": 1180,
+					"min": 59.937943,
+					"p05": 68.844258,
+					"median": 103.619565,
+					"p95": 138.181666,
+					"max": 207.115305,
+					"ratio": 3.455496
+				},
+				"u_axis": {
+					"count": 1208,
+					"min": 59.162402,
+					"p05": 71.945291,
+					"median": 108.718269,
+					"p95": 204.967709,
+					"max": 674.483272,
+					"ratio": 11.400539
+				},
+				"v_axis": {
+					"count": 2332,
+					"min": 44.215225,
+					"p05": 47.491411,
+					"median": 92.641177,
+					"p95": 106.656855,
+					"max": 106.666682,
+					"ratio": 2.412442
+				}
+			},
+			"cap": {
+				"density": {
+					"count": 50,
+					"min": 221.702437,
+					"p05": 221.702453,
+					"median": 221.702503,
+					"p95": 221.702534,
+					"max": 221.702579,
+					"ratio": 1.000001
+				},
+				"u_axis": {
+					"count": 114,
+					"min": 173.190074,
+					"p05": 180.490377,
+					"median": 390.199601,
+					"p95": 460.800015,
+					"max": 460.800114,
+					"ratio": 2.660661
+				},
+				"v_axis": {
+					"count": 36,
+					"min": 106.264779,
+					"p05": 106.264782,
+					"median": 106.666662,
+					"p95": 106.666684,
+					"max": 106.666684,
+					"ratio": 1.003782
+				}
+			}
+		},
+		"wall_combined": {
+			"count": 2360,
+			"min": 59.937943,
+			"p05": 75.37673,
+			"median": 105.483753,
+			"p95": 166.559206,
+			"max": 270.245206,
+			"ratio": 4.50875
+		},
+		"corridor_combined": {
+			"count": 2832,
+			"min": 59.937943,
+			"p05": 75.597688,
+			"median": 102.525722,
+			"p95": 164.314454,
+			"max": 270.245206,
+			"ratio": 4.50875
+		},
+		"worst_faces": [
+			{
+				"surface": "upper",
+				"triangle": 668,
+				"density": 59.937943
+			},
+			{
+				"surface": "upper",
+				"triangle": 688,
+				"density": 60.298491
+			},
+			{
+				"surface": "upper",
+				"triangle": 1088,
+				"density": 60.933362
+			},
+			{
+				"surface": "upper",
+				"triangle": 1108,
+				"density": 61.356766
+			},
+			{
+				"surface": "upper",
+				"triangle": 728,
+				"density": 62.082594
+			},
+			{
+				"surface": "lower",
+				"triangle": 1116,
+				"density": 251.668752
+			},
+			{
+				"surface": "lower",
+				"triangle": 1119,
+				"density": 252.386618
+			},
+			{
+				"surface": "lower",
+				"triangle": 1115,
+				"density": 263.90338
+			},
+			{
+				"surface": "lower",
+				"triangle": 1118,
+				"density": 267.114238
+			},
+			{
+				"surface": "lower",
+				"triangle": 1112,
+				"density": 270.245206
+			}
+		],
+		"target_met": false
+	},
+	"dumps": {
+		"v2": {
+			"path": "/mnt/sharedOs/backrooms-track-a-runtime/unique-uv-layout/mesh_v2.json",
+			"sha256": "3c2fa2f1996ee7e4d969c8fe4a65a00d3e22ce5ba219f85ff2313fa0570a2965"
+		},
+		"v3": {
+			"path": "/mnt/sharedOs/backrooms-track-a-runtime/unique-uv-layout/mesh_v3.json",
+			"sha256": "284d92dc0b5d29baff41dda61ee4091361778064100d43b999d385eb03a78079"
+		}
+	}
+}

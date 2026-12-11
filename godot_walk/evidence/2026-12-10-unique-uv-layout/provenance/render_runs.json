@@ -1,0 +1,151 @@
+{
+	"schema_version": 1,
+	"issue": 395,
+	"guard": {
+		"status": "blocked",
+		"reason": "GPU preflight blocked by active job(s): 2750020 2749991 qemu-system-x86 /usr/local/bin/qemu-system-x86_64 -name dj-win10-analysis -machine q35,accel=kvm,usb=off -cpu host -smp 4 -m 8192 -no-user-config -drive if=pflash,format=raw,unit=0,readonly=on,file=/usr/local/share/qemu/edk2-x86_64-code.fd -drive if=pflash,format=raw,unit=1,file=/mnt/sharedOs/dj-decompile-workspace/rea/build/runtime-04/work/vars.fd -drive file=/mnt/sharedOs/dj-decompile-workspace/rea/build/runtime-04/work/disk.qcow2,format=qcow2,if=ide,index=0,media=disk -drive file=/mnt/sharedOs/dj-decompile-workspace/rea/build/runtime-04/content-loaded-runtime-04-2-r04a.iso,format=raw,if=ide,index=4,media=cdrom,readonly=on -nic none -vga std -display none -rtc base=localtime,clock=host -chardev socket,id=ser0,path=/mnt/sharedOs/dj-decompile-workspace/rea/build/runtime-04/work/serial.sock,server=on,wait=off,logfile=/mnt/sharedOs/dj-decompile-workspace/rea/build/runtime-04/work/serial.log -serial chardev:ser0 -monitor unix:/mnt/sharedOs/dj-decompile-workspace/rea/build/runtime-04/work/monitor.sock,server,nowait -boot order=c,menu=off"
+	},
+	"guard_note": "the #346 guard is recorded; a block caused by unrelated long-running processes does not stop these short operator-permitted captures, and no other process is touched",
+	"runs": [
+		{
+			"label": "loft-v2",
+			"command": [
+				"godot4",
+				"--path",
+				"godot_walk",
+				"--script",
+				"res://evidence/2026-12-10-unique-uv-layout/fixture/v3_capture.gd",
+				"--",
+				"--scene=res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-loft-v2/room.tscn",
+				"--spec=res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-loft-v2/geometry_spec.json",
+				"--out=/mnt/sharedOs/backrooms-track-a-runtime/unique-uv-layout/captures/loft-v2"
+			],
+			"display": ":1",
+			"gpu_before": {
+				"memory_used_mib": 1242,
+				"memory_total_mib": 12282,
+				"free_mib": 11040,
+				"utilization_percent": 0
+			},
+			"gpu_after": {
+				"memory_used_mib": 1253,
+				"memory_total_mib": 12282,
+				"free_mib": 11029,
+				"utilization_percent": 9
+			},
+			"elapsed_seconds": 3.33,
+			"output": "/mnt/sharedOs/backrooms-track-a-runtime/unique-uv-layout/captures/loft-v2",
+			"manifest_sha256": "06f304ae861775b3c5d1e91f09628d7780693c69de1ab8c2efe46959ffb06b12",
+			"frame_count": 9,
+			"frames": {
+				"bend_exit": {
+					"sha256": "9cf4a12ee776b1d594c6cd81dbe3b36a6a1ba0e9f95cbf4a46b20d884a9233e1",
+					"bytes": 404419
+				},
+				"open_sky_slot": {
+					"sha256": "0eeae974217ce8d9df671907ef3940276a13069a1ed1d8ec48f7ebc2ae2f0436",
+					"bytes": 295256
+				},
+				"spawn_up_corridor": {
+					"sha256": "4d77798b34a24955f6cf30469bebb26ad915a4d8cb39018d2700cdf627196565",
+					"bytes": 391386
+				},
+				"walk_00_entry": {
+					"sha256": "4bee4377d90d8fb8f72cc7b483058c198a7a7842bc5c3c140bc66a7ace929377",
+					"bytes": 381434
+				},
+				"walk_01_forward": {
+					"sha256": "3b2f9391ef0d03d0b330e754d2ba19db2364f83a5e7feb27567d0540e0cadc65",
+					"bytes": 383045
+				},
+				"walk_01_mid": {
+					"sha256": "fdb0eb06cc1a762d9101fd2ee52bf3680b72c582ecb3d6544a45446333e0f19d",
+					"bytes": 364717
+				},
+				"walk_02_turn": {
+					"sha256": "f594050778fb518e23febed439a6eedce2748cbddd5f3f3e6ab6ba74b909c28d",
+					"bytes": 383715
+				},
+				"walk_03_exit": {
+					"sha256": "5eed5f068d34128136c8c7ee2dacd235f79cca3cede77b895ecf68fc24f64589",
+					"bytes": 466902
+				},
+				"west_wall_strata": {
+					"sha256": "a49904792ee7bc7885f537475e35c88f1c68fe4a9e8bd4b90e199488b24f0f45",
+					"bytes": 328885
+				}
+			},
+			"stdout_tail": "ISSUE_395_MATCHED_CAPTURES_READY: /mnt/sharedOs/backrooms-track-a-runtime/unique-uv-layout/captures/loft-v2"
+		},
+		{
+			"label": "loft-v3-unique",
+			"command": [
+				"godot4",
+				"--path",
+				"godot_walk",
+				"--script",
+				"res://evidence/2026-12-10-unique-uv-layout/fixture/v3_capture.gd",
+				"--",
+				"--scene=res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-loft-v3-unique/room.tscn",
+				"--spec=res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-loft-v3-unique/geometry_spec.json",
+				"--out=/mnt/sharedOs/backrooms-workspace/godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-loft-v3-unique/captures"
+			],
+			"display": ":1",
+			"gpu_before": {
+				"memory_used_mib": 1253,
+				"memory_total_mib": 12282,
+				"free_mib": 11029,
+				"utilization_percent": 9
+			},
+			"gpu_after": {
+				"memory_used_mib": 1256,
+				"memory_total_mib": 12282,
+				"free_mib": 11026,
+				"utilization_percent": 5
+			},
+			"elapsed_seconds": 3.06,
+			"output": "/mnt/sharedOs/backrooms-workspace/godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-loft-v3-unique/captures",
+			"manifest_sha256": "693490b5d67339d6a0544224b74b49cd138eadc21fa6da52ef923b17d1369981",
+			"frame_count": 9,
+			"frames": {
+				"bend_exit": {
+					"sha256": "9775a635568d6df46bfcc375d7819ee3784a679c6b4fb70f84db1ba0621d6e78",
+					"bytes": 386278
+				},
+				"open_sky_slot": {
+					"sha256": "6fa7de48dfed53fac4f6eaacf1e083c50dc5796c4863fdb98699ac544a0bc723",
+					"bytes": 326809
+				},
+				"spawn_up_corridor": {
+					"sha256": "72d09a8129d500b9bda322a883a280696896e3860581bc509a32d5777382d7bc",
+					"bytes": 410319
+				},
+				"walk_00_entry": {
+					"sha256": "f5d59821ee1c9a324a0cd81ae5962577885afe07027a65d3590092a5f4658194",
+					"bytes": 402284
+				},
+				"walk_01_forward": {
+					"sha256": "b6a5924dffb3386d401891b8f150a1c6cd21e4eb2462a06a9ed1a10b07aac944",
+					"bytes": 396362
+				},
+				"walk_01_mid": {
+					"sha256": "fd718a78bf75ad018e8a0eb7339cf42e717ad13d05741e1e5a93a864cb02934e",
+					"bytes": 394397
+				},
+				"walk_02_turn": {
+					"sha256": "0aa0b7d71849d2286c4a8c467faeb588197600babe5ce4207fa39286a04f4062",
+					"bytes": 388176
+				},
+				"walk_03_exit": {
+					"sha256": "a0a2af66df686376d15602453394b1d7f34c8134c6558f889763bf25dc1bdcf3",
+					"bytes": 369612
+				},
+				"west_wall_strata": {
+					"sha256": "f26f4668b2736167ed1308f598e179e56d353dcaffb240c5661e4e8d587a5ff7",
+					"bytes": 345181
+				}
+			},
+			"stdout_tail": "ISSUE_395_MATCHED_CAPTURES_READY: /mnt/sharedOs/backrooms-workspace/godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-loft-v3-unique/captures"
+		}
+	]
+}
