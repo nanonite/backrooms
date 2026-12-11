@@ -1,0 +1,50 @@
+{
+  "capsule": {
+    "clearance_m": 0.3897,
+    "minimum_half_width_m": 0.6897,
+    "radius_m": 0.3
+  },
+  "dihedrals_degrees": {
+    "all": {
+      "count": 4165,
+      "max": 90.0,
+      "near_180": 0,
+      "over_150": 0,
+      "p99": 83.366
+    },
+    "floor": {
+      "count": 645,
+      "max": 0.0,
+      "near_180": 0,
+      "over_150": 0,
+      "p99": 0.0
+    },
+    "wall": {
+      "count": 3402,
+      "max": 76.137,
+      "near_180": 0,
+      "over_150": 0,
+      "p99": 50.629
+    }
+  },
+  "gate_g4": {
+    "capsule_clear": true,
+    "no_degenerate_triangle": true,
+    "no_inverted_adjacent_pair": true,
+    "pass": true,
+    "triangle_budget_pass": true,
+    "wall_dihedral_within_bound": true
+  },
+  "issue": 396,
+  "mesh": "/mnt/sharedOs/backrooms-track-a-runtime/matched-source-fusion/derived/fields/cathedral_colmap_mesh.json",
+  "minimum_triangle_area_m2": 0.00283049,
+  "schema_version": 1,
+  "spec": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-10-matched-source-fusion/rooms/cathedral-loft/geometry_spec_unique_colmap.json",
+  "surface_area_m2": {
+    "floor": 27.1941,
+    "lower": 41.3485,
+    "upper": 60.2809
+  },
+  "triangle_budget": 3000,
+  "triangle_count": 2832
+}
