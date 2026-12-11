@@ -1,0 +1,120 @@
+{
+  "fusion": {
+    "estimated_shift_rms_view_px": 0.0826,
+    "method": "phase-correlation alignment, Lanczos upsample to 512, median exposure match, mean",
+    "no_ground_truth_used_for_alignment": true
+  },
+  "gate_g6": {
+    "energy_ratio": 0.6334,
+    "energy_ratio_band": [
+      0.8,
+      1.3
+    ],
+    "explained_fraction": 0.723303,
+    "min_explained_fraction": 0.639,
+    "pass": false
+  },
+  "issue": 396,
+  "metrics": {
+    "hf_correlation": 0.850472,
+    "hf_energy_ratio": 0.6334,
+    "hf_energy_reference": 15.482898,
+    "hf_energy_test": 9.806868,
+    "hf_explained_fraction": 0.723303,
+    "hf_invented_fraction": 0.276697,
+    "psnr_db": 39.2501,
+    "ssim": 0.955251
+  },
+  "operator_approved": false,
+  "schema_version": 1,
+  "single_view_metrics": {
+    "hf_correlation": 0.794618,
+    "hf_energy_ratio": 0.757614,
+    "hf_energy_reference": 15.482898,
+    "hf_energy_test": 11.730065,
+    "hf_explained_fraction": 0.631418,
+    "hf_invented_fraction": 0.368582,
+    "psnr_db": 38.2755,
+    "ssim": 0.939219
+  },
+  "source": {
+    "declared_patch_metres": 4.8,
+    "licence": "CC0 (Poly Haven)",
+    "path": "/mnt/sharedOs/backrooms-track-a-runtime/resolution-ladder/polyhaven/red_sandstone_wall_diff_8k.jpg",
+    "sha256": "61cc5760edd7c6a1e8905b67939f09faa1b6f294d5ce31d4f464b177b9f18cba",
+    "truth_px_per_m": 106.66666666666667,
+    "truth_source_px": 512
+  },
+  "source_code": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-10-capture-to-texture-fallback/scripts/controlled_fusion.py",
+  "status": "controlled 12-view fusion rerun",
+  "views": {
+    "count": 12,
+    "exposure_ladder": [
+      1.0,
+      0.94,
+      1.06,
+      0.9,
+      1.1,
+      0.97,
+      1.03,
+      0.92,
+      1.08,
+      0.96,
+      1.04,
+      0.99
+    ],
+    "jpeg_quality": 85,
+    "px": 480,
+    "px_per_m": 100.0,
+    "shift_ladder_view_px": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.31,
+        -0.17
+      ],
+      [
+        -0.24,
+        0.29
+      ],
+      [
+        0.45,
+        0.38
+      ],
+      [
+        -0.41,
+        -0.36
+      ],
+      [
+        0.12,
+        0.46
+      ],
+      [
+        -0.15,
+        -0.44
+      ],
+      [
+        0.38,
+        -0.42
+      ],
+      [
+        -0.46,
+        0.21
+      ],
+      [
+        0.27,
+        0.11
+      ],
+      [
+        -0.09,
+        -0.28
+      ],
+      [
+        0.18,
+        -0.05
+      ]
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "camera": "frame_08_idx1068.png",
+  "hf_metrics": {
+    "hf_correlation": 0.286594,
+    "hf_energy_ratio": 0.347971,
+    "hf_energy_reference": 31.370004,
+    "hf_energy_test": 10.915846,
+    "hf_explained_fraction": 0.082136,
+    "hf_invented_fraction": 0.917864,
+    "pixels": 1009317
+  },
+  "issue": 396,
+  "note": "high RGB correlation means the pose/UV pipeline is aligned; the low high-pass energy is the 4608x512 sheet cap, not a pose error",
+  "purpose": "projection/render self-consistency check, one camera baked and rendered from its own pose",
+  "rendered_pixel_fraction": 0.486746,
+  "rgb_correlation_on_mask": 0.83161,
+  "schema_version": 1
+}

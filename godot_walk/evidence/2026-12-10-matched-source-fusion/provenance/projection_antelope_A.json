@@ -1,0 +1,123 @@
+{
+  "arm": "antelope",
+  "cameras": 20,
+  "excluded": null,
+  "floor": {
+    "coverage_fraction": 0.003455,
+    "density": {
+      "covered_faces": 2,
+      "covered_fraction": 0.004237,
+      "face_count": 472,
+      "gate_g5_interpretation": "per-face projected source px/m divided by the worst output axis; the gate asks every face to reach 1.0, so the minimum is the pass value",
+      "gate_g5_pass": false,
+      "output_px_per_m": {
+        "max": 133.757,
+        "median": 130.446,
+        "min": 54.859
+      },
+      "source_px_per_m": {
+        "median": 9.828,
+        "min": 9.648,
+        "quantiles": {
+          "0.0": 9.648,
+          "0.05": 9.666,
+          "0.25": 9.738,
+          "0.5": 9.828,
+          "0.75": 9.917,
+          "0.95": 9.989,
+          "1.0": 10.007
+        }
+      },
+      "source_px_per_output_texel": {
+        "conservative": 0.074816,
+        "max_axis_median": 0.176658,
+        "median": 0.075352,
+        "p95": 0.075835
+      }
+    },
+    "holes": {
+      "hole_fraction": 0.996545,
+      "method": "committed slot-canyon-loft-v2 sheet fallback"
+    },
+    "mean_hits_per_covered_texel": 1.0399,
+    "sheet_sha256": "b78c433db06e86a11c0b8fba4830999927e10ce2c5176f3c935e54984c52b8da"
+  },
+  "floor_sheet": "/mnt/sharedOs/backrooms-track-a-runtime/matched-source-fusion/derived/sheets/antelope_A_floor.png",
+  "floor_sheet_px": [
+    2048,
+    448
+  ],
+  "gate_g5_pass": false,
+  "issue": 396,
+  "operator_approved": false,
+  "registration_accepted": false,
+  "scale_calibrated": false,
+  "schema_version": 1,
+  "uv_layout": "unique",
+  "wall": {
+    "chosen_histogram": {
+      "frame_00_idx0941.png": 316,
+      "frame_01_idx0956.png": 307,
+      "frame_02_idx0971.png": 294,
+      "frame_03_idx0986.png": 284,
+      "frame_04_idx1002.png": 240,
+      "frame_05_idx1017.png": 210,
+      "frame_06_idx1032.png": 188,
+      "frame_07_idx1047.png": 148,
+      "frame_08_idx1062.png": 124,
+      "frame_09_idx1077.png": 117,
+      "frame_10_idx1093.png": 112,
+      "frame_11_idx1108.png": 103,
+      "frame_12_idx1123.png": 83,
+      "frame_13_idx1138.png": 73,
+      "frame_14_idx1153.png": 72,
+      "frame_15_idx1168.png": 69,
+      "frame_16_idx1184.png": 63,
+      "frame_17_idx1199.png": 52,
+      "frame_18_idx1214.png": 18
+    },
+    "coverage_fraction": 0.425795,
+    "density": {
+      "covered_faces": 941,
+      "covered_fraction": 0.398729,
+      "face_count": 2360,
+      "gate_g5_interpretation": "per-face projected source px/m divided by the worst output axis; the gate asks every face to reach 1.0, so the minimum is the pass value",
+      "gate_g5_pass": false,
+      "output_px_per_m": {
+        "max": 188.264,
+        "median": 106.759,
+        "min": 65.54
+      },
+      "source_px_per_m": {
+        "median": 89.9,
+        "min": 10.303,
+        "quantiles": {
+          "0.0": 10.303,
+          "0.05": 28.781,
+          "0.25": 47.903,
+          "0.5": 89.9,
+          "0.75": 185.653,
+          "0.95": 291.636,
+          "1.0": 450.163
+        }
+      },
+      "source_px_per_output_texel": {
+        "conservative": 0.079645,
+        "max_axis_median": 1.037261,
+        "median": 0.76296,
+        "p95": 2.616477
+      }
+    },
+    "holes": {
+      "hole_fraction": 0.574205,
+      "method": "committed slot-canyon-loft-v2 sheet fallback"
+    },
+    "mean_hits_per_covered_texel": 3.4194,
+    "sheet_sha256": "3ee5037f1c64ac6430ff6bf565af81e46e81ce34cbdbc8cc3f4eea3bf8895e0c"
+  },
+  "wall_sheet": "/mnt/sharedOs/backrooms-track-a-runtime/matched-source-fusion/derived/sheets/antelope_A_wall.png",
+  "wall_sheet_px": [
+    4608,
+    512
+  ]
+}
