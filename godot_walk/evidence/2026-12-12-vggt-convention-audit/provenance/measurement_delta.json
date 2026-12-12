@@ -1,0 +1,722 @@
+{
+  "schema_version": 1,
+  "issue": 405,
+  "legacy_convention": "legacy_camera_to_world",
+  "opencv_convention": "opencv_world_to_camera",
+  "sources": [
+    {
+      "source": "canyon",
+      "sample": "A",
+      "export_dir": "/mnt/sharedOs/backrooms-track-a-runtime/vggt-measure-openworld/samples/A/export",
+      "scale": {
+        "legacy": 4.6781,
+        "opencv": 4.6781
+      },
+      "stations": {
+        "per_frame_displacement_m": [
+          0.0,
+          0.0048,
+          0.0223,
+          0.0532,
+          0.0942,
+          0.1576,
+          0.2345,
+          0.3413,
+          0.4774,
+          0.6586,
+          0.8743,
+          1.1179,
+          1.3875,
+          1.6904,
+          1.9974,
+          2.3542,
+          2.6881,
+          3.014,
+          3.4775,
+          3.9324
+        ],
+        "median_displacement_m": 0.7665,
+        "max_displacement_m": 3.9324,
+        "per_frame_up_angle_degrees": [
+          0.052,
+          3.177,
+          6.535,
+          9.43,
+          12.35,
+          14.561,
+          16.55,
+          18.487,
+          20.777,
+          22.588,
+          24.368,
+          25.95,
+          26.947,
+          28.169,
+          29.66,
+          30.724,
+          33.107,
+          34.258,
+          36.053,
+          38.129
+        ],
+        "median_up_angle_degrees": 23.478,
+        "max_up_angle_degrees": 38.129,
+        "median_forward_angle_degrees": 39.825,
+        "max_forward_angle_degrees": 82.043
+      },
+      "width": {
+        "floor": {
+          "legacy_median_m": 3.7416,
+          "opencv_median_m": 3.7451,
+          "median_abs_change_m": 0.0023,
+          "max_abs_change_m": 0.0168,
+          "max_relative_change": 0.0034,
+          "paired_frames": 20
+        },
+        "waist": {
+          "legacy_median_m": 3.5006,
+          "opencv_median_m": 3.5028,
+          "median_abs_change_m": 0.0014,
+          "max_abs_change_m": 0.0112,
+          "max_relative_change": 0.0028,
+          "paired_frames": 20
+        },
+        "upper": {
+          "legacy_median_m": 1.3983,
+          "opencv_median_m": 1.3973,
+          "median_abs_change_m": 0.001,
+          "max_abs_change_m": 0.0257,
+          "max_relative_change": 0.009,
+          "paired_frames": 20
+        }
+      },
+      "wall_height": {
+        "legacy": 3.6354,
+        "opencv": 3.6354
+      },
+      "path": {
+        "horizontal_length_metres": {
+          "legacy": 3.1073,
+          "opencv": 2.9336
+        },
+        "sinuosity": {
+          "legacy": 1.282,
+          "opencv": 1.0339
+        },
+        "net_turn_degrees": {
+          "legacy": -140.9996,
+          "opencv": -3.2841
+        },
+        "total_absolute_turn_degrees": {
+          "legacy": 184.6366,
+          "opencv": 168.4914
+        }
+      },
+      "footprint_area_m2": {
+        "legacy": 26.625,
+        "opencv": 10.6875
+      },
+      "ceiling": {
+        "legacy_detected": false,
+        "opencv_detected": false,
+        "legacy_inlier_fraction": 0.0851,
+        "opencv_inlier_fraction": 0.0791
+      }
+    },
+    {
+      "source": "canyon",
+      "sample": "B",
+      "export_dir": "/mnt/sharedOs/backrooms-track-a-runtime/vggt-measure-openworld/samples/B/export",
+      "scale": {
+        "legacy": 4.6074,
+        "opencv": 4.6074
+      },
+      "stations": {
+        "per_frame_displacement_m": [
+          0.0,
+          0.0054,
+          0.019,
+          0.051,
+          0.091,
+          0.1491,
+          0.2338,
+          0.3252,
+          0.4511,
+          0.6153,
+          0.8176,
+          1.0582,
+          1.2913,
+          1.6064,
+          1.8311,
+          2.1744,
+          2.4622,
+          2.7822,
+          3.1357,
+          3.6178
+        ],
+        "median_displacement_m": 0.7164,
+        "max_displacement_m": 3.6178,
+        "per_frame_up_angle_degrees": [
+          0.033,
+          3.221,
+          6.116,
+          9.179,
+          11.584,
+          13.793,
+          15.872,
+          17.569,
+          19.787,
+          21.754,
+          23.255,
+          24.992,
+          25.744,
+          27.304,
+          28.567,
+          29.959,
+          31.627,
+          33.518,
+          34.709,
+          36.94
+        ],
+        "median_up_angle_degrees": 22.505,
+        "max_up_angle_degrees": 36.94,
+        "median_forward_angle_degrees": 38.705,
+        "max_forward_angle_degrees": 79.947
+      },
+      "width": {
+        "floor": {
+          "legacy_median_m": 3.7595,
+          "opencv_median_m": 3.7587,
+          "median_abs_change_m": 0.0006,
+          "max_abs_change_m": 0.0161,
+          "max_relative_change": 0.0034,
+          "paired_frames": 20
+        },
+        "waist": {
+          "legacy_median_m": 3.4953,
+          "opencv_median_m": 3.4953,
+          "median_abs_change_m": 0.001,
+          "max_abs_change_m": 0.0135,
+          "max_relative_change": 0.0029,
+          "paired_frames": 20
+        },
+        "upper": {
+          "legacy_median_m": 1.3261,
+          "opencv_median_m": 1.327,
+          "median_abs_change_m": 0.0003,
+          "max_abs_change_m": 0.0095,
+          "max_relative_change": 0.0042,
+          "paired_frames": 20
+        }
+      },
+      "wall_height": {
+        "legacy": 3.6817,
+        "opencv": 3.6803
+      },
+      "path": {
+        "horizontal_length_metres": {
+          "legacy": 2.8646,
+          "opencv": 2.7835
+        },
+        "sinuosity": {
+          "legacy": 1.2429,
+          "opencv": 1.0371
+        },
+        "net_turn_degrees": {
+          "legacy": -132.7572,
+          "opencv": 0.8989
+        },
+        "total_absolute_turn_degrees": {
+          "legacy": 168.0391,
+          "opencv": 167.1681
+        }
+      },
+      "footprint_area_m2": {
+        "legacy": 25.8125,
+        "opencv": 11.375
+      },
+      "ceiling": {
+        "legacy_detected": false,
+        "opencv_detected": false,
+        "legacy_inlier_fraction": 0.0903,
+        "opencv_inlier_fraction": 0.0868
+      }
+    },
+    {
+      "source": "hall",
+      "sample": "A",
+      "export_dir": "/mnt/sharedOs/backrooms-track-a-runtime/measured-loft-generalize/samples/A/export",
+      "scale": {
+        "legacy": 29.9261,
+        "opencv": 29.9261
+      },
+      "stations": {
+        "per_frame_displacement_m": [
+          0.0,
+          0.119,
+          0.4616,
+          0.9124,
+          1.453,
+          2.0101,
+          2.5915,
+          3.1964,
+          3.8967,
+          4.613,
+          5.643,
+          6.6166,
+          7.6164,
+          8.6569,
+          9.7203,
+          10.9473,
+          12.2385,
+          13.4909,
+          14.8803,
+          16.4988
+        ],
+        "median_displacement_m": 5.128,
+        "max_displacement_m": 16.4988,
+        "per_frame_up_angle_degrees": [
+          0.037,
+          3.784,
+          6.962,
+          9.483,
+          11.25,
+          12.038,
+          12.408,
+          12.175,
+          11.85,
+          10.951,
+          10.362,
+          10.073,
+          9.819,
+          9.882,
+          10.377,
+          10.954,
+          11.272,
+          11.719,
+          12.223,
+          12.218
+        ],
+        "median_up_angle_degrees": 10.952,
+        "max_up_angle_degrees": 12.408,
+        "median_forward_angle_degrees": 28.302,
+        "max_forward_angle_degrees": 37.893
+      },
+      "width": {
+        "floor": {
+          "legacy_median_m": 4.4134,
+          "opencv_median_m": 4.4488,
+          "median_abs_change_m": 0.0014,
+          "max_abs_change_m": 0.384,
+          "max_relative_change": 0.0505,
+          "paired_frames": 20
+        },
+        "waist": {
+          "legacy_median_m": 9.3384,
+          "opencv_median_m": 9.3371,
+          "median_abs_change_m": 0.0026,
+          "max_abs_change_m": 0.0614,
+          "max_relative_change": 0.0063,
+          "paired_frames": 20
+        },
+        "upper": {
+          "legacy_median_m": 10.2587,
+          "opencv_median_m": 10.2536,
+          "median_abs_change_m": 0.0025,
+          "max_abs_change_m": 0.0304,
+          "max_relative_change": 0.0025,
+          "paired_frames": 20
+        }
+      },
+      "wall_height": {
+        "legacy": 16.8059,
+        "opencv": 16.8062
+      },
+      "path": {
+        "horizontal_length_metres": {
+          "legacy": 25.1327,
+          "opencv": 25.8079
+        },
+        "sinuosity": {
+          "legacy": 1.0102,
+          "opencv": 1.039
+        },
+        "net_turn_degrees": {
+          "legacy": -0.8684,
+          "opencv": 52.7324
+        },
+        "total_absolute_turn_degrees": {
+          "legacy": 77.9248,
+          "opencv": 61.8555
+        }
+      },
+      "footprint_area_m2": {
+        "legacy": 109.875,
+        "opencv": 115.3125
+      },
+      "ceiling": {
+        "legacy_detected": false,
+        "opencv_detected": false,
+        "legacy_inlier_fraction": 0.027,
+        "opencv_inlier_fraction": 0.0261
+      }
+    },
+    {
+      "source": "hall",
+      "sample": "B",
+      "export_dir": "/mnt/sharedOs/backrooms-track-a-runtime/measured-loft-generalize/samples/B/export",
+      "scale": {
+        "legacy": 28.9243,
+        "opencv": 28.9243
+      },
+      "stations": {
+        "per_frame_displacement_m": [
+          0.0,
+          0.0734,
+          0.3119,
+          0.6577,
+          1.0254,
+          1.4653,
+          1.8791,
+          2.3878,
+          2.898,
+          3.535,
+          4.1854,
+          5.0036,
+          5.7573,
+          6.7163,
+          7.57,
+          8.472,
+          9.3734,
+          10.5101,
+          11.4321,
+          12.6809
+        ],
+        "median_displacement_m": 3.8602,
+        "max_displacement_m": 12.6809,
+        "per_frame_up_angle_degrees": [
+          0.037,
+          3.147,
+          5.779,
+          7.914,
+          9.052,
+          9.688,
+          9.763,
+          9.578,
+          9.217,
+          8.517,
+          8.047,
+          7.945,
+          7.689,
+          7.908,
+          8.179,
+          8.601,
+          8.952,
+          9.28,
+          9.459,
+          9.748
+        ],
+        "median_up_angle_degrees": 8.559,
+        "max_up_angle_degrees": 9.763,
+        "median_forward_angle_degrees": 23.123,
+        "max_forward_angle_degrees": 31.962
+      },
+      "width": {
+        "floor": {
+          "legacy_median_m": 4.7493,
+          "opencv_median_m": 4.7499,
+          "median_abs_change_m": 0.0008,
+          "max_abs_change_m": 0.1461,
+          "max_relative_change": 0.0257,
+          "paired_frames": 20
+        },
+        "waist": {
+          "legacy_median_m": 9.4538,
+          "opencv_median_m": 9.4541,
+          "median_abs_change_m": 0.0017,
+          "max_abs_change_m": 0.024,
+          "max_relative_change": 0.0027,
+          "paired_frames": 20
+        },
+        "upper": {
+          "legacy_median_m": 10.1469,
+          "opencv_median_m": 10.1459,
+          "median_abs_change_m": 0.0019,
+          "max_abs_change_m": 0.0115,
+          "max_relative_change": 0.0016,
+          "paired_frames": 20
+        }
+      },
+      "wall_height": {
+        "legacy": 16.7068,
+        "opencv": 16.7075
+      },
+      "path": {
+        "horizontal_length_metres": {
+          "legacy": 22.8478,
+          "opencv": 23.4018
+        },
+        "sinuosity": {
+          "legacy": 1.0082,
+          "opencv": 1.0341
+        },
+        "net_turn_degrees": {
+          "legacy": 10.4378,
+          "opencv": 52.7409
+        },
+        "total_absolute_turn_degrees": {
+          "legacy": 51.225,
+          "opencv": 52.7409
+        }
+      },
+      "footprint_area_m2": {
+        "legacy": 105.5625,
+        "opencv": 112.5
+      },
+      "ceiling": {
+        "legacy_detected": false,
+        "opencv_detected": false,
+        "legacy_inlier_fraction": 0.0265,
+        "opencv_inlier_fraction": 0.026
+      }
+    },
+    {
+      "source": "cathedral",
+      "sample": "A",
+      "export_dir": "/mnt/sharedOs/backrooms-track-a-runtime/matched-source-fusion/derived/samples/A/export",
+      "scale": {
+        "legacy": 12.1373,
+        "opencv": 12.1373
+      },
+      "stations": {
+        "per_frame_displacement_m": [
+          0.0,
+          0.0416,
+          0.186,
+          0.4554,
+          0.6349,
+          0.7281,
+          0.7628,
+          0.8813,
+          0.7808,
+          0.6021,
+          1.152,
+          0.9628,
+          1.1535,
+          0.6492,
+          1.0887,
+          0.9548,
+          1.044,
+          0.6237,
+          1.3092,
+          2.4583
+        ],
+        "median_displacement_m": 0.7718,
+        "max_displacement_m": 2.4583,
+        "per_frame_up_angle_degrees": [
+          0.038,
+          0.826,
+          1.165,
+          2.363,
+          2.155,
+          3.256,
+          5.686,
+          6.169,
+          5.071,
+          3.24,
+          5.229,
+          6.097,
+          6.673,
+          3.032,
+          1.121,
+          1.916,
+          2.205,
+          1.988,
+          2.132,
+          3.629
+        ],
+        "median_up_angle_degrees": 2.698,
+        "max_up_angle_degrees": 6.673,
+        "median_forward_angle_degrees": 5.819,
+        "max_forward_angle_degrees": 11.251
+      },
+      "width": {
+        "floor": {
+          "legacy_median_m": 2.125,
+          "opencv_median_m": 2.125,
+          "median_abs_change_m": 0.0,
+          "max_abs_change_m": 0.0001,
+          "max_relative_change": 0.0001,
+          "paired_frames": 20
+        },
+        "waist": {
+          "legacy_median_m": 2.0086,
+          "opencv_median_m": 2.0086,
+          "median_abs_change_m": 0.0,
+          "max_abs_change_m": 0.0001,
+          "max_relative_change": 0.0001,
+          "paired_frames": 20
+        },
+        "upper": {
+          "legacy_median_m": 1.3446,
+          "opencv_median_m": 1.3446,
+          "median_abs_change_m": 0.0,
+          "max_abs_change_m": 0.0,
+          "max_relative_change": 0.0001,
+          "paired_frames": 20
+        }
+      },
+      "wall_height": {
+        "legacy": 3.7631,
+        "opencv": 3.763
+      },
+      "path": {
+        "horizontal_length_metres": {
+          "legacy": 16.1462,
+          "opencv": 12.496
+        },
+        "sinuosity": {
+          "legacy": 1.3092,
+          "opencv": 1.0173
+        },
+        "net_turn_degrees": {
+          "legacy": 83.163,
+          "opencv": -19.5379
+        },
+        "total_absolute_turn_degrees": {
+          "legacy": 754.2441,
+          "opencv": 257.5228
+        }
+      },
+      "footprint_area_m2": {
+        "legacy": 45.375,
+        "opencv": 22.75
+      },
+      "ceiling": {
+        "legacy_detected": false,
+        "opencv_detected": false,
+        "legacy_inlier_fraction": 0.0713,
+        "opencv_inlier_fraction": 0.1445
+      }
+    },
+    {
+      "source": "cathedral",
+      "sample": "B",
+      "export_dir": "/mnt/sharedOs/backrooms-track-a-runtime/matched-source-fusion/derived/samples/B/export",
+      "scale": {
+        "legacy": 10.6334,
+        "opencv": 10.6334
+      },
+      "stations": {
+        "per_frame_displacement_m": [
+          0.0,
+          0.0452,
+          0.1756,
+          0.3388,
+          0.4334,
+          0.4589,
+          0.561,
+          0.5518,
+          0.7741,
+          0.6346,
+          0.6742,
+          0.3768,
+          0.6829,
+          1.0954,
+          1.4091,
+          1.9322,
+          1.5326,
+          2.4878,
+          2.5683,
+          3.8943
+        ],
+        "median_displacement_m": 0.6544,
+        "max_displacement_m": 3.8943,
+        "per_frame_up_angle_degrees": [
+          0.044,
+          0.916,
+          1.942,
+          2.573,
+          1.417,
+          3.298,
+          4.637,
+          4.112,
+          4.113,
+          2.393,
+          3.591,
+          2.762,
+          1.844,
+          3.962,
+          3.668,
+          2.509,
+          3.853,
+          6.076,
+          9.79,
+          4.699
+        ],
+        "median_up_angle_degrees": 3.444,
+        "max_up_angle_degrees": 9.79,
+        "median_forward_angle_degrees": 5.844,
+        "max_forward_angle_degrees": 21.038
+      },
+      "width": {
+        "floor": {
+          "legacy_median_m": 2.1049,
+          "opencv_median_m": 2.1049,
+          "median_abs_change_m": 0.0,
+          "max_abs_change_m": 0.0003,
+          "max_relative_change": 0.0002,
+          "paired_frames": 20
+        },
+        "waist": {
+          "legacy_median_m": 2.0736,
+          "opencv_median_m": 2.0737,
+          "median_abs_change_m": 0.0,
+          "max_abs_change_m": 0.0002,
+          "max_relative_change": 0.0002,
+          "paired_frames": 20
+        },
+        "upper": {
+          "legacy_median_m": 1.3292,
+          "opencv_median_m": 1.3292,
+          "median_abs_change_m": 0.0,
+          "max_abs_change_m": 0.0,
+          "max_relative_change": 0.0001,
+          "paired_frames": 19
+        }
+      },
+      "wall_height": {
+        "legacy": 3.7623,
+        "opencv": 3.7623
+      },
+      "path": {
+        "horizontal_length_metres": {
+          "legacy": 15.2018,
+          "opencv": 10.8424
+        },
+        "sinuosity": {
+          "legacy": 1.4302,
+          "opencv": 1.0229
+        },
+        "net_turn_degrees": {
+          "legacy": 104.6052,
+          "opencv": 67.8729
+        },
+        "total_absolute_turn_degrees": {
+          "legacy": 797.2231,
+          "opencv": 286.779
+        }
+      },
+      "footprint_area_m2": {
+        "legacy": 42.4375,
+        "opencv": 22.3125
+      },
+      "ceiling": {
+        "legacy_detected": false,
+        "opencv_detected": false,
+        "legacy_inlier_fraction": 0.0826,
+        "opencv_inlier_fraction": 0.1444
+      }
+    }
+  ]
+}

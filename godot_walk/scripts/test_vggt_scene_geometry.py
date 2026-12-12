@@ -11,6 +11,8 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from vggt_scene_geometry import (
+    EXTRINSIC_CONVENTION_LEGACY,
+    EXTRINSIC_CONVENTION_OPENCV,
     CameraPath,
     DenseGeometry,
     camera_path,
@@ -26,6 +28,20 @@ from vggt_scene_geometry import (
 
 def _identity_extrinsics(frames: int) -> np.ndarray:
     return np.repeat(np.array([np.eye(3, 4)]), frames, axis=0)
+
+
+def _quarter_turn_pose() -> np.ndarray:
+    """A pose whose rotation is not its own transpose, so the conventions differ."""
+    pose = np.eye(3, 4)
+    pose[:3, :3] = np.array(
+        [
+            [0.0, -1.0, 0.0],
+            [1.0, 0.0, 0.0],
+            [0.0, 0.0, 1.0],
+        ]
+    )
+    pose[0, 3] = 1.0
+    return pose
 
 
 def _straight_path(points: np.ndarray) -> CameraPath:
@@ -67,6 +83,33 @@ class CameraPathTest(unittest.TestCase):
         path = camera_path(pose[None])
         np.testing.assert_allclose(path.centres[0], [-1.0, 0.0, 0.0])
 
+    def test_default_convention_is_the_legacy_helper(self) -> None:
+        pose = _quarter_turn_pose()
+        legacy = camera_path(pose[None])
+        explicit = camera_path(pose[None], convention=EXTRINSIC_CONVENTION_LEGACY)
+        self.assertEqual(legacy.convention, EXTRINSIC_CONVENTION_LEGACY)
+        np.testing.assert_array_equal(legacy.centres, explicit.centres)
+        np.testing.assert_array_equal(legacy.ups, explicit.ups)
+
+    def test_opencv_convention_inverts_with_the_transposed_rotation(self) -> None:
+        pose = _quarter_turn_pose()
+        path = camera_path(pose[None], convention=EXTRINSIC_CONVENTION_OPENCV)
+        self.assertEqual(path.convention, EXTRINSIC_CONVENTION_OPENCV)
+        np.testing.assert_allclose(path.centres[0], [0.0, 1.0, 0.0])
+        np.testing.assert_allclose(path.ups[0], [-1.0, 0.0, 0.0])
+        np.testing.assert_allclose(path.rights[0], [0.0, -1.0, 0.0])
+        np.testing.assert_allclose(path.forwards[0], [0.0, 0.0, 1.0])
+
+    def test_legacy_convention_is_not_the_transpose(self) -> None:
+        pose = _quarter_turn_pose()
+        legacy = camera_path(pose[None], convention=EXTRINSIC_CONVENTION_LEGACY)
+        self.assertFalse(np.allclose(legacy.centres[0], [0.0, 1.0, 0.0]))
+        self.assertFalse(np.allclose(legacy.ups[0], [-1.0, 0.0, 0.0]))
+
+    def test_unknown_convention_is_rejected(self) -> None:
+        with self.assertRaises(ValueError):
+            camera_path(_identity_extrinsics(1), convention="not_a_convention")
+
 
 class UnprojectDenseTest(unittest.TestCase):
     def test_constant_depth_unprojects_on_the_image_pyramid(self) -> None:
@@ -87,6 +130,46 @@ class UnprojectDenseTest(unittest.TestCase):
         )[0]
         np.testing.assert_allclose(geometry.camera_xyz[index], [-2.0, -2.0, 2.0])
         np.testing.assert_allclose(geometry.points[index], [-2.0, -2.0, 2.0])
+
+    def test_opencv_convention_round_trips_a_world_point(self) -> None:
+        intrinsics = np.array([[[1.0, 0.0, 0.5], [0.0, 1.0, 0.5], [0.0, 0.0, 1.0]]])
+        coords = np.array([[0.0, 0.0, 1024.0, 1024.0, 4.0, 4.0]])
+        geometry = unproject_dense(
+            np.full((1, 1, 1), 2.0),
+            _quarter_turn_pose()[None],
+            intrinsics,
+            coords,
+            stride=1,
+            model_resolution=4,
+            convention=EXTRINSIC_CONVENTION_OPENCV,
+        )
+        np.testing.assert_allclose(geometry.camera_xyz[0], [-1.0, -1.0, 2.0])
+        np.testing.assert_allclose(geometry.points[0], [-1.0, 2.0, 2.0])
+
+    def test_legacy_unprojection_uses_the_untransposed_rotation(self) -> None:
+        intrinsics = np.array([[[1.0, 0.0, 0.5], [0.0, 1.0, 0.5], [0.0, 0.0, 1.0]]])
+        coords = np.array([[0.0, 0.0, 1024.0, 1024.0, 4.0, 4.0]])
+        geometry = unproject_dense(
+            np.full((1, 1, 1), 2.0),
+            _quarter_turn_pose()[None],
+            intrinsics,
+            coords,
+            stride=1,
+            model_resolution=4,
+        )
+        np.testing.assert_allclose(geometry.camera_xyz[0], [-1.0, -1.0, 2.0])
+        np.testing.assert_allclose(geometry.points[0], [1.0, -2.0, 2.0])
+        self.assertFalse(np.allclose(geometry.points[0], [-1.0, 2.0, 2.0]))
+
+    def test_unknown_convention_is_rejected(self) -> None:
+        with self.assertRaises(ValueError):
+            unproject_dense(
+                np.zeros((1, 4, 4)),
+                _identity_extrinsics(1),
+                np.eye(3),
+                np.array([[0.0, 0.0, 1024.0, 1024.0, 4.0, 4.0]]),
+                convention="not_a_convention",
+            )
 
     def test_rejects_a_two_dimensional_depth_map(self) -> None:
         with self.assertRaises(ValueError):

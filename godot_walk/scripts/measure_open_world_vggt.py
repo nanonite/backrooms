@@ -21,7 +21,10 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 from vggt_scene_geometry import (
+    DEFAULT_EXTRINSIC_CONVENTION,
     DEFAULT_EYE_HEIGHT_M,
+    EXTRINSIC_CONVENTION_LEGACY,
+    EXTRINSIC_CONVENTION_OPENCV,
     camera_path,
     ceiling_probe,
     estimate_scale,
@@ -82,13 +85,14 @@ def analyse(args: argparse.Namespace) -> dict:
     dense = payload["dense"]
     extrinsics = geometry_npz["extrinsics"].astype(np.float64)
     intrinsics = geometry_npz["intrinsics"].astype(np.float64)
-    path = camera_path(extrinsics)
+    path = camera_path(extrinsics, convention=args.convention)
     geometry = unproject_dense(
         dense["depth"],
         extrinsics,
         intrinsics,
         dense["original_coords"],
         stride=args.stride,
+        convention=args.convention,
     )
     drops = floor_strip_drops(
         geometry,
@@ -173,6 +177,7 @@ def analyse(args: argparse.Namespace) -> dict:
         "schema_version": 1,
         "label": args.label,
         "export_dir": str(args.export_dir),
+        "extrinsic_convention": args.convention,
         "source_images": metadata.get("images", []),
         "frame_count": metadata.get("frame_count"),
         "points_exported": metadata.get("points"),
@@ -448,6 +453,15 @@ def _parser() -> argparse.ArgumentParser:
     )
     analyse_parser.add_argument("--stride", type=int, default=2)
     analyse_parser.add_argument("--cell-size", type=float, default=0.25)
+    analyse_parser.add_argument(
+        "--convention",
+        choices=[EXTRINSIC_CONVENTION_LEGACY, EXTRINSIC_CONVENTION_OPENCV],
+        default=DEFAULT_EXTRINSIC_CONVENTION,
+        help=(
+            "how to invert the OpenCV world-to-camera extrinsics; the default "
+            "reproduces the #376-#385 helper and every committed receipt"
+        ),
+    )
     analyse_parser.set_defaults(func=analyse)
 
     agreement_parser = sub.add_parser(

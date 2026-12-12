@@ -1,0 +1,1103 @@
+{
+  "schema_version": 1,
+  "candidate_id": "industrial-hall-loft-v1-convention-fixed",
+  "source_id": "video-ccf9722164a0bdc8",
+  "derived_from": {
+    "measurement_a_path": "godot_walk/evidence/2026-12-12-vggt-convention-audit/measurement/hall/A_opencv.json",
+    "measurement_a_sha256": "dd6a0ceb3f93152a0be845c873754bd7cd120bd91d9c6b1f9c48b27875d460f7",
+    "measurement_b_path": "godot_walk/evidence/2026-12-12-vggt-convention-audit/measurement/hall/B_opencv.json",
+    "measurement_b_sha256": "90eeb9cf0f716a1dc8a674137c8b25c0ac0459ed6025b77952c22dc4f73ab6c3",
+    "agreement_path": "godot_walk/evidence/2026-12-12-vggt-convention-audit/measurement/hall/agreement_opencv.json",
+    "agreement_sha256": "827fd860ca4b8b50ea5b1fda5dd5f9923bb4e06da380189de4b299dd0431e3f3",
+    "source_manifest_path": "godot_walk/source_library/sources/video-ccf9722164a0bdc8/source_manifest.json",
+    "source_manifest_sha256": "1649a1031a3ae60eb0095beaf429f1760ef65c362fc2b73af0fbb70d2e1cb9bc",
+    "panorama_path": "godot_walk/source_library/sources/video-ccf9722164a0bdc8/hunyuan/attempt-005/panorama/panorama.png",
+    "panorama_sha256": "ab6ed18a33d959d53612f63d5bbc0700fd6ff89220d4a4cfb0bccdccdaca5213",
+    "segment_frame_range": [
+      3045,
+      3219
+    ],
+    "station_source": "the 20 sampled camera centres of measurement A, projected to XZ and converted with the declared scale",
+    "pose_source": "matched poses placed on the same measured path"
+  },
+  "generation": {
+    "pipeline": [
+      "step0 source probe and segment selection",
+      "two independent 20-frame VGGT samplings under the #346 guard",
+      "CPU measurement with the #376 geometry helpers",
+      "spec-driven closed-hall profile and measured-path stations",
+      "generic ring sweep with arc-length UVs and bounded strata displacement"
+    ],
+    "segment": {
+      "start_frame": 3045,
+      "end_frame": 3219,
+      "start_seconds": 101.5,
+      "end_seconds": 107.3,
+      "cut_free_above_scene_score": 0.25,
+      "why_this_segment": "the only library source with real continuous camera travel: an FPV drone flying up a straight factory hall with walls on both sides and a roof overhead, 101.5-107.3 s (frames 3045-3219), no scene cut above the 0.25 score gate; later frames turn right and VGGT's camera path diverges"
+    },
+    "measurement_checks": {
+      "width_median_ratio_b_over_a": 1.0018123180507417,
+      "scale_relative_difference": 0.034044827848174954,
+      "path_sinuosity_a": 1.0389547889759283,
+      "path_length_m_a": 25.80788023926318
+    },
+    "path_rule": "use the measured camera path when sinuosity <= 1.15 and the length is inside the design range; the canyon source failed this test (1.28 sinuosity over 3.1 m) and needed an authored path",
+    "profile_rule": "closed_hall: vertical walls at the measured waist half-width and a declared flat ceiling; the floor and upper measured bands are kept as references",
+    "hand_adjustments": [
+      {
+        "change": "segment end moved from 113.5 s to 107.3 s",
+        "reason": "with frames past 108.8 s VGGT's camera path diverged: consecutive centre steps grew from about 2 m to 7-15 m and the height and footprint collapsed. The discarded run is recorded in measurement/discarded_exit_run.json"
+      },
+      {
+        "change": "walls are vertical at the waist width",
+        "reason": "the measured upper band is 6.7-14.2 m wide against a 9.3-9.5 m waist; a real hall wall does not widen with height, so the upper band is a reference, not geometry"
+      },
+      {
+        "change": "floor uses the waist width instead of the 0-0.5 m floor band",
+        "reason": "the measured floor band is 4.4-4.8 m wide because debris, water and motion blur occlude the floor near the camera; using it would make the floor narrower than the walls"
+      },
+      {
+        "change": "ceiling height declared at 4.5 m",
+        "reason": "the VGGT horizontal-plane probe finds no ceiling (inlier fraction 0.026) on a roof of trusses and skylights; 4.5 m is a declared industrial-hall clearance, consistent with the frames and the existing room envelope"
+      },
+      {
+        "change": "scale keeps the 1.6 m eye-height anchor",
+        "reason": "a drone's altitude is not an eye height, so the declared scale carries a wider honest band than the canyon's 13 %: the report states the limitation instead of claiming metric accuracy"
+      },
+      {
+        "change": "path is the measured camera path, lightly regularised",
+        "reason": "the measured path is walkable here (sinuosity 1.010, turn -0.9 deg), unlike the canyon, so no authored replacement was needed"
+      }
+    ]
+  },
+  "measurement": {
+    "source_kind": "video",
+    "source_video": null,
+    "segment_seconds": [
+      101.5,
+      107.3
+    ],
+    "band_definition": "0-0.5 m floor, 0.5-1.5 m waist, 1.5-3.0 m upper",
+    "waist_median_m": 9.3371,
+    "upper_median_m": 10.2537,
+    "scale_m_per_unit": 29.926063921035418,
+    "declared_anchor": "1.6 m eye height; not a measured drone altitude",
+    "agreement": {
+      "width_median_ratio_b_over_a": 1.0018123180507417,
+      "scale_relative_difference": 0.034044827848174954,
+      "path_sinuosity_a": 1.0389547889759283,
+      "path_length_m_a": 25.80788023926318
+    },
+    "recorded_sinuosity": 1.0389547889759283,
+    "ceiling_probe": {
+      "detected": false,
+      "horizontal_plane_inlier_fraction": 0.02608210516527965,
+      "candidate_points": 215088,
+      "height_above_first_camera_units_p99": 0.5088234190270349,
+      "height_above_first_camera_metres_p99": 15.227082162322835,
+      "note": "a slot canyon has no horizontal ceiling; a low fraction is the expected open-sky result"
+    }
+  },
+  "profile": {
+    "mode": "closed_hall",
+    "description": "vertical walls at the measured waist half-width, a flat ceiling at the declared height, three floor-interior points and one ceiling interior point; the ring is closed",
+    "closed_top": true,
+    "ceiling_height_m": 4.5,
+    "wall_height_ratios": [
+      0.0,
+      0.15,
+      0.3,
+      0.45,
+      0.6,
+      0.75,
+      0.9,
+      1.0
+    ],
+    "floor_interior_width_fractions": [
+      -0.5,
+      0.0,
+      0.5
+    ],
+    "ceiling_interior_width_fraction": 0.0,
+    "lower_surface_top_m": 2.25,
+    "ring_layout": {
+      "left_top": 0,
+      "left_floor_edge": 7,
+      "floor_interior_start": 8,
+      "floor_interior_count": 3,
+      "right_floor_edge": 11,
+      "right_top": 18,
+      "ceiling_interior_start": 19,
+      "ceiling_interior_count": 1,
+      "ring_vertex_count": 20,
+      "wall_vertices_per_side": 8
+    },
+    "ring_segments": [
+      {
+        "index": 0,
+        "surface": "upper"
+      },
+      {
+        "index": 1,
+        "surface": "upper"
+      },
+      {
+        "index": 2,
+        "surface": "upper"
+      },
+      {
+        "index": 3,
+        "surface": "upper"
+      },
+      {
+        "index": 4,
+        "surface": "lower"
+      },
+      {
+        "index": 5,
+        "surface": "lower"
+      },
+      {
+        "index": 6,
+        "surface": "lower"
+      },
+      {
+        "index": 7,
+        "surface": "floor"
+      },
+      {
+        "index": 8,
+        "surface": "floor"
+      },
+      {
+        "index": 9,
+        "surface": "floor"
+      },
+      {
+        "index": 10,
+        "surface": "floor"
+      },
+      {
+        "index": 11,
+        "surface": "lower"
+      },
+      {
+        "index": 12,
+        "surface": "lower"
+      },
+      {
+        "index": 13,
+        "surface": "lower"
+      },
+      {
+        "index": 14,
+        "surface": "upper"
+      },
+      {
+        "index": 15,
+        "surface": "upper"
+      },
+      {
+        "index": 16,
+        "surface": "upper"
+      },
+      {
+        "index": 17,
+        "surface": "upper"
+      },
+      {
+        "index": 18,
+        "surface": "ceiling"
+      },
+      {
+        "index": 19,
+        "surface": "ceiling"
+      }
+    ],
+    "wall_vertical": true,
+    "waist_band_used_for_walls": true,
+    "upper_band_role": "measurement reference only: the upper band is about 10 % wider than the waist band on both samplings, which is not a physical widening of a rectangular hall wall; representing it would create an outward overhang the frames do not show",
+    "floor_band_role": "measurement reference only: the 0-0.5 m floor band is narrower than the waist band because debris and blur occlude the floor near the camera; the walked floor uses the waist width"
+  },
+  "authored_path": {
+    "length_m": 25.5954,
+    "span_m": 24.6251,
+    "sinuosity": 1.039402,
+    "total_absolute_turn_degrees": 61.959,
+    "net_turn_degrees": -52.605,
+    "minimum_nonadjacent_centre_distance_m": 2.0385,
+    "note": "the station positions are the measured camera centres, not a hand-authored centreline; the loft smooths them with Catmull-Rom"
+  },
+  "loft": {
+    "samples_per_station_interval": 3,
+    "end_overlap_m": 0.5,
+    "cap_start": true,
+    "cap_end": true,
+    "ring_vertex_count": 20,
+    "ring_count": 60,
+    "triangle_count": 2400,
+    "profile": {
+      "mode": "closed_hall",
+      "description": "vertical walls at the measured waist half-width, a flat ceiling at the declared height, three floor-interior points and one ceiling interior point; the ring is closed",
+      "closed_top": true,
+      "ceiling_height_m": 4.5,
+      "wall_height_ratios": [
+        0.0,
+        0.15,
+        0.3,
+        0.45,
+        0.6,
+        0.75,
+        0.9,
+        1.0
+      ],
+      "floor_interior_width_fractions": [
+        -0.5,
+        0.0,
+        0.5
+      ],
+      "ceiling_interior_width_fraction": 0.0,
+      "lower_surface_top_m": 2.25,
+      "ring_layout": {
+        "left_top": 0,
+        "left_floor_edge": 7,
+        "floor_interior_start": 8,
+        "floor_interior_count": 3,
+        "right_floor_edge": 11,
+        "right_top": 18,
+        "ceiling_interior_start": 19,
+        "ceiling_interior_count": 1,
+        "ring_vertex_count": 20,
+        "wall_vertices_per_side": 8
+      },
+      "ring_segments": [
+        {
+          "index": 0,
+          "surface": "upper"
+        },
+        {
+          "index": 1,
+          "surface": "upper"
+        },
+        {
+          "index": 2,
+          "surface": "upper"
+        },
+        {
+          "index": 3,
+          "surface": "upper"
+        },
+        {
+          "index": 4,
+          "surface": "lower"
+        },
+        {
+          "index": 5,
+          "surface": "lower"
+        },
+        {
+          "index": 6,
+          "surface": "lower"
+        },
+        {
+          "index": 7,
+          "surface": "floor"
+        },
+        {
+          "index": 8,
+          "surface": "floor"
+        },
+        {
+          "index": 9,
+          "surface": "floor"
+        },
+        {
+          "index": 10,
+          "surface": "floor"
+        },
+        {
+          "index": 11,
+          "surface": "lower"
+        },
+        {
+          "index": 12,
+          "surface": "lower"
+        },
+        {
+          "index": 13,
+          "surface": "lower"
+        },
+        {
+          "index": 14,
+          "surface": "upper"
+        },
+        {
+          "index": 15,
+          "surface": "upper"
+        },
+        {
+          "index": 16,
+          "surface": "upper"
+        },
+        {
+          "index": 17,
+          "surface": "upper"
+        },
+        {
+          "index": 18,
+          "surface": "ceiling"
+        },
+        {
+          "index": 19,
+          "surface": "ceiling"
+        }
+      ],
+      "wall_vertical": true,
+      "waist_band_used_for_walls": true,
+      "upper_band_role": "measurement reference only: the upper band is about 10 % wider than the waist band on both samplings, which is not a physical widening of a rectangular hall wall; representing it would create an outward overhang the frames do not show",
+      "floor_band_role": "measurement reference only: the 0-0.5 m floor band is narrower than the waist band because debris and blur occlude the floor near the camera; the walked floor uses the waist width"
+    },
+    "uv": {
+      "mode": "continuous arc-length and section-distance UVs",
+      "u": "path arc length / total arc length",
+      "v_wall": "height above floor / wall section height",
+      "v_floor": "(lateral x + floor cross section / 2) / floor cross section",
+      "v_ceiling": "(lateral x + ceiling cross section / 2) / ceiling cross section",
+      "wall_section_height_m": 4.5,
+      "floor_cross_section_m": 12.0,
+      "ceiling_cross_section_m": 12.0,
+      "wall_variants": 8,
+      "floor_variants": 6,
+      "ceiling_variants": 6,
+      "texture_filter": "nearest",
+      "repeat": "the wall sheet covers the whole declared section so v never wraps; the floor and ceiling sheets cover 12 m, wider than any measured hall, so their cross runs never wrap either"
+    },
+    "subdivision": {
+      "mode": "vertical wall subdivision of the fixed hall section",
+      "wall_vertices_per_side": 8,
+      "wall_segments_per_side": 7,
+      "ring_vertex_count": 20,
+      "ring_segment_count": 20,
+      "triangle_budget": 3000,
+      "triangle_count": 2400,
+      "budget_fraction": 0.8
+    },
+    "strata": {
+      "seed": 383,
+      "layer_spacing_m": 0.9,
+      "layer_amplitude_m": 0.09,
+      "grain_amplitude_m": 0.01,
+      "fine_amplitude_m": 0.002,
+      "phase_frequency_u": 4.0,
+      "phase_amplitude_m": 0.05,
+      "grain_frequency_u": 5.0,
+      "grain_frequency_v": 8.0,
+      "fine_frequency_u": 13.0,
+      "fine_frequency_v": 20.0,
+      "floor_blend_m": 0.18,
+      "ceiling_blend_m": 0.25,
+      "end_fade_fraction": 0.05,
+      "width_scale_fraction": 0.1,
+      "width_scale_minimum": 0.05,
+      "mode": "deterministic horizontal-layer lateral displacement of wall points; floor and ceiling points do not move",
+      "ceiling_height_m": 4.5,
+      "layer_amplitude_total_m": 0.102,
+      "scale_band_fraction": 0.13,
+      "applied_offset_bound_m": 0.102,
+      "measured_max_abs_offset_m": 0.099906,
+      "horizontal_gradient_ratio": 5.339,
+      "mean_abs_horizontal_gradient_per_m": 0.0754,
+      "mean_abs_vertical_gradient_per_m": 0.4027,
+      "probe_count": 25,
+      "probes": [
+        {
+          "u": 0.1,
+          "height_m": 0.3,
+          "offset_m": 0.035177438
+        },
+        {
+          "u": 0.1,
+          "height_m": 0.9,
+          "offset_m": -0.020050059
+        },
+        {
+          "u": 0.1,
+          "height_m": 1.5,
+          "offset_m": 0.093654628
+        },
+        {
+          "u": 0.1,
+          "height_m": 2.4,
+          "offset_m": 0.090980458
+        },
+        {
+          "u": 0.1,
+          "height_m": 3.6,
+          "offset_m": -0.01339592
+        },
+        {
+          "u": 0.25,
+          "height_m": 0.3,
+          "offset_m": 0.038018689
+        },
+        {
+          "u": 0.25,
+          "height_m": 0.9,
+          "offset_m": -0.000873633
+        },
+        {
+          "u": 0.25,
+          "height_m": 1.5,
+          "offset_m": 0.098532954
+        },
+        {
+          "u": 0.25,
+          "height_m": 2.4,
+          "offset_m": 0.093667529
+        },
+        {
+          "u": 0.25,
+          "height_m": 3.6,
+          "offset_m": 0.008005914
+        },
+        {
+          "u": 0.5,
+          "height_m": 0.3,
+          "offset_m": 0.051470613
+        },
+        {
+          "u": 0.5,
+          "height_m": 0.9,
+          "offset_m": 0.001835276
+        },
+        {
+          "u": 0.5,
+          "height_m": 1.5,
+          "offset_m": 0.085081758
+        },
+        {
+          "u": 0.5,
+          "height_m": 2.4,
+          "offset_m": 0.084756411
+        },
+        {
+          "u": 0.5,
+          "height_m": 3.6,
+          "offset_m": 0.00080008
+        },
+        {
+          "u": 0.75,
+          "height_m": 0.3,
+          "offset_m": 0.051279033
+        },
+        {
+          "u": 0.75,
+          "height_m": 0.9,
+          "offset_m": 0.004108832
+        },
+        {
+          "u": 0.75,
+          "height_m": 1.5,
+          "offset_m": 0.08339582
+        },
+        {
+          "u": 0.75,
+          "height_m": 2.4,
+          "offset_m": 0.094661717
+        },
+        {
+          "u": 0.75,
+          "height_m": 3.6,
+          "offset_m": 0.003859426
+        },
+        {
+          "u": 0.9,
+          "height_m": 0.3,
+          "offset_m": 0.045951153
+        },
+        {
+          "u": 0.9,
+          "height_m": 0.9,
+          "offset_m": 0.005393684
+        },
+        {
+          "u": 0.9,
+          "height_m": 1.5,
+          "offset_m": 0.084242271
+        },
+        {
+          "u": 0.9,
+          "height_m": 2.4,
+          "offset_m": 0.098451298
+        },
+        {
+          "u": 0.9,
+          "height_m": 3.6,
+          "offset_m": 0.002478223
+        }
+      ],
+      "fade": "the lateral offset fades to zero over the lowest 0.18 m and the top 0.25 m of the wall, and over the first/last 5 % of the path, so the walked floor, the floor-wall and wall-ceiling junctions and both caps stay fixed",
+      "width_protection": "the offset is scaled by clamp(0.10 * |x| / applied_bound, 0.05, 1.0), so a wall point moves by at most 10 % of its own measured half-width, inside the declared 13 % band"
+    },
+    "materials": {
+      "floor": "floor_sheet.png",
+      "lower": "wall_section_sheet.png",
+      "upper": "wall_section_sheet.png",
+      "ceiling": "ceiling_sheet.png",
+      "cap": "wall_section_sheet.png",
+      "filter": "nearest",
+      "swatch_source": "direct crops of the source's own Hunyuan attempt-005 panorama (512x256), lifted with a fixed sRGB black-point curve"
+    },
+    "collision": {
+      "mode": "same loft mesh",
+      "shape": "one double-sided ConcavePolygonShape3D",
+      "note": "no VGGT point, mesh or depth map is used as a collider"
+    }
+  },
+  "stations": [
+    {
+      "index": 0,
+      "path_position_m": [
+        0.0039,
+        -0.0101
+      ],
+      "heading_radians": 0.715835,
+      "camera_forward_xz": [
+        0.000383,
+        1.0
+      ],
+      "waist_half_width_m": 3.6663,
+      "upper_half_width_m": 7.0729,
+      "ceiling_height_m": 4.5,
+      "camera_height_m": -0.0063,
+      "scale_m_per_unit": 29.926064,
+      "arc_length_m": 0.0
+    },
+    {
+      "index": 1,
+      "path_position_m": [
+        0.5733,
+        0.6446
+      ],
+      "heading_radians": 0.658714,
+      "camera_forward_xz": [
+        -0.060719,
+        0.997729
+      ],
+      "waist_half_width_m": 3.0648,
+      "upper_half_width_m": 4.5429,
+      "ceiling_height_m": 4.5,
+      "camera_height_m": -0.0656,
+      "scale_m_per_unit": 29.926064,
+      "arc_length_m": 0.8677
+    },
+    {
+      "index": 2,
+      "path_position_m": [
+        1.2064,
+        1.5435
+      ],
+      "heading_radians": 0.57292,
+      "camera_forward_xz": [
+        -0.101694,
+        0.993249
+      ],
+      "waist_half_width_m": 3.694,
+      "upper_half_width_m": 4.6512,
+      "ceiling_height_m": 4.5,
+      "camera_height_m": -0.1308,
+      "scale_m_per_unit": 29.926064,
+      "arc_length_m": 1.9671
+    },
+    {
+      "index": 3,
+      "path_position_m": [
+        1.6784,
+        2.3576
+      ],
+      "heading_radians": 0.484744,
+      "camera_forward_xz": [
+        -0.135858,
+        0.987809
+      ],
+      "waist_half_width_m": 3.6385,
+      "upper_half_width_m": 5.0212,
+      "ceiling_height_m": 4.5,
+      "camera_height_m": -0.143,
+      "scale_m_per_unit": 29.926064,
+      "arc_length_m": 2.9082
+    },
+    {
+      "index": 4,
+      "path_position_m": [
+        2.1297,
+        3.2964
+      ],
+      "heading_radians": 0.404894,
+      "camera_forward_xz": [
+        -0.16,
+        0.982927
+      ],
+      "waist_half_width_m": 4.2841,
+      "upper_half_width_m": 5.2325,
+      "ceiling_height_m": 4.5,
+      "camera_height_m": -0.0997,
+      "scale_m_per_unit": 29.926064,
+      "arc_length_m": 3.9498
+    },
+    {
+      "index": 5,
+      "path_position_m": [
+        2.4975,
+        4.2689
+      ],
+      "heading_radians": 0.337268,
+      "camera_forward_xz": [
+        -0.17724,
+        0.979428
+      ],
+      "waist_half_width_m": 4.2891,
+      "upper_half_width_m": 5.4673,
+      "ceiling_height_m": 4.5,
+      "camera_height_m": 0.0058,
+      "scale_m_per_unit": 29.926064,
+      "arc_length_m": 4.9895
+    },
+    {
+      "index": 6,
+      "path_position_m": [
+        2.8583,
+        5.3742
+      ],
+      "heading_radians": 0.280772,
+      "camera_forward_xz": [
+        -0.186775,
+        0.977261
+      ],
+      "waist_half_width_m": 4.5575,
+      "upper_half_width_m": 5.6651,
+      "ceiling_height_m": 4.5,
+      "camera_height_m": 0.1403,
+      "scale_m_per_unit": 29.926064,
+      "arc_length_m": 6.1522
+    },
+    {
+      "index": 7,
+      "path_position_m": [
+        3.1418,
+        6.503
+      ],
+      "heading_radians": 0.250797,
+      "camera_forward_xz": [
+        -0.197302,
+        0.975459
+      ],
+      "waist_half_width_m": 4.851,
+      "upper_half_width_m": 5.7753,
+      "ceiling_height_m": 4.5,
+      "camera_height_m": 0.3186,
+      "scale_m_per_unit": 29.926064,
+      "arc_length_m": 7.3161
+    },
+    {
+      "index": 8,
+      "path_position_m": [
+        3.465,
+        7.7424
+      ],
+      "heading_radians": 0.220822,
+      "camera_forward_xz": [
+        -0.207772,
+        0.9733
+      ],
+      "waist_half_width_m": 5.1248,
+      "upper_half_width_m": 5.9642,
+      "ceiling_height_m": 4.5,
+      "camera_height_m": 0.5675,
+      "scale_m_per_unit": 29.926064,
+      "arc_length_m": 8.5969
+    },
+    {
+      "index": 9,
+      "path_position_m": [
+        3.7149,
+        9.056
+      ],
+      "heading_radians": 0.189187,
+      "camera_forward_xz": [
+        -0.218284,
+        0.971623
+      ],
+      "waist_half_width_m": 4.9414,
+      "upper_half_width_m": 6.468,
+      "ceiling_height_m": 4.5,
+      "camera_height_m": 0.8547,
+      "scale_m_per_unit": 29.926064,
+      "arc_length_m": 9.9341
+    },
+    {
+      "index": 10,
+      "path_position_m": [
+        3.999,
+        10.5315
+      ],
+      "heading_radians": 0.145351,
+      "camera_forward_xz": [
+        -0.237149,
+        0.967551
+      ],
+      "waist_half_width_m": 5.4262,
+      "upper_half_width_m": 6.2162,
+      "ceiling_height_m": 4.5,
+      "camera_height_m": 1.2197,
+      "scale_m_per_unit": 29.926064,
+      "arc_length_m": 11.4367
+    },
+    {
+      "index": 11,
+      "path_position_m": [
+        4.1331,
+        11.9129
+      ],
+      "heading_radians": 0.057257,
+      "camera_forward_xz": [
+        -0.251338,
+        0.963955
+      ],
+      "waist_half_width_m": 5.4569,
+      "upper_half_width_m": 5.9189,
+      "ceiling_height_m": 4.5,
+      "camera_height_m": 1.5748,
+      "scale_m_per_unit": 29.926064,
+      "arc_length_m": 12.8246
+    },
+    {
+      "index": 12,
+      "path_position_m": [
+        4.1559,
+        13.2677
+      ],
+      "heading_radians": -0.009964,
+      "camera_forward_xz": [
+        -0.264517,
+        0.960614
+      ],
+      "waist_half_width_m": 5.2938,
+      "upper_half_width_m": 5.4359,
+      "ceiling_height_m": 4.5,
+      "camera_height_m": 1.9009,
+      "scale_m_per_unit": 29.926064,
+      "arc_length_m": 14.1796
+    },
+    {
+      "index": 13,
+      "path_position_m": [
+        4.1053,
+        14.7033
+      ],
+      "heading_radians": -0.053273,
+      "camera_forward_xz": [
+        -0.274056,
+        0.957423
+      ],
+      "waist_half_width_m": 5.0999,
+      "upper_half_width_m": 4.9678,
+      "ceiling_height_m": 4.5,
+      "camera_height_m": 2.1832,
+      "scale_m_per_unit": 29.926064,
+      "arc_length_m": 15.6161
+    },
+    {
+      "index": 14,
+      "path_position_m": [
+        4.0036,
+        16.1228
+      ],
+      "heading_radians": -0.111683,
+      "camera_forward_xz": [
+        -0.28152,
+        0.955035
+      ],
+      "waist_half_width_m": 5.083,
+      "upper_half_width_m": 4.4086,
+      "ceiling_height_m": 4.5,
+      "camera_height_m": 2.4175,
+      "scale_m_per_unit": 29.926064,
+      "arc_length_m": 17.0392
+    },
+    {
+      "index": 15,
+      "path_position_m": [
+        3.7699,
+        17.6943
+      ],
+      "heading_radians": -0.174702,
+      "camera_forward_xz": [
+        -0.288953,
+        0.952411
+      ],
+      "waist_half_width_m": 4.9919,
+      "upper_half_width_m": 3.7611,
+      "ceiling_height_m": 4.5,
+      "camera_height_m": 2.6475,
+      "scale_m_per_unit": 29.926064,
+      "arc_length_m": 18.628
+    },
+    {
+      "index": 16,
+      "path_position_m": [
+        3.4169,
+        19.4467
+      ],
+      "heading_radians": -0.190224,
+      "camera_forward_xz": [
+        -0.294628,
+        0.951464
+      ],
+      "waist_half_width_m": 4.6894,
+      "upper_half_width_m": 3.4345,
+      "ceiling_height_m": 4.5,
+      "camera_height_m": 2.9097,
+      "scale_m_per_unit": 29.926064,
+      "arc_length_m": 20.4156
+    },
+    {
+      "index": 17,
+      "path_position_m": [
+        3.1135,
+        21.1033
+      ],
+      "heading_radians": -0.219427,
+      "camera_forward_xz": [
+        -0.298286,
+        0.950286
+      ],
+      "waist_half_width_m": 4.6394,
+      "upper_half_width_m": 3.6197,
+      "ceiling_height_m": 4.5,
+      "camera_height_m": 3.1098,
+      "scale_m_per_unit": 29.926064,
+      "arc_length_m": 22.0998
+    },
+    {
+      "index": 18,
+      "path_position_m": [
+        2.657,
+        22.8542
+      ],
+      "heading_radians": -0.229597,
+      "camera_forward_xz": [
+        -0.303765,
+        0.948642
+      ],
+      "waist_half_width_m": 4.6477,
+      "upper_half_width_m": 3.6159,
+      "ceiling_height_m": 4.5,
+      "camera_height_m": 3.3381,
+      "scale_m_per_unit": 29.926064,
+      "arc_length_m": 23.9092
+    },
+    {
+      "index": 19,
+      "path_position_m": [
+        2.3182,
+        24.506
+      ],
+      "heading_radians": -0.202323,
+      "camera_forward_xz": [
+        -0.316736,
+        0.945834
+      ],
+      "waist_half_width_m": 4.5252,
+      "upper_half_width_m": 4.5725,
+      "ceiling_height_m": 4.5,
+      "camera_height_m": 3.5567,
+      "scale_m_per_unit": 29.926064,
+      "arc_length_m": 25.5954
+    }
+  ],
+  "matched_poses": [
+    {
+      "id": "spawn_up_hall",
+      "fraction": 0.0,
+      "position": [
+        0.0039,
+        0.6,
+        -0.0101
+      ],
+      "eye_height_m": 1.1,
+      "target": [
+        5.2539,
+        1.5,
+        6.0263
+      ]
+    },
+    {
+      "id": "walk_01_forward",
+      "fraction": 0.18,
+      "position": [
+        2.1297,
+        0.6,
+        3.2964
+      ],
+      "eye_height_m": 1.1,
+      "target": [
+        5.2811,
+        1.5,
+        10.6496
+      ]
+    },
+    {
+      "id": "east_wall_detail",
+      "fraction": 0.34,
+      "position": [
+        3.465,
+        0.6,
+        7.7424
+      ],
+      "eye_height_m": 1.1,
+      "target": [
+        7.3679,
+        1.4,
+        6.8663
+      ]
+    },
+    {
+      "id": "roof_and_skylight",
+      "fraction": 0.55,
+      "position": [
+        4.1331,
+        0.6,
+        11.9129
+      ],
+      "eye_height_m": 1.1,
+      "target": [
+        4.2476,
+        4.5,
+        13.9096
+      ]
+    },
+    {
+      "id": "hall_exit",
+      "fraction": 0.75,
+      "position": [
+        3.7699,
+        0.6,
+        17.6943
+      ],
+      "eye_height_m": 1.1,
+      "target": [
+        2.3794,
+        1.5,
+        25.5725
+      ]
+    },
+    {
+      "id": "walk_00_entry",
+      "fraction": 0.06,
+      "position": [
+        0.5733,
+        0.6,
+        0.6446
+      ],
+      "eye_height_m": 1.1,
+      "target": [
+        5.4701,
+        1.5,
+        6.9708
+      ]
+    },
+    {
+      "id": "walk_01_mid",
+      "fraction": 0.28,
+      "position": [
+        2.8583,
+        0.6,
+        5.3742
+      ],
+      "eye_height_m": 1.1,
+      "target": [
+        5.0751,
+        1.5,
+        13.0609
+      ]
+    },
+    {
+      "id": "walk_02_turn",
+      "fraction": 0.62,
+      "position": [
+        4.1053,
+        0.6,
+        14.7033
+      ],
+      "eye_height_m": 1.1,
+      "target": [
+        3.6793,
+        1.5,
+        22.692
+      ]
+    },
+    {
+      "id": "walk_03_exit",
+      "fraction": 0.9,
+      "position": [
+        3.1135,
+        0.6,
+        21.1033
+      ],
+      "eye_height_m": 1.1,
+      "target": [
+        1.3721,
+        1.5,
+        28.9115
+      ]
+    }
+  ],
+  "summary": {
+    "station_count": 20,
+    "waist_median_m": 9.3371,
+    "waist_min_m": 6.1296,
+    "waist_max_m": 10.9138,
+    "upper_median_m": 10.2537,
+    "ceiling_height_m": 4.5,
+    "ring_vertex_count": 20,
+    "ring_count": 60,
+    "triangle_count": 2400,
+    "triangle_budget": 3000,
+    "triangle_budget_fraction": 0.8,
+    "path_length_m": 25.5954,
+    "path_sinuosity": 1.039402,
+    "scale_m_per_unit": 29.926063921035418,
+    "scale_band_fraction": 0.13,
+    "strata_max_abs_offset_m": 0.099906,
+    "strata_horizontal_gradient_ratio": 5.339,
+    "open_sky": false,
+    "ceiling": "closed flat ceiling at the declared height"
+  },
+  "comparison_rooms": [
+    {
+      "room_id": "industrial-hall-panorama-v1",
+      "scene": "res://source_library/sources/video-ccf9722164a0bdc8/rooms/industrial-hall-panorama-v1/room.tscn",
+      "geometry": "the source's existing authored 16 x 13 m hall with posts"
+    },
+    {
+      "room_id": "slot-canyon-loft-uv-v1",
+      "scene": "res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-loft-uv-v1/room.tscn",
+      "geometry": "the #379 canyon loft, the method's first output"
+    },
+    {
+      "room_id": "slot-canyon-displace-v1",
+      "scene": "res://source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-displace-v1/room.tscn",
+      "geometry": "the #380 canyon loft with strata displacement"
+    }
+  ],
+  "convention_audit": {
+    "issue": 405,
+    "extrinsic_convention": "opencv_world_to_camera",
+    "generator": "godot_walk/evidence/2026-12-09-measured-loft-generalize/scripts/generate_general_loft_spec.py",
+    "measurement_receipt": "godot_walk/evidence/2026-12-12-vggt-convention-audit/measurement/hall/A_opencv.json",
+    "measurement_sha256": "dd6a0ceb3f93152a0be845c873754bd7cd120bd91d9c6b1f9c48b27875d460f7",
+    "note": "derivative candidate for the #405 convention audit; not a library room, not catalogued, not layout_eligible"
+  }
+}

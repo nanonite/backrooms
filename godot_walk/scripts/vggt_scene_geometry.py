@@ -26,16 +26,43 @@ FLOOR_STRIP_CENTRE_FRACTION = 0.30
 WIDTH_LATERAL_LIMIT_EYE = 6.0
 WALL_LATERAL_LIMIT_EYE = 8.0
 
+#: Extrinsic handling for :func:`camera_path` and :func:`unproject_dense`.
+#:
+#: VGGT exports OpenCV **world-to-camera** poses, ``x_cam = R x_world + t``.
+#: The camera centre is therefore ``-R.T @ t`` and a world-space camera axis
+#: ``v`` is ``R.T @ v``.  :data:`EXTRINSIC_CONVENTION_OPENCV` implements that.
+#:
+#: The original helper (used by #376, #383, #385 and every loft built from
+#: their measurements) instead treated ``R`` as camera-to-world: centres
+#: ``-R @ t`` and world axes ``R @ v``.  That is a real error, documented in
+#: #401 as the source of a ~70 degree roll, but it is the convention every
+#: committed VGGT-derived measurement and room was built with.  Keeping it as
+#: the default preserves those receipts byte-for-byte; new work must ask for
+#: :data:`EXTRINSIC_CONVENTION_OPENCV` explicitly.
+EXTRINSIC_CONVENTION_LEGACY = "legacy_camera_to_world"
+EXTRINSIC_CONVENTION_OPENCV = "opencv_world_to_camera"
+EXTRINSIC_CONVENTIONS = (
+    EXTRINSIC_CONVENTION_LEGACY,
+    EXTRINSIC_CONVENTION_OPENCV,
+)
+DEFAULT_EXTRINSIC_CONVENTION = EXTRINSIC_CONVENTION_LEGACY
+
 
 @dataclass(frozen=True)
 class CameraPath:
-    """World-space camera axes from OpenCV world-to-camera extrinsics."""
+    """Camera centres and world-space axes in the requested convention.
+
+    ``convention`` records whether the OpenCV world-to-camera pose was inverted
+    correctly (``opencv_world_to_camera``) or with the original #376-#385
+    transpose error (``legacy_camera_to_world``).
+    """
 
     centres: np.ndarray
     ups: np.ndarray
     rights: np.ndarray
     forwards: np.ndarray
     up_mean: np.ndarray
+    convention: str = DEFAULT_EXTRINSIC_CONVENTION
 
 
 @dataclass(frozen=True)
@@ -56,21 +83,45 @@ def _normalise(vector: np.ndarray) -> np.ndarray:
     return vector / norm
 
 
-def camera_path(extrinsics: np.ndarray) -> CameraPath:
-    """Return camera centres and world-space right/up/forward axes."""
+def _check_convention(convention: str) -> None:
+    if convention not in EXTRINSIC_CONVENTIONS:
+        raise ValueError(
+            f"unknown extrinsic convention {convention!r}; "
+            f"expected one of {EXTRINSIC_CONVENTIONS}"
+        )
+
+
+def camera_path(
+    extrinsics: np.ndarray,
+    *,
+    convention: str = DEFAULT_EXTRINSIC_CONVENTION,
+) -> CameraPath:
+    """Return camera centres and world-space right/up/forward axes.
+
+    ``convention`` selects how the OpenCV world-to-camera pose is inverted.
+    ``opencv_world_to_camera`` is the documented convention; the default
+    ``legacy_camera_to_world`` reproduces the #376-#385 helper exactly.
+    """
     pose = np.asarray(extrinsics, dtype=np.float64)
     if pose.ndim != 3 or pose.shape[1:] != (3, 4):
         raise ValueError(f"extrinsics must be (S, 3, 4), got {pose.shape}")
+    _check_convention(convention)
     rotation = pose[:, :, :3]
     translation = pose[:, :, 3]
-    centres = -np.einsum("sij,sj->si", rotation, translation)
+    if convention == EXTRINSIC_CONVENTION_OPENCV:
+        camera_to_world = np.transpose(rotation, (0, 2, 1))
+        centres = -np.einsum("sij,sj->si", camera_to_world, translation)
+    else:
+        camera_to_world = rotation
+        centres = -np.einsum("sij,sj->si", rotation, translation)
     axes = {
         "right": np.array([1.0, 0.0, 0.0]),
         "up": np.array([0.0, -1.0, 0.0]),
         "forward": np.array([0.0, 0.0, 1.0]),
     }
     world_axes = {
-        name: np.einsum("sij,j->si", rotation, vector) for name, vector in axes.items()
+        name: np.einsum("sij,j->si", camera_to_world, vector)
+        for name, vector in axes.items()
     }
     up_mean = _normalise(world_axes["up"].mean(axis=0))
     return CameraPath(
@@ -79,6 +130,7 @@ def camera_path(extrinsics: np.ndarray) -> CameraPath:
         rights=world_axes["right"],
         forwards=world_axes["forward"],
         up_mean=up_mean,
+        convention=convention,
     )
 
 
@@ -100,14 +152,21 @@ def unproject_dense(
     *,
     stride: int = 2,
     model_resolution: int = MODEL_RESOLUTION,
+    convention: str = DEFAULT_EXTRINSIC_CONVENTION,
 ) -> DenseGeometry:
-    """Unproject a spatially uniform subsample of every depth map."""
+    """Unproject a spatially uniform subsample of every depth map.
+
+    ``convention`` must match the one used for :func:`camera_path`: the
+    camera-to-world rotation is ``R.T`` for ``opencv_world_to_camera`` and
+    ``R`` for the legacy helper.
+    """
     depth = np.asarray(depth, dtype=np.float64)
     if depth.ndim != 3:
         raise ValueError(f"depth must be (S, H, W), got {depth.shape}")
     if stride <= 0:
         raise ValueError("stride must be positive")
-    path = camera_path(extrinsics)
+    _check_convention(convention)
+    path = camera_path(extrinsics, convention=convention)
     intrinsics = np.asarray(intrinsics, dtype=np.float64)
     frames, height, width = depth.shape
     x1, y1, x2, y2 = _original_bounds(original_coords, model_resolution)
@@ -140,7 +199,10 @@ def unproject_dense(
             intrinsics[frame],
         )
         rotation = np.asarray(extrinsics[frame, :, :3], dtype=np.float64)
-        world = camera @ rotation.T + path.centres[frame]
+        camera_to_world = (
+            rotation.T if convention == EXTRINSIC_CONVENTION_OPENCV else rotation
+        )
+        world = camera @ camera_to_world.T + path.centres[frame]
         points.append(world)
         camera_points.append(camera)
         frame_ids.append(np.full(len(world), frame, dtype=np.int32))
