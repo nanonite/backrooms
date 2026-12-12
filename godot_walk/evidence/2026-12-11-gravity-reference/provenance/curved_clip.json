@@ -1,0 +1,122 @@
+{
+  "cues": {
+    "camera_up_sfm": [
+      0.001244,
+      -0.999611,
+      0.027847
+    ],
+    "camera_up_spread_degrees": 0.277,
+    "ground_plane_angle_to_camera_degrees": 7.572,
+    "ground_plane_extent": [
+      45.251,
+      2.587,
+      21.744
+    ],
+    "ground_plane_median_residual_m": 0.06,
+    "ground_plane_normal": [
+      -0.014421,
+      -0.994558,
+      -0.103182
+    ],
+    "ground_plane_points": 3185,
+    "ground_plane_split_half": {
+      "x": {
+        "first_points": 1593,
+        "normal_angle_degrees": 0.965,
+        "second_points": 1592
+      },
+      "z": {
+        "first_points": 1593,
+        "normal_angle_degrees": 0.293,
+        "second_points": 1592
+      }
+    }
+  },
+  "input": {
+    "clip": "/mnt/sharedOs/backrooms-track-a-runtime/resolution-ladder/peertube/beelitz-hospital-drone.mp4",
+    "clip_sha256": "3f62c877d92c20b74abc565338d99eff80a3559b51c4d8f4baed058a35261a0d",
+    "frame_count": 24,
+    "licence": "CC BY 4.0 (beelitz-hospital-drone.mp4, Peertube)",
+    "model": "/mnt/sharedOs/backrooms-track-a-runtime/gravity-reference/beelitz84/work/sparse/0",
+    "model_sha256": {
+      "cameras.bin": "9d022c6cf72aced1f8460351f18720c725f2278ca368c4216fb08721318346ff",
+      "images.bin": "3f310b2836e4888c15487504c7fad4ec301066d4f18a4637df71715042219067",
+      "points3D.bin": "301e9f13569f7e37714d7d19c827183ef4b3af6a913b21230dc0009ba0b02ffd"
+    },
+    "point_count": 15298,
+    "window_seconds": [
+      84.0,
+      100.0
+    ]
+  },
+  "issue": 401,
+  "operator_approved": false,
+  "path": {
+    "angle_to_camera_up_degrees": 39.424,
+    "flatness_ratio": 0.02065,
+    "interpretation": "visually curved in plan but nearly collinear in 3-D (flatness ratio ~0.02), so the path plane is not a reliable gravity cue",
+    "net_turn_degrees": 21.98,
+    "per_step_turn_degrees": [
+      5.66,
+      4.08,
+      1.7,
+      4.9,
+      3.03,
+      1.45,
+      3.22,
+      1.9,
+      3.18,
+      2.19,
+      7.71,
+      1.2,
+      3.18,
+      1.97,
+      0.34,
+      2.84,
+      1.28,
+      0.89,
+      4.93,
+      16.35,
+      2.81,
+      10.46
+    ],
+    "planarity_rms_m": 0.0784,
+    "plane_normal": [
+      -0.627996,
+      -0.775395,
+      -0.066211
+    ],
+    "singular_values": [
+      18.589985,
+      1.105691,
+      0.383877
+    ],
+    "step_count": 22,
+    "total_absolute_turn_degrees": 85.267
+  },
+  "roll": {
+    "after_camera_up_angle_degrees": 0.0,
+    "before_path_up_angle_degrees": 39.424,
+    "correction_angle_degrees": 39.424,
+    "correction_rotation": [
+      [
+        0.776815676,
+        -0.629578335,
+        -0.013730443
+      ],
+      [
+        0.627854382,
+        0.772639552,
+        0.093952101
+      ],
+      [
+        -0.048541524,
+        -0.081604184,
+        0.995482033
+      ]
+    ],
+    "ground_check_angle_degrees": 7.572
+  },
+  "schema_version": 1,
+  "status": "curved-path clip gravity cues (Beelitz 84-99 s)"
+}

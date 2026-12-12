@@ -1,0 +1,113 @@
+{
+  "cues": {
+    "camera_up_per_frame_max_deviation_degrees": 2.014,
+    "camera_up_sfm": [
+      -0.023501,
+      -0.999724,
+      -0.000391
+    ],
+    "combined_up_angle_to_camera_degrees": 3.496,
+    "combined_up_sfm": [
+      -0.080427,
+      -0.996516,
+      -0.022086
+    ],
+    "floor": {
+      "reason": "the sparse solve is wall-only; the #400 strict floor label found one point and the largest below-camera plane is a wall, so no floor plane is fitted",
+      "supported": false
+    },
+    "horizontal_plane_angle_to_camera_degrees": 9.125,
+    "horizontal_plane_points": 367,
+    "horizontal_plane_up_sfm": [
+      -0.112337,
+      -0.984926,
+      -0.131532
+    ],
+    "pairwise_axis_angles_degrees": {
+      "camera_vs_horizontal": 9.125,
+      "camera_vs_walls": 6.013,
+      "walls_vs_horizontal": 11.35
+    },
+    "wall_manhattan_up_sfm": [
+      -0.104431,
+      -0.992344,
+      0.065942
+    ],
+    "wall_normal_angles_degrees": [
+      85.717,
+      87.154,
+      84.545
+    ],
+    "wall_planes_used": 3
+  },
+  "inputs": {
+    "bridge": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-10-matched-source-fusion/provenance/bridge_cathedral_colmap.json",
+    "camera_count": 20,
+    "point_count": 8550,
+    "sfm": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-10-matched-source-fusion/provenance/sfm_cathedral_A.json",
+    "similarity_rms_m": 5.09e-07,
+    "vggt_geometry": "/mnt/sharedOs/backrooms-track-a-runtime/matched-source-fusion/derived/samples/A/export/vggt_geometry.npz"
+  },
+  "issue": 401,
+  "operator_approved": false,
+  "path": {
+    "flatness_ratio": 0.01374181,
+    "note": "the 20 centres are nearly collinear; the path plane is ill-conditioned, so the cross-path roll is not recoverable from the path alone",
+    "planarity_rms_m": 0.048269,
+    "singular_values": [
+      15.708544,
+      1.04397,
+      0.215864
+    ]
+  },
+  "roll": {
+    "buggy_bridge": {
+      "angle_from_up_to_room_y_degrees": 108.105,
+      "axis_angle_from_room_y_degrees": 71.895,
+      "camera_up_only_axis_angle_from_room_y_degrees": 68.51,
+      "cause": "VGGT camera centres were built with -R @ t instead of -R.T @ t; the target path is bent and the centre-only similarity rolls the room",
+      "signed_roll_about_path_degrees": -108.612,
+      "up_room": [
+        -0.889635,
+        -0.310765,
+        0.334625
+      ]
+    },
+    "convention_fixed": {
+      "angle_from_up_to_room_y_degrees": 5.804,
+      "axis_angle_from_room_y_degrees": 5.804,
+      "camera_up_only_axis_angle_from_room_y_degrees": 9.246,
+      "cause": "residual near-collinear gauge freedom: the corrected path is still almost a line",
+      "signed_roll_about_path_degrees": -5.401,
+      "similarity_rms_m": 0.544154,
+      "up_room": [
+        -0.091549,
+        0.994873,
+        0.042965
+      ]
+    },
+    "gravity_correction": {
+      "angle_degrees": 5.804,
+      "rotation": [
+        [
+          0.995798651,
+          0.091548673,
+          0.001971762
+        ],
+        [
+          -0.091548673,
+          0.99487327,
+          0.04296529
+        ],
+        [
+          0.001971762,
+          -0.04296529,
+          0.99907462
+        ]
+      ],
+      "second_cue": "the Manhattan wall vertical and the overhang normal agree with the camera up within the pairwise angles above"
+    }
+  },
+  "schema_version": 1,
+  "status": "Cathedral up axis and room-frame roll"
+}
