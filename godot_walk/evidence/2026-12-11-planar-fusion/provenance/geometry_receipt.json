@@ -1,0 +1,83 @@
+{
+  "g4": {
+    "capsule_clearance_m": 2.9148,
+    "capsule_clearance_pass": true,
+    "capsule_diameter_m": 0.3,
+    "ceiling_height_m": 4.5,
+    "closed_profile": true,
+    "max_dihedral_degrees": 92.660504002779,
+    "max_floor_wall_dihedral_degrees": 92.660504002779,
+    "max_wall_ceiling_dihedral_degrees": 90.0,
+    "minimum_half_width_m": 3.0648,
+    "note": "geometry is the library hall unchanged: same stations, strata and profile; only the wall/cap UVs differ between layouts",
+    "triangle_budget": 3000,
+    "triangle_budget_pass": true,
+    "triangle_count": 2400,
+    "waist_min_m": 6.1296,
+    "wall_area_m2": 245.892
+  },
+  "identity": {
+    "geometry_byte_identical": true,
+    "library_geometry_sha256": "4e389fb24c6c45f955d096bc2bd87429d43fede0f10d50ef0fe8de3c24f47f33",
+    "surface_triangle_counts": {
+      "cap": 40,
+      "ceiling": 236,
+      "floor": 472,
+      "lower": 708,
+      "upper": 944
+    },
+    "swatch_geometry_sha256": "4e389fb24c6c45f955d096bc2bd87429d43fede0f10d50ef0fe8de3c24f47f33",
+    "triangle_count": 2400,
+    "unique_geometry_sha256": "4e389fb24c6c45f955d096bc2bd87429d43fede0f10d50ef0fe8de3c24f47f33"
+  },
+  "issue": 402,
+  "operator_approved": false,
+  "schema_version": 1,
+  "status": "geometry receipt and unique-UV layout check",
+  "unique_layout": {
+    "left_fraction_of_uv": 0.4958,
+    "left_section_span_m": 4.52853086590767,
+    "left_span_m": 4.52853086590767,
+    "right_section_span_m": 4.52853086590767,
+    "right_span_m": 4.52853086590767,
+    "side_split": "left wall u in [0, 0.5], right wall u in [0.5, 1]",
+    "u_range": [
+      0.0,
+      1.0
+    ],
+    "v_range": [
+      0.0,
+      1.0
+    ],
+    "wall_uv_area": 0.9975
+  },
+  "wall_planarity": {
+    "left": {
+      "local_rms_m": 0.0494,
+      "macro_max_abs_m": 0.5322,
+      "macro_plane_normal": [
+        -0.7685,
+        -0.0016,
+        0.6398
+      ],
+      "macro_rms_m": 0.2501,
+      "note": "macro = one plane over the whole 25 m wall (reported for context; the measured path turns 78 deg total); local = per-station plane fit, pooled RMS",
+      "side": "left",
+      "vertices": 472
+    },
+    "note": "best-fit plane RMS over every wall vertex; the hall walls follow the measured waist width station by station, so the premise of a single planar wall is tested here, not assumed",
+    "right": {
+      "local_rms_m": 0.1211,
+      "macro_max_abs_m": 2.3562,
+      "macro_plane_normal": [
+        0.01,
+        -0.9999,
+        -0.0093
+      ],
+      "macro_rms_m": 1.5049,
+      "note": "macro = one plane over the whole 25 m wall (reported for context; the measured path turns 78 deg total); local = per-station plane fit, pooled RMS",
+      "side": "right",
+      "vertices": 488
+    }
+  }
+}

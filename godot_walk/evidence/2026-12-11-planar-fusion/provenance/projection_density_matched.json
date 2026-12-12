@@ -1,0 +1,299 @@
+{
+  "atlas": {
+    "ceiling": [
+      512,
+      96
+    ],
+    "floor": [
+      1888,
+      384
+    ],
+    "wall": [
+      4448,
+      480
+    ]
+  },
+  "issue": 402,
+  "method": {
+    "ceiling_layout": "full-width sheet, path arc u, cross-section v",
+    "floor_layout": "full-width sheet, path arc u, cross-section v",
+    "fusion": "top-4 views per face, robust weighted mean; weight = (px_per_m/100)^2 * (0.2 + gradient/80) * (0.25 + cos^2) * sharpness",
+    "no_upsample": "a face is painted only from views whose projected source px/m is at least the face's output px/m on the worse axis and whose incidence cosine is >= 0.25; other faces fall back to the library swatch and are counted",
+    "walkable_radius_m": 0.0,
+    "wall_layout": "unique_two_sided (left u[0,.5], right u[.5,1])"
+  },
+  "operator_approved": false,
+  "receipts": {
+    "ceiling": {
+      "bake": {
+        "chosen_views": {
+          "frame_00_idx3045.png": 13,
+          "frame_01_idx3054.png": 9,
+          "frame_02_idx3063.png": 8,
+          "frame_03_idx3072.png": 4,
+          "frame_04_idx3082.png": 1,
+          "frame_05_idx3091.png": 1,
+          "frame_06_idx3100.png": 1,
+          "frame_07_idx3109.png": 1,
+          "frame_09_idx3127.png": 2,
+          "frame_10_idx3137.png": 5,
+          "frame_11_idx3146.png": 3,
+          "frame_12_idx3155.png": 3,
+          "frame_13_idx3164.png": 2,
+          "frame_14_idx3173.png": 1
+        },
+        "coverage_fraction": 0.099447,
+        "hole_fraction": 0.909465,
+        "holes_method": "committed #395 swatch sheet fallback",
+        "mean_hits_per_covered_texel": 1.8131
+      },
+      "covered_area_m2": 94.717,
+      "covered_faces": 77,
+      "density_match_median_ratio": 0.966001,
+      "gate_g5_interpretation": "every source-sampled face supplies at least one source pixel per output texel on both axes (G5's both-axis rule); faces the source cannot support are masked to the swatch and counted, not painted",
+      "gate_g5_sampled_pass": true,
+      "masked": {
+        "area_fraction": 0.826061,
+        "area_m2": 202.79,
+        "faces": 205,
+        "reasons": {
+          "below_density": 31,
+          "grazing": 15,
+          "unseen": 159
+        }
+      },
+      "output_px_per_m": {
+        "texel_area_median": 12.529,
+        "worst_axis_median": 19.622
+      },
+      "sampled": {
+        "area_m2": 42.7004,
+        "faces": 31,
+        "output_px_per_m_median": 19.62,
+        "source_over_output_texel_area": {
+          "median": 2.074701,
+          "min": 1.601971
+        },
+        "source_over_output_worst_axis": {
+          "median": 1.390196,
+          "min": 1.004755
+        },
+        "source_px_per_m_median": 24.603
+      },
+      "sheet_px": [
+        512,
+        96
+      ],
+      "source_px_per_m": {
+        "median": 20.312,
+        "quantiles": {
+          "0.0": 5.472,
+          "0.05": 6.816,
+          "0.25": 15.138,
+          "0.5": 20.312,
+          "0.75": 24.389,
+          "0.95": 33.059,
+          "1.0": 39.395
+        }
+      },
+      "surface": "ceiling"
+    },
+    "floor": {
+      "bake": {
+        "chosen_views": {
+          "frame_00_idx3045.png": 8,
+          "frame_01_idx3054.png": 7,
+          "frame_02_idx3063.png": 5,
+          "frame_03_idx3072.png": 5,
+          "frame_04_idx3082.png": 7,
+          "frame_05_idx3091.png": 9,
+          "frame_06_idx3100.png": 9,
+          "frame_07_idx3109.png": 8,
+          "frame_08_idx3118.png": 8,
+          "frame_09_idx3127.png": 8,
+          "frame_10_idx3137.png": 8,
+          "frame_11_idx3146.png": 8,
+          "frame_12_idx3155.png": 9,
+          "frame_13_idx3164.png": 6,
+          "frame_14_idx3173.png": 6,
+          "frame_15_idx3182.png": 6,
+          "frame_16_idx3192.png": 5,
+          "frame_17_idx3201.png": 5,
+          "frame_18_idx3210.png": 6,
+          "frame_19_idx3219.png": 3
+        },
+        "coverage_fraction": 0.149021,
+        "hole_fraction": 0.854863,
+        "holes_method": "committed #395 swatch sheet fallback",
+        "mean_hits_per_covered_texel": 1.3379
+      },
+      "covered_area_m2": 112.9632,
+      "covered_faces": 208,
+      "density_match_median_ratio": 0.996949,
+      "gate_g5_interpretation": "every source-sampled face supplies at least one source pixel per output texel on both axes (G5's both-axis rule); faces the source cannot support are masked to the swatch and counted, not painted",
+      "gate_g5_sampled_pass": true,
+      "masked": {
+        "area_fraction": 0.771232,
+        "area_m2": 188.8316,
+        "faces": 371,
+        "reasons": {
+          "below_density": 53,
+          "grazing": 54,
+          "unseen": 264
+        }
+      },
+      "output_px_per_m": {
+        "texel_area_median": 48.152,
+        "worst_axis_median": 72.484
+      },
+      "sampled": {
+        "area_m2": 56.0126,
+        "faces": 101,
+        "output_px_per_m_median": 72.35,
+        "source_over_output_texel_area": {
+          "median": 1.991381,
+          "min": 1.231771
+        },
+        "source_over_output_worst_axis": {
+          "median": 1.361979,
+          "min": 1.001233
+        },
+        "source_px_per_m_median": 101.428
+      },
+      "sheet_px": [
+        1888,
+        384
+      ],
+      "source_px_per_m": {
+        "median": 72.705,
+        "quantiles": {
+          "0.0": 18.515,
+          "0.05": 19.783,
+          "0.25": 34.722,
+          "0.5": 72.705,
+          "0.75": 100.829,
+          "0.95": 159.93,
+          "1.0": 307.615
+        }
+      },
+      "surface": "floor"
+    },
+    "wall": {
+      "bake": {
+        "chosen_views": {
+          "frame_00_idx3045.png": 62,
+          "frame_01_idx3054.png": 67,
+          "frame_02_idx3063.png": 56,
+          "frame_03_idx3072.png": 64,
+          "frame_04_idx3082.png": 66,
+          "frame_05_idx3091.png": 66,
+          "frame_06_idx3100.png": 59,
+          "frame_07_idx3109.png": 47,
+          "frame_08_idx3118.png": 36,
+          "frame_09_idx3127.png": 27,
+          "frame_10_idx3137.png": 16,
+          "frame_11_idx3146.png": 13,
+          "frame_12_idx3155.png": 12,
+          "frame_13_idx3164.png": 27,
+          "frame_14_idx3173.png": 21,
+          "frame_15_idx3182.png": 14,
+          "frame_16_idx3192.png": 20,
+          "frame_17_idx3201.png": 21,
+          "frame_18_idx3210.png": 31,
+          "frame_19_idx3219.png": 23
+        },
+        "coverage_fraction": 0.219934,
+        "hole_fraction": 0.782245,
+        "holes_method": "committed #395 swatch sheet fallback",
+        "mean_hits_per_covered_texel": 1.9816
+      },
+      "covered_area_m2": 114.9338,
+      "covered_faces": 773,
+      "density_match_median_ratio": 0.965229,
+      "gate_g5_interpretation": "every source-sampled face supplies at least one source pixel per output texel on both axes (G5's both-axis rule); faces the source cannot support are masked to the swatch and counted, not painted",
+      "gate_g5_sampled_pass": true,
+      "masked": {
+        "area_fraction": 0.743791,
+        "area_m2": 182.8924,
+        "faces": 1265,
+        "reasons": {
+          "below_density": 382,
+          "grazing": 4,
+          "unseen": 879
+        }
+      },
+      "output_px_per_m": {
+        "texel_area_median": 99.977,
+        "worst_axis_median": 106.053
+      },
+      "sampled": {
+        "area_m2": 62.9999,
+        "faces": 387,
+        "output_px_per_m_median": 106.009,
+        "source_over_output_texel_area": {
+          "median": 1.340254,
+          "min": 1.013555
+        },
+        "source_over_output_worst_axis": {
+          "median": 1.132059,
+          "min": 1.000152
+        },
+        "source_px_per_m_median": 121.418
+      },
+      "sheet_px": [
+        4448,
+        480
+      ],
+      "source_px_per_m": {
+        "median": 109.874,
+        "quantiles": {
+          "0.0": 19.528,
+          "0.05": 46.055,
+          "0.25": 86.165,
+          "0.5": 109.874,
+          "0.75": 121.913,
+          "0.95": 165.748,
+          "1.0": 194.938
+        }
+      },
+      "surface": "wall"
+    }
+  },
+  "schema_version": 1,
+  "sheets": {
+    "ceiling": {
+      "path": "/mnt/sharedOs/backrooms-track-a-runtime/planar-fusion/rooms/industrial_hall_matched/textures/ceiling_sheet.png",
+      "sha256": "655e4fa67ffd266dc4b894f304f4ad4d16cf3b9f5aafab3f78d6c8ea1d30586e",
+      "shape": [
+        96,
+        512,
+        3
+      ]
+    },
+    "floor": {
+      "path": "/mnt/sharedOs/backrooms-track-a-runtime/planar-fusion/rooms/industrial_hall_matched/textures/floor_sheet.png",
+      "sha256": "9e2ee2bef36eae2f6558a2c336f98ca8f407b7b00cd94e69991a8757e951ada3",
+      "shape": [
+        384,
+        1888,
+        3
+      ]
+    },
+    "wall": {
+      "path": "/mnt/sharedOs/backrooms-track-a-runtime/planar-fusion/rooms/industrial_hall_matched/textures/wall_section_sheet.png",
+      "sha256": "c72926bc3ddec752edc9ab646317afe74728c54636c361f44caa9f733924fda7",
+      "shape": [
+        480,
+        4448,
+        3
+      ]
+    }
+  },
+  "source": {
+    "frames": 20,
+    "height": 720,
+    "resolution_label": "720p",
+    "width": 1280
+  },
+  "status": "density-matched unique-UV fusion baked; masks and fallbacks counted"
+}

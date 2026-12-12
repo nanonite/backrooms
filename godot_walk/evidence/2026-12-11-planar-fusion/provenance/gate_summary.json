@@ -1,0 +1,138 @@
+{
+  "atlas_px_per_m": {
+    "ceiling": 19.62,
+    "floor": 72.35,
+    "wall": 106.009
+  },
+  "captures": {
+    "changed_pixel_fraction": 0.621365,
+    "detail_energy_ratio": 1.392607,
+    "hf_correlation": 0.596091,
+    "mean_abs_rgb_difference": 15.856984
+  },
+  "gates": {
+    "g4_geometry": {
+      "capsule_clearance_m": 2.9148,
+      "geometry_byte_identical_to_library": true,
+      "max_dihedral_degrees": 92.660504002779,
+      "minimum_half_width_m": 3.0648,
+      "pass": true,
+      "triangle_count": 2400
+    },
+    "g5_atlas_density": {
+      "ceiling_masked_area_fraction": 0.826061,
+      "interpretation": "masked pass: no sampled face is upsampled on either axis; faces the 720p source cannot support fall back to swatch",
+      "pass": true,
+      "wall_masked_area_fraction": 0.743791,
+      "wall_sampled_area_m2": 62.9999,
+      "wall_sampled_fraction": 0.2562,
+      "wall_worst_axis_source_over_output": {
+        "median": 1.132059,
+        "min": 1.000152
+      }
+    },
+    "g6_controlled_fusion": {
+      "energy_pass": false,
+      "explained_pass": true,
+      "hf_energy_ratio": 0.6334,
+      "hf_explained_fraction": 0.723303,
+      "pass": false
+    },
+    "g7_leave_one_out": {
+      "frames": 18,
+      "median_fused_energy_ratio": 0.5891,
+      "median_fused_explained": 1.7e-05,
+      "median_gain": 0.95,
+      "median_single_explained": 1.3e-05,
+      "oracle_ceiling_explained": 0.508335,
+      "oracle_over_fused": 29902.029,
+      "pass": false,
+      "why_it_misses": "cross-view transfer is at the 1/N noise floor while the same-frame oracle round-trip explains 0.508; the mesh and the per-frame cameras are not consistent across views, so texture from frame i cannot predict frame j"
+    }
+  },
+  "instrument": {
+    "detects_at_measured_consecutive_median": true,
+    "first_detected_baseline_m": 1.0,
+    "null_p95": 1.995e-05,
+    "shift_005_explained_at_1.33_m": 0.217803,
+    "shortest_baseline_detects": false,
+    "shortest_measured_baseline_m": 0.861,
+    "zero_explained_at_1.33_m": 0.89225
+  },
+  "issue": 402,
+  "merge_verdict": {
+    "accepted": false,
+    "g4": "pass",
+    "g5": "pass with mask",
+    "g6": "explained pass, energy fail",
+    "g7": "fail, explained",
+    "operator_walk": "pending"
+  },
+  "operator_approved": false,
+  "reachable_from_720p": {
+    "g4": true,
+    "g5": true,
+    "g6_energy": false,
+    "g6_explained": true,
+    "g7": false,
+    "why": "720p lowers the wall source density to 109.9 px/m, still above the chosen atlas (106.0 px/m), so G5 is reachable; the ceiling source is only 20.3 px/m and 83 % of the ceiling is masked, so ceiling detail is not. G7 is blocked by cross-view geometry, not by 720p resolution"
+  },
+  "registration_floor": {
+    "median_at_wall_density_px": 31.3,
+    "mesh_to_points_median_m": 0.295,
+    "mesh_to_points_p75_m": 0.6608,
+    "mesh_to_points_p95_m": 1.2254,
+    "note": "the realistic 0.05 m floor is 30x below the measured mesh-to-point median; only the left wall's local planarity reaches the 0.05 m class, the right wall does not",
+    "target_at_wall_density_px": 5.3,
+    "target_m": 0.05,
+    "wall_local_planarity_rms_m": {
+      "left": 0.0494,
+      "right": 0.1211
+    }
+  },
+  "schema_version": 1,
+  "source": {
+    "ceiling_source_px_per_m": 20.312,
+    "consecutive_baseline_m": {
+      "max": 1.728,
+      "median": 1.357,
+      "min": 0.861
+    },
+    "floor_source_px_per_m": 72.705,
+    "focal_px_median": 605.036,
+    "focal_px_range_fraction": 0.1577,
+    "frame_indices": [
+      3045,
+      3054,
+      3063,
+      3072,
+      3082,
+      3091,
+      3100,
+      3109,
+      3118,
+      3127,
+      3137,
+      3146,
+      3155,
+      3164,
+      3173,
+      3182,
+      3192,
+      3201,
+      3210,
+      3219
+    ],
+    "frames": 20,
+    "nearest_baseline_m": {
+      "max": 1.645,
+      "median": 1.33,
+      "min": 0.861,
+      "p25": 1.01,
+      "p75": 1.423
+    },
+    "resolution": "720p 1280x720",
+    "wall_source_px_per_m": 109.874
+  },
+  "status": "gates measured; candidate pending operator walk"
+}

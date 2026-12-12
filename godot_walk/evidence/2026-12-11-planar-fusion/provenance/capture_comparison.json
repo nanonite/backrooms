@@ -1,0 +1,128 @@
+{
+  "capture_manifest_matched": "/mnt/sharedOs/backrooms-track-a-runtime/planar-fusion/derived/captures/hall_matched/capture_manifest.json",
+  "capture_manifest_swatch": "/mnt/sharedOs/backrooms-track-a-runtime/planar-fusion/derived/captures/hall_swatch/capture_manifest.json",
+  "issue": 402,
+  "operator_approved": false,
+  "pairs": {
+    "industrial_hall": {
+      "aggregate": {
+        "changed_pixel_fraction": 0.621365,
+        "detail_energy_ratio": 1.392607,
+        "hf_correlation": 0.596091,
+        "mean_abs_rgb_difference": 15.856984,
+        "mean_luminance": 109.676133
+      },
+      "crops": [
+        {
+          "arm": "hall_swatch",
+          "path": "capture_hall_swatch_spawn_up_hall.jpg",
+          "pose": "spawn_up_hall"
+        },
+        {
+          "arm": "hall_matched",
+          "path": "capture_hall_matched_spawn_up_hall.jpg",
+          "pose": "spawn_up_hall"
+        },
+        {
+          "arm": "hall_swatch",
+          "path": "capture_hall_swatch_east_wall_detail.jpg",
+          "pose": "east_wall_detail"
+        },
+        {
+          "arm": "hall_matched",
+          "path": "capture_hall_matched_east_wall_detail.jpg",
+          "pose": "east_wall_detail"
+        },
+        {
+          "arm": "hall_swatch",
+          "path": "capture_hall_swatch_walk_02_turn.jpg",
+          "pose": "walk_02_turn"
+        },
+        {
+          "arm": "hall_matched",
+          "path": "capture_hall_matched_walk_02_turn.jpg",
+          "pose": "walk_02_turn"
+        },
+        {
+          "arm": "hall_swatch",
+          "path": "capture_hall_swatch_hall_exit.jpg",
+          "pose": "hall_exit"
+        },
+        {
+          "arm": "hall_matched",
+          "path": "capture_hall_matched_hall_exit.jpg",
+          "pose": "hall_exit"
+        }
+      ],
+      "poses": {
+        "east_wall_detail": {
+          "changed_pixel_fraction": 0.588969,
+          "detail_energy_ratio": 1.046795,
+          "hf_correlation": 0.703635,
+          "mean_abs_rgb_difference": 13.501859,
+          "mean_luminance": 105.7834
+        },
+        "hall_exit": {
+          "changed_pixel_fraction": 0.626101,
+          "detail_energy_ratio": 1.316681,
+          "hf_correlation": 0.605157,
+          "mean_abs_rgb_difference": 16.657156,
+          "mean_luminance": 111.8743
+        },
+        "roof_and_skylight": {
+          "changed_pixel_fraction": 0.644642,
+          "detail_energy_ratio": 1.086726,
+          "hf_correlation": 0.683887,
+          "mean_abs_rgb_difference": 6.502056,
+          "mean_luminance": 99.5873
+        },
+        "spawn_up_hall": {
+          "changed_pixel_fraction": 0.618425,
+          "detail_energy_ratio": 1.549054,
+          "hf_correlation": 0.553761,
+          "mean_abs_rgb_difference": 19.060062,
+          "mean_luminance": 111.2278
+        },
+        "walk_00_entry": {
+          "changed_pixel_fraction": 0.621291,
+          "detail_energy_ratio": 1.608243,
+          "hf_correlation": 0.540982,
+          "mean_abs_rgb_difference": 17.82569,
+          "mean_luminance": 111.4104
+        },
+        "walk_01_forward": {
+          "changed_pixel_fraction": 0.608626,
+          "detail_energy_ratio": 1.562956,
+          "hf_correlation": 0.549134,
+          "mean_abs_rgb_difference": 18.445466,
+          "mean_luminance": 111.8355
+        },
+        "walk_01_mid": {
+          "changed_pixel_fraction": 0.595508,
+          "detail_energy_ratio": 1.580065,
+          "hf_correlation": 0.547897,
+          "mean_abs_rgb_difference": 16.470726,
+          "mean_luminance": 112.3286
+        },
+        "walk_02_turn": {
+          "changed_pixel_fraction": 0.633544,
+          "detail_energy_ratio": 1.497365,
+          "hf_correlation": 0.567467,
+          "mean_abs_rgb_difference": 15.202251,
+          "mean_luminance": 110.286
+        },
+        "walk_03_exit": {
+          "changed_pixel_fraction": 0.655176,
+          "detail_energy_ratio": 1.285578,
+          "hf_correlation": 0.612899,
+          "mean_abs_rgb_difference": 19.047593,
+          "mean_luminance": 112.7519
+        }
+      },
+      "reference_arm": "hall_swatch",
+      "test_arm": "hall_matched"
+    }
+  },
+  "schema_version": 1,
+  "status": "matched-capture comparison; descriptive, operator walk pending"
+}

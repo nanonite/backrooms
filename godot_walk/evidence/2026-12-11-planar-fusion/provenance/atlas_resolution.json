@@ -1,0 +1,439 @@
+{
+  "cameras": {
+    "consecutive_baseline_m": {
+      "max": 1.728,
+      "median": 1.357,
+      "min": 0.861
+    },
+    "count": 20,
+    "focal_px": 605.036,
+    "focal_px_max": 658.067,
+    "focal_px_min": 562.673,
+    "focal_px_range_fraction": 0.1577,
+    "nearest_neighbour_baseline_m": {
+      "max": 1.645,
+      "median": 1.33,
+      "min": 0.861,
+      "p25": 1.01,
+      "p75": 1.423
+    },
+    "principal_point": [
+      640.0,
+      360.0
+    ]
+  },
+  "chosen_sheets_px": {
+    "ceiling": [
+      512,
+      96
+    ],
+    "floor": [
+      1888,
+      384
+    ],
+    "wall": [
+      4448,
+      480
+    ]
+  },
+  "issue": 402,
+  "mesh_vs_points": {
+    "camera_height_above_mesh_floor_m": {
+      "max": 1.727,
+      "median": 1.147,
+      "min": 0.53
+    },
+    "envelope": "within 6.5 m of the measured path in plan and 0-5 m high",
+    "note": "points are the #383 measurement's own unprojection (shipped VGGT convention, #401); each frame's vertical is placed with its own camera-to-floor drop so the flat mesh floor is the reference",
+    "plan_sample_extent_m": {
+      "x": [
+        -0.99,
+        17.76
+      ],
+      "z": [
+        1.11,
+        19.33
+      ]
+    },
+    "point_to_mesh_metres": {
+      "max": 1.9196,
+      "median": 0.295,
+      "p25": 0.1356,
+      "p75": 0.6608,
+      "p95": 1.2254
+    },
+    "points_in_hall_envelope": 90923,
+    "points_sampled": 40000,
+    "points_total": 189800
+  },
+  "operator_approved": false,
+  "schema_version": 1,
+  "source": {
+    "clip": "GoPro Awards_ Haunting FPV Drone Flight Through Abandoned Building.mp4",
+    "frame_indices": [
+      3045,
+      3054,
+      3063,
+      3072,
+      3082,
+      3091,
+      3100,
+      3109,
+      3118,
+      3127,
+      3137,
+      3146,
+      3155,
+      3164,
+      3173,
+      3182,
+      3192,
+      3201,
+      3210,
+      3219
+    ],
+    "frames": 20,
+    "height": 720,
+    "resolution_label": "720p",
+    "source_id": "video-ccf9722164a0bdc8",
+    "vggt_reprojection_error_px": {
+      "max": 3.9318,
+      "median": 0.3508,
+      "p95": 2.3234
+    },
+    "width": 1280
+  },
+  "status": "source measured and atlas sized before any gain is read",
+  "surfaces": {
+    "ceiling": {
+      "choice": {
+        "achieved_median_px_per_m": 19.622,
+        "achieved_over_target": 0.966001,
+        "chosen_px": [
+          512,
+          96
+        ],
+        "reference_median_px_per_m": 78.488,
+        "reference_px": [
+          2048,
+          448
+        ],
+        "scale": 0.258796,
+        "target_px_per_m": 20.312
+      },
+      "covered_faces": 77,
+      "reference_px": [
+        2048,
+        448
+      ],
+      "source_median_px_per_m": 20.312,
+      "surface": "ceiling",
+      "sweep": [
+        {
+          "achieved_median_px_per_m": 39.244,
+          "chosen_px": [
+            1024,
+            224
+          ],
+          "masked_reasons": {
+            "below_density": 56,
+            "grazing": 15,
+            "unseen": 159
+          },
+          "sampled_area_fraction": 0.0511,
+          "target_px_per_m": 40.0
+        },
+        {
+          "achieved_median_px_per_m": 58.866,
+          "chosen_px": [
+            1536,
+            320
+          ],
+          "masked_reasons": {
+            "below_density": 62,
+            "grazing": 15,
+            "unseen": 159
+          },
+          "sampled_area_fraction": 0.0,
+          "target_px_per_m": 60.0
+        },
+        {
+          "achieved_median_px_per_m": 79.714,
+          "chosen_px": [
+            2080,
+            448
+          ],
+          "masked_reasons": {
+            "below_density": 62,
+            "grazing": 15,
+            "unseen": 159
+          },
+          "sampled_area_fraction": 0.0,
+          "target_px_per_m": 80.0
+        },
+        {
+          "achieved_median_px_per_m": 99.336,
+          "chosen_px": [
+            2592,
+            544
+          ],
+          "masked_reasons": {
+            "below_density": 62,
+            "grazing": 15,
+            "unseen": 159
+          },
+          "sampled_area_fraction": 0.0,
+          "target_px_per_m": 100.0
+        },
+        {
+          "achieved_median_px_per_m": 118.958,
+          "chosen_px": [
+            3104,
+            672
+          ],
+          "masked_reasons": {
+            "below_density": 62,
+            "grazing": 15,
+            "unseen": 159
+          },
+          "sampled_area_fraction": 0.0,
+          "target_px_per_m": 120.0
+        },
+        {
+          "achieved_median_px_per_m": 139.806,
+          "chosen_px": [
+            3648,
+            768
+          ],
+          "masked_reasons": {
+            "below_density": 62,
+            "grazing": 15,
+            "unseen": 159
+          },
+          "sampled_area_fraction": 0.0,
+          "target_px_per_m": 140.0
+        }
+      ]
+    },
+    "floor": {
+      "choice": {
+        "achieved_median_px_per_m": 72.484,
+        "achieved_over_target": 0.996949,
+        "chosen_px": [
+          1888,
+          384
+        ],
+        "reference_median_px_per_m": 78.632,
+        "reference_px": [
+          2048,
+          448
+        ],
+        "scale": 0.924626,
+        "target_px_per_m": 72.705
+      },
+      "covered_faces": 208,
+      "reference_px": [
+        2048,
+        448
+      ],
+      "source_median_px_per_m": 72.705,
+      "surface": "floor",
+      "sweep": [
+        {
+          "achieved_median_px_per_m": 39.316,
+          "chosen_px": [
+            1024,
+            224
+          ],
+          "masked_reasons": {
+            "below_density": 9,
+            "grazing": 54,
+            "unseen": 264
+          },
+          "sampled_area_fraction": 0.3087,
+          "target_px_per_m": 40.0
+        },
+        {
+          "achieved_median_px_per_m": 58.971,
+          "chosen_px": [
+            1536,
+            320
+          ],
+          "masked_reasons": {
+            "below_density": 31,
+            "grazing": 54,
+            "unseen": 264
+          },
+          "sampled_area_fraction": 0.2707,
+          "target_px_per_m": 60.0
+        },
+        {
+          "achieved_median_px_per_m": 79.859,
+          "chosen_px": [
+            2080,
+            448
+          ],
+          "masked_reasons": {
+            "below_density": 68,
+            "grazing": 54,
+            "unseen": 264
+          },
+          "sampled_area_fraction": 0.2002,
+          "target_px_per_m": 80.0
+        },
+        {
+          "achieved_median_px_per_m": 99.514,
+          "chosen_px": [
+            2592,
+            544
+          ],
+          "masked_reasons": {
+            "below_density": 105,
+            "grazing": 54,
+            "unseen": 264
+          },
+          "sampled_area_fraction": 0.1243,
+          "target_px_per_m": 100.0
+        },
+        {
+          "achieved_median_px_per_m": 119.176,
+          "chosen_px": [
+            3104,
+            672
+          ],
+          "masked_reasons": {
+            "below_density": 125,
+            "grazing": 54,
+            "unseen": 264
+          },
+          "sampled_area_fraction": 0.0778,
+          "target_px_per_m": 120.0
+        },
+        {
+          "achieved_median_px_per_m": 138.831,
+          "chosen_px": [
+            3616,
+            768
+          ],
+          "masked_reasons": {
+            "below_density": 137,
+            "grazing": 54,
+            "unseen": 264
+          },
+          "sampled_area_fraction": 0.0487,
+          "target_px_per_m": 140.0
+        }
+      ]
+    },
+    "wall": {
+      "choice": {
+        "achieved_median_px_per_m": 106.053,
+        "achieved_over_target": 0.965229,
+        "chosen_px": [
+          4448,
+          480
+        ],
+        "reference_median_px_per_m": 113.094,
+        "reference_px": [
+          4608,
+          512
+        ],
+        "scale": 0.971523,
+        "target_px_per_m": 109.874
+      },
+      "covered_faces": 773,
+      "reference_px": [
+        4608,
+        512
+      ],
+      "source_median_px_per_m": 109.874,
+      "surface": "wall",
+      "sweep": [
+        {
+          "achieved_median_px_per_m": 35.398,
+          "chosen_px": [
+            1600,
+            160
+          ],
+          "masked_reasons": {
+            "below_density": 14,
+            "grazing": 4,
+            "unseen": 879
+          },
+          "sampled_area_fraction": 0.4605,
+          "target_px_per_m": 40.0
+        },
+        {
+          "achieved_median_px_per_m": 56.59,
+          "chosen_px": [
+            2432,
+            256
+          ],
+          "masked_reasons": {
+            "below_density": 98,
+            "grazing": 4,
+            "unseen": 879
+          },
+          "sampled_area_fraction": 0.4121,
+          "target_px_per_m": 60.0
+        },
+        {
+          "achieved_median_px_per_m": 77.762,
+          "chosen_px": [
+            3232,
+            352
+          ],
+          "masked_reasons": {
+            "below_density": 191,
+            "grazing": 4,
+            "unseen": 879
+          },
+          "sampled_area_fraction": 0.3611,
+          "target_px_per_m": 80.0
+        },
+        {
+          "achieved_median_px_per_m": 98.962,
+          "chosen_px": [
+            4064,
+            448
+          ],
+          "masked_reasons": {
+            "below_density": 321,
+            "grazing": 4,
+            "unseen": 879
+          },
+          "sampled_area_fraction": 0.2924,
+          "target_px_per_m": 100.0
+        },
+        {
+          "achieved_median_px_per_m": 113.181,
+          "chosen_px": [
+            4864,
+            512
+          ],
+          "masked_reasons": {
+            "below_density": 492,
+            "grazing": 4,
+            "unseen": 879
+          },
+          "sampled_area_fraction": 0.1832,
+          "target_px_per_m": 120.0
+        },
+        {
+          "achieved_median_px_per_m": 134.351,
+          "chosen_px": [
+            5696,
+            608
+          ],
+          "masked_reasons": {
+            "below_density": 674,
+            "grazing": 4,
+            "unseen": 879
+          },
+          "sampled_area_fraction": 0.0495,
+          "target_px_per_m": 140.0
+        }
+      ]
+    }
+  }
+}
