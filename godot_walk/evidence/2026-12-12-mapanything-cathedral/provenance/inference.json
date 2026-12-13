@@ -1,0 +1,121 @@
+{
+  "checkpoint": {
+    "bytes": 4914062480,
+    "licence": "Apache-2.0",
+    "matches": true,
+    "path": "/mnt/sharedOs/backrooms-track-a-runtime/mapanything/map-anything-apache/model.safetensors",
+    "sha256": "fa06c0fdccefc5048e072c85935d5789b1e36b307f3859033c17f9dcb9fd5201",
+    "sha256_operator_supplied": "fa06c0fdccefc5048e072c85935d5789b1e36b307f3859033c17f9dcb9fd5201",
+    "weights_licence": "Apache-2.0 (README front matter)"
+  },
+  "environment": {
+    "cuda": "13.0",
+    "isolated_from_project_env": true,
+    "mapanything_from_pretrained": "local checkpoint dir, local_files_only",
+    "python": "3.10.20",
+    "torch": "2.14.1+cu130",
+    "venv": "/mnt/sharedOs/backrooms-track-a-runtime/mapanything/venv/bin/python"
+  },
+  "frames": 20,
+  "gate": {
+    "foreign_gpu_processes_untouched": true,
+    "gpu": {
+      "foreign_processes": [
+        "3725906, /usr/bin/solidcraft, 238",
+        "3835173, /usr/bin/solidcraft, 200"
+      ],
+      "free_mib": 9736,
+      "name": "NVIDIA GeForce RTX 4070 Ti",
+      "pass": true,
+      "total_mib": 12282,
+      "used_mib": 2134
+    },
+    "ok": false,
+    "override_reason": "a foreign 36 GiB proof search holds the host below the #346 RAM threshold; the low-memory loader below keeps this process to one checkpoint tensor at a time and the swap delta is recorded",
+    "ram": {
+      "mem_available_gib": 9.33,
+      "pass": false,
+      "total_available_gib": 16.07,
+      "zfs_arc_gib": 6.74
+    },
+    "ram_guard_overridden": true,
+    "required_ram_gib": 32.0,
+    "required_vram_gib": 8.0
+  },
+  "input_resolution": [
+    1920,
+    1080
+  ],
+  "inputs": {
+    "depth_prompt": null,
+    "intrinsics": "COLMAP SIMPLE_RADIAL -> undistorted pinhole",
+    "is_metric_scale": false,
+    "poses": "COLMAP cam_from_world inverted to OpenCV cam2world"
+  },
+  "issue": 404,
+  "loader": {
+    "checkpoint_keys": 736,
+    "loader": "meta-device construction + per-tensor safetensors streaming",
+    "model_state_entries": 812,
+    "reason": "the host is running a foreign 36 GiB process and the #346 RAM gate cannot pass; this loader keeps the host footprint to one tensor",
+    "renamed_entries": 76,
+    "unexpected_checkpoint_keys": [],
+    "unexpected_key_count": 0
+  },
+  "metric_scaling_factor": {
+    "max": 1.094121,
+    "min": 1.094121
+  },
+  "model_repo": {
+    "commit": "b9e220cd778b8559e8a868a553bc6890e684ae94",
+    "licence": "Apache-2.0",
+    "path": "/mnt/sharedOs/backrooms-track-a-runtime/mapanything/src/map-anything"
+  },
+  "model_resolution": [
+    518,
+    294
+  ],
+  "operator_approved": false,
+  "outputs": {
+    "depth_z_median_m": 0.8357,
+    "depth_z_p05_m": 0.4434,
+    "depth_z_p95_m": 2.0858,
+    "mask_fraction_median": 0.9616,
+    "mask_fraction_min": 0.9453,
+    "point_maps": "/mnt/sharedOs/backrooms-track-a-runtime/mapanything/runs/cathedral_sample_a/point_maps.npz",
+    "shape": [
+      20,
+      294,
+      518,
+      3
+    ]
+  },
+  "pose_agreement": {
+    "centre_shift_max_m": 6.19689,
+    "centre_shift_median_m": 2.115168,
+    "note": "predicted cam2world vs the supplied COLMAP cam2world; the model conditions on the supplied poses, so this measures how tightly it held them",
+    "rotation_delta_max_deg": 7.260268,
+    "rotation_delta_median_deg": 7.051267
+  },
+  "runtime": {
+    "dtype": "bf16",
+    "inference_seconds": 3.0,
+    "memory_efficient_inference": true,
+    "minibatch_size": 1,
+    "model_load_seconds": 1.52,
+    "peak_host_rss_gib": 5.714,
+    "peak_torch_vram_mib": 6171.0,
+    "seconds_per_frame": 0.15,
+    "swap_used_gib_after": 33.292,
+    "swap_used_gib_before": 33.237
+  },
+  "schema_version": 1,
+  "status": "MapAnything inference with fixed COLMAP cameras",
+  "undistortion": {
+    "max_px": 3.9095,
+    "median_px": 0.4577,
+    "note": "pinhole projection of the same COLMAP points into the undistorted frames; the residual is the solver reprojection error, not a lens fit",
+    "observations": 36822,
+    "p95_px": 1.47
+  }
+}

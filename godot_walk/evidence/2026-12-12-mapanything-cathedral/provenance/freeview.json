@@ -1,0 +1,252 @@
+{
+  "collection": {
+    "distractors": 0,
+    "frames": 20,
+    "source": "cathedral sample A chrono frames 1005-1155 step 8"
+  },
+  "freeview": {
+    "appearance_threshold": 0.812152,
+    "geometry_threshold": 0.805899,
+    "k": 6,
+    "rejected": [
+      "frame_15_idx1123.png",
+      "frame_16_idx1131.png",
+      "frame_17_idx1139.png",
+      "frame_18_idx1147.png",
+      "frame_19_idx1155.png"
+    ],
+    "rejected_are_reserved_evaluation_frames": true,
+    "rejected_count": 5,
+    "reserved_evaluation_frames": [
+      "frame_15_idx1123.png",
+      "frame_16_idx1131.png",
+      "frame_17_idx1139.png",
+      "frame_18_idx1147.png",
+      "frame_19_idx1155.png"
+    ],
+    "retained": [
+      "frame_00_idx1005.png",
+      "frame_01_idx1013.png",
+      "frame_02_idx1021.png",
+      "frame_03_idx1029.png",
+      "frame_04_idx1037.png",
+      "frame_05_idx1044.png",
+      "frame_06_idx1052.png",
+      "frame_07_idx1060.png",
+      "frame_08_idx1068.png",
+      "frame_09_idx1076.png",
+      "frame_10_idx1084.png",
+      "frame_11_idx1092.png",
+      "frame_12_idx1100.png",
+      "frame_13_idx1108.png",
+      "frame_14_idx1116.png"
+    ],
+    "retained_count": 15,
+    "scores": {
+      "frame_00_idx1005.png": {
+        "appearance_relevance": 0.8977,
+        "decision": "keep",
+        "geometry_relevance": 0.8726
+      },
+      "frame_01_idx1013.png": {
+        "appearance_relevance": 0.8524,
+        "decision": "keep",
+        "geometry_relevance": 0.9014
+      },
+      "frame_02_idx1021.png": {
+        "appearance_relevance": 0.8995,
+        "decision": "keep",
+        "geometry_relevance": 0.9237
+      },
+      "frame_03_idx1029.png": {
+        "appearance_relevance": 0.9301,
+        "decision": "keep",
+        "geometry_relevance": 0.9274
+      },
+      "frame_04_idx1037.png": {
+        "appearance_relevance": 0.9261,
+        "decision": "keep",
+        "geometry_relevance": 0.9651
+      },
+      "frame_05_idx1044.png": {
+        "appearance_relevance": 0.9088,
+        "decision": "keep",
+        "geometry_relevance": 0.9894
+      },
+      "frame_06_idx1052.png": {
+        "appearance_relevance": 1.0,
+        "decision": "keep",
+        "geometry_relevance": 1.0
+      },
+      "frame_07_idx1060.png": {
+        "appearance_relevance": 0.9635,
+        "decision": "keep",
+        "geometry_relevance": 0.9939
+      },
+      "frame_08_idx1068.png": {
+        "appearance_relevance": 0.9546,
+        "decision": "keep",
+        "geometry_relevance": 0.9888
+      },
+      "frame_09_idx1076.png": {
+        "appearance_relevance": 0.9422,
+        "decision": "keep",
+        "geometry_relevance": 0.9788
+      },
+      "frame_10_idx1084.png": {
+        "appearance_relevance": 0.9033,
+        "decision": "keep",
+        "geometry_relevance": 0.9599
+      },
+      "frame_11_idx1092.png": {
+        "appearance_relevance": 0.9102,
+        "decision": "keep",
+        "geometry_relevance": 0.9352
+      },
+      "frame_12_idx1100.png": {
+        "appearance_relevance": 0.8541,
+        "decision": "keep",
+        "geometry_relevance": 0.8757
+      },
+      "frame_13_idx1108.png": {
+        "appearance_relevance": 0.8329,
+        "decision": "keep",
+        "geometry_relevance": 0.8527
+      },
+      "frame_14_idx1116.png": {
+        "appearance_relevance": 0.7517,
+        "decision": "keep",
+        "geometry_relevance": 0.8213
+      },
+      "frame_15_idx1123.png": {
+        "appearance_relevance": 0.755,
+        "decision": "reject",
+        "geometry_relevance": 0.7905
+      },
+      "frame_16_idx1131.png": {
+        "appearance_relevance": 0.6962,
+        "decision": "reject",
+        "geometry_relevance": 0.7793
+      },
+      "frame_17_idx1139.png": {
+        "appearance_relevance": 0.7207,
+        "decision": "reject",
+        "geometry_relevance": 0.7521
+      },
+      "frame_18_idx1147.png": {
+        "appearance_relevance": 0.7309,
+        "decision": "reject",
+        "geometry_relevance": 0.596
+      },
+      "frame_19_idx1155.png": {
+        "appearance_relevance": 0.7914,
+        "decision": "reject",
+        "geometry_relevance": 0.5621
+      }
+    },
+    "set_changed": true
+  },
+  "implementation": {
+    "algorithm": "consensus reference + per-collection Otsu + dual-cue AND",
+    "runner": "godot_walk/scripts/run_freeview_vggt_pilot.py",
+    "untouched": true
+  },
+  "issue": 404,
+  "operator_approved": false,
+  "reference_frame": "frame_06_idx1052.png",
+  "robust_fixed_0p4": {
+    "rejected": [],
+    "retained_count": 20,
+    "scores": {
+      "frame_00_idx1005.png": {
+        "decision": "keep",
+        "robust_score": 0.6996
+      },
+      "frame_01_idx1013.png": {
+        "decision": "keep",
+        "robust_score": 0.726
+      },
+      "frame_02_idx1021.png": {
+        "decision": "keep",
+        "robust_score": 0.7522
+      },
+      "frame_03_idx1029.png": {
+        "decision": "keep",
+        "robust_score": 0.7598
+      },
+      "frame_04_idx1037.png": {
+        "decision": "keep",
+        "robust_score": 0.8019
+      },
+      "frame_05_idx1044.png": {
+        "decision": "keep",
+        "robust_score": 0.83
+      },
+      "frame_06_idx1052.png": {
+        "decision": "keep",
+        "robust_score": 0.8475
+      },
+      "frame_07_idx1060.png": {
+        "decision": "keep",
+        "robust_score": 0.8458
+      },
+      "frame_08_idx1068.png": {
+        "decision": "keep",
+        "robust_score": 0.8434
+      },
+      "frame_09_idx1076.png": {
+        "decision": "keep",
+        "robust_score": 0.838
+      },
+      "frame_10_idx1084.png": {
+        "decision": "keep",
+        "robust_score": 0.82
+      },
+      "frame_11_idx1092.png": {
+        "decision": "keep",
+        "robust_score": 0.7977
+      },
+      "frame_12_idx1100.png": {
+        "decision": "keep",
+        "robust_score": 0.7443
+      },
+      "frame_13_idx1108.png": {
+        "decision": "keep",
+        "robust_score": 0.7288
+      },
+      "frame_14_idx1116.png": {
+        "decision": "keep",
+        "robust_score": 0.7035
+      },
+      "frame_15_idx1123.png": {
+        "decision": "keep",
+        "robust_score": 0.6764
+      },
+      "frame_16_idx1131.png": {
+        "decision": "keep",
+        "robust_score": 0.6689
+      },
+      "frame_17_idx1139.png": {
+        "decision": "keep",
+        "robust_score": 0.6464
+      },
+      "frame_18_idx1147.png": {
+        "decision": "keep",
+        "robust_score": 0.5083
+      },
+      "frame_19_idx1155.png": {
+        "decision": "keep",
+        "robust_score": 0.4809
+      }
+    },
+    "set_changed": false
+  },
+  "runtime": {
+    "dtype": "bf16",
+    "feature_seconds": 31.68,
+    "input_count": 20,
+    "peak_vram_mib": 5278.7
+  },
+  "schema_version": 1,
+  "status": "FreeView-style filter on the Cathedral frame set"
+}
