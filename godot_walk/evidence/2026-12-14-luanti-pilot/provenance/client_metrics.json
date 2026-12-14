@@ -1,0 +1,35 @@
+{
+  "schema": "luanti-pilot-client-metrics/1",
+  "issue": 409,
+  "date": "2026-12-14",
+  "capture": {
+    "display": "Xvfb 1280x720x24, system X server, no window manager",
+    "gl_path": "SDL_VIDEO_X11_FORCE_EGL=1 with the Nix Mesa 25.2.6 EGL vendor file; Mesa llvmpipe (LLVM 20.1.2, 256 bits)",
+    "gpu_used": false,
+    "gpu_reason": "Nix Xvfb has no GLX module and the Nix GL stack has no GLX visual on the system X server; the only reachable GL path is Mesa llvmpipe. The NVIDIA device is left to the operator session.",
+    "screenshot_key": "F12 (client screenshot key), root-window captures with ImageMagick as an independent check",
+    "resolution": [1280, 720]
+  },
+  "measured": {
+    "fps": 52,
+    "fps_source": "client debug overlay (F5) in captures/measured_mesh_probe_debug_fps_1280x720.jpg",
+    "drawtime_ms": 18,
+    "dtime_jitter_percent": 135.2,
+    "view_range_nodes": 80,
+    "rtt_ms": 1.0,
+    "client_peak_rss_kib": 440228,
+    "client_rss_sample_kib": 423996,
+    "client_vmsize_kib": 5181404,
+    "rss_source": "/proc/<pid>/status VmHWM after 45 s in-world on the same world",
+    "vram_used_before_mib": 2197,
+    "vram_used_after_mib": 2197,
+    "vram_delta_mib": 0,
+    "engine_version_string": "Luanti 5.18.1",
+    "seed": 409
+  },
+  "notes": [
+    "The client rendered the lattice layout and the measured mesh entity at 1280x720 on llvmpipe; the debug overlay is included so the number is visible in the image rather than asserted.",
+    "VRAM is unchanged across the client run: the GPU was not used.",
+    "The client RSS excludes the 3.3 MB of probe media it downloaded from the server, which is counted in the server media record."
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "aabb_floor_residual_m": {
+    "max": 0.0,
+    "mean": 0.0,
+    "min": 0.0,
+    "p50": 0.0,
+    "p95": 0.0,
+    "samples": 501,
+    "std": 0.0
+  },
+  "aabb_lateral_overhang_m": {
+    "y_0.3": 1.7161,
+    "y_1.1": 1.7115,
+    "y_2.0": 1.9425
+  },
+  "aabb_max_m": [
+    2.6993,
+    4.4102,
+    13.3644
+  ],
+  "aabb_min_m": [
+    -2.3218,
+    0.0,
+    0.5511
+  ],
+  "aabb_size_m": [
+    5.0211,
+    4.4102,
+    12.8133
+  ],
+  "floor_area_m2": 31.3665,
+  "floor_height_m": {
+    "max": 0.0,
+    "mean": 0.0,
+    "min": 0.0,
+    "p50": 0.0,
+    "p95": 0.0,
+    "samples": 501,
+    "std": 0.0
+  },
+  "floor_triangle_count": 484,
+  "note": "The floor residual is the vertical gap between the measured floor and the single AABB floor a Luanti entity collider has. The lateral overhang is the distance from the AABB side to the measured wall at that height: a player can stand inside rock up to that depth. These are collider limits, not registration results.",
+  "obj": "/mnt/sharedOs/backrooms-track-a-runtime/luanti/assets/cathedral_loft_aligned.obj",
+  "sample_grid_m": 0.25,
+  "sampled_columns_without_floor": 519,
+  "sections": {
+    "y_0.3": {
+      "bins": 26,
+      "clear_width_m": {
+        "max": 3.309,
+        "min": 1.5888,
+        "p50": 2.6639
+      }
+    },
+    "y_1.1": {
+      "bins": 26,
+      "clear_width_m": {
+        "max": 3.2621,
+        "min": 1.5981,
+        "p50": 2.6663
+      }
+    },
+    "y_2.0": {
+      "bins": 26,
+      "clear_width_m": {
+        "max": 2.9453,
+        "min": 1.1361,
+        "p50": 2.353
+      }
+    }
+  },
+  "triangle_count": 2832,
+  "vertex_count": 8496,
+  "walkable_floor_claim": false
+}
