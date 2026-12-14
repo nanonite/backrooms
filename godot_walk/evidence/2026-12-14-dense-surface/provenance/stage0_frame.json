@@ -1,0 +1,388 @@
+{
+  "adapter_checks": {
+    "adapter": {
+      "crop_left": 2,
+      "crop_top": 0,
+      "input_size": [
+        1920,
+        1080
+      ],
+      "model_size": [
+        518,
+        294
+      ],
+      "resized_size": [
+        522,
+        294
+      ],
+      "scale_final": 0.2722222322222222,
+      "scale_x": 0.271875,
+      "scale_y": 0.2722222222222222
+    },
+    "adapter_anisotropic_k": [
+      [
+        250.2244654,
+        0.0,
+        258.6359375
+      ],
+      [
+        0.0,
+        250.54403687,
+        146.63611111
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "adapter_mapping_error_px": {
+      "crop_isotropic_k_p95": 0.258206,
+      "median": 0.0,
+      "p95": 0.0
+    },
+    "checks": {
+      "adapter_edge_bins_le_0p1": true,
+      "adapter_mapping_p95_le_0p1": true,
+      "crop_isotropic_k_fails_edges": true,
+      "reference_residual_p95_near_1p47": true,
+      "roundtrip_p95_le_0p1": true
+    },
+    "edge_bins": {
+      "bottom_edge": {
+        "adapter_p95_px": 0.0,
+        "crop_k_p95_px": 0.333169,
+        "points": 17,
+        "roundtrip_p95_px": 0.0
+      },
+      "corners": {
+        "adapter_p95_px": 0.0,
+        "crop_k_p95_px": 0.333169,
+        "points": 15,
+        "roundtrip_p95_px": 0.0
+      },
+      "interior": {
+        "adapter_p95_px": 0.0,
+        "crop_k_p95_px": 0.291523,
+        "points": 165,
+        "roundtrip_p95_px": 0.0
+      },
+      "left_edge": {
+        "adapter_p95_px": 0.0,
+        "crop_k_p95_px": 0.333169,
+        "points": 13,
+        "roundtrip_p95_px": 0.0
+      },
+      "right_edge": {
+        "adapter_p95_px": 0.0,
+        "crop_k_p95_px": 0.333169,
+        "points": 13,
+        "roundtrip_p95_px": 0.0
+      },
+      "top_edge": {
+        "adapter_p95_px": 0.0,
+        "crop_k_p95_px": 0.333169,
+        "points": 17,
+        "roundtrip_p95_px": 0.0
+      }
+    },
+    "full_k": [
+      [
+        920.36584974,
+        0.0,
+        960.0
+      ],
+      [
+        0.0,
+        920.36584974,
+        540.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "mapanything_crop_k": [
+      [
+        250.54404608,
+        0.0,
+        258.63611112
+      ],
+      [
+        0.0,
+        250.54404608,
+        146.63611112
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "mask_fraction": {
+      "median": 0.9616,
+      "min": 0.9453
+    },
+    "observations": 36822,
+    "pass": true,
+    "pixel_centres": {
+      "crop_left": 2,
+      "crop_top": 0,
+      "full_origin": [
+        0.0,
+        0.0
+      ],
+      "model_origin": [
+        0.0,
+        0.0
+      ]
+    },
+    "predicted_k": {
+      "cx_median": 258.1375,
+      "cy_median": 147.1569,
+      "fx_max": 373.3019,
+      "fx_min": 337.4825,
+      "fx_over_adapter_fx_median": 1.433201
+    },
+    "reference_projection_residual_px": {
+      "max": 3.9095,
+      "median": 0.4577,
+      "p95": 1.469957
+    },
+    "roundtrip_error_px": {
+      "median": 0.0,
+      "p95": 0.0
+    },
+    "synthetic_grid_points": 221
+  },
+  "alignment_score": {
+    "advance_gate": {
+      "advance": false,
+      "checks": {
+        "absolute_median_falls": true,
+        "absolute_p95_no_loss": true,
+        "depth_failures_fewer": true,
+        "ray_coverage_no_loss": true,
+        "split_half_stable": false,
+        "strict_transfer_rises": true,
+        "within_1px_no_loss": true,
+        "within_3px_no_loss": true
+      }
+    },
+    "centre_only": {
+      "bias": {
+        "max_abs_m": 0.8122,
+        "median_abs_m": 0.169,
+        "median_signed_m": -0.1505,
+        "p25_m": -0.259,
+        "p75_m": -0.0153,
+        "p95_abs_m": 0.4624,
+        "points": 2375
+      },
+      "depth_order_fail": 9560,
+      "strict_over_all": 0.026864,
+      "within_3px_over_all": 0.184793
+    },
+    "note": "#401 0.0761 m used a different held-out set and cannot replace the #400 score; no alignment gain is claimed without Advance",
+    "robust_sim3": {
+      "bias": {
+        "max_abs_m": 0.9169,
+        "median_abs_m": 0.0285,
+        "median_signed_m": -0.0099,
+        "p25_m": -0.0506,
+        "p75_m": 0.0102,
+        "p95_abs_m": 0.2808,
+        "points": 2375
+      },
+      "depth_order_fail": 3854,
+      "strict_over_all": 0.072915,
+      "within_3px_over_all": 0.375829
+    }
+  },
+  "anchor_split_and_alignment": {
+    "centre_only": {
+      "rotation_deg": 7.123952,
+      "scale": 3.981107
+    },
+    "landmark_height_range_m": [
+      -2.3412,
+      2.418
+    ],
+    "landmark_sides": {
+      "left": 257,
+      "right": 1853
+    },
+    "landmarks_excluded_held_out_blocks": [
+      4,
+      5,
+      10,
+      11
+    ],
+    "pass": false,
+    "predicted_samples": 73048,
+    "robust_sim3": {
+      "residual_median_m": 0.04594,
+      "residual_p95_m": 0.31294,
+      "retained_landmarks": 1793,
+      "rms_m": 0.15872202044995262,
+      "rotation_from_centre_only_deg": 0.767216,
+      "scale": 4.078570246717232,
+      "scale_from_centre_only_ratio": 1.024481,
+      "translation_from_centre_only_m": 0.305275
+    },
+    "split_half": {
+      "fit_a": {
+        "residual_median_m": 0.04616,
+        "residual_p95_m": 0.3098,
+        "retained_landmarks": 933,
+        "rms_m": 0.15897789109112576,
+        "rotation_from_centre_only_deg": 0.795513,
+        "scale": 4.072705254600582,
+        "scale_from_centre_only_ratio": 1.023008,
+        "translation_from_centre_only_m": 0.29836
+      },
+      "fit_b": {
+        "residual_median_m": 0.04649,
+        "residual_p95_m": 0.32603,
+        "retained_landmarks": 860,
+        "rms_m": 0.158511649939701,
+        "rotation_from_centre_only_deg": 0.704957,
+        "scale": 4.084707830586951,
+        "scale_from_centre_only_ratio": 1.026023,
+        "translation_from_centre_only_m": 0.316292
+      },
+      "movement_between_halves": {
+        "max_m": 0.168596,
+        "median_m": 0.126245,
+        "p95_m": 0.158516
+      },
+      "movement_centre_to_robust": {
+        "max_m": 1.328976,
+        "median_m": 0.982045,
+        "p95_m": 1.255235
+      },
+      "rotation_drift": {
+        "centre_only": {
+          "correlation": -0.499907,
+          "max_deg": 0.6384,
+          "min_deg": 0.3109,
+          "range_deg": 0.3274,
+          "slope_deg_per_frame": -0.008143,
+          "systematic": false
+        },
+        "robust_sim3": {
+          "correlation": -0.660498,
+          "max_deg": 1.3708,
+          "min_deg": 0.9319,
+          "range_deg": 0.4389,
+          "slope_deg_per_frame": -0.013687,
+          "systematic": false
+        }
+      },
+      "stable": false,
+      "stop_threshold_m": 0.025,
+      "typical_wall_points": 2375
+    },
+    "training_landmarks": 2110,
+    "up": {
+      "frame_up_spread_deg": {
+        "predicted": 2.1046,
+        "supplied": 2.0141
+      },
+      "predicted_camera_mean_up_room_angles_deg": {
+        "combined_up_room": 3.0666,
+        "horizontal_overhang_up_room": 8.7789,
+        "room_y": 111.0735,
+        "wall_manhattan_up_room": 5.8072
+      },
+      "references": {
+        "combined_up_room": [
+          -0.889635,
+          -0.310765,
+          0.334626
+        ],
+        "horizontal_overhang_up_room": [
+          -0.933896,
+          -0.266068,
+          0.238843
+        ],
+        "room_y": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "wall_manhattan_up_room": [
+          -0.858324,
+          -0.295973,
+          0.419144
+        ]
+      },
+      "supplied_camera_mean_up_room_angles_deg": {
+        "combined_up_room": 3.4959,
+        "horizontal_overhang_up_room": 9.1247,
+        "room_y": 111.49,
+        "wall_manhattan_up_room": 6.0132
+      },
+      "supplied_vs_predicted_mean_up_deg": 0.4293
+    }
+  },
+  "issue": 407,
+  "labels_hash": "14c96555bbf6a55e70e1ea360bdccfa22d0acaba30d14c6145682828eb8f2823",
+  "labels_hash_matches_400": true,
+  "operator_approved": false,
+  "pose_and_transform": {
+    "checks": {
+      "bridge_scale_near_3p981": true,
+      "direct_angle_near_7p12": true,
+      "direct_scale_near_3p883": true,
+      "normal_rotation_error_p95_under_0p1deg": true,
+      "range_to_z_p95_under_1e-3": true,
+      "unprojection_p95_under_5cm": true
+    },
+    "direct_predicted_to_supplied": {
+      "centre_rms_m": 0.040215,
+      "rotation_deg": 7.123952,
+      "scale": 3.88256,
+      "translation": [
+        1.45973,
+        0.959432,
+        -6.043912
+      ]
+    },
+    "never_multiply_scales_note": "predicted points use predicted->bridge 3.981 directly; supplied COLMAP points use 1.025; their ratio 3.883 is a frame re-anchoring, not a second transform to apply",
+    "normal_rotation_equality_deg_p95": 1e-06,
+    "predicted_to_bridge": {
+      "centre_rms_m": 0.041236,
+      "scale": 3.981107
+    },
+    "raw_relative_rotation_deg": {
+      "max": 7.2603,
+      "median": 7.0513,
+      "min": 6.8589
+    },
+    "residual_rotation_after_global_deg": {
+      "linear_correlation": -0.499907,
+      "linear_slope_deg_per_frame": -0.008143,
+      "max": 0.6384,
+      "median": 0.4698,
+      "min": 0.3109
+    },
+    "scale_ratio_predicted_over_supplied": 3.88256,
+    "supplied_to_bridge": {
+      "centre_rms_m": 5.09e-07,
+      "scale": 1.025382
+    },
+    "unit_ray_range_to_z_abs_error_p95": 0.000967,
+    "unprojection_vs_pts3d": {
+      "predicted_units_p95": 0.011719,
+      "room_metres_max": 0.26344,
+      "room_metres_p95": 0.046653
+    }
+  },
+  "reserved_wall_labels": 2375,
+  "schema_version": 1,
+  "stage": "0.2-0.4",
+  "status": "undistortion/crop adapter, pose gauge, robust Sim(3) and split-half",
+  "trials": 15374
+}

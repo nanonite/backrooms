@@ -1,0 +1,25 @@
+{
+  "applies_to": "#407 dense-surface Stage 0/1 CPU study",
+  "gpu": {
+    "compute_processes": [
+      "3725906, /usr/bin/solidcraft, 238 MiB",
+      "3835173, /usr/bin/solidcraft, 200 MiB"
+    ],
+    "free_gib": 9.693,
+    "name": "NVIDIA GeForce RTX 4070 Ti",
+    "total_gib": 11.994,
+    "used_gib": 2.301
+  },
+  "gpu_processes_of_ours": 0,
+  "inference_used": false,
+  "note": "CPU-only study over cached #404 point maps; guard recorded so no new GPU inference can occur covertly. No guard override.",
+  "ok": true,
+  "ram": {
+    "mem_available_gib": 12.691,
+    "swap_used_gib": 17.333,
+    "total_available_gib": 41.978,
+    "zfs_arc_reclaimable_gib": 29.287
+  },
+  "required_ram_gib": 32.0,
+  "required_vram_gib": 8.0
+}

@@ -1,0 +1,194 @@
+{
+  "baseline_409": {
+    "capture": "godot_walk/evidence/2026-12-14-luanti-pilot",
+    "drawtime_ms": 18,
+    "fps": 52,
+    "renderer": "llvmpipe (LLVM 20.1.2, 256 bits), Mesa 25.2.6",
+    "resolution": [
+      1280,
+      720
+    ],
+    "vram_delta_mib": 0
+  },
+  "date": "2026-12-14",
+  "fps_max_config": {
+    "gpu_capped": 60,
+    "gpu_uncapped": 1000,
+    "llvmpipe": 60
+  },
+  "gl_path": "Nix Luanti 5.18.1 binary + host NVIDIA 595.112.07 driver libs, host glvnd 1.7.0 and host X11 libs via symlink overlays in LD_LIBRARY_PATH; direct GLX on system X DISPLAY=:1",
+  "guard": {
+    "capped": {
+      "free_vram_gib": 9.822,
+      "gpu_processes_of_ours": 0,
+      "ok": true,
+      "operator_processes": 12,
+      "total_available_gib": 46.521
+    },
+    "uncapped": {
+      "free_vram_gib": 9.823,
+      "gpu_processes_of_ours": 0,
+      "ok": true,
+      "operator_processes": 12,
+      "total_available_gib": 46.517
+    }
+  },
+  "issue": 411,
+  "notes": [
+    "GPU capped run uses the same client.conf fps_max=60 as #409; its debug overlay shows FPS 59 and drawtime 0.0 ms.",
+    "GPU uncapped run raises fps_max to 1000 to get past the 60 Hz config cap; it observes FPS 999, i.e. still at the test cap.",
+    "The fresh llvmpipe control run (same world, scene, timing, 1280x720) observes FPS 57 and drawtime 16 ms, confirming the #409 52 FPS / 18 ms baseline.",
+    "VRAM delta is measured from nvidia-smi memory.used immediately before the client starts to while it is in-world; operator solidcraft processes were untouched and only ~5 MiB drift was seen after the client exited."
+  ],
+  "resolution": [
+    1280,
+    720
+  ],
+  "runs": {
+    "gpu_capped": {
+      "client_gpu_libs_loaded": [
+        "/usr/lib/x86_64-linux-gnu/libGL.so.1.7.0",
+        "/usr/lib/x86_64-linux-gnu/libGLX_nvidia.so.595.112.07",
+        "/usr/lib/x86_64-linux-gnu/libGLX.so.0.0.0",
+        "/usr/lib/x86_64-linux-gnu/libnvidia-allocator.so.595.112.07",
+        "/usr/lib/x86_64-linux-gnu/libnvidia-glcore.so.595.112.07",
+        "/usr/lib/x86_64-linux-gnu/libnvidia-glsi.so.595.112.07",
+        "/usr/lib/x86_64-linux-gnu/libnvidia-gpucomp.so.595.112.07",
+        "/usr/lib/x86_64-linux-gnu/libnvidia-tls.so.595.112.07"
+      ],
+      "client_peak_rss_kib": 336428,
+      "client_rss_end_kib": 327412,
+      "debug_overlay": {
+        "drawtime_ms": 0.0,
+        "dtime_jitter_percent": 573.9,
+        "fps": 59,
+        "raw_line": "Luanti 5.18.1 | FPS: 59 | drawtime: 0.0ms | dtime jitter: 573.9% | view range: 80 | RTT: 1.00ms _u"
+      },
+      "gpu_processes_during": [
+        "3725906, /usr/bin/solidcraft, 238 MiB",
+        "3835173, /usr/bin/solidcraft, 200 MiB"
+      ],
+      "pmon_luanti_lines": [
+        "0    3365247     G      -      -      -      -      -      -    luanti"
+      ],
+      "prefix": "gpu60",
+      "renderer": {
+        "renderer": "NVIDIA GeForce RTX 4070 Ti/PCIe/SSE2",
+        "software_llvmpipe": false,
+        "using_renderer": "4.6.0 NVIDIA 595.112.07",
+        "vendor_is_nvidia": true
+      },
+      "screenshots": {
+        "clean": "screenshot_20261214_133205.png",
+        "debug_overlay": "screenshot_20261214_133209.png"
+      },
+      "vram": {
+        "after": {
+          "free_mib": 9641,
+          "name": "NVIDIA GeForce RTX 4070 Ti",
+          "total_mib": 12282,
+          "used_mib": 2229
+        },
+        "after_delta_mib": 5,
+        "before": {
+          "free_mib": 9646,
+          "name": "NVIDIA GeForce RTX 4070 Ti",
+          "total_mib": 12282,
+          "used_mib": 2224
+        },
+        "during": {
+          "free_mib": 9444,
+          "name": "NVIDIA GeForce RTX 4070 Ti",
+          "total_mib": 12282,
+          "used_mib": 2426
+        },
+        "during_delta_mib": 202
+      },
+      "window_title": "Luanti 5.18.1 [Multiplayer] [4.6.0 NVIDIA 595.112.07] | 1280x720+14+49  +353+196"
+    },
+    "gpu_uncapped": {
+      "client_gpu_libs_loaded": [
+        "/usr/lib/x86_64-linux-gnu/libGL.so.1.7.0",
+        "/usr/lib/x86_64-linux-gnu/libGLX_nvidia.so.595.112.07",
+        "/usr/lib/x86_64-linux-gnu/libGLX.so.0.0.0",
+        "/usr/lib/x86_64-linux-gnu/libnvidia-allocator.so.595.112.07",
+        "/usr/lib/x86_64-linux-gnu/libnvidia-glcore.so.595.112.07",
+        "/usr/lib/x86_64-linux-gnu/libnvidia-glsi.so.595.112.07",
+        "/usr/lib/x86_64-linux-gnu/libnvidia-gpucomp.so.595.112.07",
+        "/usr/lib/x86_64-linux-gnu/libnvidia-tls.so.595.112.07"
+      ],
+      "client_peak_rss_kib": 323160,
+      "client_rss_end_kib": 307524,
+      "debug_overlay": {
+        "drawtime_ms": 0.0,
+        "dtime_jitter_percent": 6283.3,
+        "fps": 999,
+        "raw_line": "Luanti 5.18.1 | FPS: 999 | drawtime: 0.0ms | dtime jitter: 6283.3% | view range: 80 | RTT: 1.00ms _u"
+      },
+      "gpu_processes_during": [
+        "3725906, /usr/bin/solidcraft, 238 MiB",
+        "3835173, /usr/bin/solidcraft, 200 MiB"
+      ],
+      "pmon_luanti_lines": [
+        "0    3378375     G      3      0      -      -      -      -    luanti"
+      ],
+      "prefix": "gpu1000",
+      "renderer": {
+        "renderer": "NVIDIA GeForce RTX 4070 Ti/PCIe/SSE2",
+        "software_llvmpipe": false,
+        "using_renderer": "4.6.0 NVIDIA 595.112.07",
+        "vendor_is_nvidia": true
+      },
+      "screenshots": {
+        "clean": "screenshot_20261214_133329.png",
+        "debug_overlay": "screenshot_20261214_133333.png"
+      },
+      "vram": {
+        "after": {
+          "free_mib": 9641,
+          "name": "NVIDIA GeForce RTX 4070 Ti",
+          "total_mib": 12282,
+          "used_mib": 2229
+        },
+        "after_delta_mib": 6,
+        "before": {
+          "free_mib": 9647,
+          "name": "NVIDIA GeForce RTX 4070 Ti",
+          "total_mib": 12282,
+          "used_mib": 2223
+        },
+        "during": {
+          "free_mib": 9458,
+          "name": "NVIDIA GeForce RTX 4070 Ti",
+          "total_mib": 12282,
+          "used_mib": 2412
+        },
+        "during_delta_mib": 189
+      },
+      "window_title": "Luanti 5.18.1 [Multiplayer] [4.6.0 NVIDIA 595.112.07] | 1280x720+14+49  +353+196"
+    },
+    "llvmpipe_control": {
+      "client_peak_rss_kib": 427392,
+      "client_rss_end_kib": 417856,
+      "debug_overlay": {
+        "drawtime_ms": 16.0,
+        "dtime_jitter_percent": 622.0,
+        "fps": 57,
+        "raw_line": "Cuanti 5.18.1 | FPS: 57 | drawtime: 16ms | dtime jitter: 622.0% | view range: 80 | RTT: 1.00ms _u"
+      },
+      "prefix": "llvmpipe60",
+      "renderer": {
+        "renderer": "llvmpipe (LLVM 21.1.7, 256 bits)",
+        "software_llvmpipe": true,
+        "using_renderer": "4.5 (Compatibility Profile) Mesa 25.2.6",
+        "vendor_is_nvidia": false
+      },
+      "screenshots": {
+        "clean": "screenshot_20261214_133455.png",
+        "debug_overlay": "screenshot_20261214_133459.png"
+      },
+      "window_title": "Luanti 5.18.1 [Multiplayer] [4.5 (Compatibility Profile) Mesa 25.2.6] | 1280x720+0+0  +0+0"
+    }
+  },
+  "schema": "luanti-gpu-client-metrics/1"
+}

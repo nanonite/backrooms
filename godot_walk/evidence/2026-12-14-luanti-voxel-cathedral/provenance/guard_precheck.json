@@ -1,0 +1,27 @@
+{
+  "applies_to": "Luanti voxel cathedral #410",
+  "gpu": {
+    "compute_processes": [
+      "3725906, /usr/bin/solidcraft, 238 MiB",
+      "3835173, /usr/bin/solidcraft, 200 MiB"
+    ],
+    "free_gib": 9.83,
+    "name": "NVIDIA GeForce RTX 4070 Ti",
+    "total_gib": 11.994,
+    "used_gib": 2.164
+  },
+  "gpu_processes_of_ours": 0,
+  "note": "The pilot renders on the CPU (Xvfb + llvmpipe) so this guard is recorded, not consumed: no GPU process is started by this run, and the processes listed above are the operator's, not ours.",
+  "ok": true,
+  "ram": {
+    "mem_available_gib": 11.446,
+    "mem_total_gib": 62.453,
+    "swap_used_gib": 18.564,
+    "total_available_gib": 37.432,
+    "zfs_arc_min_gib": 1.952,
+    "zfs_arc_reclaimable_gib": 25.986,
+    "zfs_arc_size_gib": 27.937
+  },
+  "required_ram_gib": 32.0,
+  "required_vram_gib": 8.0
+}

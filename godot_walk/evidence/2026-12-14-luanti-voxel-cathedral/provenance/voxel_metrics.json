@@ -1,0 +1,1746 @@
+{
+  "capture_environment": {
+    "client_view_range_nodes": 80,
+    "display": "Xvfb :158 1280x720x24, no window manager",
+    "display_gamma": 1.6,
+    "eye_height_m": 1.1,
+    "gl_path": "Mesa llvmpipe via EGL (SDL_VIDEO_X11_FORCE_EGL=1)",
+    "gpu_used": false,
+    "luanti_player_collision_height_m": 2.21,
+    "note": "Same capture path as #409: CPU llvmpipe, no GPU process started.",
+    "vram_after_mib": 2220,
+    "vram_before_mib": 2218,
+    "vram_unchanged": false
+  },
+  "date": "2026-12-14",
+  "guard_precheck": {
+    "applies_to": "Luanti voxel cathedral #410",
+    "gpu": {
+      "compute_processes": [
+        "3725906, /usr/bin/solidcraft, 238 MiB",
+        "3835173, /usr/bin/solidcraft, 200 MiB"
+      ],
+      "free_gib": 9.83,
+      "name": "NVIDIA GeForce RTX 4070 Ti",
+      "total_gib": 11.994,
+      "used_gib": 2.164
+    },
+    "gpu_processes_of_ours": 0,
+    "note": "The pilot renders on the CPU (Xvfb + llvmpipe) so this guard is recorded, not consumed: no GPU process is started by this run, and the processes listed above are the operator's, not ours.",
+    "ok": true,
+    "ram": {
+      "mem_available_gib": 11.446,
+      "mem_total_gib": 62.453,
+      "swap_used_gib": 18.564,
+      "total_available_gib": 37.432,
+      "zfs_arc_min_gib": 1.952,
+      "zfs_arc_reclaimable_gib": 25.986,
+      "zfs_arc_size_gib": 27.937
+    },
+    "required_ram_gib": 32.0,
+    "required_vram_gib": 8.0
+  },
+  "issue": 410,
+  "note": "Python voxeliser measurements; server/capture metrics are merged from the Luanti runs.",
+  "scenes": {
+    "cathedral_025m": {
+      "capture": {
+        "drawtime_ms": 16,
+        "fps": 51,
+        "fps_source": "captures/cathedral_025m_debug_fps_1280x720.jpg (client F5 overlay)",
+        "gl_path": "Xvfb + Mesa llvmpipe (SDL_VIDEO_X11_FORCE_EGL=1)",
+        "gpu_used": false,
+        "resolution": [
+          1280,
+          720
+        ],
+        "vram_after_mib": 2220,
+        "vram_before_mib": 2218
+      },
+      "captures": {
+        "captures/cathedral_025m_debug_fps_1280x720.jpg": {
+          "bytes": 44157,
+          "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-14-luanti-voxel-cathedral/captures/cathedral_025m_debug_fps_1280x720.jpg",
+          "resolution": [
+            1280,
+            720
+          ],
+          "sha256": "f9b18be5ae2fd90786abbe021250f62a013d40eb558d95fcf7f8bfe6c6760e12",
+          "source_runtime_png": "/mnt/sharedOs/backrooms-track-a-runtime/luanti/screenshots/voxel/cathedral_025m_debug_fps.png",
+          "source_sha256": "41e14884832e1c3c42314973d25aa0abfed56a9d8ff2781b41946697bf5dc5a3"
+        },
+        "captures/cathedral_025m_view1_1280x720.jpg": {
+          "bytes": 41296,
+          "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-14-luanti-voxel-cathedral/captures/cathedral_025m_view1_1280x720.jpg",
+          "resolution": [
+            1280,
+            720
+          ],
+          "sha256": "e0901060e14507ee58e756847ec1302200b2e34cedd71be34e12b0f1dcc39817",
+          "source_runtime_png": "/mnt/sharedOs/backrooms-track-a-runtime/luanti/screenshots/voxel/cathedral_025m_view1.png",
+          "source_sha256": "3421765534a0ed7b87f5774f1129b169c46692c92a09ac2bd4870c7a40da8814"
+        },
+        "captures/cathedral_025m_view2_1280x720.jpg": {
+          "bytes": 30865,
+          "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-14-luanti-voxel-cathedral/captures/cathedral_025m_view2_1280x720.jpg",
+          "resolution": [
+            1280,
+            720
+          ],
+          "sha256": "49b9bdcfe65f7f01d73b12ccf6cacf238bf189d48ef18aa200b10f35acd2c834",
+          "source_runtime_png": "/mnt/sharedOs/backrooms-track-a-runtime/luanti/screenshots/voxel/cathedral_025m_view2.png",
+          "source_sha256": "f7ae0914e6df76c1f90267e1fb12a7cca239ca8923c0a3f92a5d77939fadfeec"
+        },
+        "walk_end_runtime_png": "/mnt/sharedOs/backrooms-track-a-runtime/luanti/screenshots/voxel/cathedral_025m_walk_end.png"
+      },
+      "clearance": {
+        "capsule": {
+          "height_m": 1.2,
+          "radius_m": 0.3,
+          "sample_heights_m": [
+            0.05,
+            0.3,
+            0.6,
+            0.9,
+            1.15
+          ]
+        },
+        "centreline_blocked_samples": 0,
+        "clearance_loss_min_m": -0.0537,
+        "mesh_capsule_clearance": {
+          "max_m": 1.1948,
+          "min_m": 0.4998,
+          "p50_m": 0.8715,
+          "samples": 25
+        },
+        "voxel_capsule_clearance": {
+          "max_m": 1.2508,
+          "min_m": 0.4461,
+          "p50_m": 0.8211,
+          "samples": 25
+        },
+        "voxel_headroom_min_m": 2.5022
+      },
+      "clearance_inset_m": 0.0,
+      "clearance_samples": 25,
+      "inputs": {
+        "obj": "/mnt/sharedOs/backrooms-track-a-runtime/luanti/assets/cathedral_loft_aligned.obj",
+        "obj_sha256": "63a597c2fdff8efcc945bd6c4b9f4f23bebb54118e86ba6a94950594de41c4fc",
+        "spec": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-11-mesh-colmap-alignment/rooms/cathedral-aligned/geometry_spec_aligned.json",
+        "spec_sha256": "46edabd3f63d9d739888e7835d7e173aed4b72785f5b66d50a00caa8e50992bf",
+        "textures": {
+          "0": {
+            "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-loft-v3-unique/textures/floor_sheet.png",
+            "sha256": "d96c883da2f0b582c6ac3204c36d035e19614a9a1ec423c689517e531c99f6b8"
+          },
+          "1": {
+            "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-loft-v3-unique/textures/wall_section_sheet.png",
+            "sha256": "342d4eb0fbe8e13ce8eb9c5658531017876c1e7f0cd0651c88b58e298c5c148d"
+          },
+          "2": {
+            "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-loft-v3-unique/textures/wall_section_sheet.png",
+            "sha256": "342d4eb0fbe8e13ce8eb9c5658531017876c1e7f0cd0651c88b58e298c5c148d"
+          }
+        }
+      },
+      "measured_spec_clearance_m": null,
+      "mesh": "cathedral",
+      "mesh_triangles": 2832,
+      "registration_shift_0_05_m": {
+        "centreline_blocked_shifted": 0,
+        "direction_note": "mesh translated +0.05 m in x relative to the fixed lattice",
+        "shift_m": [
+          0.05,
+          0.0,
+          0.0
+        ],
+        "solid_voxel_symmetric_difference": 739,
+        "solid_voxels_base": 4186,
+        "solid_voxels_shifted": 4197,
+        "surface_deviation_shifted": {
+          "max_m": 0.1454,
+          "mean_m": 0.0353,
+          "p50_m": 0.029,
+          "p95_m": 0.0954,
+          "samples": 30000
+        },
+        "symmetric_difference_fraction_of_solid": 0.1765,
+        "voxel_capsule_clearance_change_m": -0.0156,
+        "voxel_capsule_clearance_shifted_min_m": 0.4305
+      },
+      "resolution_m": 0.25,
+      "scene": "cathedral_025m",
+      "serve_capture": {
+        "client_log_errors": 0,
+        "serve_log_errors": 0,
+        "views": [
+          {
+            "id": "spawn_up_corridor",
+            "index": 1,
+            "pos": [
+              127.706,
+              96.52,
+              129.661
+            ]
+          },
+          {
+            "id": "bend_mid",
+            "index": 2,
+            "pos": [
+              128.83,
+              96.52,
+              135.529
+            ]
+          }
+        ],
+        "walk": {
+          "collision_height_m": 2.21,
+          "end": [
+            129.381,
+            96.5,
+            138.603
+          ],
+          "first_moving_t_s": 3.5,
+          "found": true,
+          "horizontal_displacement_m": 8.1028,
+          "max_abs_vertical_change_m": 0.02,
+          "moved": true,
+          "samples": 16,
+          "start": [
+            127.861,
+            96.52,
+            130.644
+          ],
+          "stayed_on_floor": true
+        }
+      },
+      "server_measure": {
+        "engine": {
+          "luajit": "LuaJIT 2.1.1741730670",
+          "version": {
+            "is_dev": false,
+            "project": "Luanti",
+            "proto_max": 54,
+            "proto_min": 37,
+            "string": "5.18.1"
+          }
+        },
+        "errors": null,
+        "issue": 410,
+        "loaded_blocks_in_scene_range": 4,
+        "loaded_blocks_total": 588,
+        "phases": {
+          "build": {
+            "clear_ms": 1.191,
+            "cleared_nodes": 1024,
+            "json_bytes": 109544,
+            "json_sha256": "df2cb3684f55dd7c10f3390c865882e248e26a5d54d099634ceed6b5be7a03fd",
+            "lights_placed": 3,
+            "nodes_ms": 1.419,
+            "nodes_per_second": 174770,
+            "nodes_placed": 248,
+            "pattern_types": 202
+          },
+          "census": {
+            "air": 773,
+            "distinct_nodes": 203,
+            "elapsed_ms": 0.808,
+            "lights": 3,
+            "nodes_examined": 1024,
+            "nodes_per_second": 1267326,
+            "non_air": 251,
+            "placed_readback_mismatches": 0
+          },
+          "emerge": {
+            "block_actions": {
+              "cancelled": 1,
+              "errored": 0,
+              "from_disk": 0,
+              "from_memory": 1,
+              "generated": 2
+            },
+            "blocks": 4,
+            "elapsed_ms": 61.227,
+            "forceloaded_blocks": 4,
+            "ms_per_block": 15.307,
+            "requested_blocks": 4
+          },
+          "register": {
+            "json_bytes": 109544,
+            "json_sha256": "df2cb3684f55dd7c10f3390c865882e248e26a5d54d099634ceed6b5be7a03fd",
+            "pattern_types": 202,
+            "register_ms": 2.43
+          },
+          "total_wall_ms": 1442.871
+        },
+        "resolution_m": 0.25,
+        "scene": "cathedral_025m",
+        "schema": "luanti-voxel-server-metrics/1",
+        "world": {
+          "anchor": [
+            128,
+            96,
+            128
+          ],
+          "gameid": "backroomtest",
+          "path": "worlds/voxel_cathedral_025m",
+          "seed": "410"
+        }
+      },
+      "surface_deviation": {
+        "max_m": 0.1475,
+        "mean_m": 0.0371,
+        "p50_m": 0.0314,
+        "p95_m": 0.0988,
+        "samples": 30000
+      },
+      "timing": {
+        "python_voxelise_metrics_only_ms": 1901.012,
+        "python_voxelise_wall_ms": 1901.258
+      },
+      "voxels": {
+        "backing_cells": 3080,
+        "exterior_air_cells": 22801,
+        "full_node_cells": 0,
+        "grid_cells": 37584,
+        "interior_air_cells": 10597,
+        "interior_air_volume_m3": 165.5781,
+        "interior_triangle_clipped_cells_kept_air": 1171,
+        "luanti_nodes": 248,
+        "node_bbox_size": [
+          6,
+          6,
+          14
+        ],
+        "partial_node_cells": 248,
+        "pattern_boxes_total": 3212,
+        "pattern_types_used": 201,
+        "resolution_m": 0.25,
+        "shell_cells": 1106,
+        "solid_cells": 4186,
+        "solid_voxel_volume_m3": 65.4062,
+        "triangle_intersected_cells": 2277
+      }
+    },
+    "cathedral_05m": {
+      "capture": {
+        "drawtime_ms": 9.3,
+        "fps": 59,
+        "fps_source": "captures/cathedral_05m_debug_fps_1280x720.jpg (client F5 overlay)",
+        "gl_path": "Xvfb + Mesa llvmpipe (SDL_VIDEO_X11_FORCE_EGL=1)",
+        "gpu_used": false,
+        "resolution": [
+          1280,
+          720
+        ],
+        "vram_after_mib": 2220,
+        "vram_before_mib": 2218
+      },
+      "captures": {
+        "captures/cathedral_05m_debug_fps_1280x720.jpg": {
+          "bytes": 33711,
+          "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-14-luanti-voxel-cathedral/captures/cathedral_05m_debug_fps_1280x720.jpg",
+          "resolution": [
+            1280,
+            720
+          ],
+          "sha256": "4150207e87c880302dce4a2c1bb28a8380a22de18b953310d45a1459e232760d",
+          "source_runtime_png": "/mnt/sharedOs/backrooms-track-a-runtime/luanti/screenshots/voxel/cathedral_05m_debug_fps.png",
+          "source_sha256": "bb5f783109b1545b34804e03e0b02bfaffb895681a996381196de26209e78d8a"
+        },
+        "captures/cathedral_05m_view1_1280x720.jpg": {
+          "bytes": 27865,
+          "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-14-luanti-voxel-cathedral/captures/cathedral_05m_view1_1280x720.jpg",
+          "resolution": [
+            1280,
+            720
+          ],
+          "sha256": "cfddfc411528c39e7d4132cd24609c9c53bbba0264750f531a1e017f3cc28dd6",
+          "source_runtime_png": "/mnt/sharedOs/backrooms-track-a-runtime/luanti/screenshots/voxel/cathedral_05m_view1.png",
+          "source_sha256": "8a78e821016829fecb8cde1145e8367b08cb503362d5e7cad9fa39c41fc59d6e"
+        },
+        "captures/cathedral_05m_view2_1280x720.jpg": {
+          "bytes": 26621,
+          "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-14-luanti-voxel-cathedral/captures/cathedral_05m_view2_1280x720.jpg",
+          "resolution": [
+            1280,
+            720
+          ],
+          "sha256": "720d7c1584dd43a5b0b1da13bfe73fe57d2a4b35cc4201d2113571f5411680d3",
+          "source_runtime_png": "/mnt/sharedOs/backrooms-track-a-runtime/luanti/screenshots/voxel/cathedral_05m_view2.png",
+          "source_sha256": "0562b43552571dc017abaf853c7a70acd883568d9b344f3d6b89982b2e7d2cfb"
+        },
+        "walk_end_runtime_png": "/mnt/sharedOs/backrooms-track-a-runtime/luanti/screenshots/voxel/cathedral_05m_walk_end.png"
+      },
+      "clearance": {
+        "capsule": {
+          "height_m": 1.2,
+          "radius_m": 0.3,
+          "sample_heights_m": [
+            0.05,
+            0.3,
+            0.6,
+            0.9,
+            1.15
+          ]
+        },
+        "centreline_blocked_samples": 0,
+        "clearance_loss_min_m": -0.1826,
+        "mesh_capsule_clearance": {
+          "max_m": 1.1948,
+          "min_m": 0.4998,
+          "p50_m": 0.8715,
+          "samples": 25
+        },
+        "voxel_capsule_clearance": {
+          "max_m": 1.2547,
+          "min_m": 0.3172,
+          "p50_m": 0.7078,
+          "samples": 25
+        },
+        "voxel_headroom_min_m": 2.51
+      },
+      "clearance_inset_m": 0.0,
+      "clearance_samples": 25,
+      "inputs": {
+        "obj": "/mnt/sharedOs/backrooms-track-a-runtime/luanti/assets/cathedral_loft_aligned.obj",
+        "obj_sha256": "63a597c2fdff8efcc945bd6c4b9f4f23bebb54118e86ba6a94950594de41c4fc",
+        "spec": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-11-mesh-colmap-alignment/rooms/cathedral-aligned/geometry_spec_aligned.json",
+        "spec_sha256": "46edabd3f63d9d739888e7835d7e173aed4b72785f5b66d50a00caa8e50992bf",
+        "textures": {
+          "0": {
+            "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-loft-v3-unique/textures/floor_sheet.png",
+            "sha256": "d96c883da2f0b582c6ac3204c36d035e19614a9a1ec423c689517e531c99f6b8"
+          },
+          "1": {
+            "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-loft-v3-unique/textures/wall_section_sheet.png",
+            "sha256": "342d4eb0fbe8e13ce8eb9c5658531017876c1e7f0cd0651c88b58e298c5c148d"
+          },
+          "2": {
+            "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-loft-v3-unique/textures/wall_section_sheet.png",
+            "sha256": "342d4eb0fbe8e13ce8eb9c5658531017876c1e7f0cd0651c88b58e298c5c148d"
+          }
+        }
+      },
+      "measured_spec_clearance_m": null,
+      "mesh": "cathedral",
+      "mesh_triangles": 2832,
+      "registration_shift_0_05_m": {
+        "centreline_blocked_shifted": 0,
+        "direction_note": "mesh translated +0.05 m in x relative to the fixed lattice",
+        "shift_m": [
+          0.05,
+          0.0,
+          0.0
+        ],
+        "solid_voxel_symmetric_difference": 127,
+        "solid_voxels_base": 1190,
+        "solid_voxels_shifted": 1187,
+        "surface_deviation_shifted": {
+          "max_m": 0.2833,
+          "mean_m": 0.0731,
+          "p50_m": 0.0613,
+          "p95_m": 0.1959,
+          "samples": 30000
+        },
+        "symmetric_difference_fraction_of_solid": 0.1067,
+        "voxel_capsule_clearance_change_m": -0.0156,
+        "voxel_capsule_clearance_shifted_min_m": 0.3016
+      },
+      "resolution_m": 0.5,
+      "scene": "cathedral_05m",
+      "serve_capture": {
+        "client_log_errors": 0,
+        "serve_log_errors": 0,
+        "views": [
+          {
+            "id": "spawn_up_corridor",
+            "index": 1,
+            "pos": [
+              127.706,
+              96.52,
+              129.661
+            ]
+          },
+          {
+            "id": "bend_mid",
+            "index": 2,
+            "pos": [
+              128.83,
+              96.52,
+              135.529
+            ]
+          }
+        ],
+        "walk": {
+          "collision_height_m": 2.21,
+          "end": [
+            129.376,
+            96.5,
+            138.577
+          ],
+          "first_moving_t_s": 3.5,
+          "found": true,
+          "horizontal_displacement_m": 8.0764,
+          "max_abs_vertical_change_m": 0.02,
+          "moved": true,
+          "samples": 16,
+          "start": [
+            127.861,
+            96.52,
+            130.644
+          ],
+          "stayed_on_floor": true
+        }
+      },
+      "server_measure": {
+        "engine": {
+          "luajit": "LuaJIT 2.1.1741730670",
+          "version": {
+            "is_dev": false,
+            "project": "Luanti",
+            "proto_max": 54,
+            "proto_min": 37,
+            "string": "5.18.1"
+          }
+        },
+        "errors": null,
+        "issue": 410,
+        "loaded_blocks_in_scene_range": 4,
+        "loaded_blocks_total": 588,
+        "phases": {
+          "build": {
+            "clear_ms": 1.717,
+            "cleared_nodes": 1152,
+            "json_bytes": 11679,
+            "json_sha256": "87d3a2533389d64c87a900c003ea53c7072708065ddcddd47ee78990313cd9f5",
+            "lights_placed": 3,
+            "nodes_ms": 3.248,
+            "nodes_per_second": 80049,
+            "nodes_placed": 260,
+            "pattern_types": 55
+          },
+          "census": {
+            "air": 889,
+            "distinct_nodes": 57,
+            "elapsed_ms": 2.001,
+            "lights": 3,
+            "nodes_examined": 1152,
+            "nodes_per_second": 575712,
+            "non_air": 263,
+            "placed_readback_mismatches": 0
+          },
+          "emerge": {
+            "block_actions": {
+              "cancelled": 1,
+              "errored": 0,
+              "from_disk": 0,
+              "from_memory": 1,
+              "generated": 2
+            },
+            "blocks": 4,
+            "elapsed_ms": 57.746,
+            "forceloaded_blocks": 4,
+            "ms_per_block": 14.437,
+            "requested_blocks": 4
+          },
+          "register": {
+            "json_bytes": 11679,
+            "json_sha256": "87d3a2533389d64c87a900c003ea53c7072708065ddcddd47ee78990313cd9f5",
+            "pattern_types": 55,
+            "register_ms": 0.535
+          },
+          "total_wall_ms": 1443.948
+        },
+        "resolution_m": 0.5,
+        "scene": "cathedral_05m",
+        "schema": "luanti-voxel-server-metrics/1",
+        "world": {
+          "anchor": [
+            128,
+            96,
+            128
+          ],
+          "gameid": "backroomtest",
+          "path": "worlds/voxel_cathedral_05m",
+          "seed": "410"
+        }
+      },
+      "surface_deviation": {
+        "max_m": 0.2784,
+        "mean_m": 0.0737,
+        "p50_m": 0.0632,
+        "p95_m": 0.1939,
+        "samples": 30000
+      },
+      "timing": {
+        "python_voxelise_metrics_only_ms": 1227.032,
+        "python_voxelise_wall_ms": 1227.221
+      },
+      "voxels": {
+        "backing_cells": 906,
+        "exterior_air_cells": 5224,
+        "full_node_cells": 49,
+        "grid_cells": 8160,
+        "interior_air_cells": 1746,
+        "interior_air_volume_m3": 218.25,
+        "interior_triangle_clipped_cells_kept_air": 297,
+        "luanti_nodes": 260,
+        "node_bbox_size": [
+          7,
+          6,
+          14
+        ],
+        "partial_node_cells": 211,
+        "pattern_boxes_total": 213,
+        "pattern_types_used": 55,
+        "resolution_m": 0.5,
+        "shell_cells": 284,
+        "solid_cells": 1190,
+        "solid_voxel_volume_m3": 148.75,
+        "triangle_intersected_cells": 581
+      }
+    },
+    "cathedral_1m": {
+      "capture": {
+        "drawtime_ms": 8.8,
+        "fps": 58,
+        "fps_source": "captures/cathedral_1m_debug_fps_1280x720.jpg (client F5 overlay)",
+        "gl_path": "Xvfb + Mesa llvmpipe (SDL_VIDEO_X11_FORCE_EGL=1)",
+        "gpu_used": false,
+        "resolution": [
+          1280,
+          720
+        ],
+        "vram_after_mib": 2220,
+        "vram_before_mib": 2218
+      },
+      "captures": {
+        "captures/cathedral_1m_debug_fps_1280x720.jpg": {
+          "bytes": 29934,
+          "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-14-luanti-voxel-cathedral/captures/cathedral_1m_debug_fps_1280x720.jpg",
+          "resolution": [
+            1280,
+            720
+          ],
+          "sha256": "cfc3e092a22574a15757b0d1ffc47845203f9d4ee9eacdcaa93f3907e9758daf",
+          "source_runtime_png": "/mnt/sharedOs/backrooms-track-a-runtime/luanti/screenshots/voxel/cathedral_1m_debug_fps.png",
+          "source_sha256": "e1f6f00bf9ab6287873397da2fb1250887c94501a7679673f05a1f97fa382fbd"
+        },
+        "captures/cathedral_1m_view1_1280x720.jpg": {
+          "bytes": 24379,
+          "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-14-luanti-voxel-cathedral/captures/cathedral_1m_view1_1280x720.jpg",
+          "resolution": [
+            1280,
+            720
+          ],
+          "sha256": "48d61c5227dbd14f0698884444be94d9fbfa3c52dbd62f1efd4e22253503d446",
+          "source_runtime_png": "/mnt/sharedOs/backrooms-track-a-runtime/luanti/screenshots/voxel/cathedral_1m_view1.png",
+          "source_sha256": "a0315a656386ef7d5bac3bf06e46cd211fba56221ceaa8b5b19ba7b76100c3a7"
+        },
+        "captures/cathedral_1m_view2_1280x720.jpg": {
+          "bytes": 16363,
+          "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-14-luanti-voxel-cathedral/captures/cathedral_1m_view2_1280x720.jpg",
+          "resolution": [
+            1280,
+            720
+          ],
+          "sha256": "2c48171430112015bd3f96e760d7b17b8c0c24fff16b17e6d64ba491dac345e3",
+          "source_runtime_png": "/mnt/sharedOs/backrooms-track-a-runtime/luanti/screenshots/voxel/cathedral_1m_view2.png",
+          "source_sha256": "5a29f8cca8204ee8cc7ebe6fca64b7508b8d38c6c34209ab86096f158e4a07f7"
+        },
+        "walk_end_runtime_png": "/mnt/sharedOs/backrooms-track-a-runtime/luanti/screenshots/voxel/cathedral_1m_walk_end.png"
+      },
+      "clearance": {
+        "capsule": {
+          "height_m": 1.2,
+          "radius_m": 0.3,
+          "sample_heights_m": [
+            0.05,
+            0.3,
+            0.6,
+            0.9,
+            1.15
+          ]
+        },
+        "centreline_blocked_samples": 0,
+        "clearance_loss_min_m": -0.3154,
+        "mesh_capsule_clearance": {
+          "max_m": 1.1948,
+          "min_m": 0.4998,
+          "p50_m": 0.8715,
+          "samples": 25
+        },
+        "voxel_capsule_clearance": {
+          "max_m": 1.2469,
+          "min_m": 0.1844,
+          "p50_m": 0.6219,
+          "samples": 25
+        },
+        "voxel_headroom_min_m": 3.01
+      },
+      "clearance_inset_m": 0.0,
+      "clearance_samples": 25,
+      "inputs": {
+        "obj": "/mnt/sharedOs/backrooms-track-a-runtime/luanti/assets/cathedral_loft_aligned.obj",
+        "obj_sha256": "63a597c2fdff8efcc945bd6c4b9f4f23bebb54118e86ba6a94950594de41c4fc",
+        "spec": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-11-mesh-colmap-alignment/rooms/cathedral-aligned/geometry_spec_aligned.json",
+        "spec_sha256": "46edabd3f63d9d739888e7835d7e173aed4b72785f5b66d50a00caa8e50992bf",
+        "textures": {
+          "0": {
+            "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-loft-v3-unique/textures/floor_sheet.png",
+            "sha256": "d96c883da2f0b582c6ac3204c36d035e19614a9a1ec423c689517e531c99f6b8"
+          },
+          "1": {
+            "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-loft-v3-unique/textures/wall_section_sheet.png",
+            "sha256": "342d4eb0fbe8e13ce8eb9c5658531017876c1e7f0cd0651c88b58e298c5c148d"
+          },
+          "2": {
+            "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/source_library/sources/video-22909eb734e4d8e2/rooms/slot-canyon-loft-v3-unique/textures/wall_section_sheet.png",
+            "sha256": "342d4eb0fbe8e13ce8eb9c5658531017876c1e7f0cd0651c88b58e298c5c148d"
+          }
+        }
+      },
+      "measured_spec_clearance_m": null,
+      "mesh": "cathedral",
+      "mesh_triangles": 2832,
+      "registration_shift_0_05_m": {
+        "centreline_blocked_shifted": 0,
+        "direction_note": "mesh translated +0.05 m in x relative to the fixed lattice",
+        "shift_m": [
+          0.05,
+          0.0,
+          0.0
+        ],
+        "solid_voxel_symmetric_difference": 18,
+        "solid_voxels_base": 399,
+        "solid_voxels_shifted": 401,
+        "surface_deviation_shifted": {
+          "max_m": 0.5194,
+          "mean_m": 0.1377,
+          "p50_m": 0.1172,
+          "p95_m": 0.3581,
+          "samples": 30000
+        },
+        "symmetric_difference_fraction_of_solid": 0.0451,
+        "voxel_capsule_clearance_change_m": -0.0625,
+        "voxel_capsule_clearance_shifted_min_m": 0.1219
+      },
+      "resolution_m": 1.0,
+      "scene": "cathedral_1m",
+      "serve_capture": {
+        "client_log_errors": 0,
+        "serve_log_errors": 0,
+        "views": [
+          {
+            "id": "spawn_up_corridor",
+            "index": 1,
+            "pos": [
+              127.706,
+              96.52,
+              129.661
+            ]
+          },
+          {
+            "id": "bend_mid",
+            "index": 2,
+            "pos": [
+              128.83,
+              96.52,
+              135.529
+            ]
+          }
+        ],
+        "walk": {
+          "collision_height_m": 2.21,
+          "end": [
+            129.376,
+            96.5,
+            137.954
+          ],
+          "first_moving_t_s": 3.5,
+          "found": true,
+          "horizontal_displacement_m": 7.4653,
+          "max_abs_vertical_change_m": 0.02,
+          "moved": true,
+          "samples": 16,
+          "start": [
+            127.861,
+            96.52,
+            130.644
+          ],
+          "stayed_on_floor": true
+        }
+      },
+      "server_measure": {
+        "engine": {
+          "luajit": "LuaJIT 2.1.1741730670",
+          "version": {
+            "is_dev": false,
+            "project": "Luanti",
+            "proto_max": 54,
+            "proto_min": 37,
+            "string": "5.18.1"
+          }
+        },
+        "errors": null,
+        "issue": 410,
+        "loaded_blocks_in_scene_range": 12,
+        "loaded_blocks_total": 1008,
+        "phases": {
+          "build": {
+            "clear_ms": 4.593,
+            "cleared_nodes": 1800,
+            "json_bytes": 6315,
+            "json_sha256": "5dd432afe648c1ac389ade054e7e04e268b57bf6492fca349eeda3e78cd81d1c",
+            "lights_placed": 3,
+            "nodes_ms": 3.951,
+            "nodes_per_second": 100987,
+            "nodes_placed": 399,
+            "pattern_types": 1
+          },
+          "census": {
+            "air": 1398,
+            "distinct_nodes": 3,
+            "elapsed_ms": 0.877,
+            "lights": 3,
+            "nodes_examined": 1800,
+            "nodes_per_second": 2052451,
+            "non_air": 402,
+            "placed_readback_mismatches": 0
+          },
+          "emerge": {
+            "block_actions": {
+              "cancelled": 3,
+              "errored": 0,
+              "from_disk": 0,
+              "from_memory": 5,
+              "generated": 4
+            },
+            "blocks": 12,
+            "elapsed_ms": 132.185,
+            "forceloaded_blocks": 12,
+            "ms_per_block": 11.015,
+            "requested_blocks": 12
+          },
+          "register": {
+            "json_bytes": 6315,
+            "json_sha256": "5dd432afe648c1ac389ade054e7e04e268b57bf6492fca349eeda3e78cd81d1c",
+            "pattern_types": 1,
+            "register_ms": 0.079
+          },
+          "total_wall_ms": 1534.391
+        },
+        "resolution_m": 1,
+        "scene": "cathedral_1m",
+        "schema": "luanti-voxel-server-metrics/1",
+        "world": {
+          "anchor": [
+            128,
+            96,
+            128
+          ],
+          "gameid": "backroomtest",
+          "path": "worlds/voxel_cathedral_1m",
+          "seed": "410"
+        }
+      },
+      "surface_deviation": {
+        "max_m": 0.4874,
+        "mean_m": 0.1352,
+        "p50_m": 0.1142,
+        "p95_m": 0.3626,
+        "samples": 30000
+      },
+      "timing": {
+        "python_voxelise_metrics_only_ms": 1265.986,
+        "python_voxelise_wall_ms": 1266.17
+      },
+      "voxels": {
+        "backing_cells": 318,
+        "exterior_air_cells": 1839,
+        "full_node_cells": 399,
+        "grid_cells": 2640,
+        "interior_air_cells": 402,
+        "interior_air_volume_m3": 402.0,
+        "interior_triangle_clipped_cells_kept_air": 84,
+        "luanti_nodes": 399,
+        "node_bbox_size": [
+          8,
+          8,
+          16
+        ],
+        "partial_node_cells": 0,
+        "pattern_boxes_total": 1,
+        "pattern_types_used": 1,
+        "resolution_m": 1.0,
+        "shell_cells": 81,
+        "solid_cells": 399,
+        "solid_voxel_volume_m3": 399.0,
+        "triangle_intersected_cells": 165
+      }
+    },
+    "hall_v2_025m": {
+      "capture": {
+        "drawtime_ms": 25,
+        "fps": 36,
+        "fps_source": "captures/hall_v2_025m_debug_fps_1280x720.jpg (client F5 overlay)",
+        "gl_path": "Xvfb + Mesa llvmpipe (SDL_VIDEO_X11_FORCE_EGL=1)",
+        "gpu_used": false,
+        "resolution": [
+          1280,
+          720
+        ],
+        "vram_after_mib": 2220,
+        "vram_before_mib": 2218
+      },
+      "captures": {
+        "captures/hall_v2_025m_debug_fps_1280x720.jpg": {
+          "bytes": 42843,
+          "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-14-luanti-voxel-cathedral/captures/hall_v2_025m_debug_fps_1280x720.jpg",
+          "resolution": [
+            1280,
+            720
+          ],
+          "sha256": "82a2ad5475b7554b30ec7edb61249b5c3d2e3067e5bd7f5993e29cd46cd9caad",
+          "source_runtime_png": "/mnt/sharedOs/backrooms-track-a-runtime/luanti/screenshots/voxel/hall_v2_025m_debug_fps.png",
+          "source_sha256": "b70ebb076939165f580473bd4937c4c3ea0015d5282aafef4b4b57c469ec9c60"
+        },
+        "captures/hall_v2_025m_view1_1280x720.jpg": {
+          "bytes": 36299,
+          "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-14-luanti-voxel-cathedral/captures/hall_v2_025m_view1_1280x720.jpg",
+          "resolution": [
+            1280,
+            720
+          ],
+          "sha256": "1e580b954fdeff96ba34179b6f4b67707396a611dc7f9cc1c1aae62321d1fb7a",
+          "source_runtime_png": "/mnt/sharedOs/backrooms-track-a-runtime/luanti/screenshots/voxel/hall_v2_025m_view1.png",
+          "source_sha256": "4127a6dab2d40c251c47186de02b71baeffa08fc5891953f6caa7dc514e29e1a"
+        },
+        "captures/hall_v2_025m_view2_1280x720.jpg": {
+          "bytes": 32240,
+          "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-14-luanti-voxel-cathedral/captures/hall_v2_025m_view2_1280x720.jpg",
+          "resolution": [
+            1280,
+            720
+          ],
+          "sha256": "0ccd601b33622c74ebfb8e78e85b40b6efd5a5da709769b3814d6b5951cf1664",
+          "source_runtime_png": "/mnt/sharedOs/backrooms-track-a-runtime/luanti/screenshots/voxel/hall_v2_025m_view2.png",
+          "source_sha256": "c4d04b379b65957d9dd28ef100209d0d78a92d51eaccdb072bf62233ee29f33e"
+        },
+        "walk_end_runtime_png": "/mnt/sharedOs/backrooms-track-a-runtime/luanti/screenshots/voxel/hall_v2_025m_walk_end.png"
+      },
+      "clearance": {
+        "capsule": {
+          "height_m": 1.2,
+          "radius_m": 0.3,
+          "sample_heights_m": [
+            0.05,
+            0.3,
+            0.6,
+            0.9,
+            1.15
+          ]
+        },
+        "centreline_blocked_samples": 0,
+        "clearance_loss_min_m": -0.2454,
+        "mesh_capsule_clearance": {
+          "max_m": 5.1254,
+          "min_m": 2.793,
+          "p50_m": 4.5378,
+          "samples": 50
+        },
+        "voxel_capsule_clearance": {
+          "max_m": 5.0867,
+          "min_m": 2.5477,
+          "p50_m": 4.493,
+          "samples": 50
+        },
+        "voxel_headroom_min_m": 4.5022
+      },
+      "clearance_inset_m": 0.75,
+      "clearance_samples": 50,
+      "inputs": {
+        "obj": "/mnt/sharedOs/backrooms-track-a-runtime/luanti/assets/hall_v2.obj",
+        "obj_sha256": "d1ac8eb44eac5eb87cbaa7786832f98cf5fcc298696ca94a4fcf0a005869836a",
+        "spec": "/mnt/sharedOs/backrooms-workspace/godot_walk/source_library/sources/video-ccf9722164a0bdc8/rooms/industrial-hall-loft-v2/geometry_spec.json",
+        "spec_sha256": "9aebafafc9ec9b55ced09391d2e06e8290502496cb68edd7b541c0732cd97a19",
+        "textures": {
+          "0": {
+            "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/source_library/sources/video-ccf9722164a0bdc8/rooms/industrial-hall-loft-v2/textures/floor_sheet.png",
+            "sha256": "fd2bef74a808a283b4c66d6f6edae9308e54a412a6f044ae953a5c8719364163"
+          },
+          "1": {
+            "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/source_library/sources/video-ccf9722164a0bdc8/rooms/industrial-hall-loft-v2/textures/wall_section_sheet.png",
+            "sha256": "4596fb7c951b2826fdde8c7c6d2bc8239376ae6cf5ac52a8bb989a01a238deb9"
+          },
+          "2": {
+            "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/source_library/sources/video-ccf9722164a0bdc8/rooms/industrial-hall-loft-v2/textures/wall_section_sheet.png",
+            "sha256": "4596fb7c951b2826fdde8c7c6d2bc8239376ae6cf5ac52a8bb989a01a238deb9"
+          },
+          "3": {
+            "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/source_library/sources/video-ccf9722164a0bdc8/rooms/industrial-hall-loft-v2/textures/ceiling_sheet.png",
+            "sha256": "587fd716494dddd04f5cffbaedad2c4750103ad406eb2bf0d2a0082944e22a0c"
+          },
+          "4": {
+            "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/source_library/sources/video-ccf9722164a0bdc8/rooms/industrial-hall-loft-v2/textures/wall_section_sheet.png",
+            "sha256": "4596fb7c951b2826fdde8c7c6d2bc8239376ae6cf5ac52a8bb989a01a238deb9"
+          }
+        }
+      },
+      "measured_spec_clearance_m": 2.7648,
+      "mesh": "hall_v2",
+      "mesh_triangles": 2400,
+      "registration_shift_0_05_m": {
+        "centreline_blocked_shifted": 0,
+        "direction_note": "mesh translated +0.05 m in x relative to the fixed lattice",
+        "shift_m": [
+          0.05,
+          0.0,
+          0.0
+        ],
+        "solid_voxel_symmetric_difference": 1913,
+        "solid_voxels_base": 25593,
+        "solid_voxels_shifted": 25644,
+        "surface_deviation_shifted": {
+          "max_m": 0.1614,
+          "mean_m": 0.0194,
+          "p50_m": 0.0,
+          "p95_m": 0.0897,
+          "samples": 30000
+        },
+        "symmetric_difference_fraction_of_solid": 0.0747,
+        "voxel_capsule_clearance_change_m": 0.2031,
+        "voxel_capsule_clearance_shifted_min_m": 2.7508
+      },
+      "resolution_m": 0.25,
+      "scene": "hall_v2_025m",
+      "serve_capture": {
+        "client_log_errors": 0,
+        "serve_log_errors": 0,
+        "views": [
+          {
+            "id": "spawn_up_hall",
+            "index": 1,
+            "pos": [
+              128.504,
+              96.52,
+              128.49
+            ]
+          },
+          {
+            "id": "walk_01_forward",
+            "index": 2,
+            "pos": [
+              130.63,
+              96.52,
+              131.796
+            ]
+          }
+        ],
+        "walk": {
+          "collision_height_m": 2.21,
+          "end": [
+            132.688,
+            96.5,
+            137.519
+          ],
+          "first_moving_t_s": 3.0,
+          "found": true,
+          "horizontal_displacement_m": 8.0155,
+          "max_abs_vertical_change_m": 0.02,
+          "moved": true,
+          "samples": 16,
+          "start": [
+            129.723,
+            96.52,
+            130.072
+          ],
+          "stayed_on_floor": true
+        }
+      },
+      "server_measure": {
+        "engine": {
+          "luajit": "LuaJIT 2.1.1741730670",
+          "version": {
+            "is_dev": false,
+            "project": "Luanti",
+            "proto_max": 54,
+            "proto_min": 37,
+            "string": "5.18.1"
+          }
+        },
+        "errors": null,
+        "issue": 410,
+        "loaded_blocks_in_scene_range": 12,
+        "loaded_blocks_total": 1008,
+        "phases": {
+          "build": {
+            "clear_ms": 7.704,
+            "cleared_nodes": 4224,
+            "json_bytes": 278839,
+            "json_sha256": "4ac7d98495e8d33e16ebb82be6fd6db617b790f3b7c61efe3be799c7f4532682",
+            "lights_placed": 6,
+            "nodes_ms": 12.717,
+            "nodes_per_second": 78398,
+            "nodes_placed": 997,
+            "pattern_types": 371
+          },
+          "census": {
+            "air": 3221,
+            "distinct_nodes": 372,
+            "elapsed_ms": 6.103,
+            "lights": 6,
+            "nodes_examined": 4224,
+            "nodes_per_second": 692118,
+            "non_air": 1003,
+            "placed_readback_mismatches": 0
+          },
+          "emerge": {
+            "block_actions": {
+              "cancelled": 2,
+              "errored": 0,
+              "from_disk": 0,
+              "from_memory": 6,
+              "generated": 4
+            },
+            "blocks": 12,
+            "elapsed_ms": 112.723,
+            "forceloaded_blocks": 12,
+            "ms_per_block": 9.394,
+            "requested_blocks": 12
+          },
+          "register": {
+            "json_bytes": 278839,
+            "json_sha256": "4ac7d98495e8d33e16ebb82be6fd6db617b790f3b7c61efe3be799c7f4532682",
+            "pattern_types": 371,
+            "register_ms": 4.879
+          },
+          "total_wall_ms": 1533.955
+        },
+        "resolution_m": 0.25,
+        "scene": "hall_v2_025m",
+        "schema": "luanti-voxel-server-metrics/1",
+        "world": {
+          "anchor": [
+            128,
+            96,
+            128
+          ],
+          "gameid": "backroomtest",
+          "path": "worlds/voxel_hall_v2_025m",
+          "seed": "410"
+        }
+      },
+      "surface_deviation": {
+        "max_m": 0.1276,
+        "mean_m": 0.0199,
+        "p50_m": 0.0,
+        "p95_m": 0.0896,
+        "samples": 30000
+      },
+      "timing": {
+        "python_voxelise_metrics_only_ms": 2542.007,
+        "python_voxelise_wall_ms": 2545.387
+      },
+      "voxels": {
+        "backing_cells": 22946,
+        "exterior_air_cells": 79201,
+        "full_node_cells": 0,
+        "grid_cells": 176900,
+        "interior_air_cells": 72106,
+        "interior_air_volume_m3": 1126.6562,
+        "interior_triangle_clipped_cells_kept_air": 2356,
+        "luanti_nodes": 997,
+        "node_bbox_size": [
+          14,
+          6,
+          31
+        ],
+        "partial_node_cells": 997,
+        "pattern_boxes_total": 8160,
+        "pattern_types_used": 370,
+        "resolution_m": 0.25,
+        "shell_cells": 2647,
+        "solid_cells": 25593,
+        "solid_voxel_volume_m3": 399.8906,
+        "triangle_intersected_cells": 5003
+      }
+    },
+    "hall_v2_05m": {
+      "capture": {
+        "drawtime_ms": 15,
+        "fps": 55,
+        "fps_source": "captures/hall_v2_05m_debug_fps_1280x720.jpg (client F5 overlay)",
+        "gl_path": "Xvfb + Mesa llvmpipe (SDL_VIDEO_X11_FORCE_EGL=1)",
+        "gpu_used": false,
+        "resolution": [
+          1280,
+          720
+        ],
+        "vram_after_mib": 2220,
+        "vram_before_mib": 2218
+      },
+      "captures": {
+        "captures/hall_v2_05m_debug_fps_1280x720.jpg": {
+          "bytes": 46887,
+          "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-14-luanti-voxel-cathedral/captures/hall_v2_05m_debug_fps_1280x720.jpg",
+          "resolution": [
+            1280,
+            720
+          ],
+          "sha256": "612b02f3253fd05ad49a6e3cf5903555afd8ff4be5ed3c80c1aec07ce6f13c6a",
+          "source_runtime_png": "/mnt/sharedOs/backrooms-track-a-runtime/luanti/screenshots/voxel/hall_v2_05m_debug_fps.png",
+          "source_sha256": "695b0f61cad9f5fe9ac3c3cdd453a5d00cd4fa8530ab1083822393f97a0df5ce"
+        },
+        "captures/hall_v2_05m_view1_1280x720.jpg": {
+          "bytes": 41278,
+          "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-14-luanti-voxel-cathedral/captures/hall_v2_05m_view1_1280x720.jpg",
+          "resolution": [
+            1280,
+            720
+          ],
+          "sha256": "de582dfb35dcbd353f17e8a805502ff67d3ee7e9df4f24a1f36257078e39f0d3",
+          "source_runtime_png": "/mnt/sharedOs/backrooms-track-a-runtime/luanti/screenshots/voxel/hall_v2_05m_view1.png",
+          "source_sha256": "af9915b393211267ce3bc40773e7401364d28237e005424b7816b03d393ae9fa"
+        },
+        "captures/hall_v2_05m_view2_1280x720.jpg": {
+          "bytes": 38882,
+          "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-14-luanti-voxel-cathedral/captures/hall_v2_05m_view2_1280x720.jpg",
+          "resolution": [
+            1280,
+            720
+          ],
+          "sha256": "3ad2e5de0fbcd1198e085d48a95ecc810816e08ad1c3d91beb836e85f45db86c",
+          "source_runtime_png": "/mnt/sharedOs/backrooms-track-a-runtime/luanti/screenshots/voxel/hall_v2_05m_view2.png",
+          "source_sha256": "99cf5df9a39ceb691d5ff56a258cc2136ca60d85f5c07af2a23a263c624240dd"
+        },
+        "walk_end_runtime_png": "/mnt/sharedOs/backrooms-track-a-runtime/luanti/screenshots/voxel/hall_v2_05m_walk_end.png"
+      },
+      "clearance": {
+        "capsule": {
+          "height_m": 1.2,
+          "radius_m": 0.3,
+          "sample_heights_m": [
+            0.05,
+            0.3,
+            0.6,
+            0.9,
+            1.15
+          ]
+        },
+        "centreline_blocked_samples": 0,
+        "clearance_loss_min_m": 0.0241,
+        "mesh_capsule_clearance": {
+          "max_m": 5.1254,
+          "min_m": 2.793,
+          "p50_m": 4.5378,
+          "samples": 50
+        },
+        "voxel_capsule_clearance": {
+          "max_m": 5.2078,
+          "min_m": 2.8172,
+          "p50_m": 4.4578,
+          "samples": 50
+        },
+        "voxel_headroom_min_m": 4.51
+      },
+      "clearance_inset_m": 0.75,
+      "clearance_samples": 50,
+      "inputs": {
+        "obj": "/mnt/sharedOs/backrooms-track-a-runtime/luanti/assets/hall_v2.obj",
+        "obj_sha256": "d1ac8eb44eac5eb87cbaa7786832f98cf5fcc298696ca94a4fcf0a005869836a",
+        "spec": "/mnt/sharedOs/backrooms-workspace/godot_walk/source_library/sources/video-ccf9722164a0bdc8/rooms/industrial-hall-loft-v2/geometry_spec.json",
+        "spec_sha256": "9aebafafc9ec9b55ced09391d2e06e8290502496cb68edd7b541c0732cd97a19",
+        "textures": {
+          "0": {
+            "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/source_library/sources/video-ccf9722164a0bdc8/rooms/industrial-hall-loft-v2/textures/floor_sheet.png",
+            "sha256": "fd2bef74a808a283b4c66d6f6edae9308e54a412a6f044ae953a5c8719364163"
+          },
+          "1": {
+            "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/source_library/sources/video-ccf9722164a0bdc8/rooms/industrial-hall-loft-v2/textures/wall_section_sheet.png",
+            "sha256": "4596fb7c951b2826fdde8c7c6d2bc8239376ae6cf5ac52a8bb989a01a238deb9"
+          },
+          "2": {
+            "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/source_library/sources/video-ccf9722164a0bdc8/rooms/industrial-hall-loft-v2/textures/wall_section_sheet.png",
+            "sha256": "4596fb7c951b2826fdde8c7c6d2bc8239376ae6cf5ac52a8bb989a01a238deb9"
+          },
+          "3": {
+            "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/source_library/sources/video-ccf9722164a0bdc8/rooms/industrial-hall-loft-v2/textures/ceiling_sheet.png",
+            "sha256": "587fd716494dddd04f5cffbaedad2c4750103ad406eb2bf0d2a0082944e22a0c"
+          },
+          "4": {
+            "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/source_library/sources/video-ccf9722164a0bdc8/rooms/industrial-hall-loft-v2/textures/wall_section_sheet.png",
+            "sha256": "4596fb7c951b2826fdde8c7c6d2bc8239376ae6cf5ac52a8bb989a01a238deb9"
+          }
+        }
+      },
+      "measured_spec_clearance_m": 2.7648,
+      "mesh": "hall_v2",
+      "mesh_triangles": 2400,
+      "registration_shift_0_05_m": {
+        "centreline_blocked_shifted": 0,
+        "direction_note": "mesh translated +0.05 m in x relative to the fixed lattice",
+        "shift_m": [
+          0.05,
+          0.0,
+          0.0
+        ],
+        "solid_voxel_symmetric_difference": 208,
+        "solid_voxels_base": 6803,
+        "solid_voxels_shifted": 6827,
+        "surface_deviation_shifted": {
+          "max_m": 0.3272,
+          "mean_m": 0.0375,
+          "p50_m": 0.0,
+          "p95_m": 0.1723,
+          "samples": 30000
+        },
+        "symmetric_difference_fraction_of_solid": 0.0306,
+        "voxel_capsule_clearance_change_m": -0.0625,
+        "voxel_capsule_clearance_shifted_min_m": 2.7547
+      },
+      "resolution_m": 0.5,
+      "scene": "hall_v2_05m",
+      "serve_capture": {
+        "client_log_errors": 0,
+        "serve_log_errors": 0,
+        "views": [
+          {
+            "id": "spawn_up_hall",
+            "index": 1,
+            "pos": [
+              128.504,
+              96.52,
+              128.49
+            ]
+          },
+          {
+            "id": "walk_01_forward",
+            "index": 2,
+            "pos": [
+              130.63,
+              96.52,
+              131.796
+            ]
+          }
+        ],
+        "walk": {
+          "collision_height_m": 2.21,
+          "end": [
+            132.707,
+            96.5,
+            137.568
+          ],
+          "first_moving_t_s": 2.5,
+          "found": true,
+          "horizontal_displacement_m": 8.0681,
+          "max_abs_vertical_change_m": 0.02,
+          "moved": true,
+          "samples": 16,
+          "start": [
+            129.723,
+            96.52,
+            130.072
+          ],
+          "stayed_on_floor": true
+        }
+      },
+      "server_measure": {
+        "engine": {
+          "luajit": "LuaJIT 2.1.1741730670",
+          "version": {
+            "is_dev": false,
+            "project": "Luanti",
+            "proto_max": 54,
+            "proto_min": 37,
+            "string": "5.18.1"
+          }
+        },
+        "errors": null,
+        "issue": 410,
+        "loaded_blocks_in_scene_range": 12,
+        "loaded_blocks_total": 1008,
+        "phases": {
+          "build": {
+            "clear_ms": 3.031,
+            "cleared_nodes": 5049,
+            "json_bytes": 29500,
+            "json_sha256": "4db955cbbe19361177ce065fe9be81d0457d180c9079a3dc91d4a0d8c0a7c17d",
+            "lights_placed": 6,
+            "nodes_ms": 11.139,
+            "nodes_per_second": 124607,
+            "nodes_placed": 1388,
+            "pattern_types": 64
+          },
+          "census": {
+            "air": 3655,
+            "distinct_nodes": 66,
+            "elapsed_ms": 1.21,
+            "lights": 6,
+            "nodes_examined": 5049,
+            "nodes_per_second": 4172727,
+            "non_air": 1394,
+            "placed_readback_mismatches": 0
+          },
+          "emerge": {
+            "block_actions": {
+              "cancelled": 4,
+              "errored": 0,
+              "from_disk": 0,
+              "from_memory": 4,
+              "generated": 4
+            },
+            "blocks": 12,
+            "elapsed_ms": 120.999,
+            "forceloaded_blocks": 12,
+            "ms_per_block": 10.083,
+            "requested_blocks": 12
+          },
+          "register": {
+            "json_bytes": 29500,
+            "json_sha256": "4db955cbbe19361177ce065fe9be81d0457d180c9079a3dc91d4a0d8c0a7c17d",
+            "pattern_types": 64,
+            "register_ms": 0.664
+          },
+          "total_wall_ms": 1533.912
+        },
+        "resolution_m": 0.5,
+        "scene": "hall_v2_05m",
+        "schema": "luanti-voxel-server-metrics/1",
+        "world": {
+          "anchor": [
+            128,
+            96,
+            128
+          ],
+          "gameid": "backroomtest",
+          "path": "worlds/voxel_hall_v2_05m",
+          "seed": "410"
+        }
+      },
+      "surface_deviation": {
+        "max_m": 0.3272,
+        "mean_m": 0.038,
+        "p50_m": 0.0,
+        "p95_m": 0.1741,
+        "samples": 30000
+      },
+      "timing": {
+        "python_voxelise_metrics_only_ms": 1609.001,
+        "python_voxelise_wall_ms": 1609.321
+      },
+      "voxels": {
+        "backing_cells": 6115,
+        "exterior_air_cells": 17995,
+        "full_node_cells": 328,
+        "grid_cells": 33792,
+        "interior_air_cells": 8994,
+        "interior_air_volume_m3": 1124.25,
+        "interior_triangle_clipped_cells_kept_air": 594,
+        "luanti_nodes": 1388,
+        "node_bbox_size": [
+          15,
+          7,
+          31
+        ],
+        "partial_node_cells": 1060,
+        "pattern_boxes_total": 243,
+        "pattern_types_used": 64,
+        "resolution_m": 0.5,
+        "shell_cells": 688,
+        "solid_cells": 6803,
+        "solid_voxel_volume_m3": 850.375,
+        "triangle_intersected_cells": 1282
+      }
+    },
+    "hall_v2_1m": {
+      "capture": {
+        "drawtime_ms": 8.8,
+        "fps": 59,
+        "fps_source": "captures/hall_v2_1m_debug_fps_1280x720.jpg (client F5 overlay)",
+        "gl_path": "Xvfb + Mesa llvmpipe (SDL_VIDEO_X11_FORCE_EGL=1)",
+        "gpu_used": false,
+        "resolution": [
+          1280,
+          720
+        ],
+        "vram_after_mib": 2220,
+        "vram_before_mib": 2218
+      },
+      "captures": {
+        "captures/hall_v2_1m_debug_fps_1280x720.jpg": {
+          "bytes": 56954,
+          "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-14-luanti-voxel-cathedral/captures/hall_v2_1m_debug_fps_1280x720.jpg",
+          "resolution": [
+            1280,
+            720
+          ],
+          "sha256": "2eeae1b614af02d44425b5591e9e49fe13aa95e3d8b203ec7964ad56e7c993a5",
+          "source_runtime_png": "/mnt/sharedOs/backrooms-track-a-runtime/luanti/screenshots/voxel/hall_v2_1m_debug_fps.png",
+          "source_sha256": "72c035e2d77cb025a1ed4a0520d7a7c16054c6df88f7679d770b299eb6f73b9c"
+        },
+        "captures/hall_v2_1m_view1_1280x720.jpg": {
+          "bytes": 52021,
+          "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-14-luanti-voxel-cathedral/captures/hall_v2_1m_view1_1280x720.jpg",
+          "resolution": [
+            1280,
+            720
+          ],
+          "sha256": "54b55bb3e2c15311fe88706686e4a93badfe13b79dc9446fac93d11b79ac0ebc",
+          "source_runtime_png": "/mnt/sharedOs/backrooms-track-a-runtime/luanti/screenshots/voxel/hall_v2_1m_view1.png",
+          "source_sha256": "ab54d690287cb6be0f2a17c887165dce30b6656e10d33198eba614277d077e12"
+        },
+        "captures/hall_v2_1m_view2_1280x720.jpg": {
+          "bytes": 46972,
+          "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-14-luanti-voxel-cathedral/captures/hall_v2_1m_view2_1280x720.jpg",
+          "resolution": [
+            1280,
+            720
+          ],
+          "sha256": "920c69c12d833b68256e8ab8af724f08c88fbef9683ad3c23ad4a90bbb6a0004",
+          "source_runtime_png": "/mnt/sharedOs/backrooms-track-a-runtime/luanti/screenshots/voxel/hall_v2_1m_view2.png",
+          "source_sha256": "3162a084509544bc33ac1c150d1b0fa27b460681ed0b35543c8951d27a9363bf"
+        },
+        "walk_end_runtime_png": "/mnt/sharedOs/backrooms-track-a-runtime/luanti/screenshots/voxel/hall_v2_1m_walk_end.png"
+      },
+      "clearance": {
+        "capsule": {
+          "height_m": 1.2,
+          "radius_m": 0.3,
+          "sample_heights_m": [
+            0.05,
+            0.3,
+            0.6,
+            0.9,
+            1.15
+          ]
+        },
+        "centreline_blocked_samples": 0,
+        "clearance_loss_min_m": 0.0163,
+        "mesh_capsule_clearance": {
+          "max_m": 5.1254,
+          "min_m": 2.793,
+          "p50_m": 4.5378,
+          "samples": 50
+        },
+        "voxel_capsule_clearance": {
+          "max_m": 4.8406,
+          "min_m": 2.8094,
+          "p50_m": 4.3719,
+          "samples": 50
+        },
+        "voxel_headroom_min_m": 5.01
+      },
+      "clearance_inset_m": 0.75,
+      "clearance_samples": 50,
+      "inputs": {
+        "obj": "/mnt/sharedOs/backrooms-track-a-runtime/luanti/assets/hall_v2.obj",
+        "obj_sha256": "d1ac8eb44eac5eb87cbaa7786832f98cf5fcc298696ca94a4fcf0a005869836a",
+        "spec": "/mnt/sharedOs/backrooms-workspace/godot_walk/source_library/sources/video-ccf9722164a0bdc8/rooms/industrial-hall-loft-v2/geometry_spec.json",
+        "spec_sha256": "9aebafafc9ec9b55ced09391d2e06e8290502496cb68edd7b541c0732cd97a19",
+        "textures": {
+          "0": {
+            "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/source_library/sources/video-ccf9722164a0bdc8/rooms/industrial-hall-loft-v2/textures/floor_sheet.png",
+            "sha256": "fd2bef74a808a283b4c66d6f6edae9308e54a412a6f044ae953a5c8719364163"
+          },
+          "1": {
+            "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/source_library/sources/video-ccf9722164a0bdc8/rooms/industrial-hall-loft-v2/textures/wall_section_sheet.png",
+            "sha256": "4596fb7c951b2826fdde8c7c6d2bc8239376ae6cf5ac52a8bb989a01a238deb9"
+          },
+          "2": {
+            "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/source_library/sources/video-ccf9722164a0bdc8/rooms/industrial-hall-loft-v2/textures/wall_section_sheet.png",
+            "sha256": "4596fb7c951b2826fdde8c7c6d2bc8239376ae6cf5ac52a8bb989a01a238deb9"
+          },
+          "3": {
+            "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/source_library/sources/video-ccf9722164a0bdc8/rooms/industrial-hall-loft-v2/textures/ceiling_sheet.png",
+            "sha256": "587fd716494dddd04f5cffbaedad2c4750103ad406eb2bf0d2a0082944e22a0c"
+          },
+          "4": {
+            "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/source_library/sources/video-ccf9722164a0bdc8/rooms/industrial-hall-loft-v2/textures/wall_section_sheet.png",
+            "sha256": "4596fb7c951b2826fdde8c7c6d2bc8239376ae6cf5ac52a8bb989a01a238deb9"
+          }
+        }
+      },
+      "measured_spec_clearance_m": 2.7648,
+      "mesh": "hall_v2",
+      "mesh_triangles": 2400,
+      "registration_shift_0_05_m": {
+        "centreline_blocked_shifted": 0,
+        "direction_note": "mesh translated +0.05 m in x relative to the fixed lattice",
+        "shift_m": [
+          0.05,
+          0.0,
+          0.0
+        ],
+        "solid_voxel_symmetric_difference": 51,
+        "solid_voxels_base": 1630,
+        "solid_voxels_shifted": 1611,
+        "surface_deviation_shifted": {
+          "max_m": 1.0102,
+          "mean_m": 0.2158,
+          "p50_m": 0.1639,
+          "p95_m": 0.5,
+          "samples": 30000
+        },
+        "symmetric_difference_fraction_of_solid": 0.0313,
+        "voxel_capsule_clearance_change_m": -0.0625,
+        "voxel_capsule_clearance_shifted_min_m": 2.7469
+      },
+      "resolution_m": 1.0,
+      "scene": "hall_v2_1m",
+      "serve_capture": {
+        "client_log_errors": 0,
+        "serve_log_errors": 0,
+        "views": [
+          {
+            "id": "spawn_up_hall",
+            "index": 1,
+            "pos": [
+              128.504,
+              96.52,
+              128.49
+            ]
+          },
+          {
+            "id": "walk_01_forward",
+            "index": 2,
+            "pos": [
+              130.63,
+              96.52,
+              131.796
+            ]
+          }
+        ],
+        "walk": {
+          "collision_height_m": 2.21,
+          "end": [
+            132.718,
+            96.5,
+            137.596
+          ],
+          "first_moving_t_s": 3.0,
+          "found": true,
+          "horizontal_displacement_m": 8.0982,
+          "max_abs_vertical_change_m": 0.02,
+          "moved": true,
+          "samples": 16,
+          "start": [
+            129.723,
+            96.52,
+            130.072
+          ],
+          "stayed_on_floor": true
+        }
+      },
+      "server_measure": {
+        "engine": {
+          "luajit": "LuaJIT 2.1.1741730670",
+          "version": {
+            "is_dev": false,
+            "project": "Luanti",
+            "proto_max": 54,
+            "proto_min": 37,
+            "string": "5.18.1"
+          }
+        },
+        "errors": null,
+        "issue": 410,
+        "loaded_blocks_in_scene_range": 12,
+        "loaded_blocks_total": 1008,
+        "phases": {
+          "build": {
+            "clear_ms": 3.61,
+            "cleared_nodes": 5940,
+            "json_bytes": 24237,
+            "json_sha256": "77efccf2486e984fc88bc262789116bd6622aa13d47f8292f117ee181c37596c",
+            "lights_placed": 6,
+            "nodes_ms": 13.657,
+            "nodes_per_second": 119352,
+            "nodes_placed": 1630,
+            "pattern_types": 1
+          },
+          "census": {
+            "air": 4304,
+            "distinct_nodes": 3,
+            "elapsed_ms": 1.42,
+            "lights": 6,
+            "nodes_examined": 5940,
+            "nodes_per_second": 4183098,
+            "non_air": 1636,
+            "placed_readback_mismatches": 0
+          },
+          "emerge": {
+            "block_actions": {
+              "cancelled": 2,
+              "errored": 0,
+              "from_disk": 0,
+              "from_memory": 6,
+              "generated": 4
+            },
+            "blocks": 12,
+            "elapsed_ms": 111.95,
+            "forceloaded_blocks": 12,
+            "ms_per_block": 9.329,
+            "requested_blocks": 12
+          },
+          "register": {
+            "json_bytes": 24237,
+            "json_sha256": "77efccf2486e984fc88bc262789116bd6622aa13d47f8292f117ee181c37596c",
+            "pattern_types": 1,
+            "register_ms": 0.038
+          },
+          "total_wall_ms": 1534.267
+        },
+        "resolution_m": 1,
+        "scene": "hall_v2_1m",
+        "schema": "luanti-voxel-server-metrics/1",
+        "world": {
+          "anchor": [
+            128,
+            96,
+            128
+          ],
+          "gameid": "backroomtest",
+          "path": "worlds/voxel_hall_v2_1m",
+          "seed": "410"
+        }
+      },
+      "surface_deviation": {
+        "max_m": 1.0602,
+        "mean_m": 0.2238,
+        "p50_m": 0.1806,
+        "p95_m": 0.5,
+        "samples": 30000
+      },
+      "timing": {
+        "python_voxelise_metrics_only_ms": 1571.254,
+        "python_voxelise_wall_ms": 1571.523
+      },
+      "voxels": {
+        "backing_cells": 1422,
+        "exterior_air_cells": 4830,
+        "full_node_cells": 1630,
+        "grid_cells": 7700,
+        "interior_air_cells": 1240,
+        "interior_air_volume_m3": 1240.0,
+        "interior_triangle_clipped_cells_kept_air": 378,
+        "luanti_nodes": 1630,
+        "node_bbox_size": [
+          16,
+          8,
+          31
+        ],
+        "partial_node_cells": 0,
+        "pattern_boxes_total": 1,
+        "pattern_types_used": 1,
+        "resolution_m": 1.0,
+        "shell_cells": 208,
+        "solid_cells": 1630,
+        "solid_voxel_volume_m3": 1630.0,
+        "triangle_intersected_cells": 586
+      }
+    }
+  },
+  "schema": "luanti-voxel-python-metrics/1"
+}
