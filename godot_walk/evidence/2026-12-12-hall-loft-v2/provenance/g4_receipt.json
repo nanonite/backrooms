@@ -1,0 +1,306 @@
+{
+  "extrinsic_convention": "opencv_world_to_camera",
+  "failures": [],
+  "g4_checks": {
+    "capsule_clearance": true,
+    "cross_section_dihedral": true,
+    "deterministic_rebuild_hash": true,
+    "face_vertex_count": true,
+    "longitudinal_dihedral": true,
+    "ring_vertex_range": true,
+    "same_faces_as_collider": true,
+    "sample_range": true,
+    "single_five_surface_mesh": true,
+    "triangle_budget": true
+  },
+  "issue": 406,
+  "operator_approved": false,
+  "path": {
+    "v1_length_m": 25.0898,
+    "v1_sinuosity": 1.010001,
+    "v2_length_m": 25.5954,
+    "v2_sinuosity": 1.039402
+  },
+  "previous_version": "industrial-hall-loft-v1",
+  "registration_accepted": false,
+  "room_id": "industrial-hall-loft-v2",
+  "runtime": {
+    "launch_smoke": {
+      "passed": true,
+      "return_code": 0,
+      "scene": "res://source_library/sources/video-ccf9722164a0bdc8/rooms/industrial-hall-loft-v2/room.tscn",
+      "stderr_tail": [],
+      "stdout_tail": [
+        "Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org"
+      ]
+    },
+    "v1_control": {
+      "passed": true,
+      "return_code": 0,
+      "script": "res://source_library/sources/video-ccf9722164a0bdc8/rooms/industrial-hall-loft-v1/test_room.gd",
+      "stderr_tail": [],
+      "stdout_tail": [
+        "",
+        "Industrial hall loft reset to safe spawn",
+        "INDUSTRIAL_HALL_LOFT_TESTS_PASSED"
+      ]
+    },
+    "v2": {
+      "passed": true,
+      "return_code": 0,
+      "script": "res://source_library/sources/video-ccf9722164a0bdc8/rooms/industrial-hall-loft-v2/test_room.gd",
+      "stderr_tail": [],
+      "stdout_tail": [
+        "",
+        "Industrial hall loft reset to safe spawn",
+        "INDUSTRIAL_HALL_LOFT_V2_TESTS_PASSED"
+      ]
+    }
+  },
+  "scale_calibrated": false,
+  "schema_version": 1,
+  "station_displacement_v1_to_v2": {
+    "max_m": 15.71,
+    "median_m": 4.804,
+    "per_station_m": [
+      0.0,
+      0.1062,
+      0.4065,
+      0.8012,
+      1.2715,
+      1.7669,
+      2.2851,
+      2.852,
+      3.5342,
+      4.2743,
+      5.3337,
+      6.3325,
+      7.3396,
+      8.3549,
+      9.3518,
+      10.4772,
+      11.6321,
+      12.7567,
+      14.0449,
+      15.71
+    ]
+  },
+  "supersession_status": "operator_decision_pending",
+  "thresholds": {
+    "max_cross_section_dihedral_degrees": 100.0,
+    "max_longitudinal_dihedral_degrees": 26.0,
+    "max_ring_vertices": 25,
+    "max_samples_per_interval": 4,
+    "max_triangles": 3000,
+    "min_capsule_clearance_m": 0.3,
+    "min_ring_vertices": 20,
+    "min_samples_per_interval": 3
+  },
+  "v1_control": {
+    "bounds": [
+      22.8488063812256,
+      4.5,
+      25.1980495452881
+    ],
+    "builder": "res://source_library/sources/video-ccf9722164a0bdc8/rooms/industrial-hall-loft-v1/general_loft_mesh.gd",
+    "candidate_id": "industrial-hall-loft-v1",
+    "cap_triangle_count": 40,
+    "capsule_clearance_m": 2.7648,
+    "corridor_triangle_count": 2360,
+    "extrinsic_convention": "unknown",
+    "face_vertex_count": 7200,
+    "issue": 406,
+    "max_cross_section_dihedral_degrees": 92.660504002779,
+    "max_dihedral_degrees": 92.660504002779,
+    "max_floor_wall_dihedral_degrees": 92.660504002779,
+    "max_longitudinal_dihedral_degrees": 5.3476403356806,
+    "max_wall_ceiling_dihedral_degrees": 90.0,
+    "ring_count": 60,
+    "ring_vertex_count": 20,
+    "room_id": "industrial-hall-loft-v1",
+    "samples_per_station_interval": 3,
+    "schema_version": 1,
+    "spec": "res://source_library/sources/video-ccf9722164a0bdc8/rooms/industrial-hall-loft-v1/geometry_spec.json",
+    "station_count": 20,
+    "strata": {
+      "displaced_point_count": 672,
+      "max_displaced_height_m": 4.05000019073486,
+      "max_inward_m": 0.093083381652832,
+      "max_outward_m": 0.093083381652832,
+      "min_displaced_height_m": 0.675000011920929,
+      "rms_offset_m": 0.051324678044005
+    },
+    "surface_count": 5,
+    "surfaces": [
+      {
+        "index": 0,
+        "triangles": 472,
+        "uv_max": [
+          1.0,
+          0.954649984836578
+        ],
+        "uv_min": [
+          0.0,
+          0.0453499965369701
+        ]
+      },
+      {
+        "index": 1,
+        "triangles": 708,
+        "uv_max": [
+          1.0,
+          0.450000017881393
+        ],
+        "uv_min": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "index": 2,
+        "triangles": 944,
+        "uv_max": [
+          1.0,
+          1.0
+        ],
+        "uv_min": [
+          0.0,
+          0.450000017881393
+        ]
+      },
+      {
+        "index": 3,
+        "triangles": 236,
+        "uv_max": [
+          1.0,
+          0.954649984836578
+        ],
+        "uv_min": [
+          0.0,
+          0.0453499965369701
+        ]
+      },
+      {
+        "index": 4,
+        "triangles": 40,
+        "uv_max": [
+          0.876741647720337,
+          1.0
+        ],
+        "uv_min": [
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "textures": "res://source_library/sources/video-ccf9722164a0bdc8/rooms/industrial-hall-loft-v1/textures/",
+    "triangle_count": 2400,
+    "vertex_hash_sha256": "18e156ba7665fbc28a49007a4d87112607f85f2f221e32aef3e2cb72b0cd1aa7",
+    "waist_median_m": 9.3384,
+    "waist_min_m": 6.1296
+  },
+  "v2": {
+    "bounds": [
+      12.7219314575195,
+      4.5,
+      28.7066783905029
+    ],
+    "builder": "res://source_library/sources/video-ccf9722164a0bdc8/rooms/industrial-hall-loft-v2/general_loft_mesh.gd",
+    "candidate_id": "industrial-hall-loft-v2",
+    "cap_triangle_count": 40,
+    "capsule_clearance_m": 2.7648,
+    "corridor_triangle_count": 2360,
+    "extrinsic_convention": "opencv_world_to_camera",
+    "face_vertex_count": 7200,
+    "issue": 406,
+    "max_cross_section_dihedral_degrees": 92.6715296165273,
+    "max_dihedral_degrees": 92.6715296165273,
+    "max_floor_wall_dihedral_degrees": 92.6715296165273,
+    "max_longitudinal_dihedral_degrees": 5.34939892302017,
+    "max_wall_ceiling_dihedral_degrees": 90.0,
+    "ring_count": 60,
+    "ring_vertex_count": 20,
+    "room_id": "industrial-hall-loft-v2",
+    "samples_per_station_interval": 3,
+    "schema_version": 1,
+    "spec": "res://source_library/sources/video-ccf9722164a0bdc8/rooms/industrial-hall-loft-v2/geometry_spec.json",
+    "station_count": 20,
+    "strata": {
+      "displaced_point_count": 672,
+      "max_displaced_height_m": 4.05000019073486,
+      "max_inward_m": 0.0929183959960938,
+      "max_outward_m": 0.0929183959960938,
+      "min_displaced_height_m": 0.675000011920929,
+      "rms_offset_m": 0.0512665196601895
+    },
+    "surface_count": 5,
+    "surfaces": [
+      {
+        "index": 0,
+        "triangles": 472,
+        "uv_max": [
+          1.0,
+          0.954741656780243
+        ],
+        "uv_min": [
+          0.0,
+          0.0452583245933056
+        ]
+      },
+      {
+        "index": 1,
+        "triangles": 708,
+        "uv_max": [
+          1.0,
+          0.450000017881393
+        ],
+        "uv_min": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "index": 2,
+        "triangles": 944,
+        "uv_max": [
+          1.0,
+          1.0
+        ],
+        "uv_min": [
+          0.0,
+          0.450000017881393
+        ]
+      },
+      {
+        "index": 3,
+        "triangles": 236,
+        "uv_max": [
+          1.0,
+          0.954741656780243
+        ],
+        "uv_min": [
+          0.0,
+          0.0452583245933056
+        ]
+      },
+      {
+        "index": 4,
+        "triangles": 40,
+        "uv_max": [
+          0.877099990844727,
+          1.0
+        ],
+        "uv_min": [
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "textures": "res://source_library/sources/video-ccf9722164a0bdc8/rooms/industrial-hall-loft-v2/textures/",
+    "triangle_count": 2400,
+    "vertex_hash_sha256": "c08c65dba716edb1e8f2677b175972e2db80e942ffe6b68a8865ddbfaf5cea7a",
+    "waist_median_m": 9.3371,
+    "waist_min_m": 6.1296
+  },
+  "v2_rebuild_vertex_hash": "c08c65dba716edb1e8f2677b175972e2db80e942ffe6b68a8865ddbfaf5cea7a"
+}

@@ -1,0 +1,89 @@
+{
+  "extrinsic_convention": "opencv_world_to_camera",
+  "generator": "godot_walk/evidence/2026-12-09-measured-loft-generalize/scripts/generate_general_loft_spec.py",
+  "generator_sha256": "d3fb0cfb5163946d3b29eed670e8889ea97d40a7f94f5a1a023e99eb271803ab",
+  "guard_precheck": {
+    "applies_to": "no VGGT export, model load or GPU render is performed by this build; the gate is recorded because #346 covers every pipeline run",
+    "gpu": {
+      "free_gib": 9.46,
+      "name": "NVIDIA GeForce RTX 4070 Ti",
+      "total_gib": 11.99
+    },
+    "ok": true,
+    "ram": {
+      "mem_available_gib": 10.14,
+      "total_available_gib": 39.39,
+      "zfs_arc_min_gib": 1.95,
+      "zfs_arc_reclaimable_gib": 29.25,
+      "zfs_arc_size_gib": 31.2
+    },
+    "required_ram_gib": 32.0,
+    "required_vram_gib": 8.0
+  },
+  "issue": 406,
+  "legacy_control": {
+    "byte_identical": true,
+    "committed_sha256": "c668e60f2bac1f4b6fbc451bdac4c12e50abe8fcfcb991298e6af92094a05a3d",
+    "rebuilt_sha256": "c668e60f2bac1f4b6fbc451bdac4c12e50abe8fcfcb991298e6af92094a05a3d"
+  },
+  "measurement_receipts": {
+    "a": {
+      "path": "godot_walk/evidence/2026-12-12-vggt-convention-audit/measurement/hall/A_opencv.json",
+      "sha256": "dd6a0ceb3f93152a0be845c873754bd7cd120bd91d9c6b1f9c48b27875d460f7"
+    },
+    "agreement": {
+      "path": "godot_walk/evidence/2026-12-12-vggt-convention-audit/measurement/hall/agreement_opencv.json",
+      "sha256": "827fd860ca4b8b50ea5b1fda5dd5f9923bb4e06da380189de4b299dd0431e3f3"
+    },
+    "b": {
+      "path": "godot_walk/evidence/2026-12-12-vggt-convention-audit/measurement/hall/B_opencv.json",
+      "sha256": "90eeb9cf0f716a1dc8a674137c8b25c0ac0459ed6025b77952c22dc4f73ab6c3"
+    }
+  },
+  "operator_approved": false,
+  "path": {
+    "length_m": 25.5954,
+    "net_turn_degrees": -52.605,
+    "sinuosity": 1.039402
+  },
+  "previous_version": "industrial-hall-loft-v1",
+  "registration_accepted": false,
+  "room_files": {
+    "godot_walk/source_library/sources/video-ccf9722164a0bdc8/rooms/industrial-hall-loft-v2/general_loft_mesh.gd": "8121600adbb5a1303cf2022db09d2fec7964917f78548018224024db19a03cf5",
+    "godot_walk/source_library/sources/video-ccf9722164a0bdc8/rooms/industrial-hall-loft-v2/geometry_spec.json": "9aebafafc9ec9b55ced09391d2e06e8290502496cb68edd7b541c0732cd97a19",
+    "godot_walk/source_library/sources/video-ccf9722164a0bdc8/rooms/industrial-hall-loft-v2/room.gd": "20e8e1c0117a9623c6f3f6e6589df1618b960362b3fdff8f6a662c669854fafc",
+    "godot_walk/source_library/sources/video-ccf9722164a0bdc8/rooms/industrial-hall-loft-v2/room.tscn": "df3e1290b4fe9ef4e272f348be994e6fa10d20100df90302f2221de7fad6ecbb",
+    "godot_walk/source_library/sources/video-ccf9722164a0bdc8/rooms/industrial-hall-loft-v2/test_room.gd": "193fda586390b9a930130155e747172e73d96eb379f8fbbe14bbddb926710bad",
+    "godot_walk/source_library/sources/video-ccf9722164a0bdc8/rooms/industrial-hall-loft-v2/textures/ceiling_sheet.png": "587fd716494dddd04f5cffbaedad2c4750103ad406eb2bf0d2a0082944e22a0c",
+    "godot_walk/source_library/sources/video-ccf9722164a0bdc8/rooms/industrial-hall-loft-v2/textures/floor_sheet.png": "fd2bef74a808a283b4c66d6f6edae9308e54a412a6f044ae953a5c8719364163",
+    "godot_walk/source_library/sources/video-ccf9722164a0bdc8/rooms/industrial-hall-loft-v2/textures/swatch_atlas_manifest.json": "dd05a44c2f8f0f8870d86a30ab1f445904f2baae475a3f99dd0d9f1a7ec9844e",
+    "godot_walk/source_library/sources/video-ccf9722164a0bdc8/rooms/industrial-hall-loft-v2/textures/wall_section_sheet.png": "4596fb7c951b2826fdde8c7c6d2bc8239376ae6cf5ac52a8bb989a01a238deb9"
+  },
+  "room_id": "industrial-hall-loft-v2",
+  "scale_calibrated": false,
+  "schema_version": 1,
+  "summary": {
+    "ceiling": "closed flat ceiling at the declared height",
+    "ceiling_height_m": 4.5,
+    "open_sky": false,
+    "path_length_m": 25.5954,
+    "path_sinuosity": 1.039402,
+    "ring_count": 60,
+    "ring_vertex_count": 20,
+    "scale_band_fraction": 0.13,
+    "scale_m_per_unit": 29.926063921035418,
+    "station_count": 20,
+    "strata_horizontal_gradient_ratio": 5.339,
+    "strata_max_abs_offset_m": 0.099906,
+    "triangle_budget": 3000,
+    "triangle_budget_fraction": 0.8,
+    "triangle_count": 2400,
+    "upper_median_m": 10.2537,
+    "waist_max_m": 10.9138,
+    "waist_median_m": 9.3371,
+    "waist_min_m": 6.1296
+  },
+  "supersession_status": "operator_decision_pending",
+  "v1_pinned_files_unchanged": true,
+  "v1_spec_sha256": "c668e60f2bac1f4b6fbc451bdac4c12e50abe8fcfcb991298e6af92094a05a3d"
+}
