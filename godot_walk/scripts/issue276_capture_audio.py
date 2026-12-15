@@ -1,8 +1,8 @@
 """Issue #276 — one guarded command from scripted walk to measurement JSON.
 
 New file only. Uses the repository's existing GPU guard (exclusive_gpu_job +
-check_capture_headroom + PeakResourceSampler) and the documented DISPLAY=:1
-Godot 4.6.3 render path. A capture always produces a WAV and a measurement JSON
+check_capture_headroom + PeakResourceSampler) and runs Godot 4.6.3 through the
+virtual-display helper (private Xvfb; never the operator display). A capture always produces a WAV and a measurement JSON
 plus a receipt; the conversion/verify step is not left to the operator's memory.
 
 Captured media (movie, frame sequence, normalised WAV, log) stays under the
@@ -52,6 +52,7 @@ CAPTURES = EVIDENCE / "captures"
 SCRIPT_SYNTHETIC = "res://evidence/2026-11-19-issue-276-movie-maker-audio/fixture/audio_probe.gd"
 SCRIPT_WALK = "res://evidence/2026-11-19-issue-276-movie-maker-audio/fixture/walk_capture.gd"
 DEFAULT_GODOT = "godot4"
+VIRTUAL_DISPLAY_WRAPPER = ROOT / "godot_walk/scripts/virtual_display.sh"
 DEFAULT_FPS = 30
 DEFAULT_TIMEOUT_SECONDS = 180
 ROOM = "nested-light-corridor-v1"
@@ -143,6 +144,13 @@ def _command(
     return command, str(movie)
 
 
+def _virtual_display_env() -> dict[str, str]:
+    env = os.environ.copy()
+    for key in ("DISPLAY", "XAUTHORITY", "WAYLAND_DISPLAY"):
+        env.pop(key, None)
+    return env
+
+
 def _run_godot(command: list[str], log_path: Path, timeout: int) -> dict[str, Any]:
     started = time.monotonic()
     return_code = 125
@@ -150,7 +158,10 @@ def _run_godot(command: list[str], log_path: Path, timeout: int) -> dict[str, An
     error = None
     try:
         with log_path.open("wb") as log:
-            completed = subprocess.run(command, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, timeout=timeout, check=False)
+            completed = subprocess.run(
+                command, cwd=ROOT, env=_virtual_display_env(), stdout=log,
+                stderr=subprocess.STDOUT, timeout=timeout, check=False,
+            )
         return_code = completed.returncode
     except subprocess.TimeoutExpired:
         timed_out = True
@@ -165,9 +176,8 @@ def _run_godot(command: list[str], log_path: Path, timeout: int) -> dict[str, An
 
 
 def _capture(arguments: argparse.Namespace) -> int:
-    display = os.environ.get("DISPLAY", "")
-    if not display:
-        raise SystemExit("DISPLAY is not set; Movie Maker needs the guarded DISPLAY=:1 render path")
+    if not VIRTUAL_DISPLAY_WRAPPER.is_file():
+        raise SystemExit(f"virtual-display wrapper not found: {VIRTUAL_DISPLAY_WRAPPER}")
     if shutil.which("ffmpeg") is None:
         raise SystemExit("ffmpeg not found; enter the audioAnalysis nix devShell")
     frames = _frames_for(arguments.mode, arguments.frames)
@@ -188,7 +198,7 @@ def _capture(arguments: argparse.Namespace) -> int:
         "mode": arguments.mode,
         "room": ROOM if arguments.mode == "walk" else None,
         "reverb": arguments.reverb if arguments.mode == "walk" else None,
-        "display": display,
+        "display": "virtual:xvfb",
         "format": arguments.format,
         "fps": arguments.fps,
         "frames": frames,
@@ -203,7 +213,14 @@ def _capture(arguments: argparse.Namespace) -> int:
         sampler = PeakResourceSampler()
         sampler.start()
         try:
-            command, movie_path = _command(arguments, frames, output_dir, arguments.format)
+            godot_command, movie_path = _command(arguments, frames, output_dir, arguments.format)
+            helper_log_dir = output_dir / "virtual-display"
+            helper_log_dir.mkdir(parents=True, exist_ok=True)
+            command = [
+                str(VIRTUAL_DISPLAY_WRAPPER), "--backend", "xvfb",
+                "--log-dir", str(helper_log_dir), "--", *godot_command,
+            ]
+            receipt["godot_command"] = godot_command
             receipt["command"] = command
             receipt.update(_run_godot(command, output_dir / "godot.log", arguments.timeout))
         finally:
@@ -303,8 +320,7 @@ def _write_receipt(path: Path, receipt: dict[str, Any]) -> None:
 
 
 def command_preflight() -> int:
-    display = os.environ.get("DISPLAY", "")
-    print(f"ISSUE276_PREFLIGHT display={display!r} godot={_godot_version(DEFAULT_GODOT)} "
+    print(f"ISSUE276_PREFLIGHT display='virtual:xvfb' godot={_godot_version(DEFAULT_GODOT)} "
           f"ffmpeg={shutil.which('ffmpeg')}")
     with exclusive_gpu_job(ROOT):
         result = check_capture_headroom()

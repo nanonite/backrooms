@@ -45,6 +45,8 @@ PROTECTED = (
 sys.path.insert(0, str(PROJECT / "scripts"))
 from psx_design_round_resources import PeakResourceSampler, check_capture_headroom  # noqa: I001
 
+VIRTUAL_DISPLAY_WRAPPER = PROJECT / "scripts" / "virtual_display.sh"
+
 
 def main() -> int:
     args = _arguments()
@@ -54,8 +56,6 @@ def main() -> int:
     if binary is None:
         raise RuntimeError("Godot 4 executable not found")
     godot_version = _godot_version(binary)
-    if not os.environ.get("DISPLAY"):
-        raise RuntimeError("GPU capture requires the active desktop DISPLAY")
     initial_gpu_preflight = check_capture_headroom()
     _validate_protected_paths()
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -283,10 +283,24 @@ def _run_command(
     sampler = PeakResourceSampler() if gpu else None
     if sampler is not None:
         sampler.start()
+    env = os.environ.copy()
+    for key in ("DISPLAY", "XAUTHORITY", "WAYLAND_DISPLAY"):
+        env.pop(key, None)
+    actual_command = command
+    if gpu:
+        if not VIRTUAL_DISPLAY_WRAPPER.is_file():
+            raise RuntimeError(f"virtual-display wrapper not found: {VIRTUAL_DISPLAY_WRAPPER}")
+        helper_log_dir = out_dir / "logs" / "virtual-display"
+        helper_log_dir.mkdir(parents=True, exist_ok=True)
+        actual_command = [
+            str(VIRTUAL_DISPLAY_WRAPPER), "--backend", "xvfb",
+            "--log-dir", str(helper_log_dir), "--", *command,
+        ]
     try:
         result = subprocess.run(
-            command,
+            actual_command,
             cwd=ROOT,
+            env=env,
             text=True,
             capture_output=True,
             timeout=TIMEOUT_SECONDS,
@@ -302,13 +316,16 @@ def _run_command(
     log_path.write_text(result.stdout + result.stderr, encoding="utf-8")
     record = {
         "name": name,
-        "command": command,
+        "command": actual_command,
         "returncode": result.returncode,
         "log": log_path.relative_to(out_dir).as_posix(),
         "gpu": gpu,
         "preflight": preflight,
         "resources": resource_sample,
     }
+    if actual_command != command:
+        record["godot_command"] = command
+        record["display"] = "virtual:xvfb"
     if result.returncode not in expected:
         raise RuntimeError(f"{name} exited {result.returncode}; see {log_path}")
     print(f"[{name}] exit {result.returncode}")

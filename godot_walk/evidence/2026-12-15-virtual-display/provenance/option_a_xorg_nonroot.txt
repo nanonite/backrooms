@@ -1,0 +1,7 @@
+# #414 option (a): non-root headless NVIDIA Xorg on :99
+# command: timeout 15s /usr/bin/Xorg :99 -config xorg-headless.conf -noreset -nolisten tcp -novtswitch -sharevts -logfile ...
+# config options: Driver nvidia, Option UseDisplayDevice none, Virtual 1920 1080, ConnectedMonitor DFP-0, AllowEmptyInitialConfiguration True
+/usr/lib/xorg/Xorg.wrap: Only console users are allowed to run the X server
+exit_status=1
+# /usr/lib/xorg/Xorg.wrap config: /etc/X11/Xwrapper.config allowed_users=console
+# running as goya (uid 1000), not a console tty: not a tty

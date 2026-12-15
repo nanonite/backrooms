@@ -12,7 +12,7 @@ extends SceneTree
 ## capture awaits.
 ##
 ## Usage:
-##   DISPLAY=:1 godot4 --path godot_walk --rendering-driver vulkan --resolution 1280x720 \
+##   godot_walk/scripts/virtual_display.sh --backend xvfb -- godot4 --path godot_walk --rendering-driver vulkan --resolution 1280x720 \
 ##       --script res://scripts/capture_walk_envelope.gd -- --scene=res://scenes/corridor_psx.tscn --out=res://evidence/walk_envelope
 ##
 ## Optional arguments:

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import shutil
 import subprocess
 from pathlib import Path
@@ -14,6 +15,7 @@ CAPTURE = "res://scripts/capture_psx_design_review.gd"
 VERIFY = "res://scripts/verify_bounded_psx.gd"
 FPS = "res://scripts/measure_bounded_fps.gd"
 SETTLE = 200
+VIRTUAL_DISPLAY_WRAPPER = ROOT / "godot_walk/scripts/virtual_display.sh"
 
 
 def resource_path(path: Path) -> str:
@@ -23,14 +25,35 @@ def resource_path(path: Path) -> str:
 
 def run_logged(name: str, command: list[str], out_dir: Path,
                expected: tuple[int, ...] = (0,)) -> dict:
-    """Run a command, persist full output, and enforce its expected exit code."""
+    """Run a command, persist full output, and enforce its expected exit code.
+
+    GPU commands always run through the #414 virtual-display helper; headless
+    commands run with the operator display environment removed.
+    """
     print(f"[{name}] running")
-    result = subprocess.run(command, cwd=ROOT, text=True, capture_output=True, check=False)
+    env = os.environ.copy()
+    for key in ("DISPLAY", "XAUTHORITY", "WAYLAND_DISPLAY"):
+        env.pop(key, None)
+    actual = command
+    if "--headless" not in command:
+        if not VIRTUAL_DISPLAY_WRAPPER.is_file():
+            raise RuntimeError(f"virtual-display wrapper not found: {VIRTUAL_DISPLAY_WRAPPER}")
+        helper_log_dir = out_dir / "logs" / "virtual-display"
+        helper_log_dir.mkdir(parents=True, exist_ok=True)
+        actual = [
+            str(VIRTUAL_DISPLAY_WRAPPER), "--backend", "xvfb",
+            "--log-dir", str(helper_log_dir), "--", *command,
+        ]
+    result = subprocess.run(actual, cwd=ROOT, env=env, text=True,
+                            capture_output=True, check=False)
     log = out_dir / "logs" / f"{name}.log"
     log.parent.mkdir(parents=True, exist_ok=True)
     log.write_text(result.stdout + result.stderr)
-    record = {"name": name, "command": command, "returncode": result.returncode,
+    record = {"name": name, "command": actual, "returncode": result.returncode,
               "log": str(log.relative_to(out_dir))}
+    if actual != command:
+        record["godot_command"] = command
+        record["display"] = "virtual:xvfb"
     if result.returncode not in expected:
         raise RuntimeError(f"{name} failed ({result.returncode}); see {log}")
     print(f"[{name}] exit {result.returncode}")

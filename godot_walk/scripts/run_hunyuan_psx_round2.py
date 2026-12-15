@@ -56,6 +56,8 @@ from psx_design_round_resources import (
     check_capture_headroom,
 )
 
+VIRTUAL_DISPLAY_WRAPPER = PROJECT / "scripts" / "virtual_display.sh"
+
 
 def main() -> int:
     args = _arguments()
@@ -66,8 +68,6 @@ def main() -> int:
     binary = shutil.which("godot4") or shutil.which("godot")
     if binary is None:
         raise RuntimeError("Godot 4 executable not found")
-    if not os.environ.get("DISPLAY"):
-        raise RuntimeError("GPU capture requires the active desktop DISPLAY")
 
     initial_preflight = check_capture_headroom()
     godot_version = _godot_version(binary)
@@ -315,11 +315,25 @@ def _run_command(
     sampler = PeakResourceSampler() if gpu else None
     if sampler is not None:
         sampler.start()
+    env = os.environ.copy()
+    for key in ("DISPLAY", "XAUTHORITY", "WAYLAND_DISPLAY"):
+        env.pop(key, None)
+    actual_command = command
+    if gpu:
+        if not VIRTUAL_DISPLAY_WRAPPER.is_file():
+            raise RuntimeError(f"virtual-display wrapper not found: {VIRTUAL_DISPLAY_WRAPPER}")
+        helper_log_dir = out_dir / "logs" / "virtual-display"
+        helper_log_dir.mkdir(parents=True, exist_ok=True)
+        actual_command = [
+            str(VIRTUAL_DISPLAY_WRAPPER), "--backend", "xvfb",
+            "--log-dir", str(helper_log_dir), "--", *command,
+        ]
     timeout = False
     try:
         result = subprocess.run(
-            command,
+            actual_command,
             cwd=ROOT,
+            env=env,
             text=True,
             capture_output=True,
             timeout=TIMEOUT_SECONDS,
@@ -339,7 +353,7 @@ def _run_command(
     log_path.write_text(output, encoding="utf-8")
     record = {
         "name": name,
-        "command": command,
+        "command": actual_command,
         "returncode": returncode,
         "timed_out": timeout,
         "log": log_path.relative_to(out_dir).as_posix(),
@@ -347,6 +361,9 @@ def _run_command(
         "preflight": preflight,
         "resources": resources,
     }
+    if actual_command != command:
+        record["godot_command"] = command
+        record["display"] = "virtual:xvfb"
     commands.append(record)
     if timeout:
         raise RuntimeError(f"{name} timed out after {TIMEOUT_SECONDS}s")

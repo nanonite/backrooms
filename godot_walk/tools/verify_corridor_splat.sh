@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
 
-# Verify the REAL corridor splat on a real desktop Vulkan session.
+# Verify the REAL corridor splat on Vulkan.
 # Renders res://scenes/corridor_splat.tscn and prints the splat's world-space
 # AABB (SPLAT_AABB: lines) so the operator can read off true orientation +
-# metric scale. Run this from the desktop GPU session, NOT headless/xvfb.
+# metric scale. #414: runs on a private Xvfb virtual display through
+# godot_walk/scripts/virtual_display.sh (Vulkan selects the NVIDIA GPU there),
+# never on the operator display.
 set -euo pipefail
 
 GODOT_BIN="${GODOT_BIN:-godot4}"
@@ -15,15 +17,11 @@ SCENE_PATH="res://scenes/corridor_splat.tscn"
 CORRIDOR_PLY="$PROJECT_DIR/assets/corridor_splat/corridor.ply"
 SCREENSHOT_DIR="$PROJECT_DIR/screenshots"
 LOG_PATH="$SCREENSHOT_DIR/corridor-splat-vulkan.log"
+VIRTUAL_DISPLAY="$PROJECT_DIR/scripts/virtual_display.sh"
 
 fail() {
     echo "ERROR: $*" >&2
     exit 1
-}
-
-require_desktop_display() {
-    [[ -n "${DISPLAY:-}" ]] || fail "DISPLAY is unset. Run this from the real desktop GPU session, not headless/xvfb."
-    [[ "${DISPLAY}" != :99* ]] || fail "DISPLAY looks like xvfb (${DISPLAY}). GDGS proof requires the real desktop GPU session."
 }
 
 require_corridor_asset() {
@@ -40,9 +38,12 @@ run_capture() {
 
     command -v "$GODOT_BIN" >/dev/null 2>&1 || fail "$GODOT_BIN not found in PATH"
     command -v timeout >/dev/null 2>&1 || fail "timeout command not found"
+    [[ -x "$VIRTUAL_DISPLAY" ]] || fail "virtual-display wrapper missing: $VIRTUAL_DISPLAY"
 
-    echo "Running GDGS Vulkan capture for $SCENE_PATH"
+    echo "Running GDGS Vulkan capture for $SCENE_PATH on a private virtual display"
     timeout "${TIMEOUT_SECONDS}s" \
+        "$VIRTUAL_DISPLAY" --backend xvfb --resolution "$RESOLUTION" \
+        --log-dir "$SCREENSHOT_DIR/virtual-display-logs" -- \
         "$GODOT_BIN" \
         --path "$PROJECT_DIR" \
         --rendering-driver vulkan \
@@ -174,7 +175,6 @@ report_splat_aabb() {
     fi
 }
 
-require_desktop_display
 require_corridor_asset
 run_capture
 reject_fallback_renderer

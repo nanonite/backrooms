@@ -13,7 +13,10 @@ Usage::
     python3 godot_walk/scripts/build_mesh_polish_walk.py run \
         --scene-dir /mnt/sharedOs/backrooms-track-a-runtime/splat-mesh-polish/work/chevron_cross_corridor_z_vggt_freeview_seed101 \
         --evidence-dir godot_walk/evidence/2026-12-08-splat-mesh-polish \
-        --display :1 --force
+        --force
+
+Captures run through `godot_walk/scripts/virtual_display.sh` (private Xvfb);
+an explicit `--display` is accepted only for a private display >= :90.
 """
 
 from __future__ import annotations
@@ -216,7 +219,7 @@ def spawn_pose_document(scene_dir: Path) -> dict:
     }
 
 
-def run_captures(evidence_dir: Path, poses_dir: Path, display: str) -> list[tuple[str, Path]]:
+def run_captures(evidence_dir: Path, poses_dir: Path, display: str | None) -> list[tuple[str, Path]]:
     manifests = []
     for resolution, label in ((PRIMARY, "960"), (INTENDED_PLAY, "1080")):
         for kind, scene, camera in (
@@ -307,7 +310,7 @@ def tool_versions() -> dict:
     }
 
 
-def build(evidence_dir: Path, scene_dir: Path, display: str, force: bool) -> dict:
+def build(evidence_dir: Path, scene_dir: Path, display: str | None, force: bool) -> dict:
     evidence_dir = Path(evidence_dir).resolve()
     scene_dir = Path(scene_dir).resolve()
     if force:
@@ -437,7 +440,7 @@ def build_variant(
     variant_glb: Path,
     scene_name: str,
     label: str,
-    display: str,
+    display: str | None,
 ) -> dict:
     """Stage and render one variant GLB in the primary run's pose frame."""
     evidence_dir = Path(evidence_dir).resolve()
@@ -503,7 +506,11 @@ def main() -> int:
     run = subparsers.add_parser("run")
     run.add_argument("--scene-dir", required=True, type=Path)
     run.add_argument("--evidence-dir", required=True, type=Path)
-    run.add_argument("--display", default=":1")
+    run.add_argument(
+        "--display",
+        default=None,
+        help="optional private display >= :90; default uses virtual_display.sh",
+    )
     run.add_argument("--force", action="store_true")
     variant = subparsers.add_parser("variant")
     variant.add_argument("--source-scene-dir", required=True, type=Path)
@@ -511,7 +518,11 @@ def main() -> int:
     variant.add_argument("--scene-name", required=True)
     variant.add_argument("--label", required=True)
     variant.add_argument("--evidence-dir", required=True, type=Path)
-    variant.add_argument("--display", default=":1")
+    variant.add_argument(
+        "--display",
+        default=None,
+        help="optional private display >= :90; default uses virtual_display.sh",
+    )
     args = parser.parse_args()
     if args.command == "run":
         try:

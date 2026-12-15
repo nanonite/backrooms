@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import subprocess
 from dataclasses import dataclass
 from pathlib import Path
@@ -29,6 +30,8 @@ from scipy import ndimage
 REPO_ROOT = Path(__file__).resolve().parents[2]
 GODOT_PROJECT = REPO_ROOT / "godot_walk"
 CAPTURE_SCRIPT = "res://scripts/capture_named_poses.gd"
+VIRTUAL_DISPLAY_WRAPPER = REPO_ROOT / "godot_walk/scripts/virtual_display.sh"
+OPERATOR_DISPLAYS = {":0", ":1"}
 
 BLACK_MAX_CHANNEL = 3
 DARK_MAX_CHANNEL = 16
@@ -56,11 +59,47 @@ class CaptureJob:
     hide_splat: bool = False
 
 
+def _virtual_display_command(
+    command: list[str], display: str | None, log_dir: Path
+) -> tuple[list[str], dict[str, str]]:
+    """Wrap a GPU command in the #414 virtual-display helper."""
+    env = os.environ.copy()
+    for key in ("DISPLAY", "XAUTHORITY", "WAYLAND_DISPLAY"):
+        env.pop(key, None)
+    if display is not None:
+        if display in OPERATOR_DISPLAYS:
+            raise CaptureError(
+                "refusing the operator display; omit --display or pass a private display >= :90"
+            )
+        if not re.fullmatch(r":\d+", display) or int(display[1:]) < 90:
+            raise CaptureError(
+                f"display {display!r} is not a private high display (>= :90); "
+                "omit --display to use the virtual-display helper"
+            )
+        env["DISPLAY"] = display
+        return command, env
+    wrapper = VIRTUAL_DISPLAY_WRAPPER
+    if not wrapper.is_file():
+        raise CaptureError(f"virtual-display wrapper not found: {wrapper}")
+    helper_log_dir = log_dir / "virtual-display"
+    helper_log_dir.mkdir(parents=True, exist_ok=True)
+    wrapped = [
+        str(wrapper),
+        "--backend",
+        "xvfb",
+        "--log-dir",
+        str(helper_log_dir),
+        "--",
+        *command,
+    ]
+    return wrapped, env
+
+
 def run_capture(
     job: CaptureJob,
     *,
     godot: str = "godot4",
-    display: str = ":1",
+    display: str | None = None,
     log_dir: Path,
     timeout: int = 1800,
 ) -> dict:
@@ -88,8 +127,7 @@ def run_capture(
         command.append(f"--shell={job.shell_glb}")
     if job.hide_splat:
         command.append("--hide-splat")
-    env = os.environ.copy()
-    env["DISPLAY"] = display
+    command, env = _virtual_display_command(command, display, log_dir)
     completed = subprocess.run(
         command,
         cwd=REPO_ROOT,

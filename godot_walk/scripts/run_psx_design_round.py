@@ -247,14 +247,19 @@ def _write_commands(spec: dict[str, Any], out_dir: Path) -> None:
     relative = out_dir.relative_to(ROOT).as_posix()
     lines = [f"# {spec['title']} Commands", "", "Open matched views:", "",
              "```sh", f"firefox {relative}/index.html", "```", "",
-             "Run the live walkthrough:", "", "```sh",
-             "DISPLAY=:1 godot4 --path godot_walk "
-             "--scene res://scenes/corridor_psx_design_candidate.tscn "
-             f"-- --variant={spec['baseline']}", "```", "",
+             "Run the live walkthrough on a private virtual display:", "", "```sh",
+             (
+                 "godot_walk/scripts/virtual_display.sh --backend xvfb -- "
+                 "godot4 --path godot_walk "
+                 "--scene res://scenes/corridor_psx_design_candidate.tscn "
+                 f"-- --variant={spec['baseline']}"
+             ), "```", "",
              "Reproduce this round into a fresh evidence directory:", "", "```sh",
-             "DISPLAY=:1 python3 godot_walk/scripts/run_psx_design_round.py "
-             f"--spec godot_walk/design_rounds/{spec['round_id']}.json "
-             f"--out-dir {relative}-reproduction", "```", ""]
+             (
+                 "python3 godot_walk/scripts/run_psx_design_round.py "
+                 f"--spec godot_walk/design_rounds/{spec['round_id']}.json "
+                 f"--out-dir {relative}-reproduction"
+             ), "```", ""]
     (out_dir / "COMMANDS.md").write_text("\n".join(lines))
 
 

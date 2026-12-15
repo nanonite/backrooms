@@ -1,0 +1,395 @@
+{
+  "baseline_411_comparison": {
+    "gpu_capped_baseline_fps": 59,
+    "gpu_capped_measured_fps_median": 60,
+    "gpu_capped_measured_fps_range": [
+      58,
+      60
+    ],
+    "gpu_uncapped_baseline_fps": 999,
+    "gpu_uncapped_measured_fps_median": 997,
+    "gpu_uncapped_measured_fps_range": [
+      991,
+      999
+    ],
+    "llvmpipe_baseline_fps": 57,
+    "llvmpipe_measured_fps_full_median": 52.0,
+    "llvmpipe_measured_fps_last10_median": 50.5,
+    "llvmpipe_measured_fps_last4_median": 57.0,
+    "llvmpipe_measured_fps_range": [
+      34,
+      59
+    ],
+    "llvmpipe_note": "The fresh llvmpipe control in this run was noisy and did not match the #411 57 FPS overlay baseline: full-run median 52.0, last-10 median 50.5, last-4 median 57.0, range 34-59 (n=50). No CPU parity is claimed; the GPU offscreen runs match #411 (60 vs 59 capped, 999 max vs 999 uncapped).",
+    "note": "Luanti FPS read from its profiler_print_interval=1 updateFrame frame counts per 1 s interval; #411 read FPS from F5 overlay (59/999). GPU renderer and ~1000 fps cap match; the CPU llvmpipe control median does not match the #411 57 FPS reading."
+  },
+  "date": "2026-12-15",
+  "godot_vulkan_on_private_xvfb": {
+    "backend": "xvfb",
+    "display": ":90",
+    "godot_version": "4.6.3.stable.official.7d41c59c4",
+    "note": "Vulkan selects NVIDIA on the private Xvfb; opengl3 falls back to Mesa llvmpipe there.",
+    "record": {
+      "backend": "xvfb",
+      "command": "godot4 --path godot_walk --rendering-driver vulkan --resolution 1280x720 --script res://scripts/screenshot_scene.gd -- res://scenes/corridor.tscn res://screenshots_vd_verify",
+      "display": ":90",
+      "exit_code": 0,
+      "finished_at": "2026-12-15T00:51:35.452559+00:00",
+      "guard_out": "/mnt/sharedOs/backrooms-track-a-runtime/virtual-display/logs/guard_godot_vulkan.json",
+      "guard_status": "ok",
+      "issue": 414,
+      "resolution": "1280x720",
+      "started_at": "2026-12-15T00:51:32.270416+00:00",
+      "xvfb_pid": 2710952
+    },
+    "renderer": "NVIDIA - NVIDIA GeForce RTX 4070 Ti",
+    "resolution": [
+      1280,
+      720
+    ],
+    "screenshot_check": {
+      "bytes": 705799,
+      "file": "player_pov.png (runtime only)",
+      "size": [
+        1280,
+        720
+      ],
+      "unique_colors": 159285
+    },
+    "vulkan_version": "1.4.329"
+  },
+  "guard_records": {
+    "guard_capture.json": {
+      "free_vram_gib": 9.562,
+      "gpu_processes_of_ours": 0,
+      "ok": true,
+      "operator_processes_recorded": 11,
+      "total_available_gib": 45.168
+    },
+    "guard_final.json": {
+      "free_vram_gib": 9.49,
+      "gpu_processes_of_ours": 0,
+      "ok": true,
+      "operator_processes_recorded": 11,
+      "total_available_gib": 45.32
+    },
+    "guard_godot_vulkan.json": {
+      "free_vram_gib": 9.49,
+      "gpu_processes_of_ours": 0,
+      "ok": true,
+      "operator_processes_recorded": 11,
+      "total_available_gib": 45.475
+    },
+    "guard_gpu_capped.json": {
+      "free_vram_gib": 9.562,
+      "gpu_processes_of_ours": 0,
+      "ok": true,
+      "operator_processes_recorded": 11,
+      "total_available_gib": 44.825
+    },
+    "guard_gpu_uncapped.json": {
+      "free_vram_gib": 9.562,
+      "gpu_processes_of_ours": 0,
+      "ok": true,
+      "operator_processes_recorded": 11,
+      "total_available_gib": 45.468
+    },
+    "guard_initial.json": {
+      "free_vram_gib": 9.49,
+      "gpu_processes_of_ours": 0,
+      "ok": true,
+      "operator_processes_recorded": 11,
+      "total_available_gib": 45.04
+    },
+    "guard_llvmpipe_control.json": {
+      "free_vram_gib": 9.562,
+      "gpu_processes_of_ours": 0,
+      "ok": true,
+      "operator_processes_recorded": 11,
+      "total_available_gib": 43.428
+    }
+  },
+  "helper": {
+    "backends": [
+      "xvfb",
+      "offscreen-egl"
+    ],
+    "committed_wrapper": "godot_walk/scripts/virtual_display.sh",
+    "guard": "mandatory #346 guard_precheck.py before every backend; abort on failure",
+    "operator_display_policy": "discards caller DISPLAY/XAUTHORITY; only private Xvfb >= :90 or no DISPLAY",
+    "runtime_path": "/mnt/sharedOs/backrooms-track-a-runtime/virtual-display/virtual_display.sh"
+  },
+  "issue": 414,
+  "luanti_runs": {
+    "gpu_capped": {
+      "backend": "offscreen-egl",
+      "client_gpu_libs_loaded": [
+        "/usr/lib/x86_64-linux-gnu/libEGL_nvidia.so.595.112.07",
+        "/usr/lib/x86_64-linux-gnu/libGL.so.1.7.0",
+        "/usr/lib/x86_64-linux-gnu/libGLX_nvidia.so.595.112.07",
+        "/usr/lib/x86_64-linux-gnu/libGLX.so.0.0.0",
+        "/usr/lib/x86_64-linux-gnu/libnvidia-allocator.so.595.112.07",
+        "/usr/lib/x86_64-linux-gnu/libnvidia-eglcore.so.595.112.07",
+        "/usr/lib/x86_64-linux-gnu/libnvidia-egl-gbm.so.1.1.3",
+        "/usr/lib/x86_64-linux-gnu/libnvidia-egl-wayland2.so.1.0.1",
+        "/usr/lib/x86_64-linux-gnu/libnvidia-glcore.so.595.112.07",
+        "/usr/lib/x86_64-linux-gnu/libnvidia-glsi.so.595.112.07",
+        "/usr/lib/x86_64-linux-gnu/libnvidia-gpucomp.so.595.112.07",
+        "/usr/lib/x86_64-linux-gnu/libnvidia-tls.so.595.112.07"
+      ],
+      "fps": {
+        "last_sample": {
+          "frames": 60,
+          "update_frame_ms": 0.85
+        },
+        "measured_fps_last10_median": 60.0,
+        "measured_fps_steady_max": 60,
+        "measured_fps_steady_median": 60,
+        "measured_fps_steady_min": 58,
+        "samples": 51
+      },
+      "pmon_luanti_and_operator": [
+        "0 2691880 G - - - - - - luanti",
+        "0 3725906 C+G - - - - - - solidcraft",
+        "0 3835173 C+G - - - - - - solidcraft"
+      ],
+      "record": {
+        "backend": "offscreen-egl",
+        "command": "/mnt/sharedOs/backrooms-track-a-runtime/luanti/gpu_capture.sh gpu60 gpu",
+        "display": null,
+        "exit_code": 0,
+        "finished_at": "2026-12-15T00:46:13.855989+00:00",
+        "guard_out": "logs/guard_gpu60.json",
+        "guard_status": "ok",
+        "issue": 414,
+        "resolution": "1280x720",
+        "started_at": "2026-12-15T00:45:13.420839+00:00",
+        "xvfb_pid": null
+      },
+      "renderer": {
+        "renderer": "NVIDIA GeForce RTX 4070 Ti/PCIe/SSE2",
+        "software_llvmpipe": false,
+        "using_renderer": "4.6.0 NVIDIA 595.112.07",
+        "vendor_is_nvidia": true
+      },
+      "tag": "gpu60",
+      "vram": {
+        "after": {
+          "free_mib": 9380,
+          "name": "NVIDIA GeForce RTX 4070 Ti",
+          "total_mib": 12282,
+          "used_mib": 2490
+        },
+        "after_delta_mib": 0,
+        "before": {
+          "free_mib": 9380,
+          "name": "NVIDIA GeForce RTX 4070 Ti",
+          "total_mib": 12282,
+          "used_mib": 2490
+        },
+        "during": {
+          "free_mib": 9192,
+          "name": "NVIDIA GeForce RTX 4070 Ti",
+          "total_mib": 12282,
+          "used_mib": 2677
+        },
+        "during_delta_mib": 187
+      }
+    },
+    "gpu_uncapped": {
+      "backend": "offscreen-egl",
+      "client_gpu_libs_loaded": [
+        "/usr/lib/x86_64-linux-gnu/libEGL_nvidia.so.595.112.07",
+        "/usr/lib/x86_64-linux-gnu/libGL.so.1.7.0",
+        "/usr/lib/x86_64-linux-gnu/libGLX_nvidia.so.595.112.07",
+        "/usr/lib/x86_64-linux-gnu/libGLX.so.0.0.0",
+        "/usr/lib/x86_64-linux-gnu/libnvidia-allocator.so.595.112.07",
+        "/usr/lib/x86_64-linux-gnu/libnvidia-eglcore.so.595.112.07",
+        "/usr/lib/x86_64-linux-gnu/libnvidia-egl-gbm.so.1.1.3",
+        "/usr/lib/x86_64-linux-gnu/libnvidia-egl-wayland2.so.1.0.1",
+        "/usr/lib/x86_64-linux-gnu/libnvidia-glcore.so.595.112.07",
+        "/usr/lib/x86_64-linux-gnu/libnvidia-glsi.so.595.112.07",
+        "/usr/lib/x86_64-linux-gnu/libnvidia-gpucomp.so.595.112.07",
+        "/usr/lib/x86_64-linux-gnu/libnvidia-tls.so.595.112.07"
+      ],
+      "fps": {
+        "last_sample": {
+          "frames": 995,
+          "update_frame_ms": 0.451
+        },
+        "measured_fps_last10_median": 996.5,
+        "measured_fps_steady_max": 999,
+        "measured_fps_steady_median": 997,
+        "measured_fps_steady_min": 991,
+        "samples": 51
+      },
+      "pmon_luanti_and_operator": [
+        "0 2695205 G 18 7 - - - - luanti",
+        "0 3725906 C+G - - - - - - solidcraft",
+        "0 3835173 C+G - - - - - - solidcraft"
+      ],
+      "record": {
+        "backend": "offscreen-egl",
+        "command": "/mnt/sharedOs/backrooms-track-a-runtime/luanti/gpu_capture.sh gpu1000 gpu_uncapped",
+        "display": null,
+        "exit_code": 0,
+        "finished_at": "2026-12-15T00:47:19.537617+00:00",
+        "guard_out": "logs/guard_gpu1000.json",
+        "guard_status": "ok",
+        "issue": 414,
+        "resolution": "1280x720",
+        "started_at": "2026-12-15T00:46:19.122695+00:00",
+        "xvfb_pid": null
+      },
+      "renderer": {
+        "renderer": "NVIDIA GeForce RTX 4070 Ti/PCIe/SSE2",
+        "software_llvmpipe": false,
+        "using_renderer": "4.6.0 NVIDIA 595.112.07",
+        "vendor_is_nvidia": true
+      },
+      "tag": "gpu1000",
+      "vram": {
+        "after": {
+          "free_mib": 9380,
+          "name": "NVIDIA GeForce RTX 4070 Ti",
+          "total_mib": 12282,
+          "used_mib": 2490
+        },
+        "after_delta_mib": 0,
+        "before": {
+          "free_mib": 9380,
+          "name": "NVIDIA GeForce RTX 4070 Ti",
+          "total_mib": 12282,
+          "used_mib": 2490
+        },
+        "during": {
+          "free_mib": 9204,
+          "name": "NVIDIA GeForce RTX 4070 Ti",
+          "total_mib": 12282,
+          "used_mib": 2665
+        },
+        "during_delta_mib": 175
+      }
+    },
+    "llvmpipe_control": {
+      "backend": "xvfb",
+      "fps": {
+        "last10_samples": [
+          50,
+          50,
+          51,
+          50,
+          49,
+          49,
+          57,
+          57,
+          57,
+          58
+        ],
+        "last4_samples": [
+          57,
+          57,
+          57,
+          58
+        ],
+        "last_sample": {
+          "frames": 58,
+          "update_frame_ms": 16.931
+        },
+        "measured_fps_full_max": 59,
+        "measured_fps_full_median": 52.0,
+        "measured_fps_full_min": 34,
+        "measured_fps_last10_median": 50.5,
+        "measured_fps_last4_median": 57.0,
+        "measured_fps_steady_max": 59,
+        "measured_fps_steady_median": 51.5,
+        "measured_fps_steady_min": 34,
+        "samples": 50
+      },
+      "record": {
+        "backend": "xvfb",
+        "command": "/mnt/sharedOs/backrooms-track-a-runtime/luanti/gpu_capture.sh llvmpipe60 llvmpipe",
+        "display": ":90",
+        "exit_code": 0,
+        "finished_at": "2026-12-15T00:48:33.362891+00:00",
+        "guard_out": "logs/guard_llvmpipe60.json",
+        "guard_status": "ok",
+        "issue": 414,
+        "resolution": "1280x720",
+        "started_at": "2026-12-15T00:47:24.901938+00:00",
+        "xvfb_pid": 2699404
+      },
+      "renderer": {
+        "renderer": "llvmpipe (LLVM 21.1.7, 256 bits)",
+        "software_llvmpipe": true,
+        "using_renderer": "4.5 (Compatibility Profile) Mesa 25.2.6",
+        "vendor_is_nvidia": false
+      },
+      "tag": "llvmpipe60"
+    }
+  },
+  "operator_display_check": {
+    "after": {
+      "bytes": 16664,
+      "lines": 297,
+      "luanti_or_godot_windows": 0,
+      "sha256": "f3c00cb143df05c255c39bda9c343cdba2fce0f2c29a73203d3ee1b956b22f8c"
+    },
+    "before": {
+      "bytes": 16664,
+      "lines": 297,
+      "luanti_or_godot_windows": 0,
+      "sha256": "f3c00cb143df05c255c39bda9c343cdba2fce0f2c29a73203d3ee1b956b22f8c"
+    },
+    "command": "DISPLAY=:1 xwininfo -root -tree (read-only query, before first GUI run and after all runs)",
+    "full_logs_runtime_only": "/mnt/sharedOs/backrooms-track-a-runtime/virtual-display/logs",
+    "identical": true
+  },
+  "options_evaluated": {
+    "a_headless_nvidia_xorg": {
+      "display_1_effect": "none; rejected before server start, no local display lock/socket created",
+      "error": "/usr/lib/xorg/Xorg.wrap: Only console users are allowed to run the X server",
+      "evidence": "provenance/option_a_xorg_nonroot.txt",
+      "exit_code": 1,
+      "non_root_uid": 1000,
+      "root_required": true,
+      "status": "rejected_needs_root",
+      "tested_display": ":99",
+      "xwrapper_config": "/etc/X11/Xwrapper.config allowed_users=console"
+    },
+    "b_sdl_offscreen_egl_nvidia": {
+      "display": null,
+      "env": {
+        "EGL_PLATFORM": "surfaceless",
+        "SDL_VIDEODRIVER": "offscreen",
+        "__EGL_VENDOR_LIBRARY_FILENAMES": "/usr/share/glvnd/egl_vendor.d/10_nvidia.json",
+        "__GLX_VENDOR_LIBRARY_NAME": "nvidia"
+      },
+      "renderer": {
+        "renderer": "NVIDIA GeForce RTX 4070 Ti/PCIe/SSE2",
+        "software_llvmpipe": false,
+        "using_renderer": "4.6.0 NVIDIA 595.112.07",
+        "vendor_is_nvidia": true
+      },
+      "status": "selected_luanti_gpu_path"
+    },
+    "c_xvfb_mesa_llvmpipe": {
+      "display": ":90 (auto-selected)",
+      "renderer": {
+        "renderer": "llvmpipe (LLVM 21.1.7, 256 bits)",
+        "software_llvmpipe": true,
+        "using_renderer": "4.5 (Compatibility Profile) Mesa 25.2.6",
+        "vendor_is_nvidia": false
+      },
+      "status": "recorded_cpu_fallback_and_private_display"
+    }
+  },
+  "process_cleanup": {
+    "after_runs_godot4": 0,
+    "after_runs_luanti": 0,
+    "after_runs_luantiserver": 0,
+    "after_runs_xvfb": 0,
+    "operator_solidcraft_processes_untouched": true,
+    "operator_xorg_pid_5260_untouched": true
+  }
+}

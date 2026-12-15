@@ -158,16 +158,18 @@ def _write_commands(out_dir: Path) -> None:
         "# Round 5 Review Commands\n\n"
         "Open matched views in Firefox:\n\n"
         "```sh\nfirefox " + out_dir.relative_to(ROOT).as_posix() + "/index.html\n```\n\n"
-        "Run the clean-floor, aligned-column candidate:\n\n"
-        "```sh\nDISPLAY=:1 godot4 --path godot_walk "
+        "Run the clean-floor, aligned-column candidate on a private virtual display:\n\n"
+        "```sh\ngodot_walk/scripts/virtual_display.sh --backend xvfb -- "
+        "godot4 --path godot_walk "
         "--scene res://scenes/corridor_psx_design_candidate.tscn "
         "-- --variant=source_floor_single_column\n```\n\n"
         "Run the lower-ceiling candidate:\n\n"
-        "```sh\nDISPLAY=:1 godot4 --path godot_walk "
+        "```sh\ngodot_walk/scripts/virtual_display.sh --backend xvfb -- "
+        "godot4 --path godot_walk "
         "--scene res://scenes/corridor_psx_design_candidate.tscn "
         "-- --variant=source_floor_ceiling_single_column\n```\n\n"
         "Reproduce captures and mechanics:\n\n"
-        "```sh\nDISPLAY=:1 python3 godot_walk/scripts/run_psx_design_round_5.py\n```\n"
+        "```sh\npython3 godot_walk/scripts/run_psx_design_round_5.py\n```\n"
     )
     (out_dir / "COMMANDS.md").write_text(commands)
 

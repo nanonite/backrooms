@@ -16,7 +16,10 @@ Usage::
     python3 godot_walk/scripts/build_blender_splat_cleanup_walk.py run \
         --evidence-dir godot_walk/evidence/2026-12-09-blender-splat-cleanup \
         --runtime-root /mnt/sharedOs/backrooms-track-a-runtime/blender-splat-cleanup \
-        --display :1 --force
+        --force
+
+Captures run through `godot_walk/scripts/virtual_display.sh` (private Xvfb);
+an explicit `--display` is accepted only for a private display >= :90.
 """
 
 from __future__ import annotations
@@ -223,7 +226,7 @@ def run_captures(
     jobs: list[capture.CaptureJob],
     evidence_dir: Path,
     runtime_root: Path,
-    display: str,
+    display: str | None,
 ) -> dict[str, dict]:
     manifests: dict[str, dict] = {}
     for job in jobs:
@@ -469,7 +472,11 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("command", choices=["run", "captures"])
     parser.add_argument("--evidence-dir", required=True)
     parser.add_argument("--runtime-root", required=True)
-    parser.add_argument("--display", default=":1")
+    parser.add_argument(
+        "--display",
+        default=None,
+        help="optional private display >= :90; default uses virtual_display.sh",
+    )
     parser.add_argument("--force", action="store_true")
     parser.add_argument("--no-godot", action="store_true", help="stop after the Blender export")
     parser.add_argument("--no-captures", action="store_true", help="stage and verify, skip renders")

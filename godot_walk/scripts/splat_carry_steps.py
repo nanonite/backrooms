@@ -15,6 +15,7 @@ run".
 from __future__ import annotations
 
 import os
+import re
 import shutil
 import subprocess
 import time
@@ -34,6 +35,8 @@ STAGE_SCRIPT = PIPELINE / "stage_godot.sh"
 VERIFY_SCENE_SCRIPT = "res://scripts/verify_staged_scene.gd"
 VERIFY_TRAVERSAL_SCRIPT = "res://scripts/verify_traversal.gd"
 CAPTURE_SCRIPT = "res://scripts/capture_staged_scene.gd"
+VIRTUAL_DISPLAY_WRAPPER = REPO_ROOT / "godot_walk/scripts/virtual_display.sh"
+OPERATOR_DISPLAYS = {":0", ":1"}
 
 DEFAULT_STAGE_TIMEOUT_S = 3600
 
@@ -358,29 +361,56 @@ def verify_traversal(
 
 
 def capture(
-    *, scene: str, manifest: str, out_dir: Path, work: Path, display: str
+    *, scene: str, manifest: str, out_dir: Path, work: Path, display: str | None = None
 ) -> StageResult:
-    """Render the fixed view set on a real Vulkan display, not plain headless."""
+    """Render the fixed view set on a private virtual display, not plain headless."""
     result = StageResult(name="render_capture", status="pending")
     env = os.environ.copy()
-    env["DISPLAY"] = display
+    for key in ("DISPLAY", "XAUTHORITY", "WAYLAND_DISPLAY"):
+        env.pop(key, None)
+    command = [
+        godot_binary(),
+        "--path",
+        str(GODOT_PROJECT),
+        "--rendering-driver",
+        "vulkan",
+        "--resolution",
+        "960x540",
+        "--script",
+        CAPTURE_SCRIPT,
+        "--",
+        f"--scene={scene}",
+        f"--manifest={manifest}",
+        f"--out={out_dir}",
+    ]
+    if display is not None:
+        if display in OPERATOR_DISPLAYS:
+            raise RuntimeError(
+                "refusing the operator display; omit --display or pass a private display >= :90"
+            )
+        if not re.fullmatch(r":\d+", display) or int(display[1:]) < 90:
+            raise RuntimeError(
+                f"display {display!r} is not a private high display (>= :90); "
+                "omit --display to use virtual_display.sh"
+            )
+        env["DISPLAY"] = display
+    else:
+        if not VIRTUAL_DISPLAY_WRAPPER.is_file():
+            raise RuntimeError(f"virtual-display wrapper not found: {VIRTUAL_DISPLAY_WRAPPER}")
+        helper_log_dir = work / "logs" / "virtual-display"
+        helper_log_dir.mkdir(parents=True, exist_ok=True)
+        command = [
+            str(VIRTUAL_DISPLAY_WRAPPER),
+            "--backend",
+            "xvfb",
+            "--log-dir",
+            str(helper_log_dir),
+            "--",
+            *command,
+        ]
     run_stage(
         result,
-        [
-            godot_binary(),
-            "--path",
-            str(GODOT_PROJECT),
-            "--rendering-driver",
-            "vulkan",
-            "--resolution",
-            "960x540",
-            "--script",
-            CAPTURE_SCRIPT,
-            "--",
-            f"--scene={scene}",
-            f"--manifest={manifest}",
-            f"--out={out_dir}",
-        ],
+        command,
         log_dir=work / "logs",
         env=env,
         timeout=1200,

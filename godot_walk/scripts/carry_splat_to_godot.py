@@ -47,7 +47,7 @@ GODOT_ASSETS = REPO_ROOT / "godot_walk" / "assets"
 
 ASSETS_ROOT_PREFIX = "splat_route_"
 TARGET_CLEAR_HEIGHT_M = 2.40
-DEFAULT_DISPLAY = ":1"
+DEFAULT_DISPLAY: str | None = None
 
 
 class CarryError(RuntimeError):
@@ -95,7 +95,7 @@ def run_route(
     runtime_root: Path,
     evidence_dir: Path,
     node_modules: Path | None,
-    display: str,
+    display: str | None,
     force: bool,
     shell_spec: Path | None = None,
     author_shell: bool = False,
@@ -387,7 +387,11 @@ def build_parser() -> argparse.ArgumentParser:
         help="plan a traversal route through a room with no doorway; the battery's blocked-opening "
         "case is then recorded as not exercised",
     )
-    run.add_argument("--display", default=DEFAULT_DISPLAY)
+    run.add_argument(
+        "--display",
+        default=DEFAULT_DISPLAY,
+        help="optional private display >= :90; default uses virtual_display.sh",
+    )
     run.add_argument(
         "--only-scene",
         action="append",

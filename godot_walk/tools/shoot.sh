@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # Render a Godot scene through screenshot_scene.gd.
-# Uses a real rendering driver, not plain --headless. When DISPLAY is missing,
-# xvfb-run provides an X server; Vulkan is tried first, then opengl3 if Vulkan
-# fails or reports device/context creation errors.
+# Uses a real rendering driver, not plain --headless. Every capture runs through
+# godot_walk/scripts/virtual_display.sh on a private Xvfb display (never the
+# operator display); Vulkan is tried first, then opengl3 if Vulkan fails or
+# reports device/context creation errors.
 
 set -euo pipefail
 
@@ -13,6 +14,7 @@ SHOT_OUTPUT_DIR="${SHOT_OUTPUT_DIR:-res://screenshots}"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 SCREENSHOT_DIR="$PROJECT_DIR/screenshots"
+VIRTUAL_DISPLAY="$PROJECT_DIR/scripts/virtual_display.sh"
 mkdir -p "$SCREENSHOT_DIR"
 
 usage() {
@@ -38,7 +40,13 @@ command -v "$GODOT_BIN" >/dev/null 2>&1     || { echo "ERROR: $GODOT_BIN not fou
 run_with_display() {
     local driver="$1"
     local log_path="$SCREENSHOT_DIR/shoot-${driver}.log"
+    [[ -x "$VIRTUAL_DISPLAY" ]] || { echo "ERROR: virtual-display wrapper missing: $VIRTUAL_DISPLAY" >&2; return 127; }
     local -a cmd=(
+        "$VIRTUAL_DISPLAY"
+        --backend xvfb
+        --resolution "$RESOLUTION"
+        --log-dir "$SCREENSHOT_DIR/virtual-display-logs"
+        --
         "$GODOT_BIN"
         --path "$PROJECT_DIR"
         --rendering-driver "$driver"
@@ -47,12 +55,7 @@ run_with_display() {
         -- "$SCENE_PATH" "$SHOT_OUTPUT_DIR"
     )
 
-    if [[ -z "${DISPLAY:-}" ]]; then
-        command -v xvfb-run >/dev/null 2>&1             || { echo "ERROR: DISPLAY is unset and xvfb-run is not installed" >&2; return 127; }
-        cmd=(xvfb-run -a -s "-screen 0 ${RESOLUTION}x24" "${cmd[@]}")
-    fi
-
-    echo "Running ${driver} capture for ${SCENE_PATH}"
+    echo "Running ${driver} capture for ${SCENE_PATH} on a private virtual display"
     set +e
     "${cmd[@]}" > >(tee "$log_path") 2> >(tee -a "$log_path" >&2)
     local rc=$?

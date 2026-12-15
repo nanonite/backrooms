@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 
-# Verify the GDGS demo on a real desktop Vulkan session.
+# Verify the GDGS demo on Vulkan, on a private virtual display through
+# godot_walk/scripts/virtual_display.sh (never the operator display).
 set -euo pipefail
 
 GODOT_BIN="${GODOT_BIN:-godot4}"
@@ -12,15 +13,11 @@ SCENE_PATH="res://scenes/gdgs_demo.tscn"
 DEMO_PLY="$PROJECT_DIR/assets/gdgs_demo/demo.compressed.ply"
 SCREENSHOT_DIR="$PROJECT_DIR/screenshots"
 LOG_PATH="$SCREENSHOT_DIR/gdgs-demo-vulkan.log"
+VIRTUAL_DISPLAY="$PROJECT_DIR/scripts/virtual_display.sh"
 
 fail() {
     echo "ERROR: $*" >&2
     exit 1
-}
-
-require_desktop_display() {
-    [[ -n "${DISPLAY:-}" ]] || fail "DISPLAY is unset. Run this from the real desktop GPU session, not headless/xvfb."
-    [[ "${DISPLAY}" != :99* ]] || fail "DISPLAY looks like xvfb (${DISPLAY}). GDGS proof requires the real desktop GPU session."
 }
 
 require_demo_asset() {
@@ -37,9 +34,12 @@ run_capture() {
 
     command -v "$GODOT_BIN" >/dev/null 2>&1 || fail "$GODOT_BIN not found in PATH"
     command -v timeout >/dev/null 2>&1 || fail "timeout command not found"
+    [[ -x "$VIRTUAL_DISPLAY" ]] || fail "virtual-display wrapper missing: $VIRTUAL_DISPLAY"
 
-    echo "Running GDGS Vulkan capture for $SCENE_PATH"
+    echo "Running GDGS Vulkan capture for $SCENE_PATH on a private virtual display"
     timeout "${TIMEOUT_SECONDS}s" \
+        "$VIRTUAL_DISPLAY" --backend xvfb --resolution "$RESOLUTION" \
+        --log-dir "$SCREENSHOT_DIR/virtual-display-logs" -- \
         "$GODOT_BIN" \
         --path "$PROJECT_DIR" \
         --rendering-driver vulkan \
@@ -163,7 +163,6 @@ if not ok:
 PY
 }
 
-require_desktop_display
 require_demo_asset
 run_capture
 reject_fallback_renderer

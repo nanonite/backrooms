@@ -4,8 +4,8 @@ import argparse
 import hashlib
 import json
 import os
-from pathlib import Path
 import subprocess
+from pathlib import Path
 
 from PIL import Image, ImageDraw
 from render_metrics import build_report
@@ -39,8 +39,19 @@ def capture(point, scene, group):
                "--", f"--scene=res://scenes/{scene}.tscn", "--settle=200",
                "--camera-position=" + ",".join(str(value) for value in point["eye"]),
                f"--out={destination}"]
-    result = subprocess.run(command, capture_output=True, text=True, timeout=180,
-                            env={**os.environ, "DISPLAY": ":1"})
+    env = os.environ.copy()
+    for key in ("DISPLAY", "XAUTHORITY", "WAYLAND_DISPLAY"):
+        env.pop(key, None)
+    wrapper = ROOT / "godot_walk/scripts/virtual_display.sh"
+    helper_log_dir = destination.parent / "virtual-display-logs"
+    helper_log_dir.mkdir(parents=True, exist_ok=True)
+    wrapped = [
+        str(wrapper), "--backend", "xvfb", "--log-dir", str(helper_log_dir),
+        "--", *command,
+    ]
+    result = subprocess.run(
+        wrapped, capture_output=True, text=True, timeout=180, env=env, check=False
+    )
     (destination / "capture.log").write_text(result.stdout + result.stderr)
     if result.returncode or "SCRIPT ERROR" in result.stderr:
         raise RuntimeError(f"Capture failed: {destination}")

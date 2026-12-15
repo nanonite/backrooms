@@ -82,7 +82,7 @@ PSX verifier on each candidate before visual comparison.
 Run the full local review from the repository root with a Vulkan display:
 
 ```sh
-DISPLAY=:1 python3 godot_walk/scripts/build_psx_design_review.py
+python3 godot_walk/scripts/build_psx_design_review.py
 ```
 
 The runner records three control repeats and one run per alternative, then
@@ -121,7 +121,7 @@ visuals and the walkability contract remain fixed.
 Run the full round with a Vulkan display:
 
 ```sh
-DISPLAY=:1 python3 godot_walk/scripts/build_psx_design_round.py
+python3 godot_walk/scripts/build_psx_design_round.py
 ```
 
 The review bundle is written to
@@ -153,7 +153,7 @@ envelope fixed.
 Run the feedback-driven round with a Vulkan display:
 
 ```sh
-DISPLAY=:1 python3 godot_walk/scripts/run_psx_design_round_2.py
+python3 godot_walk/scripts/run_psx_design_round_2.py
 ```
 
 The review page is
@@ -177,7 +177,7 @@ collision stay fixed.
 Run the comparison with a Vulkan display:
 
 ```sh
-DISPLAY=:1 python3 godot_walk/scripts/run_psx_design_round_3.py
+python3 godot_walk/scripts/run_psx_design_round_3.py
 ```
 
 The corrected review is
@@ -206,7 +206,7 @@ cover the artifact layer; the floor, ceiling, and column covers add no collision
 Run the complete comparison with the local Vulkan display:
 
 ```sh
-DISPLAY=:1 python3 godot_walk/scripts/run_psx_design_round_4.py
+python3 godot_walk/scripts/run_psx_design_round_4.py
 ```
 
 The corrected review bundle is
@@ -231,7 +231,7 @@ preserve the flush-door walls; neither edits the #100 PLY or collision.
 Run the full comparison with the local Vulkan display:
 
 ```sh
-DISPLAY=:1 python3 godot_walk/scripts/run_psx_design_round_5.py
+python3 godot_walk/scripts/run_psx_design_round_5.py
 ```
 
 The bundle is

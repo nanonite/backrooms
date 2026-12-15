@@ -12,8 +12,10 @@ Usage::
 
     python3 godot_walk/scripts/build_parity_walk.py run \
         --evidence-dir godot_walk/evidence/2026-12-08-splat-parity-walk \
-        --runtime-root /mnt/sharedOs/backrooms-track-a-runtime/splat-parity-walk \
-        --display :1
+        --runtime-root /mnt/sharedOs/backrooms-track-a-runtime/splat-parity-walk
+
+Captures run through `godot_walk/scripts/virtual_display.sh` (private Xvfb);
+an explicit `--display` is accepted only for a private display >= :90.
 """
 
 from __future__ import annotations
@@ -290,7 +292,7 @@ def run_jobs(
     jobs: list[capture.CaptureJob],
     evidence_dir: Path,
     runtime_root: Path,
-    display: str,
+    display: str | None,
 ) -> dict[str, dict]:
     manifests: dict[str, dict] = {}
     for job in jobs:
@@ -597,7 +599,11 @@ def build_parser() -> argparse.ArgumentParser:
     run = subparsers.add_parser("run", help="build captures and the walk package")
     run.add_argument("--evidence-dir", required=True)
     run.add_argument("--runtime-root", required=True)
-    run.add_argument("--display", default=":1")
+    run.add_argument(
+        "--display",
+        default=None,
+        help="optional private display >= :90; default uses virtual_display.sh",
+    )
     run.add_argument("--force", action="store_true")
     run.add_argument(
         "--skip-captures",
