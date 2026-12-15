@@ -1,0 +1,3313 @@
+{
+  "attribution": {
+    "code_pattern": "BackroomTest a25 (Sumi, SumianVoice, MIT code): door closed/open swap + short-lived animated entity and portal group/globalstep relocator patterns were reimplemented; no backroomtest media copied.",
+    "media": "All maze textures generated procedurally by build_maze_world.py; measured room colours use the #410 6x6x6 palette."
+  },
+  "captures": {
+    "captures/fps_overlay_capped_uncapped_crop.jpg": {
+      "bytes": 24410,
+      "kind": "debug overlay top-strip stacked: capped row 1, uncapped row 2",
+      "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-14-luanti-maze-layer/captures/fps_overlay_capped_uncapped_crop.jpg",
+      "resolution": [
+        1280,
+        124
+      ],
+      "sha256": "e46787593cadd36f4f62c63a2279713e1df400c250eb3c2fdf66b78e1dd8490f"
+    },
+    "captures/maze_capped_cathedral_spawn_1280x720.jpg": {
+      "bytes": 31763,
+      "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-14-luanti-maze-layer/captures/maze_capped_cathedral_spawn_1280x720.jpg",
+      "resolution": [
+        1280,
+        720
+      ],
+      "sha256": "2d11871c42a96a648eae97464bc08b7a856b17c0b7ce5535970f678778d2c8d3",
+      "source_runtime_png": "/mnt/sharedOs/backrooms-track-a-runtime/luanti/screenshots/maze_gpu/screenshot_20261214_192333.png",
+      "source_sha256": "fd97bcbb6271e50c9db4753a44bff97c5ce2511f803bc8547fca9e08e83cfc3c"
+    },
+    "captures/maze_capped_door_closed_1280x720.jpg": {
+      "bytes": 17889,
+      "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-14-luanti-maze-layer/captures/maze_capped_door_closed_1280x720.jpg",
+      "resolution": [
+        1280,
+        720
+      ],
+      "sha256": "0ce6253ec7259c288b2caf892cf4649ad940e47faeb9587be70f84c92641a85c",
+      "source_runtime_png": "/mnt/sharedOs/backrooms-track-a-runtime/luanti/screenshots/maze_gpu/screenshot_20261214_192336.png",
+      "source_sha256": "0b089213bb20758f72eeb0d7f12d55f381b527b21d1dd1c3b9e6fc39438ef40c"
+    },
+    "captures/maze_capped_door_open_1280x720.jpg": {
+      "bytes": 42644,
+      "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-14-luanti-maze-layer/captures/maze_capped_door_open_1280x720.jpg",
+      "resolution": [
+        1280,
+        720
+      ],
+      "sha256": "979410a48c66d4c6a37e36f97dfa5f958800e603ec15230132cec9f8b67d8873",
+      "source_runtime_png": "/mnt/sharedOs/backrooms-track-a-runtime/luanti/screenshots/maze_gpu/screenshot_20261214_192340.png",
+      "source_sha256": "8dee1ab30469a1e23c1b7fde9092c0a686e62217a73bfef528a15b7366758368"
+    },
+    "captures/maze_capped_hall_v2_1280x720.jpg": {
+      "bytes": 38640,
+      "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-14-luanti-maze-layer/captures/maze_capped_hall_v2_1280x720.jpg",
+      "resolution": [
+        1280,
+        720
+      ],
+      "sha256": "9db37db6fd5c5619c266aba23b4944c4d8309f8347064831b9144298fd3f9c47",
+      "source_runtime_png": "/mnt/sharedOs/backrooms-track-a-runtime/luanti/screenshots/maze_gpu/screenshot_20261214_192349.png",
+      "source_sha256": "21d0420bccb13ac6f3e4c374242c455c8dc55c8e5cf5f08425afeca5e10386c3"
+    },
+    "captures/maze_capped_level1_gallery_1280x720.jpg": {
+      "bytes": 70950,
+      "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-14-luanti-maze-layer/captures/maze_capped_level1_gallery_1280x720.jpg",
+      "resolution": [
+        1280,
+        720
+      ],
+      "sha256": "a7539c1620b1e5257e32cb6c193d5af1d4ebff877749e51741949c08e0e2b062",
+      "source_runtime_png": "/mnt/sharedOs/backrooms-track-a-runtime/luanti/screenshots/maze_gpu/screenshot_20261214_192402.png",
+      "source_sha256": "412a819a2f87645c542c1bde3a3ecbd3f97fcbbccbf8ce8a2d741285398ddae8"
+    },
+    "captures/maze_capped_level1_vault_1280x720.jpg": {
+      "bytes": 64965,
+      "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-14-luanti-maze-layer/captures/maze_capped_level1_vault_1280x720.jpg",
+      "resolution": [
+        1280,
+        720
+      ],
+      "sha256": "1fb00ef9c28c9abd7258c29fa8b89acc2d0435abaa09fdaa86a1003cfda6d5f1",
+      "source_runtime_png": "/mnt/sharedOs/backrooms-track-a-runtime/luanti/screenshots/maze_gpu/screenshot_20261214_192410.png",
+      "source_sha256": "61a5fbd974459b2d20d3ce6ac1e924412dc5e92973056f6ddfeed90673b37c8a"
+    },
+    "captures/maze_capped_maze_room_1280x720.jpg": {
+      "bytes": 29150,
+      "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-14-luanti-maze-layer/captures/maze_capped_maze_room_1280x720.jpg",
+      "resolution": [
+        1280,
+        720
+      ],
+      "sha256": "2d74e1f9cbc7f83c459ffd77d910978c97c6291588bc449720b905f9ef74a121",
+      "source_runtime_png": "/mnt/sharedOs/backrooms-track-a-runtime/luanti/screenshots/maze_gpu/screenshot_20261214_192353.png",
+      "source_sha256": "233a93b59327d4d75da470dc474e3db59c4ec615f343ce2bb2df5ea93391743c"
+    },
+    "captures/maze_capped_maze_room_debug_1280x720.jpg": {
+      "bytes": 35703,
+      "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-14-luanti-maze-layer/captures/maze_capped_maze_room_debug_1280x720.jpg",
+      "resolution": [
+        1280,
+        720
+      ],
+      "sha256": "fb53f9197c010c1c0107142c5d562c9e324c3f1e5aea1dffb2bc766d8e05e6a9",
+      "source_runtime_png": "/mnt/sharedOs/backrooms-track-a-runtime/luanti/screenshots/maze_gpu/screenshot_20261214_192356.png",
+      "source_sha256": "d1025ebf6dbc7b0eef1ae23a7616fcee9db1b09d2c2a2d6d803970b3772f0d9e"
+    },
+    "captures/maze_uncapped_cathedral_spawn_1280x720.jpg": {
+      "bytes": 31763,
+      "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-14-luanti-maze-layer/captures/maze_uncapped_cathedral_spawn_1280x720.jpg",
+      "resolution": [
+        1280,
+        720
+      ],
+      "sha256": "2d11871c42a96a648eae97464bc08b7a856b17c0b7ce5535970f678778d2c8d3",
+      "source_runtime_png": "/mnt/sharedOs/backrooms-track-a-runtime/luanti/screenshots/maze_gpu_uncapped/screenshot_20261214_192433.png",
+      "source_sha256": "fd97bcbb6271e50c9db4753a44bff97c5ce2511f803bc8547fca9e08e83cfc3c"
+    },
+    "captures/maze_uncapped_door_closed_1280x720.jpg": {
+      "bytes": 17889,
+      "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-14-luanti-maze-layer/captures/maze_uncapped_door_closed_1280x720.jpg",
+      "resolution": [
+        1280,
+        720
+      ],
+      "sha256": "0ce6253ec7259c288b2caf892cf4649ad940e47faeb9587be70f84c92641a85c",
+      "source_runtime_png": "/mnt/sharedOs/backrooms-track-a-runtime/luanti/screenshots/maze_gpu_uncapped/screenshot_20261214_192435.png",
+      "source_sha256": "0b089213bb20758f72eeb0d7f12d55f381b527b21d1dd1c3b9e6fc39438ef40c"
+    },
+    "captures/maze_uncapped_door_open_1280x720.jpg": {
+      "bytes": 42641,
+      "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-14-luanti-maze-layer/captures/maze_uncapped_door_open_1280x720.jpg",
+      "resolution": [
+        1280,
+        720
+      ],
+      "sha256": "775ff8982886e2b9a911217298e9aa52c26f8fb6d147f9233d9ccc2f3ff212b1",
+      "source_runtime_png": "/mnt/sharedOs/backrooms-track-a-runtime/luanti/screenshots/maze_gpu_uncapped/screenshot_20261214_192439.png",
+      "source_sha256": "223996c051e48ceab216b69ad573ee7410f6be3a5e427448107602ad16b59180"
+    },
+    "captures/maze_uncapped_hall_v2_1280x720.jpg": {
+      "bytes": 38640,
+      "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-14-luanti-maze-layer/captures/maze_uncapped_hall_v2_1280x720.jpg",
+      "resolution": [
+        1280,
+        720
+      ],
+      "sha256": "9db37db6fd5c5619c266aba23b4944c4d8309f8347064831b9144298fd3f9c47",
+      "source_runtime_png": "/mnt/sharedOs/backrooms-track-a-runtime/luanti/screenshots/maze_gpu_uncapped/screenshot_20261214_192448.png",
+      "source_sha256": "21d0420bccb13ac6f3e4c374242c455c8dc55c8e5cf5f08425afeca5e10386c3"
+    },
+    "captures/maze_uncapped_level1_gallery_1280x720.jpg": {
+      "bytes": 67080,
+      "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-14-luanti-maze-layer/captures/maze_uncapped_level1_gallery_1280x720.jpg",
+      "resolution": [
+        1280,
+        720
+      ],
+      "sha256": "82986db778353aeaa0795a754cb6a621d25b0c6acda5a89ac09860dcd5f8ce76",
+      "source_runtime_png": "/mnt/sharedOs/backrooms-track-a-runtime/luanti/screenshots/maze_gpu_uncapped/screenshot_20261214_192502.png",
+      "source_sha256": "61e7da059ad5fd52effc53015ce69f29380aa9d8f94b67e09717ca8d1eecc00b"
+    },
+    "captures/maze_uncapped_level1_vault_1280x720.jpg": {
+      "bytes": 58556,
+      "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-14-luanti-maze-layer/captures/maze_uncapped_level1_vault_1280x720.jpg",
+      "resolution": [
+        1280,
+        720
+      ],
+      "sha256": "4646f420b1c2c559d3dc61d5b8a80f2b10ca4d229c370e1bf3a18cc8e1b6394a",
+      "source_runtime_png": "/mnt/sharedOs/backrooms-track-a-runtime/luanti/screenshots/maze_gpu_uncapped/screenshot_20261214_192509.png",
+      "source_sha256": "b92795113c653e0783d5da5c43b5b5133ecda2988ca9b0a5082c95b816ef91e9"
+    },
+    "captures/maze_uncapped_maze_room_1280x720.jpg": {
+      "bytes": 29150,
+      "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-14-luanti-maze-layer/captures/maze_uncapped_maze_room_1280x720.jpg",
+      "resolution": [
+        1280,
+        720
+      ],
+      "sha256": "2d74e1f9cbc7f83c459ffd77d910978c97c6291588bc449720b905f9ef74a121",
+      "source_runtime_png": "/mnt/sharedOs/backrooms-track-a-runtime/luanti/screenshots/maze_gpu_uncapped/screenshot_20261214_192453.png",
+      "source_sha256": "233a93b59327d4d75da470dc474e3db59c4ec615f343ce2bb2df5ea93391743c"
+    },
+    "captures/maze_uncapped_maze_room_debug_1280x720.jpg": {
+      "bytes": 35994,
+      "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-14-luanti-maze-layer/captures/maze_uncapped_maze_room_debug_1280x720.jpg",
+      "resolution": [
+        1280,
+        720
+      ],
+      "sha256": "5798ccaa6ab5e4a8fa667410b55529cab85d80a303a15e7521c2f5e6f9c1fd89",
+      "source_runtime_png": "/mnt/sharedOs/backrooms-track-a-runtime/luanti/screenshots/maze_gpu_uncapped/screenshot_20261214_192455.png",
+      "source_sha256": "2e9a7b23cb67750884f9b7d6eb4834119de538ca53c488274dd3efc8c1521053"
+    }
+  },
+  "catalogue_bridge": {
+    "counts": {
+      "fit": 9,
+      "missing_socket": 7,
+      "overflow": 3
+    },
+    "modules": [
+      {
+        "eligibility": "not_layout_eligible",
+        "footprint_span_m": [
+          6.0,
+          13.8
+        ],
+        "id": "godot_early_pocket_pass_through_v1",
+        "outward_sides": [
+          "east",
+          "west"
+        ],
+        "reason": "footprint_and_socket_within_cell",
+        "socket_ids": [
+          "west",
+          "east"
+        ],
+        "status": "fit"
+      },
+      {
+        "eligibility": "not_layout_eligible",
+        "footprint_span_m": [
+          6.0,
+          13.8
+        ],
+        "id": "godot_early_pocket_single_west_v1",
+        "outward_sides": [
+          "west"
+        ],
+        "reason": "footprint_and_socket_within_cell",
+        "socket_ids": [
+          "west"
+        ],
+        "status": "fit"
+      },
+      {
+        "eligibility": "not_layout_eligible",
+        "footprint_span_m": [
+          6.0,
+          13.8
+        ],
+        "id": "godot_early_pocket_three_way_v1",
+        "outward_sides": [
+          "east",
+          "south",
+          "west"
+        ],
+        "reason": "footprint_and_socket_within_cell",
+        "socket_ids": [
+          "west",
+          "east",
+          "north"
+        ],
+        "status": "fit"
+      },
+      {
+        "eligibility": "accepted_standalone",
+        "footprint_span_m": [
+          16.0,
+          13.0
+        ],
+        "id": "godot_gopro_industrial_hall_frame1097_v1",
+        "outward_sides": [],
+        "reason": "no_socket_declared",
+        "socket_ids": [],
+        "status": "missing_socket"
+      },
+      {
+        "eligibility": "not_layout_eligible",
+        "footprint_span_m": [
+          7.9,
+          6.8
+        ],
+        "id": "godot_later_bay_column_bounded_v1",
+        "outward_sides": [
+          "east"
+        ],
+        "reason": "footprint_and_socket_within_cell",
+        "socket_ids": [
+          "east"
+        ],
+        "status": "fit"
+      },
+      {
+        "eligibility": "not_layout_eligible",
+        "footprint_span_m": [
+          19.06,
+          10.0
+        ],
+        "id": "godot_source_textured_large_room_hall_end_v1",
+        "outward_sides": [
+          "east"
+        ],
+        "reason": "footprint_and_socket_within_cell",
+        "socket_ids": [
+          "hall_end"
+        ],
+        "status": "fit"
+      },
+      {
+        "eligibility": "not_layout_eligible",
+        "footprint_span_m": [
+          19.0,
+          10.0
+        ],
+        "id": "godot_source_textured_large_room_v1",
+        "outward_sides": [
+          "east"
+        ],
+        "reason": "socket_not_on_footprint_edge",
+        "socket_ids": [
+          "hall_end"
+        ],
+        "status": "overflow"
+      },
+      {
+        "eligibility": "accepted_standalone",
+        "footprint_span_m": [
+          12.0,
+          20.0
+        ],
+        "id": "video_102caf53423018b7_chevron_corridor_v1",
+        "outward_sides": [],
+        "reason": "no_socket_declared",
+        "socket_ids": [],
+        "status": "missing_socket"
+      },
+      {
+        "eligibility": "not_layout_eligible",
+        "footprint_span_m": [
+          12.0,
+          20.0
+        ],
+        "id": "video_102caf53423018b7_chevron_corridor_v2_north_south_socket_v1",
+        "outward_sides": [
+          "north",
+          "south"
+        ],
+        "reason": "footprint_and_socket_within_cell",
+        "socket_ids": [
+          "north",
+          "south"
+        ],
+        "status": "fit"
+      },
+      {
+        "eligibility": "accepted_standalone",
+        "footprint_span_m": [
+          15.0,
+          18.0
+        ],
+        "id": "video_22909eb734e4d8e2_slot_canyon_courtyard_v1",
+        "outward_sides": [],
+        "reason": "no_socket_declared",
+        "socket_ids": [],
+        "status": "missing_socket"
+      },
+      {
+        "eligibility": "accepted_standalone",
+        "footprint_span_m": [
+          16.0,
+          20.0
+        ],
+        "id": "video_2671b32f256a4ee7_chevron_corridor_v1",
+        "outward_sides": [],
+        "reason": "no_socket_declared",
+        "socket_ids": [],
+        "status": "missing_socket"
+      },
+      {
+        "eligibility": "layout_eligible",
+        "footprint_span_m": [
+          16.0,
+          20.0
+        ],
+        "id": "video_2671b32f256a4ee7_chevron_corridor_v2_north_south_socket_v1",
+        "outward_sides": [
+          "north",
+          "south"
+        ],
+        "reason": "footprint_and_socket_within_cell",
+        "socket_ids": [
+          "north",
+          "south"
+        ],
+        "status": "fit"
+      },
+      {
+        "eligibility": "accepted_standalone",
+        "footprint_span_m": [
+          16.0,
+          20.0
+        ],
+        "id": "video_61b91dbeb9026dc7_chevron_cross_corridor_v1",
+        "outward_sides": [],
+        "reason": "no_socket_declared",
+        "socket_ids": [],
+        "status": "missing_socket"
+      },
+      {
+        "eligibility": "layout_eligible",
+        "footprint_span_m": [
+          16.0,
+          20.0
+        ],
+        "id": "video_61b91dbeb9026dc7_chevron_cross_corridor_v2_north_south_socket_v1",
+        "outward_sides": [
+          "north",
+          "south"
+        ],
+        "reason": "footprint_and_socket_within_cell",
+        "socket_ids": [
+          "north",
+          "south"
+        ],
+        "status": "fit"
+      },
+      {
+        "eligibility": "accepted_standalone",
+        "footprint_span_m": [
+          8.0,
+          8.0
+        ],
+        "id": "video_b9161c467ed2d30a_bill_viola_single_room_v1",
+        "outward_sides": [],
+        "reason": "no_socket_declared",
+        "socket_ids": [],
+        "status": "missing_socket"
+      },
+      {
+        "eligibility": "not_layout_eligible",
+        "footprint_span_m": [
+          14.0,
+          18.0
+        ],
+        "id": "video_c9115d943f6c3fe4_wooden_verdure_hall_v2_north_south_socket_v1",
+        "outward_sides": [
+          "north",
+          "south"
+        ],
+        "reason": "footprint_and_socket_within_cell",
+        "socket_ids": [
+          "north",
+          "south"
+        ],
+        "status": "fit"
+      },
+      {
+        "eligibility": "accepted_standalone",
+        "footprint_span_m": [
+          10.0,
+          24.0
+        ],
+        "id": "video_d857abe7a94da9d1_nested_light_corridor_v1",
+        "outward_sides": [],
+        "reason": "footprint_exceeds_cell",
+        "socket_ids": [],
+        "status": "overflow"
+      },
+      {
+        "eligibility": "not_layout_eligible",
+        "footprint_span_m": [
+          10.0,
+          24.0
+        ],
+        "id": "video_d857abe7a94da9d1_nested_light_corridor_v2_north_south_socket_v1",
+        "outward_sides": [
+          "north",
+          "south"
+        ],
+        "reason": "footprint_exceeds_cell",
+        "socket_ids": [
+          "north",
+          "south"
+        ],
+        "status": "overflow"
+      },
+      {
+        "eligibility": "accepted_standalone",
+        "footprint_span_m": [
+          20.0,
+          16.0
+        ],
+        "id": "video_d92fc1fa764aa3a2_snow_garden_courtyard_v2",
+        "outward_sides": [],
+        "reason": "no_socket_declared",
+        "socket_ids": [],
+        "status": "missing_socket"
+      }
+    ]
+  },
+  "cell_size_m": 20,
+  "connections": {
+    "doors": [
+      {
+        "axis": "x",
+        "center_plan": [
+          10.0,
+          0.0,
+          20
+        ],
+        "edge_id": "edge_00",
+        "height_m": 3.0,
+        "id": "door_0",
+        "open_direction": 1,
+        "style": "a",
+        "width_m": 2.0
+      },
+      {
+        "axis": "x",
+        "center_plan": [
+          30.0,
+          0.0,
+          20
+        ],
+        "edge_id": "edge_01",
+        "height_m": 3.0,
+        "id": "door_1",
+        "open_direction": -1,
+        "style": "b",
+        "width_m": 2.0
+      },
+      {
+        "axis": "x",
+        "center_plan": [
+          30.0,
+          0.0,
+          40
+        ],
+        "edge_id": "edge_06",
+        "height_m": 3.0,
+        "id": "door_2",
+        "open_direction": 1,
+        "style": "a",
+        "width_m": 2.0
+      },
+      {
+        "axis": "x",
+        "center_plan": [
+          50.0,
+          0.0,
+          40
+        ],
+        "edge_id": "edge_07",
+        "height_m": 3.0,
+        "id": "door_3",
+        "open_direction": -1,
+        "style": "b",
+        "width_m": 2.0
+      },
+      {
+        "axis": "x",
+        "center_plan": [
+          30.0,
+          0.0,
+          60
+        ],
+        "edge_id": "edge_10",
+        "height_m": 3.0,
+        "id": "door_4",
+        "open_direction": 1,
+        "style": "a",
+        "width_m": 2.0
+      }
+    ],
+    "edges": [
+      {
+        "a_room": "cell_0_0_godot_source_textured_large_room_hall_end_v1",
+        "a_side": "south",
+        "axis": "x",
+        "b_room": "cell_0_1_godot_early_pocket_three_way_v1",
+        "b_side": "north",
+        "door": "door_0",
+        "doorway_center_plan": [
+          10.0,
+          0.0,
+          20
+        ],
+        "height_m": 3.0,
+        "id": "edge_00",
+        "width_m": 2.0
+      },
+      {
+        "a_room": "cell_1_0_godot_later_bay_column_bounded_v1",
+        "a_side": "south",
+        "axis": "x",
+        "b_room": "cell_1_1_godot_early_pocket_three_way_v1",
+        "b_side": "north",
+        "door": "door_1",
+        "doorway_center_plan": [
+          30.0,
+          0.0,
+          20
+        ],
+        "height_m": 3.0,
+        "id": "edge_01",
+        "width_m": 2.0
+      },
+      {
+        "a_room": "cell_2_0_godot_source_textured_large_room_hall_end_v1",
+        "a_side": "south",
+        "axis": "x",
+        "b_room": "cell_2_1_video_2671b32f256a4ee7_chevron_corridor_v2_north_south_socket_v1",
+        "b_side": "north",
+        "doorway_center_plan": [
+          50.0,
+          0.0,
+          20
+        ],
+        "height_m": 3.0,
+        "id": "edge_02",
+        "width_m": 2.0
+      },
+      {
+        "a_room": "cell_3_0_godot_early_pocket_single_west_v1",
+        "a_side": "south",
+        "axis": "x",
+        "b_room": "cell_3_1_godot_early_pocket_pass_through_v1",
+        "b_side": "north",
+        "doorway_center_plan": [
+          70.0,
+          0.0,
+          20
+        ],
+        "height_m": 3.0,
+        "id": "edge_03",
+        "width_m": 2.0
+      },
+      {
+        "a_room": "cell_0_1_godot_early_pocket_three_way_v1",
+        "a_side": "east",
+        "axis": "z",
+        "b_room": "cell_1_1_godot_early_pocket_three_way_v1",
+        "b_side": "west",
+        "doorway_center_plan": [
+          20,
+          0.0,
+          30.0
+        ],
+        "height_m": 3.0,
+        "id": "edge_04",
+        "width_m": 2.0
+      },
+      {
+        "a_room": "cell_0_1_godot_early_pocket_three_way_v1",
+        "a_side": "south",
+        "axis": "x",
+        "b_room": "cell_0_2_video_61b91dbeb9026dc7_chevron_cross_corridor_v2_north_south_socket_v1",
+        "b_side": "north",
+        "doorway_center_plan": [
+          10.0,
+          0.0,
+          40
+        ],
+        "height_m": 3.0,
+        "id": "edge_05",
+        "width_m": 2.0
+      },
+      {
+        "a_room": "cell_1_1_godot_early_pocket_three_way_v1",
+        "a_side": "south",
+        "axis": "x",
+        "b_room": "cell_1_2_video_102caf53423018b7_chevron_corridor_v2_north_south_socket_v1",
+        "b_side": "north",
+        "door": "door_2",
+        "doorway_center_plan": [
+          30.0,
+          0.0,
+          40
+        ],
+        "height_m": 3.0,
+        "id": "edge_06",
+        "width_m": 2.0
+      },
+      {
+        "a_room": "cell_2_1_video_2671b32f256a4ee7_chevron_corridor_v2_north_south_socket_v1",
+        "a_side": "south",
+        "axis": "x",
+        "b_room": "cell_2_2_video_61b91dbeb9026dc7_chevron_cross_corridor_v2_north_south_socket_v1",
+        "b_side": "north",
+        "door": "door_3",
+        "doorway_center_plan": [
+          50.0,
+          0.0,
+          40
+        ],
+        "height_m": 3.0,
+        "id": "edge_07",
+        "width_m": 2.0
+      },
+      {
+        "a_room": "cell_3_1_godot_early_pocket_pass_through_v1",
+        "a_side": "south",
+        "axis": "x",
+        "b_room": "cell_3_2_video_c9115d943f6c3fe4_wooden_verdure_hall_v2_north_south_socket_v1",
+        "b_side": "north",
+        "doorway_center_plan": [
+          70.0,
+          0.0,
+          40
+        ],
+        "height_m": 3.0,
+        "id": "edge_08",
+        "width_m": 2.0
+      },
+      {
+        "a_room": "cell_0_2_video_61b91dbeb9026dc7_chevron_cross_corridor_v2_north_south_socket_v1",
+        "a_side": "south",
+        "axis": "x",
+        "b_room": "cell_0_3_godot_early_pocket_single_west_v1",
+        "b_side": "north",
+        "doorway_center_plan": [
+          10.0,
+          0.0,
+          60
+        ],
+        "height_m": 3.0,
+        "id": "edge_09",
+        "width_m": 2.0
+      },
+      {
+        "a_room": "cell_1_2_video_102caf53423018b7_chevron_corridor_v2_north_south_socket_v1",
+        "a_side": "south",
+        "axis": "x",
+        "b_room": "cell_1_3_godot_early_pocket_three_way_v1",
+        "b_side": "north",
+        "door": "door_4",
+        "doorway_center_plan": [
+          30.0,
+          0.0,
+          60
+        ],
+        "height_m": 3.0,
+        "id": "edge_10",
+        "width_m": 2.0
+      },
+      {
+        "a_room": "cell_2_2_video_61b91dbeb9026dc7_chevron_cross_corridor_v2_north_south_socket_v1",
+        "a_side": "south",
+        "axis": "x",
+        "b_room": "cell_2_3_godot_early_pocket_three_way_v1",
+        "b_side": "north",
+        "doorway_center_plan": [
+          50.0,
+          0.0,
+          60
+        ],
+        "height_m": 3.0,
+        "id": "edge_11",
+        "width_m": 2.0
+      },
+      {
+        "a_room": "cell_3_2_video_c9115d943f6c3fe4_wooden_verdure_hall_v2_north_south_socket_v1",
+        "a_side": "south",
+        "axis": "x",
+        "b_room": "cell_3_3_godot_early_pocket_three_way_v1",
+        "b_side": "north",
+        "doorway_center_plan": [
+          70.0,
+          0.0,
+          60
+        ],
+        "height_m": 3.0,
+        "id": "edge_12",
+        "width_m": 2.0
+      },
+      {
+        "a_room": "cell_1_3_godot_early_pocket_three_way_v1",
+        "a_side": "east",
+        "axis": "z",
+        "b_room": "cell_2_3_godot_early_pocket_three_way_v1",
+        "b_side": "west",
+        "doorway_center_plan": [
+          40,
+          0.0,
+          70.0
+        ],
+        "height_m": 3.0,
+        "id": "edge_13",
+        "width_m": 2.0
+      },
+      {
+        "a_room": "cell_1_3_godot_early_pocket_three_way_v1",
+        "a_side": "south",
+        "axis": "x",
+        "b_room": "hall_v2#0",
+        "b_side": "north",
+        "doorway_center_plan": [
+          30.0,
+          0.0,
+          80
+        ],
+        "height_m": 3.0,
+        "id": "edge_14",
+        "width_m": 2.0
+      },
+      {
+        "a_room": "cell_2_3_godot_early_pocket_three_way_v1",
+        "a_side": "east",
+        "axis": "z",
+        "b_room": "cell_3_3_godot_early_pocket_three_way_v1",
+        "b_side": "west",
+        "doorway_center_plan": [
+          60,
+          0.0,
+          70.0
+        ],
+        "height_m": 3.0,
+        "id": "edge_15",
+        "width_m": 2.0
+      },
+      {
+        "a_room": "cell_3_3_godot_early_pocket_three_way_v1",
+        "a_side": "south",
+        "axis": "x",
+        "b_room": "cathedral#0",
+        "b_side": "north",
+        "doorway_center_plan": [
+          70.0,
+          0.0,
+          80
+        ],
+        "height_m": 3.0,
+        "id": "edge_16",
+        "width_m": 2.0
+      }
+    ],
+    "levels": [
+      {
+        "anchor_plan_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "id": "level0_main",
+        "index": 0,
+        "label": "Level 0 - catalogue cell maze + measured rooms"
+      },
+      {
+        "anchor_plan_m": [
+          100.0,
+          0.0,
+          0.0
+        ],
+        "id": "level1_annex",
+        "index": 1,
+        "label": "Level 1 - portal annex (missing-socket vaults)"
+      }
+    ],
+    "portal_pads": [
+      {
+        "center_plan_m": [
+          140.0,
+          50.0
+        ],
+        "exit_plan_m": [
+          140,
+          48.2
+        ],
+        "id": "pad_vault_0",
+        "kind": "pair",
+        "level": 1,
+        "linked_pad": "pad_gallery_0",
+        "node_origin": [
+          140,
+          50
+        ],
+        "node_size": [
+          2,
+          2
+        ],
+        "room_id": "vault_0_video_d92fc1fa764aa3a2_snow_garden_courtyard_v2"
+      },
+      {
+        "center_plan_m": [
+          105.0,
+          11.0
+        ],
+        "exit_plan_m": [
+          105.0,
+          9.2
+        ],
+        "id": "pad_gallery_0",
+        "kind": "pair",
+        "level": 1,
+        "linked_pad": "pad_vault_0",
+        "node_origin": [
+          105,
+          11
+        ],
+        "node_size": [
+          2,
+          2
+        ],
+        "room_id": "level1_gallery#0"
+      },
+      {
+        "center_plan_m": [
+          180.0,
+          10.0
+        ],
+        "exit_plan_m": [
+          180,
+          8.2
+        ],
+        "id": "pad_vault_1",
+        "kind": "pair",
+        "level": 1,
+        "linked_pad": "pad_gallery_1",
+        "node_origin": [
+          180,
+          10
+        ],
+        "node_size": [
+          2,
+          2
+        ],
+        "room_id": "vault_1_godot_gopro_industrial_hall_frame1097_v1"
+      },
+      {
+        "center_plan_m": [
+          105.0,
+          18.0
+        ],
+        "exit_plan_m": [
+          105.0,
+          16.2
+        ],
+        "id": "pad_gallery_1",
+        "kind": "pair",
+        "level": 1,
+        "linked_pad": "pad_vault_1",
+        "node_origin": [
+          105,
+          18
+        ],
+        "node_size": [
+          2,
+          2
+        ],
+        "room_id": "level1_gallery#0"
+      },
+      {
+        "center_plan_m": [
+          140.0,
+          30.0
+        ],
+        "exit_plan_m": [
+          140,
+          28.2
+        ],
+        "id": "pad_vault_2",
+        "kind": "pair",
+        "level": 1,
+        "linked_pad": "pad_gallery_2",
+        "node_origin": [
+          140,
+          30
+        ],
+        "node_size": [
+          2,
+          2
+        ],
+        "room_id": "vault_2_video_22909eb734e4d8e2_slot_canyon_courtyard_v1"
+      },
+      {
+        "center_plan_m": [
+          105.0,
+          25.0
+        ],
+        "exit_plan_m": [
+          105.0,
+          23.2
+        ],
+        "id": "pad_gallery_2",
+        "kind": "pair",
+        "level": 1,
+        "linked_pad": "pad_vault_2",
+        "node_origin": [
+          105,
+          25
+        ],
+        "node_size": [
+          2,
+          2
+        ],
+        "room_id": "level1_gallery#0"
+      },
+      {
+        "center_plan_m": [
+          160.0,
+          10.0
+        ],
+        "exit_plan_m": [
+          160,
+          8.2
+        ],
+        "id": "pad_vault_3",
+        "kind": "pair",
+        "level": 1,
+        "linked_pad": "pad_gallery_3",
+        "node_origin": [
+          160,
+          10
+        ],
+        "node_size": [
+          2,
+          2
+        ],
+        "room_id": "vault_3_video_61b91dbeb9026dc7_chevron_cross_corridor_v1"
+      },
+      {
+        "center_plan_m": [
+          105.0,
+          32.0
+        ],
+        "exit_plan_m": [
+          105.0,
+          30.2
+        ],
+        "id": "pad_gallery_3",
+        "kind": "pair",
+        "level": 1,
+        "linked_pad": "pad_vault_3",
+        "node_origin": [
+          105,
+          32
+        ],
+        "node_size": [
+          2,
+          2
+        ],
+        "room_id": "level1_gallery#0"
+      },
+      {
+        "center_plan_m": [
+          180.0,
+          50.0
+        ],
+        "exit_plan_m": [
+          180,
+          48.2
+        ],
+        "id": "pad_vault_4",
+        "kind": "pair",
+        "level": 1,
+        "linked_pad": "pad_gallery_4",
+        "node_origin": [
+          180,
+          50
+        ],
+        "node_size": [
+          2,
+          2
+        ],
+        "room_id": "vault_4_video_102caf53423018b7_chevron_corridor_v1"
+      },
+      {
+        "center_plan_m": [
+          105.0,
+          39.0
+        ],
+        "exit_plan_m": [
+          105.0,
+          37.2
+        ],
+        "id": "pad_gallery_4",
+        "kind": "pair",
+        "level": 1,
+        "linked_pad": "pad_vault_4",
+        "node_origin": [
+          105,
+          39
+        ],
+        "node_size": [
+          2,
+          2
+        ],
+        "room_id": "level1_gallery#0"
+      },
+      {
+        "center_plan_m": [
+          160.0,
+          30.0
+        ],
+        "exit_plan_m": [
+          160,
+          28.2
+        ],
+        "id": "pad_vault_5",
+        "kind": "pair",
+        "level": 1,
+        "linked_pad": "pad_gallery_5",
+        "node_origin": [
+          160,
+          30
+        ],
+        "node_size": [
+          2,
+          2
+        ],
+        "room_id": "vault_5_video_2671b32f256a4ee7_chevron_corridor_v1"
+      },
+      {
+        "center_plan_m": [
+          105.0,
+          46.0
+        ],
+        "exit_plan_m": [
+          105.0,
+          44.2
+        ],
+        "id": "pad_gallery_5",
+        "kind": "pair",
+        "level": 1,
+        "linked_pad": "pad_vault_5",
+        "node_origin": [
+          105,
+          46
+        ],
+        "node_size": [
+          2,
+          2
+        ],
+        "room_id": "level1_gallery#0"
+      },
+      {
+        "center_plan_m": [
+          180.0,
+          30.0
+        ],
+        "exit_plan_m": [
+          180,
+          28.2
+        ],
+        "id": "pad_vault_6",
+        "kind": "pair",
+        "level": 1,
+        "linked_pad": "pad_gallery_6",
+        "node_origin": [
+          180,
+          30
+        ],
+        "node_size": [
+          2,
+          2
+        ],
+        "room_id": "vault_6_video_b9161c467ed2d30a_bill_viola_single_room_v1"
+      },
+      {
+        "center_plan_m": [
+          105.0,
+          53.0
+        ],
+        "exit_plan_m": [
+          105.0,
+          51.2
+        ],
+        "id": "pad_gallery_6",
+        "kind": "pair",
+        "level": 1,
+        "linked_pad": "pad_vault_6",
+        "node_origin": [
+          105,
+          53
+        ],
+        "node_size": [
+          2,
+          2
+        ],
+        "room_id": "level1_gallery#0"
+      },
+      {
+        "center_plan_m": [
+          10.0,
+          70.0
+        ],
+        "exit_plan_m": [
+          10.0,
+          68.0
+        ],
+        "id": "pad_level0_next",
+        "kind": "next",
+        "level": 0,
+        "linked_pad": "pad_level1_entry",
+        "node_origin": [
+          10,
+          70
+        ],
+        "node_size": [
+          2,
+          2
+        ],
+        "room_id": "cell_0_3_godot_early_pocket_single_west_v1"
+      },
+      {
+        "center_plan_m": [
+          105.0,
+          3.0
+        ],
+        "exit_plan_m": [
+          105.0,
+          4.6
+        ],
+        "id": "pad_level1_entry",
+        "kind": "next",
+        "level": 1,
+        "linked_pad": "pad_level0_next",
+        "node_origin": [
+          105,
+          3
+        ],
+        "node_size": [
+          2,
+          2
+        ],
+        "room_id": "level1_gallery#0"
+      },
+      {
+        "center_plan_m": [
+          70.0,
+          88.0
+        ],
+        "exit_plan_m": [
+          70.6,
+          86.4
+        ],
+        "id": "pad_cathedral_pair",
+        "kind": "pair",
+        "level": 0,
+        "linked_pad": "pad_hall_pair",
+        "node_origin": [
+          70,
+          88
+        ],
+        "node_size": [
+          2,
+          2
+        ],
+        "room_id": "cathedral#0"
+      },
+      {
+        "center_plan_m": [
+          30.0,
+          109.0
+        ],
+        "exit_plan_m": [
+          28.6,
+          107.4
+        ],
+        "id": "pad_hall_pair",
+        "kind": "pair",
+        "level": 0,
+        "linked_pad": "pad_cathedral_pair",
+        "node_origin": [
+          30,
+          109
+        ],
+        "node_size": [
+          2,
+          2
+        ],
+        "room_id": "hall_v2#0"
+      },
+      {
+        "center_plan_m": [
+          30.0,
+          10.0
+        ],
+        "destinations": [
+          "pad_level1_entry",
+          "pad_cathedral_pair",
+          "pad_hall_pair",
+          "pad_vault_0"
+        ],
+        "exit_plan_m": [
+          30.0,
+          8.0
+        ],
+        "id": "pad_level0_random",
+        "kind": "random",
+        "level": 0,
+        "node_origin": [
+          30,
+          10
+        ],
+        "node_size": [
+          2,
+          2
+        ],
+        "room_id": "cell_1_0_godot_later_bay_column_bounded_v1"
+      }
+    ],
+    "portal_pairs": [
+      {
+        "a": "pad_cathedral_pair",
+        "b": "pad_hall_pair",
+        "id": "cathedral_hall_pair",
+        "kind": "pair"
+      },
+      {
+        "a": "pad_level0_next",
+        "b": "pad_level1_entry",
+        "id": "level0_level1_next",
+        "kind": "next"
+      },
+      {
+        "a": "pad_gallery_0",
+        "b": "pad_vault_0",
+        "id": "gallery_vault_0",
+        "kind": "pair"
+      },
+      {
+        "a": "pad_gallery_1",
+        "b": "pad_vault_1",
+        "id": "gallery_vault_1",
+        "kind": "pair"
+      },
+      {
+        "a": "pad_gallery_2",
+        "b": "pad_vault_2",
+        "id": "gallery_vault_2",
+        "kind": "pair"
+      },
+      {
+        "a": "pad_gallery_3",
+        "b": "pad_vault_3",
+        "id": "gallery_vault_3",
+        "kind": "pair"
+      },
+      {
+        "a": "pad_gallery_4",
+        "b": "pad_vault_4",
+        "id": "gallery_vault_4",
+        "kind": "pair"
+      },
+      {
+        "a": "pad_gallery_5",
+        "b": "pad_vault_5",
+        "id": "gallery_vault_5",
+        "kind": "pair"
+      },
+      {
+        "a": "pad_gallery_6",
+        "b": "pad_vault_6",
+        "id": "gallery_vault_6",
+        "kind": "pair"
+      }
+    ],
+    "random_sequence": [
+      "pad_cathedral_pair",
+      "pad_hall_pair",
+      "pad_vault_0",
+      "pad_level1_entry",
+      "pad_level1_entry",
+      "pad_vault_0",
+      "pad_cathedral_pair",
+      "pad_level1_entry",
+      "pad_vault_0",
+      "pad_level1_entry",
+      "pad_level1_entry",
+      "pad_vault_0",
+      "pad_vault_0",
+      "pad_cathedral_pair",
+      "pad_cathedral_pair",
+      "pad_vault_0"
+    ],
+    "spawn": {
+      "level": 0,
+      "look_target_plan": [
+        69.814,
+        1.1,
+        90.13
+      ],
+      "position_plan": [
+        69.206,
+        0.02,
+        84.16
+      ]
+    }
+  },
+  "counts": {
+    "cells_measured": 2,
+    "doors": 5,
+    "edges": 17,
+    "fit_modules": 9,
+    "missing_socket_modules": 7,
+    "overflow_modules": 3,
+    "portal_pads": 19,
+    "rooms_catalogue_fit_shells": 16,
+    "rooms_catalogue_missing_socket_vaults": 7,
+    "rooms_gallery": 1,
+    "rooms_measured": 2,
+    "rooms_total_excluding_gallery": 25
+  },
+  "date": "2026-12-14",
+  "generation": {
+    "capped_serve": {
+      "doors": {
+        "closed_count": 0,
+        "doors": 5,
+        "events": [
+          {
+            "cause": "proximity",
+            "event": "open",
+            "gametime": 13,
+            "id": "door_0"
+          },
+          {
+            "cause": "timeout",
+            "event": "closing",
+            "gametime": 25,
+            "id": "door_0"
+          }
+        ],
+        "open": 0,
+        "opened_count": 0
+      },
+      "geometry": {
+        "added_boxes": 152,
+        "aux_lights": 40,
+        "elapsed_ms": 14.312,
+        "removed_subcells": 850,
+        "stats": {
+          "catalogue_shells": 16,
+          "catalogue_vaults": 7,
+          "gallery_shells": 1,
+          "measured_voxels": 2,
+          "scene_nodes": 1648
+        },
+        "subcells": 104054
+      },
+      "issue": 412,
+      "placement": {
+        "door_blockers": 30,
+        "door_entities": 10,
+        "elapsed_ms": 403.17,
+        "lights_placed": 40,
+        "nodes_per_second": 65391,
+        "nodes_placed": 25546,
+        "portal_nodes": 76,
+        "portal_pads": 19,
+        "readback": {
+          "checked": 25546,
+          "elapsed_ms": 6.796,
+          "mismatches": 0
+        }
+      },
+      "portals": {
+        "level_changes": 0,
+        "pads": 19,
+        "transitions": [
+          {
+            "from": "pad_level0_next",
+            "from_level": 0,
+            "gametime": 33,
+            "kind": "next",
+            "player": "maze",
+            "to": "pad_level1_entry",
+            "to_level": 1
+          },
+          {
+            "from": "pad_gallery_0",
+            "from_level": 1,
+            "gametime": 40,
+            "kind": "pair",
+            "player": "maze",
+            "to": "pad_vault_0",
+            "to_level": 1
+          },
+          {
+            "from": "pad_level0_random",
+            "from_level": 1,
+            "gametime": 47,
+            "kind": "random",
+            "player": "maze",
+            "to": "pad_cathedral_pair",
+            "to_level": 0
+          }
+        ]
+      },
+      "rooms": {
+        "cells_measured": 2,
+        "doors": 5,
+        "edges": 17,
+        "fit_modules": 9,
+        "missing_socket_modules": 7,
+        "overflow_modules": 3,
+        "portal_pads": 19,
+        "rooms_catalogue_fit_shells": 16,
+        "rooms_catalogue_missing_socket_vaults": 7,
+        "rooms_gallery": 1,
+        "rooms_measured": 2,
+        "rooms_total_excluding_gallery": 25
+      },
+      "schema": "luanti-maze-generation/1",
+      "seed": 412,
+      "total_wall_ms": 1759.053
+    },
+    "measure_run": {
+      "engine": {
+        "luajit": "LuaJIT 2.1.1741730670",
+        "version": {
+          "is_dev": false,
+          "project": "Luanti",
+          "proto_max": 54,
+          "proto_min": 37,
+          "string": "5.18.1"
+        }
+      },
+      "errors": null,
+      "generation": {
+        "doors": {
+          "closed_count": 0,
+          "doors": 5,
+          "events": null,
+          "open": 0,
+          "opened_count": 0
+        },
+        "geometry": {
+          "added_boxes": 152,
+          "aux_lights": 40,
+          "elapsed_ms": 12.285,
+          "removed_subcells": 850,
+          "stats": {
+            "catalogue_shells": 16,
+            "catalogue_vaults": 7,
+            "gallery_shells": 1,
+            "measured_voxels": 2,
+            "scene_nodes": 1648
+          },
+          "subcells": 104054
+        },
+        "issue": 412,
+        "placement": {
+          "door_blockers": 30,
+          "door_entities": 10,
+          "elapsed_ms": 362.972,
+          "lights_placed": 40,
+          "nodes_per_second": 72973,
+          "nodes_placed": 25546,
+          "portal_nodes": 76,
+          "portal_pads": 19,
+          "readback": {
+            "checked": 25546,
+            "elapsed_ms": 6.675,
+            "mismatches": 0
+          }
+        },
+        "portals": {
+          "level_changes": 0,
+          "pads": 19,
+          "transitions": null
+        },
+        "rooms": {
+          "cells_measured": 2,
+          "doors": 5,
+          "edges": 17,
+          "fit_modules": 9,
+          "missing_socket_modules": 7,
+          "overflow_modules": 3,
+          "portal_pads": 19,
+          "rooms_catalogue_fit_shells": 16,
+          "rooms_catalogue_missing_socket_vaults": 7,
+          "rooms_gallery": 1,
+          "rooms_measured": 2,
+          "rooms_total_excluding_gallery": 25
+        },
+        "schema": "luanti-maze-generation/1",
+        "seed": 412,
+        "total_wall_ms": 1717.97
+      },
+      "issue": 412,
+      "phases": {
+        "emerge": {
+          "actions": {
+            "cancelled": 28,
+            "errored": 0,
+            "from_disk": 0,
+            "from_memory": 197,
+            "generated": 9
+          },
+          "bounds": {
+            "maxp": [
+              446,
+              104,
+              373
+            ],
+            "minp": [
+              255,
+              94,
+              255
+            ]
+          },
+          "elapsed_ms": 287.479
+        },
+        "forceload": {
+          "blocks": 333,
+          "elapsed_ms": 0.966,
+          "forceloaded": 660,
+          "range": {
+            "first": {
+              "x": 14,
+              "y": 4,
+              "z": 14
+            },
+            "last": {
+              "x": 28,
+              "y": 7,
+              "z": 24
+            }
+          },
+          "settle_seconds": 1
+        },
+        "geometry": {
+          "added_boxes": 152,
+          "aux_lights": 40,
+          "elapsed_ms": 12.285,
+          "removed_subcells": 850,
+          "stats": {
+            "catalogue_shells": 16,
+            "catalogue_vaults": 7,
+            "gallery_shells": 1,
+            "measured_voxels": 2,
+            "scene_nodes": 1648
+          },
+          "subcells": 104054
+        },
+        "node_cells": {
+          "elapsed_ms": 9.791,
+          "node_cells": 25546
+        },
+        "placement": {
+          "door_blockers": 30,
+          "door_entities": 10,
+          "elapsed_ms": 362.972,
+          "lights_placed": 40,
+          "nodes_per_second": 72973,
+          "nodes_placed": 25546,
+          "portal_nodes": 76,
+          "portal_pads": 19,
+          "readback": {
+            "checked": 25546,
+            "elapsed_ms": 6.675,
+            "mismatches": 0
+          }
+        },
+        "plan": {
+          "bytes": 51514,
+          "read_ms": 1.274,
+          "schema": "luanti-maze-plan/1",
+          "seed": 412,
+          "sha256": "1c80ee5fa09ea1fd00870cb1340a5532830ba79550537a1345bac948b0e074ba"
+        },
+        "register": {
+          "register_ms": 3.932
+        },
+        "room_counts": {
+          "cells_measured": 2,
+          "doors": 5,
+          "edges": 17,
+          "fit_modules": 9,
+          "missing_socket_modules": 7,
+          "overflow_modules": 3,
+          "portal_pads": 19,
+          "rooms_catalogue_fit_shells": 16,
+          "rooms_catalogue_missing_socket_vaults": 7,
+          "rooms_gallery": 1,
+          "rooms_measured": 2,
+          "rooms_total_excluding_gallery": 25
+        },
+        "scenes": {
+          "load_ms": 3.673,
+          "loaded": 2
+        },
+        "total_wall_ms": 1717.97
+      },
+      "plan_summary": {
+        "catalogue_counts": {
+          "fit": 9,
+          "missing_socket": 7,
+          "overflow": 3
+        },
+        "cell_size_m": 20,
+        "counts": {
+          "cells_measured": 2,
+          "doors": 5,
+          "edges": 17,
+          "fit_modules": 9,
+          "missing_socket_modules": 7,
+          "overflow_modules": 3,
+          "portal_pads": 19,
+          "rooms_catalogue_fit_shells": 16,
+          "rooms_catalogue_missing_socket_vaults": 7,
+          "rooms_gallery": 1,
+          "rooms_measured": 2,
+          "rooms_total_excluding_gallery": 25
+        },
+        "lattice_m": 0.5,
+        "seed": 412,
+        "socket_handling": {
+          "fit": [
+            {
+              "handling": "socket_connected_grid_or_cell_shell",
+              "id": "godot_early_pocket_pass_through_v1",
+              "outward_sides": [
+                "east",
+                "west"
+              ],
+              "socket_ids": [
+                "west",
+                "east"
+              ],
+              "status": "fit"
+            },
+            {
+              "handling": "socket_connected_grid_or_cell_shell",
+              "id": "godot_early_pocket_single_west_v1",
+              "outward_sides": [
+                "west"
+              ],
+              "socket_ids": [
+                "west"
+              ],
+              "status": "fit"
+            },
+            {
+              "handling": "socket_connected_grid_or_cell_shell",
+              "id": "godot_early_pocket_three_way_v1",
+              "outward_sides": [
+                "east",
+                "south",
+                "west"
+              ],
+              "socket_ids": [
+                "west",
+                "east",
+                "north"
+              ],
+              "status": "fit"
+            },
+            {
+              "handling": "socket_connected_grid_or_cell_shell",
+              "id": "godot_later_bay_column_bounded_v1",
+              "outward_sides": [
+                "east"
+              ],
+              "socket_ids": [
+                "east"
+              ],
+              "status": "fit"
+            },
+            {
+              "handling": "socket_connected_grid_or_cell_shell",
+              "id": "godot_source_textured_large_room_hall_end_v1",
+              "outward_sides": [
+                "east"
+              ],
+              "socket_ids": [
+                "hall_end"
+              ],
+              "status": "fit"
+            },
+            {
+              "handling": "socket_connected_grid_or_cell_shell",
+              "id": "video_102caf53423018b7_chevron_corridor_v2_north_south_socket_v1",
+              "outward_sides": [
+                "north",
+                "south"
+              ],
+              "socket_ids": [
+                "north",
+                "south"
+              ],
+              "status": "fit"
+            },
+            {
+              "handling": "socket_connected_grid_or_cell_shell",
+              "id": "video_2671b32f256a4ee7_chevron_corridor_v2_north_south_socket_v1",
+              "outward_sides": [
+                "north",
+                "south"
+              ],
+              "socket_ids": [
+                "north",
+                "south"
+              ],
+              "status": "fit"
+            },
+            {
+              "handling": "socket_connected_grid_or_cell_shell",
+              "id": "video_61b91dbeb9026dc7_chevron_cross_corridor_v2_north_south_socket_v1",
+              "outward_sides": [
+                "north",
+                "south"
+              ],
+              "socket_ids": [
+                "north",
+                "south"
+              ],
+              "status": "fit"
+            },
+            {
+              "handling": "socket_connected_grid_or_cell_shell",
+              "id": "video_c9115d943f6c3fe4_wooden_verdure_hall_v2_north_south_socket_v1",
+              "outward_sides": [
+                "north",
+                "south"
+              ],
+              "socket_ids": [
+                "north",
+                "south"
+              ],
+              "status": "fit"
+            }
+          ],
+          "missing_socket": [
+            {
+              "handling": "portal_only_level1_vault",
+              "id": "video_d92fc1fa764aa3a2_snow_garden_courtyard_v2",
+              "reason": "no_socket_declared",
+              "socket_declared": false,
+              "status": "missing_socket",
+              "vault_room_id": "vault_0_video_d92fc1fa764aa3a2_snow_garden_courtyard_v2"
+            },
+            {
+              "handling": "portal_only_level1_vault",
+              "id": "godot_gopro_industrial_hall_frame1097_v1",
+              "reason": "no_socket_declared",
+              "socket_declared": false,
+              "status": "missing_socket",
+              "vault_room_id": "vault_1_godot_gopro_industrial_hall_frame1097_v1"
+            },
+            {
+              "handling": "portal_only_level1_vault",
+              "id": "video_22909eb734e4d8e2_slot_canyon_courtyard_v1",
+              "reason": "no_socket_declared",
+              "socket_declared": false,
+              "status": "missing_socket",
+              "vault_room_id": "vault_2_video_22909eb734e4d8e2_slot_canyon_courtyard_v1"
+            },
+            {
+              "handling": "portal_only_level1_vault",
+              "id": "video_61b91dbeb9026dc7_chevron_cross_corridor_v1",
+              "reason": "no_socket_declared",
+              "socket_declared": false,
+              "status": "missing_socket",
+              "vault_room_id": "vault_3_video_61b91dbeb9026dc7_chevron_cross_corridor_v1"
+            },
+            {
+              "handling": "portal_only_level1_vault",
+              "id": "video_102caf53423018b7_chevron_corridor_v1",
+              "reason": "no_socket_declared",
+              "socket_declared": false,
+              "status": "missing_socket",
+              "vault_room_id": "vault_4_video_102caf53423018b7_chevron_corridor_v1"
+            },
+            {
+              "handling": "portal_only_level1_vault",
+              "id": "video_2671b32f256a4ee7_chevron_corridor_v1",
+              "reason": "no_socket_declared",
+              "socket_declared": false,
+              "status": "missing_socket",
+              "vault_room_id": "vault_5_video_2671b32f256a4ee7_chevron_corridor_v1"
+            },
+            {
+              "handling": "portal_only_level1_vault",
+              "id": "video_b9161c467ed2d30a_bill_viola_single_room_v1",
+              "reason": "no_socket_declared",
+              "socket_declared": false,
+              "status": "missing_socket",
+              "vault_room_id": "vault_6_video_b9161c467ed2d30a_bill_viola_single_room_v1"
+            }
+          ],
+          "notes": [
+            "7 missing-socket modules fit a 20 m cell but declare no socket; they are placed in Level 1 portal-only vaults reachable only through paired portal pads.",
+            "3 overflow modules do not fit a 20 m cell or have a socket off the footprint edge; they are not rescaled (scale_calibrated=false) and not placed in the maze.",
+            "Measured Cathedral and Hall v2 are larger than the catalogue fits; they occupy dedicated bays attached to the 4x4 grid south edge."
+          ],
+          "overflow": [
+            {
+              "footprint_span_m": [
+                19,
+                10
+              ],
+              "handling": "not_placed_overflow_20m_cell",
+              "id": "godot_source_textured_large_room_v1",
+              "reason": "socket_not_on_footprint_edge",
+              "status": "overflow"
+            },
+            {
+              "footprint_span_m": [
+                10,
+                24
+              ],
+              "handling": "not_placed_overflow_20m_cell",
+              "id": "video_d857abe7a94da9d1_nested_light_corridor_v1",
+              "reason": "footprint_exceeds_cell",
+              "status": "overflow"
+            },
+            {
+              "footprint_span_m": [
+                10,
+                24
+              ],
+              "handling": "not_placed_overflow_20m_cell",
+              "id": "video_d857abe7a94da9d1_nested_light_corridor_v2_north_south_socket_v1",
+              "reason": "footprint_exceeds_cell",
+              "status": "overflow"
+            }
+          ]
+        }
+      },
+      "schema": "luanti-maze-server-metrics/1",
+      "world": {
+        "anchor": [
+          256,
+          96,
+          256
+        ],
+        "gameid": "backroomtest",
+        "path": "worlds/maze",
+        "seed": "412"
+      }
+    },
+    "python_plan_ms": 23.73,
+    "uncapped_serve": {
+      "doors": {
+        "closed_count": 0,
+        "doors": 5,
+        "events": [
+          {
+            "cause": "proximity",
+            "event": "open",
+            "gametime": 65,
+            "id": "door_0"
+          },
+          {
+            "cause": "timeout",
+            "event": "closing",
+            "gametime": 76,
+            "id": "door_0"
+          }
+        ],
+        "open": 0,
+        "opened_count": 0
+      },
+      "geometry": {
+        "added_boxes": 152,
+        "aux_lights": 40,
+        "elapsed_ms": 10.597,
+        "removed_subcells": 850,
+        "stats": {
+          "catalogue_shells": 16,
+          "catalogue_vaults": 7,
+          "gallery_shells": 1,
+          "measured_voxels": 2,
+          "scene_nodes": 1648
+        },
+        "subcells": 104054
+      },
+      "issue": 412,
+      "placement": {
+        "door_blockers": 30,
+        "door_entities": 10,
+        "elapsed_ms": 81.741,
+        "lights_placed": 40,
+        "nodes_per_second": 338375,
+        "nodes_placed": 25546,
+        "portal_nodes": 76,
+        "portal_pads": 19,
+        "readback": {
+          "checked": 25546,
+          "elapsed_ms": 5.659,
+          "mismatches": 0
+        }
+      },
+      "portals": {
+        "level_changes": 0,
+        "pads": 19,
+        "transitions": [
+          {
+            "from": "pad_level0_next",
+            "from_level": 0,
+            "gametime": 84,
+            "kind": "next",
+            "player": "maze",
+            "to": "pad_level1_entry",
+            "to_level": 1
+          },
+          {
+            "from": "pad_gallery_0",
+            "from_level": 1,
+            "gametime": 91,
+            "kind": "pair",
+            "player": "maze",
+            "to": "pad_vault_0",
+            "to_level": 1
+          },
+          {
+            "from": "pad_level0_random",
+            "from_level": 1,
+            "gametime": 99,
+            "kind": "random",
+            "player": "maze",
+            "to": "pad_cathedral_pair",
+            "to_level": 0
+          }
+        ]
+      },
+      "rooms": {
+        "cells_measured": 2,
+        "doors": 5,
+        "edges": 17,
+        "fit_modules": 9,
+        "missing_socket_modules": 7,
+        "overflow_modules": 3,
+        "portal_pads": 19,
+        "rooms_catalogue_fit_shells": 16,
+        "rooms_catalogue_missing_socket_vaults": 7,
+        "rooms_gallery": 1,
+        "rooms_measured": 2,
+        "rooms_total_excluding_gallery": 25
+      },
+      "schema": "luanti-maze-generation/1",
+      "seed": 412,
+      "total_wall_ms": 1165.204
+    }
+  },
+  "gpu_runs": {
+    "capped": {
+      "captures": {
+        "captures/maze_capped_cathedral_spawn_1280x720.jpg": {
+          "bytes": 31763,
+          "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-14-luanti-maze-layer/captures/maze_capped_cathedral_spawn_1280x720.jpg",
+          "resolution": [
+            1280,
+            720
+          ],
+          "sha256": "2d11871c42a96a648eae97464bc08b7a856b17c0b7ce5535970f678778d2c8d3",
+          "source_runtime_png": "/mnt/sharedOs/backrooms-track-a-runtime/luanti/screenshots/maze_gpu/screenshot_20261214_192333.png",
+          "source_sha256": "fd97bcbb6271e50c9db4753a44bff97c5ce2511f803bc8547fca9e08e83cfc3c"
+        },
+        "captures/maze_capped_door_closed_1280x720.jpg": {
+          "bytes": 17889,
+          "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-14-luanti-maze-layer/captures/maze_capped_door_closed_1280x720.jpg",
+          "resolution": [
+            1280,
+            720
+          ],
+          "sha256": "0ce6253ec7259c288b2caf892cf4649ad940e47faeb9587be70f84c92641a85c",
+          "source_runtime_png": "/mnt/sharedOs/backrooms-track-a-runtime/luanti/screenshots/maze_gpu/screenshot_20261214_192336.png",
+          "source_sha256": "0b089213bb20758f72eeb0d7f12d55f381b527b21d1dd1c3b9e6fc39438ef40c"
+        },
+        "captures/maze_capped_door_open_1280x720.jpg": {
+          "bytes": 42644,
+          "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-14-luanti-maze-layer/captures/maze_capped_door_open_1280x720.jpg",
+          "resolution": [
+            1280,
+            720
+          ],
+          "sha256": "979410a48c66d4c6a37e36f97dfa5f958800e603ec15230132cec9f8b67d8873",
+          "source_runtime_png": "/mnt/sharedOs/backrooms-track-a-runtime/luanti/screenshots/maze_gpu/screenshot_20261214_192340.png",
+          "source_sha256": "8dee1ab30469a1e23c1b7fde9092c0a686e62217a73bfef528a15b7366758368"
+        },
+        "captures/maze_capped_hall_v2_1280x720.jpg": {
+          "bytes": 38640,
+          "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-14-luanti-maze-layer/captures/maze_capped_hall_v2_1280x720.jpg",
+          "resolution": [
+            1280,
+            720
+          ],
+          "sha256": "9db37db6fd5c5619c266aba23b4944c4d8309f8347064831b9144298fd3f9c47",
+          "source_runtime_png": "/mnt/sharedOs/backrooms-track-a-runtime/luanti/screenshots/maze_gpu/screenshot_20261214_192349.png",
+          "source_sha256": "21d0420bccb13ac6f3e4c374242c455c8dc55c8e5cf5f08425afeca5e10386c3"
+        },
+        "captures/maze_capped_level1_gallery_1280x720.jpg": {
+          "bytes": 70950,
+          "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-14-luanti-maze-layer/captures/maze_capped_level1_gallery_1280x720.jpg",
+          "resolution": [
+            1280,
+            720
+          ],
+          "sha256": "a7539c1620b1e5257e32cb6c193d5af1d4ebff877749e51741949c08e0e2b062",
+          "source_runtime_png": "/mnt/sharedOs/backrooms-track-a-runtime/luanti/screenshots/maze_gpu/screenshot_20261214_192402.png",
+          "source_sha256": "412a819a2f87645c542c1bde3a3ecbd3f97fcbbccbf8ce8a2d741285398ddae8"
+        },
+        "captures/maze_capped_level1_vault_1280x720.jpg": {
+          "bytes": 64965,
+          "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-14-luanti-maze-layer/captures/maze_capped_level1_vault_1280x720.jpg",
+          "resolution": [
+            1280,
+            720
+          ],
+          "sha256": "1fb00ef9c28c9abd7258c29fa8b89acc2d0435abaa09fdaa86a1003cfda6d5f1",
+          "source_runtime_png": "/mnt/sharedOs/backrooms-track-a-runtime/luanti/screenshots/maze_gpu/screenshot_20261214_192410.png",
+          "source_sha256": "61a5fbd974459b2d20d3ce6ac1e924412dc5e92973056f6ddfeed90673b37c8a"
+        },
+        "captures/maze_capped_maze_room_1280x720.jpg": {
+          "bytes": 29150,
+          "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-14-luanti-maze-layer/captures/maze_capped_maze_room_1280x720.jpg",
+          "resolution": [
+            1280,
+            720
+          ],
+          "sha256": "2d74e1f9cbc7f83c459ffd77d910978c97c6291588bc449720b905f9ef74a121",
+          "source_runtime_png": "/mnt/sharedOs/backrooms-track-a-runtime/luanti/screenshots/maze_gpu/screenshot_20261214_192353.png",
+          "source_sha256": "233a93b59327d4d75da470dc474e3db59c4ec615f343ce2bb2df5ea93391743c"
+        },
+        "captures/maze_capped_maze_room_debug_1280x720.jpg": {
+          "bytes": 35703,
+          "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-14-luanti-maze-layer/captures/maze_capped_maze_room_debug_1280x720.jpg",
+          "resolution": [
+            1280,
+            720
+          ],
+          "sha256": "fb53f9197c010c1c0107142c5d562c9e324c3f1e5aea1dffb2bc766d8e05e6a9",
+          "source_runtime_png": "/mnt/sharedOs/backrooms-track-a-runtime/luanti/screenshots/maze_gpu/screenshot_20261214_192356.png",
+          "source_sha256": "d1025ebf6dbc7b0eef1ae23a7616fcee9db1b09d2c2a2d6d803970b3772f0d9e"
+        }
+      },
+      "client_errors": 0,
+      "client_gpu_libs_loaded": [
+        "/usr/lib/x86_64-linux-gnu/libGL.so.1.7.0",
+        "/usr/lib/x86_64-linux-gnu/libGLX_nvidia.so.595.112.07",
+        "/usr/lib/x86_64-linux-gnu/libGLX.so.0.0.0",
+        "/usr/lib/x86_64-linux-gnu/libnvidia-allocator.so.595.112.07",
+        "/usr/lib/x86_64-linux-gnu/libnvidia-glcore.so.595.112.07",
+        "/usr/lib/x86_64-linux-gnu/libnvidia-glsi.so.595.112.07",
+        "/usr/lib/x86_64-linux-gnu/libnvidia-gpucomp.so.595.112.07",
+        "/usr/lib/x86_64-linux-gnu/libnvidia-tls.so.595.112.07"
+      ],
+      "client_peak_rss_kib": 669668,
+      "client_rss_end_kib": 470032,
+      "debug_overlay": {
+        "drawtime_ms": 0.1,
+        "dtime_jitter_percent": 1124.1,
+        "fps": 59,
+        "raw_line": "LuantiS.18.1] FPS 59 | drawtime. 0.1ms | dtime jitter, 1124.1% | view range. 80 | RTT. 1.00ms"
+      },
+      "gpu_compute_processes_during": [
+        "3725906, /usr/bin/solidcraft, 494 MiB",
+        "3835173, /usr/bin/solidcraft, 200 MiB"
+      ],
+      "guard": {
+        "free_vram_gib": 9.455,
+        "gpu_processes_of_ours": 0,
+        "ok": true,
+        "operator_processes": 11,
+        "total_available_gib": 45.133
+      },
+      "pmon_luanti_lines": [
+        "0    2646876     G      -      -      -      -      -      -    luanti"
+      ],
+      "renderer": {
+        "renderer": "NVIDIA GeForce RTX 4070 Ti/PCIe/SSE2",
+        "software_llvmpipe": false,
+        "using_renderer": "4.6.0 NVIDIA 595.112.07",
+        "vendor_is_nvidia": true
+      },
+      "server_errors": 0,
+      "server_metrics_tour": {
+        "completed": true,
+        "doors": {
+          "closed_count": 1,
+          "doors": 5,
+          "events": [
+            {
+              "cause": "proximity",
+              "event": "open",
+              "gametime": 13,
+              "id": "door_0"
+            },
+            {
+              "cause": "timeout",
+              "event": "closing",
+              "gametime": 25,
+              "id": "door_0"
+            }
+          ],
+          "open": 0,
+          "opened_count": 1
+        },
+        "portals": {
+          "level_changes": 2,
+          "pads": 19,
+          "transitions": [
+            {
+              "from": "pad_level0_next",
+              "from_level": 0,
+              "gametime": 33,
+              "kind": "next",
+              "player": "maze",
+              "to": "pad_level1_entry",
+              "to_level": 1
+            },
+            {
+              "from": "pad_gallery_0",
+              "from_level": 1,
+              "gametime": 40,
+              "kind": "pair",
+              "player": "maze",
+              "to": "pad_vault_0",
+              "to_level": 1
+            },
+            {
+              "from": "pad_level0_random",
+              "from_level": 1,
+              "gametime": 47,
+              "kind": "random",
+              "player": "maze",
+              "to": "pad_cathedral_pair",
+              "to_level": 0
+            }
+          ]
+        }
+      },
+      "tag": "gpu_capped",
+      "tour": {
+        "door_events": [
+          {
+            "detail": "cause=proximity",
+            "event": "open",
+            "id": "door_0"
+          },
+          {
+            "detail": "cause=timeout",
+            "event": "closing",
+            "id": "door_0"
+          },
+          {
+            "detail": "triggers=1",
+            "event": "closed",
+            "id": "door_0"
+          }
+        ],
+        "level_events": [
+          "player=maze level=0->1 at=pad_level1_entry",
+          "player=maze level=1->0 at=pad_cathedral_pair"
+        ],
+        "portal_events": [
+          "player=maze kind=next from=pad_level0_next to=pad_level1_entry level=0->1",
+          "player=maze kind=pair from=pad_gallery_0 to=pad_vault_0 level=1->1",
+          "player=maze kind=random from=pad_level0_random to=pad_cathedral_pair level=1->0"
+        ],
+        "tour_done": true,
+        "views_ready": [
+          "cathedral_spawn",
+          "door_closed",
+          "door_open",
+          "walk_start",
+          "hall_v2",
+          "maze_room",
+          "level1_gallery",
+          "level1_vault"
+        ]
+      },
+      "virtual_display": {},
+      "vram": {
+        "after": {
+          "free_mib": 9285,
+          "name": "NVIDIA GeForce RTX 4070 Ti",
+          "total_mib": 12282,
+          "used_mib": 2585
+        },
+        "after_delta_mib": -15,
+        "before": {
+          "free_mib": 9270,
+          "name": "NVIDIA GeForce RTX 4070 Ti",
+          "total_mib": 12282,
+          "used_mib": 2600
+        },
+        "during": {
+          "free_mib": 9005,
+          "name": "NVIDIA GeForce RTX 4070 Ti",
+          "total_mib": 12282,
+          "used_mib": 2865
+        },
+        "during_delta_mib": 265
+      },
+      "walk": {
+        "end": [
+          266.5,
+          96.5,
+          282.497
+        ],
+        "found": true,
+        "horizontal_displacement_m": 10.997,
+        "max_abs_vertical_change_m": 0.02,
+        "moved": true,
+        "start": [
+          266.5,
+          96.52,
+          271.5
+        ],
+        "stayed_on_floor": true
+      },
+      "window_title": "Luanti 5.18.1 [Multiplayer] [4.6.0 NVIDIA 595.112.07]"
+    },
+    "uncapped": {
+      "captures": {
+        "captures/maze_uncapped_cathedral_spawn_1280x720.jpg": {
+          "bytes": 31763,
+          "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-14-luanti-maze-layer/captures/maze_uncapped_cathedral_spawn_1280x720.jpg",
+          "resolution": [
+            1280,
+            720
+          ],
+          "sha256": "2d11871c42a96a648eae97464bc08b7a856b17c0b7ce5535970f678778d2c8d3",
+          "source_runtime_png": "/mnt/sharedOs/backrooms-track-a-runtime/luanti/screenshots/maze_gpu_uncapped/screenshot_20261214_192433.png",
+          "source_sha256": "fd97bcbb6271e50c9db4753a44bff97c5ce2511f803bc8547fca9e08e83cfc3c"
+        },
+        "captures/maze_uncapped_door_closed_1280x720.jpg": {
+          "bytes": 17889,
+          "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-14-luanti-maze-layer/captures/maze_uncapped_door_closed_1280x720.jpg",
+          "resolution": [
+            1280,
+            720
+          ],
+          "sha256": "0ce6253ec7259c288b2caf892cf4649ad940e47faeb9587be70f84c92641a85c",
+          "source_runtime_png": "/mnt/sharedOs/backrooms-track-a-runtime/luanti/screenshots/maze_gpu_uncapped/screenshot_20261214_192435.png",
+          "source_sha256": "0b089213bb20758f72eeb0d7f12d55f381b527b21d1dd1c3b9e6fc39438ef40c"
+        },
+        "captures/maze_uncapped_door_open_1280x720.jpg": {
+          "bytes": 42641,
+          "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-14-luanti-maze-layer/captures/maze_uncapped_door_open_1280x720.jpg",
+          "resolution": [
+            1280,
+            720
+          ],
+          "sha256": "775ff8982886e2b9a911217298e9aa52c26f8fb6d147f9233d9ccc2f3ff212b1",
+          "source_runtime_png": "/mnt/sharedOs/backrooms-track-a-runtime/luanti/screenshots/maze_gpu_uncapped/screenshot_20261214_192439.png",
+          "source_sha256": "223996c051e48ceab216b69ad573ee7410f6be3a5e427448107602ad16b59180"
+        },
+        "captures/maze_uncapped_hall_v2_1280x720.jpg": {
+          "bytes": 38640,
+          "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-14-luanti-maze-layer/captures/maze_uncapped_hall_v2_1280x720.jpg",
+          "resolution": [
+            1280,
+            720
+          ],
+          "sha256": "9db37db6fd5c5619c266aba23b4944c4d8309f8347064831b9144298fd3f9c47",
+          "source_runtime_png": "/mnt/sharedOs/backrooms-track-a-runtime/luanti/screenshots/maze_gpu_uncapped/screenshot_20261214_192448.png",
+          "source_sha256": "21d0420bccb13ac6f3e4c374242c455c8dc55c8e5cf5f08425afeca5e10386c3"
+        },
+        "captures/maze_uncapped_level1_gallery_1280x720.jpg": {
+          "bytes": 67080,
+          "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-14-luanti-maze-layer/captures/maze_uncapped_level1_gallery_1280x720.jpg",
+          "resolution": [
+            1280,
+            720
+          ],
+          "sha256": "82986db778353aeaa0795a754cb6a621d25b0c6acda5a89ac09860dcd5f8ce76",
+          "source_runtime_png": "/mnt/sharedOs/backrooms-track-a-runtime/luanti/screenshots/maze_gpu_uncapped/screenshot_20261214_192502.png",
+          "source_sha256": "61e7da059ad5fd52effc53015ce69f29380aa9d8f94b67e09717ca8d1eecc00b"
+        },
+        "captures/maze_uncapped_level1_vault_1280x720.jpg": {
+          "bytes": 58556,
+          "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-14-luanti-maze-layer/captures/maze_uncapped_level1_vault_1280x720.jpg",
+          "resolution": [
+            1280,
+            720
+          ],
+          "sha256": "4646f420b1c2c559d3dc61d5b8a80f2b10ca4d229c370e1bf3a18cc8e1b6394a",
+          "source_runtime_png": "/mnt/sharedOs/backrooms-track-a-runtime/luanti/screenshots/maze_gpu_uncapped/screenshot_20261214_192509.png",
+          "source_sha256": "b92795113c653e0783d5da5c43b5b5133ecda2988ca9b0a5082c95b816ef91e9"
+        },
+        "captures/maze_uncapped_maze_room_1280x720.jpg": {
+          "bytes": 29150,
+          "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-14-luanti-maze-layer/captures/maze_uncapped_maze_room_1280x720.jpg",
+          "resolution": [
+            1280,
+            720
+          ],
+          "sha256": "2d74e1f9cbc7f83c459ffd77d910978c97c6291588bc449720b905f9ef74a121",
+          "source_runtime_png": "/mnt/sharedOs/backrooms-track-a-runtime/luanti/screenshots/maze_gpu_uncapped/screenshot_20261214_192453.png",
+          "source_sha256": "233a93b59327d4d75da470dc474e3db59c4ec615f343ce2bb2df5ea93391743c"
+        },
+        "captures/maze_uncapped_maze_room_debug_1280x720.jpg": {
+          "bytes": 35994,
+          "path": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-14-luanti-maze-layer/captures/maze_uncapped_maze_room_debug_1280x720.jpg",
+          "resolution": [
+            1280,
+            720
+          ],
+          "sha256": "5798ccaa6ab5e4a8fa667410b55529cab85d80a303a15e7521c2f5e6f9c1fd89",
+          "source_runtime_png": "/mnt/sharedOs/backrooms-track-a-runtime/luanti/screenshots/maze_gpu_uncapped/screenshot_20261214_192455.png",
+          "source_sha256": "2e9a7b23cb67750884f9b7d6eb4834119de538ca53c488274dd3efc8c1521053"
+        }
+      },
+      "client_errors": 0,
+      "client_gpu_libs_loaded": [
+        "/usr/lib/x86_64-linux-gnu/libGL.so.1.7.0",
+        "/usr/lib/x86_64-linux-gnu/libGLX_nvidia.so.595.112.07",
+        "/usr/lib/x86_64-linux-gnu/libGLX.so.0.0.0",
+        "/usr/lib/x86_64-linux-gnu/libnvidia-allocator.so.595.112.07",
+        "/usr/lib/x86_64-linux-gnu/libnvidia-glcore.so.595.112.07",
+        "/usr/lib/x86_64-linux-gnu/libnvidia-glsi.so.595.112.07",
+        "/usr/lib/x86_64-linux-gnu/libnvidia-gpucomp.so.595.112.07",
+        "/usr/lib/x86_64-linux-gnu/libnvidia-tls.so.595.112.07"
+      ],
+      "client_peak_rss_kib": 628592,
+      "client_rss_end_kib": 584180,
+      "debug_overlay": {
+        "drawtime_ms": 0.0,
+        "dtime_jitter_percent": 10447.2,
+        "fps": 999,
+        "raw_line": "Luanti5.18.1 |] FPS: 999 | drawtime: 0.0ms | dtime jitter, 10447.2% | view range: 80 | RTT. 1.00ms"
+      },
+      "gpu_compute_processes_during": [
+        "3725906, /usr/bin/solidcraft, 494 MiB",
+        "3835173, /usr/bin/solidcraft, 200 MiB"
+      ],
+      "guard": {
+        "free_vram_gib": 9.476,
+        "gpu_processes_of_ours": 0,
+        "ok": true,
+        "operator_processes": 11,
+        "total_available_gib": 45.154
+      },
+      "pmon_luanti_lines": [
+        "0    2649391     G     18      8      -      -      -      -    luanti"
+      ],
+      "renderer": {
+        "renderer": "NVIDIA GeForce RTX 4070 Ti/PCIe/SSE2",
+        "software_llvmpipe": false,
+        "using_renderer": "4.6.0 NVIDIA 595.112.07",
+        "vendor_is_nvidia": true
+      },
+      "server_errors": 0,
+      "server_metrics_tour": {
+        "completed": true,
+        "doors": {
+          "closed_count": 1,
+          "doors": 5,
+          "events": [
+            {
+              "cause": "proximity",
+              "event": "open",
+              "gametime": 65,
+              "id": "door_0"
+            },
+            {
+              "cause": "timeout",
+              "event": "closing",
+              "gametime": 76,
+              "id": "door_0"
+            }
+          ],
+          "open": 0,
+          "opened_count": 1
+        },
+        "portals": {
+          "level_changes": 2,
+          "pads": 19,
+          "transitions": [
+            {
+              "from": "pad_level0_next",
+              "from_level": 0,
+              "gametime": 84,
+              "kind": "next",
+              "player": "maze",
+              "to": "pad_level1_entry",
+              "to_level": 1
+            },
+            {
+              "from": "pad_gallery_0",
+              "from_level": 1,
+              "gametime": 91,
+              "kind": "pair",
+              "player": "maze",
+              "to": "pad_vault_0",
+              "to_level": 1
+            },
+            {
+              "from": "pad_level0_random",
+              "from_level": 1,
+              "gametime": 99,
+              "kind": "random",
+              "player": "maze",
+              "to": "pad_cathedral_pair",
+              "to_level": 0
+            }
+          ]
+        }
+      },
+      "tag": "gpu_uncapped",
+      "tour": {
+        "door_events": [
+          {
+            "detail": "cause=proximity",
+            "event": "open",
+            "id": "door_0"
+          },
+          {
+            "detail": "cause=timeout",
+            "event": "closing",
+            "id": "door_0"
+          },
+          {
+            "detail": "triggers=1",
+            "event": "closed",
+            "id": "door_0"
+          }
+        ],
+        "level_events": [
+          "player=maze level=0->1 at=pad_level1_entry",
+          "player=maze level=1->0 at=pad_cathedral_pair"
+        ],
+        "portal_events": [
+          "player=maze kind=next from=pad_level0_next to=pad_level1_entry level=0->1",
+          "player=maze kind=pair from=pad_gallery_0 to=pad_vault_0 level=1->1",
+          "player=maze kind=random from=pad_level0_random to=pad_cathedral_pair level=1->0"
+        ],
+        "tour_done": true,
+        "views_ready": [
+          "cathedral_spawn",
+          "door_closed",
+          "door_open",
+          "walk_start",
+          "hall_v2",
+          "maze_room",
+          "level1_gallery",
+          "level1_vault"
+        ]
+      },
+      "virtual_display": {},
+      "vram": {
+        "after": {
+          "free_mib": 9289,
+          "name": "NVIDIA GeForce RTX 4070 Ti",
+          "total_mib": 12282,
+          "used_mib": 2580
+        },
+        "after_delta_mib": 1,
+        "before": {
+          "free_mib": 9291,
+          "name": "NVIDIA GeForce RTX 4070 Ti",
+          "total_mib": 12282,
+          "used_mib": 2579
+        },
+        "during": {
+          "free_mib": 9048,
+          "name": "NVIDIA GeForce RTX 4070 Ti",
+          "total_mib": 12282,
+          "used_mib": 2821
+        },
+        "during_delta_mib": 242
+      },
+      "walk": {
+        "end": [
+          266.5,
+          96.5,
+          282.579
+        ],
+        "found": true,
+        "horizontal_displacement_m": 11.079,
+        "max_abs_vertical_change_m": 0.02,
+        "moved": true,
+        "start": [
+          266.5,
+          96.52,
+          271.5
+        ],
+        "stayed_on_floor": true
+      },
+      "window_title": "Luanti 5.18.1 [Multiplayer] [4.6.0 NVIDIA 595.112.07]"
+    }
+  },
+  "issue": 412,
+  "lattice_m": 0.5,
+  "launch_command": "cd /mnt/sharedOs/backrooms-track-a-runtime/luanti && nix develop -c ./maze_walk.sh",
+  "notes": [
+    "All four guards (precheck, capped, uncapped; plus the #346 per-run guards) passed and were never overridden.",
+    "Measured rooms are the #410 0.5 m voxel scenes; catalogue rooms are metadata-driven 20 m cell shells (no authored catalogue room mesh was voxelised).",
+    "Catalogue fit modules appear as 16 shell cells (9 distinct fit modules plus 7 deterministic repeats); missing-socket modules are 7 portal-only Level 1 vaults; 3 overflow modules are not placed in 20 m cells.",
+    "Animated doors are entity leaves with invisible node blockers; the W-walk in both GPU runs passed through the auto-opened door and stayed on the floor."
+  ],
+  "plan": {
+    "bytes": 51514,
+    "fixture_path": "fixture/maze_plan.json",
+    "python_generation_ms": 23.73,
+    "runtime_path": "/mnt/sharedOs/backrooms-track-a-runtime/luanti/worlds/maze/maze_plan.json",
+    "selection_rule": "sha256(seed:key) deterministic ordering + backtracking socket tiling",
+    "sha256": "1c80ee5fa09ea1fd00870cb1340a5532830ba79550537a1345bac948b0e074ba",
+    "tiling_masks": [
+      [
+        4,
+        4,
+        4,
+        4
+      ],
+      [
+        7,
+        13,
+        5,
+        5
+      ],
+      [
+        5,
+        5,
+        5,
+        5
+      ],
+      [
+        1,
+        7,
+        11,
+        13
+      ]
+    ]
+  },
+  "rooms_placed": [
+    {
+      "cell": [
+        1,
+        0
+      ],
+      "id": "cell_1_0_godot_later_bay_column_bounded_v1",
+      "kind": "catalogue_shell",
+      "level": 0,
+      "module_id": "godot_later_bay_column_bounded_v1",
+      "origin_plan_m": [
+        20,
+        0.0,
+        0
+      ],
+      "rotation_deg": 90,
+      "sockets": [
+        "south"
+      ]
+    },
+    {
+      "cell": [
+        0,
+        3
+      ],
+      "id": "cell_0_3_godot_early_pocket_single_west_v1",
+      "kind": "catalogue_shell",
+      "level": 0,
+      "module_id": "godot_early_pocket_single_west_v1",
+      "origin_plan_m": [
+        0,
+        0.0,
+        60
+      ],
+      "rotation_deg": 90,
+      "sockets": [
+        "north"
+      ]
+    },
+    {
+      "cell": [
+        2,
+        0
+      ],
+      "id": "cell_2_0_godot_source_textured_large_room_hall_end_v1",
+      "kind": "catalogue_shell",
+      "level": 0,
+      "module_id": "godot_source_textured_large_room_hall_end_v1",
+      "origin_plan_m": [
+        40,
+        0.0,
+        0
+      ],
+      "rotation_deg": 90,
+      "sockets": [
+        "south"
+      ]
+    },
+    {
+      "cell": [
+        0,
+        0
+      ],
+      "id": "cell_0_0_godot_source_textured_large_room_hall_end_v1",
+      "kind": "catalogue_shell",
+      "level": 0,
+      "module_id": "godot_source_textured_large_room_hall_end_v1",
+      "origin_plan_m": [
+        0,
+        0.0,
+        0
+      ],
+      "rotation_deg": 90,
+      "sockets": [
+        "south"
+      ]
+    },
+    {
+      "cell": [
+        3,
+        0
+      ],
+      "id": "cell_3_0_godot_early_pocket_single_west_v1",
+      "kind": "catalogue_shell",
+      "level": 0,
+      "module_id": "godot_early_pocket_single_west_v1",
+      "origin_plan_m": [
+        60,
+        0.0,
+        0
+      ],
+      "rotation_deg": 270,
+      "sockets": [
+        "south"
+      ]
+    },
+    {
+      "cell": [
+        3,
+        1
+      ],
+      "id": "cell_3_1_godot_early_pocket_pass_through_v1",
+      "kind": "catalogue_shell",
+      "level": 0,
+      "module_id": "godot_early_pocket_pass_through_v1",
+      "origin_plan_m": [
+        60,
+        0.0,
+        20
+      ],
+      "rotation_deg": 90,
+      "sockets": [
+        "north",
+        "south"
+      ]
+    },
+    {
+      "cell": [
+        0,
+        2
+      ],
+      "id": "cell_0_2_video_61b91dbeb9026dc7_chevron_cross_corridor_v2_north_south_socket_v1",
+      "kind": "catalogue_shell",
+      "level": 0,
+      "module_id": "video_61b91dbeb9026dc7_chevron_cross_corridor_v2_north_south_socket_v1",
+      "origin_plan_m": [
+        0,
+        0.0,
+        40
+      ],
+      "rotation_deg": 0,
+      "sockets": [
+        "north",
+        "south"
+      ]
+    },
+    {
+      "cell": [
+        2,
+        1
+      ],
+      "id": "cell_2_1_video_2671b32f256a4ee7_chevron_corridor_v2_north_south_socket_v1",
+      "kind": "catalogue_shell",
+      "level": 0,
+      "module_id": "video_2671b32f256a4ee7_chevron_corridor_v2_north_south_socket_v1",
+      "origin_plan_m": [
+        40,
+        0.0,
+        20
+      ],
+      "rotation_deg": 180,
+      "sockets": [
+        "north",
+        "south"
+      ]
+    },
+    {
+      "cell": [
+        3,
+        2
+      ],
+      "id": "cell_3_2_video_c9115d943f6c3fe4_wooden_verdure_hall_v2_north_south_socket_v1",
+      "kind": "catalogue_shell",
+      "level": 0,
+      "module_id": "video_c9115d943f6c3fe4_wooden_verdure_hall_v2_north_south_socket_v1",
+      "origin_plan_m": [
+        60,
+        0.0,
+        40
+      ],
+      "rotation_deg": 0,
+      "sockets": [
+        "north",
+        "south"
+      ]
+    },
+    {
+      "cell": [
+        1,
+        2
+      ],
+      "id": "cell_1_2_video_102caf53423018b7_chevron_corridor_v2_north_south_socket_v1",
+      "kind": "catalogue_shell",
+      "level": 0,
+      "module_id": "video_102caf53423018b7_chevron_corridor_v2_north_south_socket_v1",
+      "origin_plan_m": [
+        20,
+        0.0,
+        40
+      ],
+      "rotation_deg": 0,
+      "sockets": [
+        "north",
+        "south"
+      ]
+    },
+    {
+      "cell": [
+        2,
+        2
+      ],
+      "id": "cell_2_2_video_61b91dbeb9026dc7_chevron_cross_corridor_v2_north_south_socket_v1",
+      "kind": "catalogue_shell",
+      "level": 0,
+      "module_id": "video_61b91dbeb9026dc7_chevron_cross_corridor_v2_north_south_socket_v1",
+      "origin_plan_m": [
+        40,
+        0.0,
+        40
+      ],
+      "rotation_deg": 180,
+      "sockets": [
+        "north",
+        "south"
+      ]
+    },
+    {
+      "cell": [
+        3,
+        3
+      ],
+      "id": "cell_3_3_godot_early_pocket_three_way_v1",
+      "kind": "catalogue_shell",
+      "level": 0,
+      "module_id": "godot_early_pocket_three_way_v1",
+      "origin_plan_m": [
+        60,
+        0.0,
+        60
+      ],
+      "rotation_deg": 90,
+      "sockets": [
+        "north",
+        "south",
+        "west"
+      ]
+    },
+    {
+      "cell": [
+        1,
+        1
+      ],
+      "id": "cell_1_1_godot_early_pocket_three_way_v1",
+      "kind": "catalogue_shell",
+      "level": 0,
+      "module_id": "godot_early_pocket_three_way_v1",
+      "origin_plan_m": [
+        20,
+        0.0,
+        20
+      ],
+      "rotation_deg": 90,
+      "sockets": [
+        "north",
+        "south",
+        "west"
+      ]
+    },
+    {
+      "cell": [
+        2,
+        3
+      ],
+      "id": "cell_2_3_godot_early_pocket_three_way_v1",
+      "kind": "catalogue_shell",
+      "level": 0,
+      "module_id": "godot_early_pocket_three_way_v1",
+      "origin_plan_m": [
+        40,
+        0.0,
+        60
+      ],
+      "rotation_deg": 180,
+      "sockets": [
+        "north",
+        "east",
+        "west"
+      ]
+    },
+    {
+      "cell": [
+        1,
+        3
+      ],
+      "id": "cell_1_3_godot_early_pocket_three_way_v1",
+      "kind": "catalogue_shell",
+      "level": 0,
+      "module_id": "godot_early_pocket_three_way_v1",
+      "origin_plan_m": [
+        20,
+        0.0,
+        60
+      ],
+      "rotation_deg": 270,
+      "sockets": [
+        "north",
+        "east",
+        "south"
+      ]
+    },
+    {
+      "cell": [
+        0,
+        1
+      ],
+      "id": "cell_0_1_godot_early_pocket_three_way_v1",
+      "kind": "catalogue_shell",
+      "level": 0,
+      "module_id": "godot_early_pocket_three_way_v1",
+      "origin_plan_m": [
+        0,
+        0.0,
+        20
+      ],
+      "rotation_deg": 270,
+      "sockets": [
+        "north",
+        "east",
+        "south"
+      ]
+    },
+    {
+      "cell": null,
+      "id": "cathedral#0",
+      "kind": "measured_voxel",
+      "level": 0,
+      "module_id": "cathedral_05m",
+      "origin_plan_m": [
+        60.0,
+        0.0,
+        80.0
+      ],
+      "rotation_deg": null,
+      "sockets": [
+        "north"
+      ]
+    },
+    {
+      "cell": null,
+      "id": "hall_v2#0",
+      "kind": "measured_voxel",
+      "level": 0,
+      "module_id": "hall_v2_05m",
+      "origin_plan_m": [
+        20.0,
+        0.0,
+        80.0
+      ],
+      "rotation_deg": null,
+      "sockets": [
+        "north"
+      ]
+    },
+    {
+      "cell": [
+        0,
+        2
+      ],
+      "id": "vault_0_video_d92fc1fa764aa3a2_snow_garden_courtyard_v2",
+      "kind": "catalogue_vault",
+      "level": 1,
+      "module_id": "video_d92fc1fa764aa3a2_snow_garden_courtyard_v2",
+      "origin_plan_m": [
+        130.0,
+        0.0,
+        40.0
+      ],
+      "rotation_deg": null,
+      "sockets": []
+    },
+    {
+      "cell": [
+        2,
+        0
+      ],
+      "id": "vault_1_godot_gopro_industrial_hall_frame1097_v1",
+      "kind": "catalogue_vault",
+      "level": 1,
+      "module_id": "godot_gopro_industrial_hall_frame1097_v1",
+      "origin_plan_m": [
+        170.0,
+        0.0,
+        0.0
+      ],
+      "rotation_deg": null,
+      "sockets": []
+    },
+    {
+      "cell": [
+        0,
+        1
+      ],
+      "id": "vault_2_video_22909eb734e4d8e2_slot_canyon_courtyard_v1",
+      "kind": "catalogue_vault",
+      "level": 1,
+      "module_id": "video_22909eb734e4d8e2_slot_canyon_courtyard_v1",
+      "origin_plan_m": [
+        130.0,
+        0.0,
+        20.0
+      ],
+      "rotation_deg": null,
+      "sockets": []
+    },
+    {
+      "cell": [
+        1,
+        0
+      ],
+      "id": "vault_3_video_61b91dbeb9026dc7_chevron_cross_corridor_v1",
+      "kind": "catalogue_vault",
+      "level": 1,
+      "module_id": "video_61b91dbeb9026dc7_chevron_cross_corridor_v1",
+      "origin_plan_m": [
+        150.0,
+        0.0,
+        0.0
+      ],
+      "rotation_deg": null,
+      "sockets": []
+    },
+    {
+      "cell": [
+        2,
+        2
+      ],
+      "id": "vault_4_video_102caf53423018b7_chevron_corridor_v1",
+      "kind": "catalogue_vault",
+      "level": 1,
+      "module_id": "video_102caf53423018b7_chevron_corridor_v1",
+      "origin_plan_m": [
+        170.0,
+        0.0,
+        40.0
+      ],
+      "rotation_deg": null,
+      "sockets": []
+    },
+    {
+      "cell": [
+        1,
+        1
+      ],
+      "id": "vault_5_video_2671b32f256a4ee7_chevron_corridor_v1",
+      "kind": "catalogue_vault",
+      "level": 1,
+      "module_id": "video_2671b32f256a4ee7_chevron_corridor_v1",
+      "origin_plan_m": [
+        150.0,
+        0.0,
+        20.0
+      ],
+      "rotation_deg": null,
+      "sockets": []
+    },
+    {
+      "cell": [
+        2,
+        1
+      ],
+      "id": "vault_6_video_b9161c467ed2d30a_bill_viola_single_room_v1",
+      "kind": "catalogue_vault",
+      "level": 1,
+      "module_id": "video_b9161c467ed2d30a_bill_viola_single_room_v1",
+      "origin_plan_m": [
+        170.0,
+        0.0,
+        20.0
+      ],
+      "rotation_deg": null,
+      "sockets": []
+    },
+    {
+      "cell": null,
+      "id": "level1_gallery#0",
+      "kind": "gallery",
+      "level": 1,
+      "module_id": null,
+      "origin_plan_m": [
+        100.0,
+        0.0,
+        0.0
+      ],
+      "rotation_deg": null,
+      "sockets": []
+    }
+  ],
+  "schema": "luanti-maze-evidence-metrics/1",
+  "seed": 412,
+  "socket_overflow_handling": {
+    "fit": [
+      {
+        "handling": "socket_connected_grid_or_cell_shell",
+        "id": "godot_early_pocket_pass_through_v1",
+        "outward_sides": [
+          "east",
+          "west"
+        ],
+        "socket_ids": [
+          "west",
+          "east"
+        ],
+        "status": "fit"
+      },
+      {
+        "handling": "socket_connected_grid_or_cell_shell",
+        "id": "godot_early_pocket_single_west_v1",
+        "outward_sides": [
+          "west"
+        ],
+        "socket_ids": [
+          "west"
+        ],
+        "status": "fit"
+      },
+      {
+        "handling": "socket_connected_grid_or_cell_shell",
+        "id": "godot_early_pocket_three_way_v1",
+        "outward_sides": [
+          "east",
+          "south",
+          "west"
+        ],
+        "socket_ids": [
+          "west",
+          "east",
+          "north"
+        ],
+        "status": "fit"
+      },
+      {
+        "handling": "socket_connected_grid_or_cell_shell",
+        "id": "godot_later_bay_column_bounded_v1",
+        "outward_sides": [
+          "east"
+        ],
+        "socket_ids": [
+          "east"
+        ],
+        "status": "fit"
+      },
+      {
+        "handling": "socket_connected_grid_or_cell_shell",
+        "id": "godot_source_textured_large_room_hall_end_v1",
+        "outward_sides": [
+          "east"
+        ],
+        "socket_ids": [
+          "hall_end"
+        ],
+        "status": "fit"
+      },
+      {
+        "handling": "socket_connected_grid_or_cell_shell",
+        "id": "video_102caf53423018b7_chevron_corridor_v2_north_south_socket_v1",
+        "outward_sides": [
+          "north",
+          "south"
+        ],
+        "socket_ids": [
+          "north",
+          "south"
+        ],
+        "status": "fit"
+      },
+      {
+        "handling": "socket_connected_grid_or_cell_shell",
+        "id": "video_2671b32f256a4ee7_chevron_corridor_v2_north_south_socket_v1",
+        "outward_sides": [
+          "north",
+          "south"
+        ],
+        "socket_ids": [
+          "north",
+          "south"
+        ],
+        "status": "fit"
+      },
+      {
+        "handling": "socket_connected_grid_or_cell_shell",
+        "id": "video_61b91dbeb9026dc7_chevron_cross_corridor_v2_north_south_socket_v1",
+        "outward_sides": [
+          "north",
+          "south"
+        ],
+        "socket_ids": [
+          "north",
+          "south"
+        ],
+        "status": "fit"
+      },
+      {
+        "handling": "socket_connected_grid_or_cell_shell",
+        "id": "video_c9115d943f6c3fe4_wooden_verdure_hall_v2_north_south_socket_v1",
+        "outward_sides": [
+          "north",
+          "south"
+        ],
+        "socket_ids": [
+          "north",
+          "south"
+        ],
+        "status": "fit"
+      }
+    ],
+    "missing_socket": [
+      {
+        "handling": "portal_only_level1_vault",
+        "id": "video_d92fc1fa764aa3a2_snow_garden_courtyard_v2",
+        "reason": "no_socket_declared",
+        "socket_declared": false,
+        "status": "missing_socket",
+        "vault_room_id": "vault_0_video_d92fc1fa764aa3a2_snow_garden_courtyard_v2"
+      },
+      {
+        "handling": "portal_only_level1_vault",
+        "id": "godot_gopro_industrial_hall_frame1097_v1",
+        "reason": "no_socket_declared",
+        "socket_declared": false,
+        "status": "missing_socket",
+        "vault_room_id": "vault_1_godot_gopro_industrial_hall_frame1097_v1"
+      },
+      {
+        "handling": "portal_only_level1_vault",
+        "id": "video_22909eb734e4d8e2_slot_canyon_courtyard_v1",
+        "reason": "no_socket_declared",
+        "socket_declared": false,
+        "status": "missing_socket",
+        "vault_room_id": "vault_2_video_22909eb734e4d8e2_slot_canyon_courtyard_v1"
+      },
+      {
+        "handling": "portal_only_level1_vault",
+        "id": "video_61b91dbeb9026dc7_chevron_cross_corridor_v1",
+        "reason": "no_socket_declared",
+        "socket_declared": false,
+        "status": "missing_socket",
+        "vault_room_id": "vault_3_video_61b91dbeb9026dc7_chevron_cross_corridor_v1"
+      },
+      {
+        "handling": "portal_only_level1_vault",
+        "id": "video_102caf53423018b7_chevron_corridor_v1",
+        "reason": "no_socket_declared",
+        "socket_declared": false,
+        "status": "missing_socket",
+        "vault_room_id": "vault_4_video_102caf53423018b7_chevron_corridor_v1"
+      },
+      {
+        "handling": "portal_only_level1_vault",
+        "id": "video_2671b32f256a4ee7_chevron_corridor_v1",
+        "reason": "no_socket_declared",
+        "socket_declared": false,
+        "status": "missing_socket",
+        "vault_room_id": "vault_5_video_2671b32f256a4ee7_chevron_corridor_v1"
+      },
+      {
+        "handling": "portal_only_level1_vault",
+        "id": "video_b9161c467ed2d30a_bill_viola_single_room_v1",
+        "reason": "no_socket_declared",
+        "socket_declared": false,
+        "status": "missing_socket",
+        "vault_room_id": "vault_6_video_b9161c467ed2d30a_bill_viola_single_room_v1"
+      }
+    ],
+    "notes": [
+      "7 missing-socket modules fit a 20 m cell but declare no socket; they are placed in Level 1 portal-only vaults reachable only through paired portal pads.",
+      "3 overflow modules do not fit a 20 m cell or have a socket off the footprint edge; they are not rescaled (scale_calibrated=false) and not placed in the maze.",
+      "Measured Cathedral and Hall v2 are larger than the catalogue fits; they occupy dedicated bays attached to the 4x4 grid south edge."
+    ],
+    "overflow": [
+      {
+        "footprint_span_m": [
+          19.0,
+          10.0
+        ],
+        "handling": "not_placed_overflow_20m_cell",
+        "id": "godot_source_textured_large_room_v1",
+        "reason": "socket_not_on_footprint_edge",
+        "status": "overflow"
+      },
+      {
+        "footprint_span_m": [
+          10.0,
+          24.0
+        ],
+        "handling": "not_placed_overflow_20m_cell",
+        "id": "video_d857abe7a94da9d1_nested_light_corridor_v1",
+        "reason": "footprint_exceeds_cell",
+        "status": "overflow"
+      },
+      {
+        "footprint_span_m": [
+          10.0,
+          24.0
+        ],
+        "handling": "not_placed_overflow_20m_cell",
+        "id": "video_d857abe7a94da9d1_nested_light_corridor_v2_north_south_socket_v1",
+        "reason": "footprint_exceeds_cell",
+        "status": "overflow"
+      }
+    ]
+  }
+}

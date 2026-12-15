@@ -1,0 +1,82 @@
+{
+  "assets": {
+    "copied_textures": {
+      "voxel_palette.png": {
+        "bytes": 160,
+        "sha256": "5eae2b0c4058b851a485ecfcc1f150e7c49476dff02bfef447d87b229b9dd645"
+      },
+      "voxel_white.png": {
+        "bytes": 289,
+        "sha256": "c230fe6b8dc4b9cc5ee39d56ece8aea595b4825c8a35395467712ea590d07b72"
+      }
+    },
+    "generated_textures": {
+      "maze_blank.png": {
+        "bytes": 75,
+        "sha256": "50b068e07b4bf235705c19b77da49fdbbc7e98ddc0a46f1c6659cca98c963904"
+      },
+      "maze_door_a.png": {
+        "bytes": 201,
+        "sha256": "f853ca61b2bee72efbe669aa9e6742bf0053dab58269de6de5e252faa0b89af0"
+      },
+      "maze_door_b.png": {
+        "bytes": 185,
+        "sha256": "40829c593e5c32dfd2eb1c78460900d1f27861a703d1cee55c4f9503d35115f6"
+      },
+      "maze_portal.png": {
+        "bytes": 5801,
+        "sha256": "55e0b7d0796ed73920277972c167f290798d851071d1a6e69779cb17f3402dc8"
+      }
+    },
+    "scenes": {
+      "cathedral_05m.json": {
+        "bytes": 11679,
+        "runtime_source": "/mnt/sharedOs/backrooms-track-a-runtime/luanti/mods/cathedral_05m/scene.json",
+        "sha256": "87d3a2533389d64c87a900c003ea53c7072708065ddcddd47ee78990313cd9f5"
+      },
+      "hall_v2_05m.json": {
+        "bytes": 29500,
+        "runtime_source": "/mnt/sharedOs/backrooms-track-a-runtime/luanti/mods/hall_v2_05m/scene.json",
+        "sha256": "4db955cbbe19361177ce065fe9be81d0457d180c9079a3dc91d4a0d8c0a7c17d"
+      }
+    }
+  },
+  "configs_written": [
+    "config/maze_client_gpu.conf",
+    "config/maze_client_gpu_uncapped.conf",
+    "config/maze_client_operator.conf",
+    "config/maze_measure.conf",
+    "config/maze_operator.conf",
+    "config/maze_serve.conf"
+  ],
+  "issue": 412,
+  "plan": {
+    "bytes": 51514,
+    "catalogue_counts": {
+      "fit": 9,
+      "missing_socket": 7,
+      "overflow": 3
+    },
+    "counts": {
+      "cells_measured": 2,
+      "doors": 5,
+      "edges": 17,
+      "fit_modules": 9,
+      "missing_socket_modules": 7,
+      "overflow_modules": 3,
+      "portal_pads": 19,
+      "rooms_catalogue_fit_shells": 16,
+      "rooms_catalogue_missing_socket_vaults": 7,
+      "rooms_gallery": 1,
+      "rooms_measured": 2,
+      "rooms_total_excluding_gallery": 25
+    },
+    "fixture_path": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-14-luanti-maze-layer/fixture/maze_plan.json",
+    "generation_ms": 23.73,
+    "runtime_path": "/mnt/sharedOs/backrooms-track-a-runtime/luanti/worlds/maze/maze_plan.json",
+    "sha256": "1c80ee5fa09ea1fd00870cb1340a5532830ba79550537a1345bac948b0e074ba"
+  },
+  "schema": "luanti-maze-build/1",
+  "seed": 412,
+  "world": "worlds/maze"
+}
