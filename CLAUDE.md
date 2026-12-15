@@ -60,3 +60,5 @@ The operator still walks and approves each map; a capture or a clean debug log i
 ## Source Control
 
 The only remote is `github` (`git@github.com:nanonite/backrooms.git`); push with `git push github main`. Use plain `git` commands only. Do NOT use the `gh` CLI. Issue tracking stays in chainlink.
+
+**Operator walks:** the operator runs walk scripts themselves on their own desktop (e.g. `OPERATOR_WINDOW=1 nix develop -c ./maze_walk.sh` in the Luanti runtime dir). Agents must never set `OPERATOR_WINDOW=1`.
