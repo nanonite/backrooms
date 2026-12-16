@@ -1,0 +1,956 @@
+{
+ "comparison_godot_vs_luanti": {
+  "godot_win_count": 4,
+  "luanti_win_count": 16,
+  "mean_relative_gap_godot": 0.45155,
+  "mean_relative_gap_luanti": 0.15997,
+  "wins_godot": [
+   "luminance_p25",
+   "cct_kelvin_median",
+   "warm_cool_index",
+   "outer_to_center_ratio"
+  ],
+  "wins_luanti": [
+   "mean_luma",
+   "mean_linear_luminance",
+   "luminance_p05",
+   "luminance_p50",
+   "luminance_p75",
+   "luminance_p95",
+   "black_fraction",
+   "saturation_mean",
+   "oklab_chroma_mean",
+   "contrast_std",
+   "contrast_p95_p5",
+   "vignette_index",
+   "grain_sigma",
+   "bloom_halo",
+   "bright_fraction",
+   "haze_rgb"
+  ]
+ },
+ "distances": {
+  "largest_gaps": [
+   {
+    "abs_distance": 0.165,
+    "metric": "black_fraction",
+    "ours": 0.0,
+    "relative": 1.0,
+    "target": 0.165
+   },
+   {
+    "abs_distance": 0.5183,
+    "metric": "contrast_p95_p5",
+    "ours": 0.0457,
+    "relative": 0.91897,
+    "target": 0.564
+   },
+   {
+    "abs_distance": 0.22531,
+    "metric": "bloom_halo",
+    "ours": 0.02469,
+    "relative": 0.90124,
+    "target": 0.25
+   },
+   {
+    "abs_distance": 0.48905,
+    "metric": "luminance_p95",
+    "ours": 0.1338,
+    "relative": 0.78518,
+    "target": 0.62285
+   },
+   {
+    "abs_distance": 0.05168,
+    "metric": "bright_fraction",
+    "ours": 0.01722,
+    "relative": 0.75007,
+    "target": 0.0689
+   },
+   {
+    "abs_distance": 0.07839,
+    "metric": "mean_linear_luminance",
+    "ours": 0.0264,
+    "relative": 0.74807,
+    "target": 0.10479
+   },
+   {
+    "abs_distance": 0.17084,
+    "metric": "luminance_p75",
+    "ours": 0.12194,
+    "relative": 0.58351,
+    "target": 0.29278
+   },
+   {
+    "abs_distance": 0.23854,
+    "metric": "haze_rgb",
+    "ours": [
+     0.21114,
+     0.19538,
+     0.17276
+    ],
+    "relative": 0.55921,
+    "target": [
+     0.4417,
+     0.4267,
+     0.4113
+    ]
+   },
+   {
+    "abs_distance": 0.09422,
+    "metric": "contrast_std",
+    "ours": 0.09578,
+    "relative": 0.49589,
+    "target": 0.19
+   },
+   {
+    "abs_distance": 0.02915,
+    "metric": "luminance_p05",
+    "ours": 0.08809,
+    "relative": 0.49457,
+    "target": 0.05894
+   },
+   {
+    "abs_distance": 0.09057,
+    "metric": "mean_luma",
+    "ours": 0.12443,
+    "relative": 0.42126,
+    "target": 0.215
+   },
+   {
+    "abs_distance": 0.09457,
+    "metric": "vignette_index",
+    "ours": 0.15743,
+    "relative": 0.37528,
+    "target": 0.252
+   },
+   {
+    "abs_distance": 0.36754,
+    "metric": "outer_to_center_ratio",
+    "ours": 0.96346,
+    "relative": 0.27614,
+    "target": 1.331
+   },
+   {
+    "abs_distance": 0.03271,
+    "metric": "luminance_p50",
+    "ours": 0.11048,
+    "relative": 0.22844,
+    "target": 0.14319
+   },
+   {
+    "abs_distance": 0.00902,
+    "metric": "luminance_p25",
+    "ours": 0.09902,
+    "relative": 0.10022,
+    "target": 0.09
+   },
+   {
+    "abs_distance": 0.00134,
+    "metric": "oklab_chroma_mean",
+    "ours": 0.01299,
+    "relative": 0.09351,
+    "target": 0.01433
+   },
+   {
+    "abs_distance": 0.02736,
+    "metric": "saturation_mean",
+    "ours": 0.32136,
+    "relative": 0.09306,
+    "target": 0.294
+   },
+   {
+    "abs_distance": 446.1,
+    "metric": "cct_kelvin_median",
+    "ours": 5469.4,
+    "relative": 0.08881,
+    "target": 5023.3
+   },
+   {
+    "abs_distance": 0.00961,
+    "metric": "warm_cool_index",
+    "ours": 0.11961,
+    "relative": 0.08736,
+    "target": 0.11
+   },
+   {
+    "abs_distance": 0.00045,
+    "metric": "grain_sigma",
+    "ours": 0.01449,
+    "relative": 0.03012,
+    "target": 0.01494
+   }
+  ],
+  "per_metric": {
+   "black_fraction": {
+    "abs_distance": 0.165,
+    "ours": 0.0,
+    "relative": 1.0,
+    "signed_delta": -0.165,
+    "target": 0.165
+   },
+   "bloom_halo": {
+    "abs_distance": 0.22531,
+    "ours": 0.02469,
+    "relative": 0.90124,
+    "signed_delta": -0.22531,
+    "target": 0.25
+   },
+   "bright_fraction": {
+    "abs_distance": 0.05168,
+    "ours": 0.01722,
+    "relative": 0.75007,
+    "signed_delta": -0.05168,
+    "target": 0.0689
+   },
+   "cct_kelvin_median": {
+    "abs_distance": 446.1,
+    "ours": 5469.4,
+    "relative": 0.08881,
+    "signed_delta": 446.1,
+    "target": 5023.3
+   },
+   "contrast_p95_p5": {
+    "abs_distance": 0.5183,
+    "ours": 0.0457,
+    "relative": 0.91897,
+    "signed_delta": -0.5183,
+    "target": 0.564
+   },
+   "contrast_std": {
+    "abs_distance": 0.09422,
+    "ours": 0.09578,
+    "relative": 0.49589,
+    "signed_delta": -0.09422,
+    "target": 0.19
+   },
+   "grain_sigma": {
+    "abs_distance": 0.00045,
+    "ours": 0.01449,
+    "relative": 0.03012,
+    "signed_delta": -0.00045,
+    "target": 0.01494
+   },
+   "haze_rgb": {
+    "abs_distance": 0.23854,
+    "ours": [
+     0.21114,
+     0.19538,
+     0.17276
+    ],
+    "relative": 0.55921,
+    "target": [
+     0.4417,
+     0.4267,
+     0.4113
+    ]
+   },
+   "luminance_p05": {
+    "abs_distance": 0.02915,
+    "ours": 0.08809,
+    "relative": 0.49457,
+    "signed_delta": 0.02915,
+    "target": 0.05894
+   },
+   "luminance_p25": {
+    "abs_distance": 0.00902,
+    "ours": 0.09902,
+    "relative": 0.10022,
+    "signed_delta": 0.00902,
+    "target": 0.09
+   },
+   "luminance_p50": {
+    "abs_distance": 0.03271,
+    "ours": 0.11048,
+    "relative": 0.22844,
+    "signed_delta": -0.03271,
+    "target": 0.14319
+   },
+   "luminance_p75": {
+    "abs_distance": 0.17084,
+    "ours": 0.12194,
+    "relative": 0.58351,
+    "signed_delta": -0.17084,
+    "target": 0.29278
+   },
+   "luminance_p95": {
+    "abs_distance": 0.48905,
+    "ours": 0.1338,
+    "relative": 0.78518,
+    "signed_delta": -0.48905,
+    "target": 0.62285
+   },
+   "mean_linear_luminance": {
+    "abs_distance": 0.07839,
+    "ours": 0.0264,
+    "relative": 0.74807,
+    "signed_delta": -0.07839,
+    "target": 0.10479
+   },
+   "mean_luma": {
+    "abs_distance": 0.09057,
+    "ours": 0.12443,
+    "relative": 0.42126,
+    "signed_delta": -0.09057,
+    "target": 0.215
+   },
+   "oklab_chroma_mean": {
+    "abs_distance": 0.00134,
+    "ours": 0.01299,
+    "relative": 0.09351,
+    "signed_delta": -0.00134,
+    "target": 0.01433
+   },
+   "outer_to_center_ratio": {
+    "abs_distance": 0.36754,
+    "ours": 0.96346,
+    "relative": 0.27614,
+    "signed_delta": -0.36754,
+    "target": 1.331
+   },
+   "saturation_mean": {
+    "abs_distance": 0.02736,
+    "ours": 0.32136,
+    "relative": 0.09306,
+    "signed_delta": 0.02736,
+    "target": 0.294
+   },
+   "vignette_index": {
+    "abs_distance": 0.09457,
+    "ours": 0.15743,
+    "relative": 0.37528,
+    "signed_delta": -0.09457,
+    "target": 0.252
+   },
+   "warm_cool_index": {
+    "abs_distance": 0.00961,
+    "ours": 0.11961,
+    "relative": 0.08736,
+    "signed_delta": 0.00961,
+    "target": 0.11
+   }
+  }
+ },
+ "distances_to_luanti_prototype": {
+  "largest_gaps": [
+   {
+    "abs_distance": 0.00704,
+    "metric": "black_fraction",
+    "ours": 0.0,
+    "relative": 1.0,
+    "target": 0.00704
+   },
+   {
+    "abs_distance": 0.50228,
+    "metric": "contrast_p95_p5",
+    "ours": 0.0457,
+    "relative": 0.9166,
+    "target": 0.54798
+   },
+   {
+    "abs_distance": 0.21892,
+    "metric": "bloom_halo",
+    "ours": 0.02469,
+    "relative": 0.89865,
+    "target": 0.24361
+   },
+   {
+    "abs_distance": 0.4848,
+    "metric": "luminance_p95",
+    "ours": 0.1338,
+    "relative": 0.78371,
+    "target": 0.6186
+   },
+   {
+    "abs_distance": 0.05712,
+    "metric": "mean_linear_luminance",
+    "ours": 0.0264,
+    "relative": 0.68391,
+    "target": 0.08352
+   },
+   {
+    "abs_distance": 0.30481,
+    "metric": "haze_rgb",
+    "ours": [
+     0.21114,
+     0.19538,
+     0.17276
+    ],
+    "relative": 0.61514,
+    "target": [
+     0.51384,
+     0.50019,
+     0.4725
+    ]
+   },
+   {
+    "abs_distance": 0.01912,
+    "metric": "bright_fraction",
+    "ours": 0.01722,
+    "relative": 0.52614,
+    "target": 0.03634
+   },
+   {
+    "abs_distance": 0.1325,
+    "metric": "luminance_p75",
+    "ours": 0.12194,
+    "relative": 0.52075,
+    "target": 0.25444
+   },
+   {
+    "abs_distance": 0.09178,
+    "metric": "contrast_std",
+    "ours": 0.09578,
+    "relative": 0.48934,
+    "target": 0.18756
+   },
+   {
+    "abs_distance": 0.09981,
+    "metric": "mean_luma",
+    "ours": 0.12443,
+    "relative": 0.4451,
+    "target": 0.22424
+   },
+   {
+    "abs_distance": 0.76043,
+    "metric": "outer_to_center_ratio",
+    "ours": 0.96346,
+    "relative": 0.44111,
+    "target": 1.72389
+   },
+   {
+    "abs_distance": 0.08948,
+    "metric": "vignette_index",
+    "ours": 0.15743,
+    "relative": 0.3624,
+    "target": 0.24691
+   },
+   {
+    "abs_distance": 0.04588,
+    "metric": "luminance_p50",
+    "ours": 0.11048,
+    "relative": 0.29343,
+    "target": 0.15636
+   },
+   {
+    "abs_distance": 0.02552,
+    "metric": "warm_cool_index",
+    "ours": 0.11961,
+    "relative": 0.27123,
+    "target": 0.09409
+   },
+   {
+    "abs_distance": 0.01747,
+    "metric": "luminance_p05",
+    "ours": 0.08809,
+    "relative": 0.24738,
+    "target": 0.07062
+   },
+   {
+    "abs_distance": 0.01321,
+    "metric": "luminance_p25",
+    "ours": 0.09902,
+    "relative": 0.1177,
+    "target": 0.11223
+   },
+   {
+    "abs_distance": 0.00163,
+    "metric": "oklab_chroma_mean",
+    "ours": 0.01299,
+    "relative": 0.11149,
+    "target": 0.01462
+   },
+   {
+    "abs_distance": 0.0308,
+    "metric": "saturation_mean",
+    "ours": 0.32136,
+    "relative": 0.106,
+    "target": 0.29056
+   },
+   {
+    "abs_distance": 0.00033,
+    "metric": "grain_sigma",
+    "ours": 0.01449,
+    "relative": 0.02227,
+    "target": 0.01482
+   },
+   {
+    "abs_distance": 104.5,
+    "metric": "cct_kelvin_median",
+    "ours": 5469.4,
+    "relative": 0.01875,
+    "target": 5573.9
+   }
+  ],
+  "per_metric": {
+   "black_fraction": {
+    "abs_distance": 0.00704,
+    "ours": 0.0,
+    "relative": 1.0,
+    "signed_delta": -0.00704,
+    "target": 0.00704
+   },
+   "bloom_halo": {
+    "abs_distance": 0.21892,
+    "ours": 0.02469,
+    "relative": 0.89865,
+    "signed_delta": -0.21892,
+    "target": 0.24361
+   },
+   "bright_fraction": {
+    "abs_distance": 0.01912,
+    "ours": 0.01722,
+    "relative": 0.52614,
+    "signed_delta": -0.01912,
+    "target": 0.03634
+   },
+   "cct_kelvin_median": {
+    "abs_distance": 104.5,
+    "ours": 5469.4,
+    "relative": 0.01875,
+    "signed_delta": -104.5,
+    "target": 5573.9
+   },
+   "contrast_p95_p5": {
+    "abs_distance": 0.50228,
+    "ours": 0.0457,
+    "relative": 0.9166,
+    "signed_delta": -0.50228,
+    "target": 0.54798
+   },
+   "contrast_std": {
+    "abs_distance": 0.09178,
+    "ours": 0.09578,
+    "relative": 0.48934,
+    "signed_delta": -0.09178,
+    "target": 0.18756
+   },
+   "grain_sigma": {
+    "abs_distance": 0.00033,
+    "ours": 0.01449,
+    "relative": 0.02227,
+    "signed_delta": -0.00033,
+    "target": 0.01482
+   },
+   "haze_rgb": {
+    "abs_distance": 0.30481,
+    "ours": [
+     0.21114,
+     0.19538,
+     0.17276
+    ],
+    "relative": 0.61514,
+    "target": [
+     0.51384,
+     0.50019,
+     0.4725
+    ]
+   },
+   "luminance_p05": {
+    "abs_distance": 0.01747,
+    "ours": 0.08809,
+    "relative": 0.24738,
+    "signed_delta": 0.01747,
+    "target": 0.07062
+   },
+   "luminance_p25": {
+    "abs_distance": 0.01321,
+    "ours": 0.09902,
+    "relative": 0.1177,
+    "signed_delta": -0.01321,
+    "target": 0.11223
+   },
+   "luminance_p50": {
+    "abs_distance": 0.04588,
+    "ours": 0.11048,
+    "relative": 0.29343,
+    "signed_delta": -0.04588,
+    "target": 0.15636
+   },
+   "luminance_p75": {
+    "abs_distance": 0.1325,
+    "ours": 0.12194,
+    "relative": 0.52075,
+    "signed_delta": -0.1325,
+    "target": 0.25444
+   },
+   "luminance_p95": {
+    "abs_distance": 0.4848,
+    "ours": 0.1338,
+    "relative": 0.78371,
+    "signed_delta": -0.4848,
+    "target": 0.6186
+   },
+   "mean_linear_luminance": {
+    "abs_distance": 0.05712,
+    "ours": 0.0264,
+    "relative": 0.68391,
+    "signed_delta": -0.05712,
+    "target": 0.08352
+   },
+   "mean_luma": {
+    "abs_distance": 0.09981,
+    "ours": 0.12443,
+    "relative": 0.4451,
+    "signed_delta": -0.09981,
+    "target": 0.22424
+   },
+   "oklab_chroma_mean": {
+    "abs_distance": 0.00163,
+    "ours": 0.01299,
+    "relative": 0.11149,
+    "signed_delta": -0.00163,
+    "target": 0.01462
+   },
+   "outer_to_center_ratio": {
+    "abs_distance": 0.76043,
+    "ours": 0.96346,
+    "relative": 0.44111,
+    "signed_delta": -0.76043,
+    "target": 1.72389
+   },
+   "saturation_mean": {
+    "abs_distance": 0.0308,
+    "ours": 0.32136,
+    "relative": 0.106,
+    "signed_delta": 0.0308,
+    "target": 0.29056
+   },
+   "vignette_index": {
+    "abs_distance": 0.08948,
+    "ours": 0.15743,
+    "relative": 0.3624,
+    "signed_delta": -0.08948,
+    "target": 0.24691
+   },
+   "warm_cool_index": {
+    "abs_distance": 0.02552,
+    "ours": 0.11961,
+    "relative": 0.27123,
+    "signed_delta": 0.02552,
+    "target": 0.09409
+   }
+  }
+ },
+ "issue": 419,
+ "luanti_prototype_source": {
+  "kind": "issue #418 Luanti prototype final capture summary",
+  "path": "godot_walk/evidence/2026-12-16-atmosphere-demo-luanti/measurements/final/summary.json",
+  "sha256": "c040d2477269a87825d63af3248acfc509124b83bfdf686c8b5267bec98b3cf7"
+ },
+ "luanti_prototype_summary": {
+  "black_fraction": 0.00704,
+  "bloom_halo": 0.24361,
+  "bright_fraction": 0.03634,
+  "cct_kelvin_median": 5573.9,
+  "contrast_p95_p5": 0.54798,
+  "contrast_std": 0.18756,
+  "grain_sigma": 0.01482,
+  "haze_rgb": [
+   0.51384,
+   0.50019,
+   0.4725
+  ],
+  "luminance_p05": 0.07062,
+  "luminance_p25": 0.11223,
+  "luminance_p50": 0.15636,
+  "luminance_p75": 0.25444,
+  "luminance_p95": 0.6186,
+  "mean_linear_luminance": 0.08352,
+  "mean_luma": 0.22424,
+  "oklab_chroma_mean": 0.01462,
+  "outer_to_center_ratio": 1.72389,
+  "saturation_mean": 0.29056,
+  "vignette_index": 0.24691,
+  "warm_cool_index": 0.09409
+ },
+ "ours_summary": {
+  "black_fraction": 0.0,
+  "bloom_halo": 0.02469,
+  "bright_fraction": 0.01722,
+  "cct_kelvin_median": 5469.4,
+  "contrast_p95_p5": 0.0457,
+  "contrast_std": 0.09578,
+  "grain_sigma": 0.01449,
+  "haze_rgb": [
+   0.21114,
+   0.19538,
+   0.17276
+  ],
+  "luminance_p05": 0.08809,
+  "luminance_p25": 0.09902,
+  "luminance_p50": 0.11048,
+  "luminance_p75": 0.12194,
+  "luminance_p95": 0.1338,
+  "mean_linear_luminance": 0.0264,
+  "mean_luma": 0.12443,
+  "oklab_chroma_mean": 0.01299,
+  "oklab_chroma_p90": 0.01429,
+  "outer_to_center_ratio": 0.96346,
+  "radial_slope": -0.02206,
+  "saturation_mean": 0.32136,
+  "vignette_index": 0.15743,
+  "warm_cool_index": 0.11961,
+  "white_clip_fraction": 0.0
+ },
+ "per_view": {
+  "0": {
+   "black_fraction": 0.0,
+   "bloom_halo": 0.0108,
+   "cct_kelvin": 5649.9,
+   "grain_sigma": 0.01453,
+   "haze_hex": "#45413b",
+   "label": "spawn_entry",
+   "mean_luma": 0.13673,
+   "oklab_chroma_mean": 0.01317,
+   "saturation_mean": 0.32151,
+   "vignette_index": 0.23399
+  },
+  "1": {
+   "black_fraction": 0.0,
+   "bloom_halo": 0.00909,
+   "cct_kelvin": 4777.9,
+   "grain_sigma": 0.01449,
+   "haze_hex": "#24201a",
+   "label": "entry_look_north",
+   "mean_luma": 0.11176,
+   "oklab_chroma_mean": 0.01335,
+   "saturation_mean": 0.33158,
+   "vignette_index": 0.18744
+  },
+  "10": {
+   "black_fraction": 0.0,
+   "bloom_halo": 0.05958,
+   "cct_kelvin": 5369.8,
+   "grain_sigma": 0.01453,
+   "haze_hex": "#322e28",
+   "label": "merge_look_back",
+   "mean_luma": 0.12714,
+   "oklab_chroma_mean": 0.01342,
+   "saturation_mean": 0.32124,
+   "vignette_index": 0.0
+  },
+  "11": {
+   "black_fraction": 0.0,
+   "bloom_halo": 0.01026,
+   "cct_kelvin": 5508.0,
+   "grain_sigma": 0.01449,
+   "haze_hex": "#3c3731",
+   "label": "walk_end",
+   "mean_luma": 0.13095,
+   "oklab_chroma_mean": 0.01339,
+   "saturation_mean": 0.3226,
+   "vignette_index": 0.28349
+  },
+  "2": {
+   "black_fraction": 0.0,
+   "bloom_halo": 0.00981,
+   "cct_kelvin": 4829.4,
+   "grain_sigma": 0.01449,
+   "haze_hex": "#25211b",
+   "label": "entry_look_south",
+   "mean_luma": 0.11236,
+   "oklab_chroma_mean": 0.01331,
+   "saturation_mean": 0.331,
+   "vignette_index": 0.23336
+  },
+  "3": {
+   "black_fraction": 0.0,
+   "bloom_halo": 0.01004,
+   "cct_kelvin": 4929.2,
+   "grain_sigma": 0.01449,
+   "haze_hex": "#26221c",
+   "label": "lane_a_dim",
+   "mean_luma": 0.11241,
+   "oklab_chroma_mean": 0.0132,
+   "saturation_mean": 0.33013,
+   "vignette_index": 0.09475
+  },
+  "4": {
+   "black_fraction": 0.0,
+   "bloom_halo": 0.0105,
+   "cct_kelvin": 5617.3,
+   "grain_sigma": 0.01449,
+   "haze_hex": "#434039",
+   "label": "crosslink_ab",
+   "mean_luma": 0.13502,
+   "oklab_chroma_mean": 0.01338,
+   "saturation_mean": 0.32491,
+   "vignette_index": 0.11533
+  },
+  "5": {
+   "black_fraction": 0.0,
+   "bloom_halo": 0.00999,
+   "cct_kelvin": 5760.2,
+   "grain_sigma": 0.01449,
+   "haze_hex": "#5a5650",
+   "label": "landmark_b",
+   "mean_luma": 0.15166,
+   "oklab_chroma_mean": 0.01325,
+   "saturation_mean": 0.31353,
+   "vignette_index": 0.41125
+  },
+  "6": {
+   "black_fraction": 0.0,
+   "bloom_halo": 0.00948,
+   "cct_kelvin": 5449.2,
+   "grain_sigma": 0.01453,
+   "haze_hex": "#37332d",
+   "label": "lane_c_loop",
+   "mean_luma": 0.12533,
+   "oklab_chroma_mean": 0.0132,
+   "saturation_mean": 0.32526,
+   "vignette_index": 0.19289
+  },
+  "7": {
+   "black_fraction": 0.0,
+   "bloom_halo": 0.0,
+   "cct_kelvin": 4940.2,
+   "grain_sigma": 0.0149,
+   "haze_hex": "#1c1915",
+   "label": "rest_alcove_c",
+   "mean_luma": 0.0878,
+   "oklab_chroma_mean": 0.00934,
+   "saturation_mean": 0.28819,
+   "vignette_index": 0.0
+  },
+  "8": {
+   "black_fraction": 0.0,
+   "bloom_halo": 0.00899,
+   "cct_kelvin": 5525.3,
+   "grain_sigma": 0.01449,
+   "haze_hex": "#3d3933",
+   "label": "lane_c_east",
+   "mean_luma": 0.12947,
+   "oklab_chroma_mean": 0.01342,
+   "saturation_mean": 0.32733,
+   "vignette_index": 0.1367
+  },
+  "9": {
+   "black_fraction": 0.0,
+   "bloom_halo": 0.14771,
+   "cct_kelvin": 5489.6,
+   "grain_sigma": 0.01449,
+   "haze_hex": "#37332d",
+   "label": "merge_m1",
+   "mean_luma": 0.13248,
+   "oklab_chroma_mean": 0.01339,
+   "saturation_mean": 0.31905,
+   "vignette_index": 0.0
+  }
+ },
+ "reference_targets": {
+  "black_fraction": 0.165,
+  "bloom_halo": 0.25,
+  "bright_fraction": 0.0689,
+  "cct_kelvin_median": 5023.3,
+  "contrast_p95_p5": 0.564,
+  "contrast_std": 0.19,
+  "grain_sigma": 0.01494,
+  "haze_rgb": [
+   0.4417,
+   0.4267,
+   0.4113
+  ],
+  "luminance_p05": 0.05894,
+  "luminance_p25": 0.09,
+  "luminance_p50": 0.14319,
+  "luminance_p75": 0.29278,
+  "luminance_p95": 0.62285,
+  "mean_linear_luminance": 0.10479,
+  "mean_luma": 0.215,
+  "oklab_chroma_mean": 0.01433,
+  "outer_to_center_ratio": 1.331,
+  "saturation_mean": 0.294,
+  "vignette_index": 0.252,
+  "warm_cool_index": 0.11
+ },
+ "runtime_metrics_path": "/mnt/sharedOs/backrooms-track-a-runtime/atmosphere-demo-godot/captures/pass2/runtime_metrics_pass2.json",
+ "runtime_metrics_sha256": "fb4a13eef106bc6e17255dc14c05f86b0710d0d0535fe4fb6f38fc208d540b8c",
+ "schema_version": 1,
+ "tag": "pass2",
+ "tool": {
+  "combined_stdout": "measured 12 frames at 1.0 fps; sections=1 out=/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-16-atmosphere-demo-godot/measurements/pass2",
+  "frames_csv_sha256": "0c21376f2669e69b9cae7527713e31c33260c1dd9c16a99152b1eaa620cc720c",
+  "measurement_tool_version": "0.1.0",
+  "metrics_json_sha256": "10e9a3e39428700ba9e852e6117fd1d4eda7a164fca6e892893ede46d59732b0",
+  "script": "godot_walk/scripts/aesthetic_capture.py"
+ },
+ "tuning": {
+  "affine_mapping": true,
+  "ambient_color_hex": "#716d69",
+  "ambient_energy": 0.18,
+  "cue_gain_db": -8.0,
+  "cue_initial_delay_seconds": 1.5,
+  "cue_interval_seconds": 14.0,
+  "cue_max_distance_m": 48.0,
+  "cue_unit_size": 4.0,
+  "emission_energy_by_level": {
+   "0": 0.0,
+   "1": 0.12,
+   "10": 1.55,
+   "14": 2.2,
+   "3": 0.2,
+   "6": 1.05
+  },
+  "emission_energy_scale": 1.0,
+  "filter_enabled": true,
+  "flashlight_angle_deg": 30.0,
+  "flashlight_attenuation": 1.2,
+  "flashlight_enabled_default": true,
+  "flashlight_energy": 6.0,
+  "flashlight_range": 18.0,
+  "flashlight_shadows": true,
+  "fog_density_scale": 0.5,
+  "fog_enabled": true,
+  "fog_light_energy": 1.0,
+  "fog_nominal_depth_m": 10.0,
+  "fog_shader_scale": 1.0,
+  "fov": 75.0,
+  "glow_bloom": 0.08,
+  "glow_enabled": true,
+  "glow_hdr_scale": 2.0,
+  "glow_hdr_threshold": 0.95,
+  "glow_intensity": 0.55,
+  "grain_scale": 0.85,
+  "grain_seed": 17.0,
+  "light_color_blend": 0.18,
+  "light_energy_by_level": {
+   "0": 0.0,
+   "1": 0.15,
+   "10": 4.2,
+   "14": 5.5,
+   "3": 0.6,
+   "6": 2.8
+  },
+  "light_energy_scale": 1.0,
+  "light_range_by_level": {
+   "0": 0.0,
+   "1": 3.5,
+   "10": 8.0,
+   "14": 9.0,
+   "3": 5.0,
+   "6": 7.0
+  },
+  "light_range_scale": 1.0,
+  "material_brightness": 1.22,
+  "omni_attenuation": 1.0,
+  "psx_color_levels": 24,
+  "psx_dither_strength": 1.0,
+  "psx_pixel_size": 3,
+  "reverb_damping": 0.6,
+  "reverb_predelay_msec": 18.0,
+  "reverb_room_size": 0.48,
+  "reverb_wet": 0.32,
+  "snap_resolution": [
+   320,
+   240
+  ],
+  "sound_bed_gain_db": 0.0,
+  "texture_noise_scale": 1.0,
+  "tour_dwell_seconds": 1.5,
+  "vertex_snap": true,
+  "vignette_scale": 1.0,
+  "walk_duration_seconds": 2.6,
+  "walk_speed_mps": 4.0
+ }
+}

@@ -1,0 +1,336 @@
+{
+ "audio": {
+  "bed_metrics": {
+   "band_shares": {
+    "120_500_hz": 0.0252,
+    "500_2000_hz": 0.0002,
+    "ge_2000_hz": 0.0,
+    "lt_120_hz": 0.9746
+   },
+   "channels": 2,
+   "clipping_samples": 0,
+   "duration_seconds": 48.0,
+   "integrated_lufs": -30.0,
+   "loop_boundary_step": 0.000251,
+   "mean_adjacent_step": 0.000263,
+   "peak_dbfs": -17.282,
+   "rms_dbfs": -28.777,
+   "sample_rate_hz": 44100,
+   "side_to_mid_energy": 0.00092,
+   "spectral_centroid_hz": 59.44,
+   "stereo_correlation": 0.9982
+  },
+  "bed_sha256": "aad903b157c77d98c1f089714148dfe5880a8b9e5b0ddcce787d19eb3a4583fa",
+  "cue_metrics": {
+   "band_shares": {
+    "120_500_hz": 0.99922,
+    "500_2000_hz": 0.00074,
+    "ge_2000_hz": 1e-05,
+    "lt_120_hz": 3e-05
+   },
+   "channels": 1,
+   "clipping_samples": 0,
+   "duration_seconds": 6.0,
+   "integrated_lufs": -20.0,
+   "loop_boundary_step": 0.0,
+   "mean_adjacent_step": 0.001442,
+   "peak_dbfs": -11.166,
+   "rms_dbfs": -22.262,
+   "sample_rate_hz": 44100,
+   "side_to_mid_energy": 0.0,
+   "spectral_centroid_hz": 172.9,
+   "stereo_correlation": 1.0
+  },
+  "cue_sha256": "50cc2fb8988ac6be3f5070f709a4fe7d02095c72b09dc7de27391e249b0f105a",
+  "matches_luanti_original_audio": {
+   "bed": true,
+   "cue": true
+  },
+  "origin": "procedurally synthesised in Python/NumPy; original; no third-party or reference audio read or copied"
+ },
+ "engine": "Godot 4.6.3 Forward+ Vulkan on private Xvfb",
+ "frozen_files_sha256": {
+  "CLAUDE.md": {
+   "bytes": 4717,
+   "sha256": "50edc6436eb9284ae4c5f7b2ee7b860141f7ca6d08da6856417bf98f241eae31"
+  },
+  "godot_walk/project.godot": {
+   "bytes": 2510,
+   "sha256": "a84e5567df657859d4265f2f36a9f2a18d2fe69ebf39f05b36bb95eadf59ccf7"
+  },
+  "godot_walk/room_catalog/MATERIAL_LANGUAGE.md": {
+   "bytes": 4977,
+   "sha256": "0e479479da8069ecbce0a56914517e43fbfa6ae564b173c76aba6390587fcc86"
+  },
+  "godot_walk/room_catalog/catalog.json": {
+   "bytes": 216009,
+   "sha256": "fffa4e49157e0364986aa5551de338b67777be8167ab9528f55dcc07cbc45a3a"
+  },
+  "godot_walk/scripts/player.gd": {
+   "bytes": 1700,
+   "sha256": "67746b987e8db645bb72bebd915d0ea263167c12d2e9fcb020ab72b07ab18c23"
+  }
+ },
+ "geometry": {
+  "entry_exit_count": 3,
+  "entry_exits": [
+   {
+    "neighbour_cells": [
+     [
+      -18,
+      -5
+     ],
+     [
+      -17,
+      -5
+     ],
+     [
+      -16,
+      -5
+     ]
+    ],
+    "side": "north",
+    "width_m": 3
+   },
+   {
+    "neighbour_cells": [
+     [
+      -18,
+      5
+     ],
+     [
+      -17,
+      5
+     ],
+     [
+      -16,
+      5
+     ]
+    ],
+    "side": "south",
+    "width_m": 3
+   },
+   {
+    "neighbour_cells": [
+     [
+      -12,
+      -1
+     ],
+     [
+      -12,
+      0
+     ],
+     [
+      -12,
+      1
+     ]
+    ],
+    "side": "east",
+    "width_m": 3
+   }
+  ],
+  "errors": [],
+  "flicker_lamps": 7,
+  "flicker_share": 0.1321,
+  "graph_edges": 12,
+  "graph_nodes": 10,
+  "interior_area_m2": 736,
+  "interior_cells": 736,
+  "lamps": 53,
+  "locked_gates": 0,
+  "merge_room": "merge_m1",
+  "one_way_edges": 0,
+  "path_lengths_m": {
+   "dark_alcove": 23,
+   "lane_a_center": 15,
+   "lane_b_landmark": 17,
+   "lane_c_center": 15,
+   "longest_branch_step_ratio": 32.0,
+   "merge_m1": 32,
+   "rest_alcove_c": 22,
+   "threshold_alcove": 38
+  },
+  "rooms": 17,
+  "spawn_room": "entry",
+  "valid": true
+ },
+ "issue": 419,
+ "mission_checks": {
+  "ambient_audio_original_procedural": true,
+  "built_copy_under_evidence": true,
+  "catalog_entries_added": 0,
+  "claude_md_edited": false,
+  "frozen_files_touched": false,
+  "library_rooms_touched": false,
+  "reference_assets_or_audio_included": false
+ },
+ "profile": {
+  "path": "godot_walk/evidence/2026-12-16-aesthetic-capture/profile/aesthetic_profile_v0.1.0.json",
+  "profile_id": "aesthetic_profile_v0_1_0",
+  "profile_sha256": "fc34e568c18eb851fef1d2ac6c54028adb84358baccf4645656d388653d55e6f",
+  "profile_version": "0.1.0",
+  "review_status": "proposed"
+ },
+ "scene": {
+  "cells": 736,
+  "flicker_lamps": 7,
+  "flicker_patterns_sha256": {
+   "lamps:s1:c01": "b4decc2ad5f2d291397600edd81e835eae1b8c2835abb22bdae92399c4f8040f",
+   "lamps:s1:c02": "537d31ad1b7d013b48dba94c7816cd835302ca3d396c3e26608fe9d0c0eeb6d3",
+   "lamps:s1:c03": "761d4f15715edb86b1356a3f27fdea7247f43f277947af74eb9cec9996c0f951",
+   "lamps:s1:c04": "a2fe04de802ebaa5fcfda665aff2d614e1fb4686fa366d2d8fd6bbcec4031c51",
+   "lamps:s1:c05": "981848066b69e282ceadd61e5cf3a47934e6d806d3bcf51f8456f2ef30ec69d8",
+   "lamps:s1:c06": "07a588b73e187b450a9c6af9771fdd278b5d2579c2d92247c669dfb825fb0b8a",
+   "lamps:s1:c07": "9d0c200d94f558047637be3e620131f081d65882954673a276554a0de5a18974"
+  },
+  "flicker_share": 0.1321,
+  "lamps": 53,
+  "luanti_node_count_rebuilt": 3052,
+  "nodes_in_plan": 0,
+  "rooms": 17,
+  "sound_buses": {
+   "Ambient": {
+    "effects": [],
+    "send": "Master"
+   },
+   "Cue": {
+    "effects": [
+     {
+      "damping": 0.6,
+      "predelay_msec": 18.0,
+      "room_size": 0.48,
+      "type": "AudioEffectReverb",
+      "wet": 0.32
+     }
+    ],
+    "send": "Master"
+   }
+  },
+  "views": [
+   "spawn_entry",
+   "entry_look_north",
+   "entry_look_south",
+   "lane_a_dim",
+   "crosslink_ab",
+   "landmark_b",
+   "lane_c_loop",
+   "rest_alcove_c",
+   "lane_c_east",
+   "merge_m1",
+   "merge_look_back"
+  ],
+  "wall_columns": 316,
+  "wall_faces": 324
+ },
+ "scene_files": {
+  "audio/atmo_s1_bed.ogg": {
+   "bytes": 389709,
+   "sha256": "aad903b157c77d98c1f089714148dfe5880a8b9e5b0ddcce787d19eb3a4583fa"
+  },
+  "audio/atmo_s1_hum_cue.ogg": {
+   "bytes": 34924,
+   "sha256": "50cc2fb8988ac6be3f5070f709a4fe7d02095c72b09dc7de27391e249b0f105a"
+  },
+  "scene_plan.json": {
+   "bytes": 124218,
+   "plan_sha256_without_field": "685f6c2d5c104b86edbe4627fb7635aae5584bbe6a820ab1c117ec8042ec9b9b",
+   "sha256": "a3fb9ffee224346fb5d8c37ef684682bf47d793eb22ad0cca2c56382519a41a5"
+  },
+  "textures.json": {
+   "bytes": 158221,
+   "sha256": "5aae0e0776ca54b0a7a4e35247aad7e850257a03631a82fc32b0e20753d7cb9a"
+  }
+ },
+ "schema_version": 1,
+ "tuning": {
+  "affine_mapping": true,
+  "ambient_color_hex": "#716d69",
+  "ambient_energy": 0.055,
+  "bloom_radius_px": 10.0,
+  "bloom_strength": 0.1,
+  "bloom_threshold": 0.55,
+  "bloom_tint_hex": "#ffffff",
+  "cue_gain_db": -8.0,
+  "cue_initial_delay_seconds": 1.5,
+  "cue_interval_seconds": 14.0,
+  "cue_max_distance_m": 48.0,
+  "cue_unit_size": 4.0,
+  "emission_energy_by_level": {
+   "0": 0.0,
+   "1": 0.12,
+   "10": 1.55,
+   "14": 2.2,
+   "3": 0.2,
+   "6": 1.05
+  },
+  "emission_energy_scale": 1.0,
+  "filter_enabled": true,
+  "flashlight_angle_deg": 30.0,
+  "flashlight_attenuation": 1.2,
+  "flashlight_enabled_default": true,
+  "flashlight_energy": 6.0,
+  "flashlight_range": 18.0,
+  "flashlight_shadows": true,
+  "fog_density_scale": 0.18,
+  "fog_enabled": true,
+  "fog_light_energy": 1.0,
+  "fog_nominal_depth_m": 10.0,
+  "fog_shader_scale": 0.4,
+  "fov": 75.0,
+  "glow_bloom": 0.08,
+  "glow_enabled": true,
+  "glow_hdr_scale": 2.0,
+  "glow_hdr_threshold": 0.95,
+  "glow_intensity": 0.55,
+  "grain_scale": 0.72,
+  "grain_seed": 17.0,
+  "light_color_blend": 0.97,
+  "light_energy_by_level": {
+   "0": 0.0,
+   "1": 0.18,
+   "10": 2.35,
+   "14": 3.25,
+   "3": 0.55,
+   "6": 1.75
+  },
+  "light_energy_scale": 1.0,
+  "light_range_by_level": {
+   "0": 0.0,
+   "1": 3.5,
+   "10": 6.6,
+   "14": 7.5,
+   "3": 4.5,
+   "6": 5.8
+  },
+  "light_range_scale": 1.0,
+  "material_brightness": 1.22,
+  "omni_attenuation": 1.5,
+  "psx_color_levels": 24,
+  "psx_dither_strength": 1.0,
+  "psx_pixel_size": 3,
+  "reverb_damping": 0.6,
+  "reverb_predelay_msec": 18.0,
+  "reverb_room_size": 0.48,
+  "reverb_wet": 0.32,
+  "role_energy_scale": {
+   "dead": 1.0,
+   "fill": 1.05,
+   "guide": 1.0,
+   "landmark": 0.78,
+   "rest": 1.0,
+   "threshold": 1.15
+  },
+  "snap_resolution": [
+   320,
+   240
+  ],
+  "sound_bed_gain_db": 0.0,
+  "texture_noise_scale": 1.0,
+  "tour_dwell_seconds": 1.5,
+  "vertex_snap": true,
+  "vignette_scale": 0.05,
+  "walk_duration_seconds": 2.6,
+  "walk_speed_mps": 4.0
+ },
+ "tuning_path": "godot_walk/evidence/2026-12-16-atmosphere-demo-godot/passes/final/tuning.json"
+}

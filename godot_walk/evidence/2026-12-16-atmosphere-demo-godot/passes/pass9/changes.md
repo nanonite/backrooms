@@ -1,0 +1,1 @@
+Pure white light colour blend (1.0), role energy scales (landmark 0.78, threshold 1.15, fill 1.05), lower bloom/vignette. Mean luma 0.1993, saturation 0.308, chroma 0.0165, warm/cool 0.125, bloom 0.277; lowest mean gap so far 0.2256.

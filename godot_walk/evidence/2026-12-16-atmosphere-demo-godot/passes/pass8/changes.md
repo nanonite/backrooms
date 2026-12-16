@@ -1,0 +1,1 @@
+Added per-lamp propagation cull masks (own room plus rooms reachable through open interior cells within light_source radius) and trimmed landmark/threshold levels. Mean luma 0.1983; landmark view dropped from 0.367 to 0.323.

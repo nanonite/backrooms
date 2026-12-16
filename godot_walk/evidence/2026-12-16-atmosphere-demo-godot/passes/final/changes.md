@@ -1,0 +1,1 @@
+Final validation capture with the selected pass11 tuning unchanged; deterministic build plan sha 685f6c2d5c104b86edbe4627fb7635aae5584bbe6a820ab1c117ec8042ec9b9b. Metrics reproduce pass11 within flicker/capture timing variation; all runtime/provenance checks pass.

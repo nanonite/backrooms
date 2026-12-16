@@ -1,0 +1,1 @@
+Raised light energies/ranges and ambient, added screen-space bloom (warm tint). Mean luma 0.2060, p95 0.556, contrast 0.467, but warm bloom tint overshot chroma 0.0315, saturation 0.404, warm/cool 0.291 and CCT 4022 K.

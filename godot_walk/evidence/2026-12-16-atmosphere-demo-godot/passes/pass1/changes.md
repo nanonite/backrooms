@@ -1,0 +1,1 @@
+Initial default tuning capture. Surfaces were nearly unlit (ambient/emission only) because the generated quad winding was opposite Godot front-face winding and the per-room light cull mask needed to match the mesh render layers. Baseline mean luma 0.1247.

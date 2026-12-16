@@ -1,0 +1,1555 @@
+{
+ "constraints": {
+  "ambient_audio_original_procedural": true,
+  "catalog_entries_added": 0,
+  "claude_md_edited": false,
+  "frozen_files_edited": false,
+  "git_add_commit_performed": false,
+  "library_rooms_touched": false,
+  "operator_display_used": false,
+  "reference_assets_in_repo_or_scene": false,
+  "scene_copy_under_evidence": true,
+  "third_party_or_reference_audio_in_scene": false
+ },
+ "date": "2026-12-16",
+ "engine": "Godot 4.6.3 Forward+ Vulkan on private Xvfb",
+ "evidence_files": {
+  "REPORT.md": {
+   "bytes": 27544,
+   "sha256": "61170ccc82731d1cf4e7e511e5013c64904e150933bccbd7d559d1f58c723806"
+  },
+  "captures/godot_demo/00_spawn_entry_1280x720.jpg": {
+   "bytes": 186391,
+   "sha256": "6d11d5cd4a8af30c9366fadb343af88be2dbae407ed83bfb26c8bb07a871e620"
+  },
+  "captures/godot_demo/01_entry_look_north_1280x720.jpg": {
+   "bytes": 131477,
+   "sha256": "8add6941476a55d1ba1b206492cc5594cfce3a9c5097abeb2bf08ffd11e0fd71"
+  },
+  "captures/godot_demo/02_entry_look_south_1280x720.jpg": {
+   "bytes": 124352,
+   "sha256": "6fd4118c549bfa406c86888868c5b7ac1f8d9136c60e5a723bc0883f46de0015"
+  },
+  "captures/godot_demo/03_lane_a_dim_1280x720.jpg": {
+   "bytes": 102712,
+   "sha256": "9ecdc08740432477d662b604be3167994745c741ddd1181660bfbe83b61d8e0f"
+  },
+  "captures/godot_demo/04_crosslink_ab_1280x720.jpg": {
+   "bytes": 192309,
+   "sha256": "c42476fba59d2eb98ff0a4fd84f631d76518b1ef71225a424a6b71a83148aee3"
+  },
+  "captures/godot_demo/05_landmark_b_1280x720.jpg": {
+   "bytes": 196350,
+   "sha256": "e38ebde375bec21ccd255d49f845088081db5558ae18087d0cfc7e70bc0dbcd2"
+  },
+  "captures/godot_demo/06_lane_c_loop_1280x720.jpg": {
+   "bytes": 131130,
+   "sha256": "652c2dbbc76a62764192b3cb9546db82485178b6c543771791f94ea13582182b"
+  },
+  "captures/godot_demo/07_rest_alcove_c_1280x720.jpg": {
+   "bytes": 131884,
+   "sha256": "4476e38bac24b01e1c159924d3df0806613c0fdd43e0ebd8f75bbc662e0bb498"
+  },
+  "captures/godot_demo/08_lane_c_east_1280x720.jpg": {
+   "bytes": 203764,
+   "sha256": "300ba84922ebdb502c24c2e3532deda060e6e1c62af3220c12911bccd211ebf3"
+  },
+  "captures/godot_demo/09_merge_m1_1280x720.jpg": {
+   "bytes": 166706,
+   "sha256": "1622125864291fc28351f3315178dd95931c7efe9c795d07bd265e69127626a6"
+  },
+  "captures/godot_demo/10_merge_look_back_1280x720.jpg": {
+   "bytes": 181620,
+   "sha256": "c498e4fe1441130d92adf72da7ae670549a9114b1d763bcf676df35b62cf8197"
+  },
+  "captures/godot_demo/11_walk_end_1280x720.jpg": {
+   "bytes": 165269,
+   "sha256": "6917e88a2ec80a1f629f317fa0b05bdadf69874093541dc5cf5736773b3170dc"
+  },
+  "captures/godot_demo/capture_manifest.json": {
+   "bytes": 5729,
+   "sha256": "e243dca380ec1ae68b188a7454c8ae007b15d59a6307e6c44c3824f17e2f6834"
+  },
+  "captures/reference_fugue_in_void/provenance.json": {
+   "bytes": 3719,
+   "sha256": "d215ddd1a2d5a31591d6b871219000ccd62c91f2cf84c404f23d22e1cedb1d56"
+  },
+  "captures/reference_fugue_in_void/thumb_section_change_s10_00458.0s_0458.00s.png": {
+   "bytes": 111531,
+   "sha256": "6667c271b79c879c2d91c7ff0b4547f2049e9f411353aa68ce8d26c300d0b89a"
+  },
+  "captures/reference_fugue_in_void/thumb_section_change_s13_00583.5s_0583.50s.png": {
+   "bytes": 18701,
+   "sha256": "b29a55b87c67b36bd3b5bec78da4dad9a1156b3be1ab7f0154ceb7b6242de59c"
+  },
+  "captures/reference_fugue_in_void/thumb_section_change_s14_00725.5s_0725.50s.png": {
+   "bytes": 58726,
+   "sha256": "59863221d187a92f1d1efb4eeab099f36baeb57145516bff953a2053cb1cc694"
+  },
+  "captures/reference_fugue_in_void/thumb_section_change_s15_00732.5s_0732.50s.png": {
+   "bytes": 50130,
+   "sha256": "367d230939ffc9cbb8b5022b7e46881ffe41af17cc322ef37ef691bb332e63b0"
+  },
+  "captures/reference_fugue_in_void/thumb_section_change_s16_00773.0s_0773.00s.png": {
+   "bytes": 47624,
+   "sha256": "237e27b3c6b41a3a03604696ac3a11f31c6d7c5fba8a7d9594dde9723c7c8de1"
+  },
+  "captures/reference_fugue_in_void/thumb_section_change_s6_00337.5s_0337.50s.png": {
+   "bytes": 22455,
+   "sha256": "1195b35860f822e483607fdb808c26db945e02d5ac166e5f83b0db6a14133d2c"
+  },
+  "measurements/final/frames.csv": {
+   "bytes": 2068,
+   "sha256": "91d61ca49190b45ef8e359645d5eac5dff51d8384944730e53b7b16330aa03b3"
+  },
+  "measurements/final/metrics.json": {
+   "bytes": 36441,
+   "sha256": "8fa25dbfe7189d9cbf4dc0d1f67587af9a59596d89d4951f50b34c7a5246b788"
+  },
+  "measurements/final/plots/black_fraction_over_time.svg": {
+   "bytes": 1532,
+   "sha256": "d5d65ee3ccf843dafeb47aaab5e506a9dca619926c13322bd6aa6f168e991fd1"
+  },
+  "measurements/final/plots/contrast_over_time.svg": {
+   "bytes": 1525,
+   "sha256": "37578923c464614d453a7532432304a78af727df1cb9066964eda1b36cef156a"
+  },
+  "measurements/final/plots/global_palette.svg": {
+   "bytes": 1801,
+   "sha256": "dcedccef53bc7378819379620f686c348c6bdf6930e15b7547bad8f0a8996218"
+  },
+  "measurements/final/plots/luminance_over_time.svg": {
+   "bytes": 1523,
+   "sha256": "da4fa3519d6de86974cc8cc0ef1e2e69c6bd09737b326b0951aa6861ee986c5a"
+  },
+  "measurements/final/plots/saturation_over_time.svg": {
+   "bytes": 1528,
+   "sha256": "ca24121a91adf6f2084368b73f77133611d68ad1cbc0e36e99fac60985d98f9e"
+  },
+  "measurements/final/plots/section_palettes.svg": {
+   "bytes": 1213,
+   "sha256": "7ced49e499a1b89246e5508c1f1e887fe000470d5c6ca3df26f8546e1a63e580"
+  },
+  "measurements/final/runtime_metrics.json": {
+   "bytes": 14368,
+   "sha256": "d83f78c97d2ad9d60bf087860e3c51ee0c1179b9890770eb015ce4b8b975762d"
+  },
+  "measurements/final/summary.json": {
+   "bytes": 51536,
+   "sha256": "d900c18715ce57ca6e0af3146edf2e2ae771c65e12ca521e89e4c084baed2a9c"
+  },
+  "measurements/pass1/frames.csv": {
+   "bytes": 2049,
+   "sha256": "8c5ff415c8e9b4a527ec101a2910d41ab8df855266064f3fd30c386d9ab4fa53"
+  },
+  "measurements/pass1/metrics.json": {
+   "bytes": 36310,
+   "sha256": "ddb142031601e95b2d2dc8e291a609429961bcc13909908732cd00b9ba450152"
+  },
+  "measurements/pass1/plots/black_fraction_over_time.svg": {
+   "bytes": 1533,
+   "sha256": "89ada676735bb12732f7860e479aa7748cf6ea260042d69d40b8c9518b8bee22"
+  },
+  "measurements/pass1/plots/contrast_over_time.svg": {
+   "bytes": 1524,
+   "sha256": "9629d562e0d8fef799060184e879ae07cf6ec7bdb31421912a2e11177eb72e27"
+  },
+  "measurements/pass1/plots/global_palette.svg": {
+   "bytes": 1798,
+   "sha256": "f56db299ea91d1ed931f96ecb6a2c8a0a5c1b6a96c4c4ff6fef928814f02f84e"
+  },
+  "measurements/pass1/plots/luminance_over_time.svg": {
+   "bytes": 1526,
+   "sha256": "a6537f63bb9630227a8e8fe09073dac9cb6c438d45072068a7341b53270f9975"
+  },
+  "measurements/pass1/plots/saturation_over_time.svg": {
+   "bytes": 1524,
+   "sha256": "8d05678716fa816bfe7082d6ed891f09869d3915e56cda2d5ed85bfd43e0c879"
+  },
+  "measurements/pass1/plots/section_palettes.svg": {
+   "bytes": 1211,
+   "sha256": "0d5133d1d2f68d0bd9b10448c284025e9affa17eb5fab749cbaffef578c73b8b"
+  },
+  "measurements/pass1/runtime_metrics.json": {
+   "bytes": 13598,
+   "sha256": "d800cf30472f02a84165695f9ff5c96da1fcf5a41a85bea40bf3bb2a6121e9ae"
+  },
+  "measurements/pass1/summary.json": {
+   "bytes": 50664,
+   "sha256": "23b1cbf0eea604251a03feab59603c74f43b9bfc88e8cc7cef174242455a6f88"
+  },
+  "measurements/pass10/frames.csv": {
+   "bytes": 2061,
+   "sha256": "8fadb033d953667c7050fe3817e266ea85414e809ece2762b19d274876467490"
+  },
+  "measurements/pass10/metrics.json": {
+   "bytes": 36415,
+   "sha256": "327ca7a7339422da98df2cbb9c3d6ae9d233ef11ccd735716b9b9bf05ffe91ff"
+  },
+  "measurements/pass10/plots/black_fraction_over_time.svg": {
+   "bytes": 1532,
+   "sha256": "1a9edf72333a2826686dcd29f40fa9c5db6a9cd6ff75375a06c235a218e6fc9a"
+  },
+  "measurements/pass10/plots/contrast_over_time.svg": {
+   "bytes": 1525,
+   "sha256": "8ef2558b182e3039267205043daada03f360e73819f4d94af5e87ebf0ee147e5"
+  },
+  "measurements/pass10/plots/global_palette.svg": {
+   "bytes": 1916,
+   "sha256": "90bcdd1d25b9e266acbb6cba5f61478a7954a96c14dc0b82da035b9370168559"
+  },
+  "measurements/pass10/plots/luminance_over_time.svg": {
+   "bytes": 1523,
+   "sha256": "0cb86b3bb3a91520dffcdc30b46bbb01a5b6ee541d59ea167b1e624ff680a849"
+  },
+  "measurements/pass10/plots/saturation_over_time.svg": {
+   "bytes": 1528,
+   "sha256": "54f7eac7b0eb2ae72d25f81342cf25faecb4de569e78db7dfdd1a4f07093fae2"
+  },
+  "measurements/pass10/plots/section_palettes.svg": {
+   "bytes": 1214,
+   "sha256": "ee516e35ff6c0cd825f7b73fb0d44b1b6026b2279fe9cd67e5eb6cc8ee3fb7c9"
+  },
+  "measurements/pass10/runtime_metrics.json": {
+   "bytes": 13940,
+   "sha256": "a6cc7683135eca0b398c260ea8a21ce70b044331a8cc18a870b6c8f525fbd197"
+  },
+  "measurements/pass10/summary.json": {
+   "bytes": 51073,
+   "sha256": "0f6c8912538ea670c16de15e53ff17a7efd73238ce4b69503575e9308882935a"
+  },
+  "measurements/pass11/frames.csv": {
+   "bytes": 2055,
+   "sha256": "30b10f2c2707155ff3c7c0ceea15f2e1c6cc96890e7da56f51896cc26a9ee435"
+  },
+  "measurements/pass11/metrics.json": {
+   "bytes": 36435,
+   "sha256": "bd942f4440aaca0c5a1494add6ffc079d11791ab633ef1742e3bca648574da55"
+  },
+  "measurements/pass11/plots/black_fraction_over_time.svg": {
+   "bytes": 1532,
+   "sha256": "d5d65ee3ccf843dafeb47aaab5e506a9dca619926c13322bd6aa6f168e991fd1"
+  },
+  "measurements/pass11/plots/contrast_over_time.svg": {
+   "bytes": 1525,
+   "sha256": "ed32cde843a11b666e0707d399f59867fb0525ceda4685c8a6c191c2bd5c9777"
+  },
+  "measurements/pass11/plots/global_palette.svg": {
+   "bytes": 1914,
+   "sha256": "03158f0697e5372a7578493e9e088267d6cc01a1100cd2f76e39cc0d391283f6"
+  },
+  "measurements/pass11/plots/luminance_over_time.svg": {
+   "bytes": 1523,
+   "sha256": "5b92e164a607bec7c692f85b4ccf19f084b27855d89b255a4c84f859661c8505"
+  },
+  "measurements/pass11/plots/saturation_over_time.svg": {
+   "bytes": 1528,
+   "sha256": "bdf1d51f9fcafa633af15000230db190585473151587576d3d68b8185515dd20"
+  },
+  "measurements/pass11/plots/section_palettes.svg": {
+   "bytes": 1213,
+   "sha256": "3793a4f0951d185755cbc3c0158885e5d26bdd6e3d97e39567c967350135fd01"
+  },
+  "measurements/pass11/runtime_metrics.json": {
+   "bytes": 13943,
+   "sha256": "7b8675345d988f1e75039e03156583ff70f94ac2fd2dbe3671d36865d9461d8f"
+  },
+  "measurements/pass11/summary.json": {
+   "bytes": 51075,
+   "sha256": "ab038298030e31f7c660bc2c9f256a9e4ed211b9849be2bc51a525dfc15d13b6"
+  },
+  "measurements/pass2/frames.csv": {
+   "bytes": 2043,
+   "sha256": "0c21376f2669e69b9cae7527713e31c33260c1dd9c16a99152b1eaa620cc720c"
+  },
+  "measurements/pass2/metrics.json": {
+   "bytes": 36317,
+   "sha256": "10e9a3e39428700ba9e852e6117fd1d4eda7a164fca6e892893ede46d59732b0"
+  },
+  "measurements/pass2/plots/black_fraction_over_time.svg": {
+   "bytes": 1533,
+   "sha256": "89ada676735bb12732f7860e479aa7748cf6ea260042d69d40b8c9518b8bee22"
+  },
+  "measurements/pass2/plots/contrast_over_time.svg": {
+   "bytes": 1525,
+   "sha256": "f64867568200da8ffea7d028bcfc1300a270a4967c9cede83a2beff675dc7df5"
+  },
+  "measurements/pass2/plots/global_palette.svg": {
+   "bytes": 1684,
+   "sha256": "7bb3955824d4bc3dd145c504afd6cc11f5ee81bc4a662ea854731f16bbc7d2e6"
+  },
+  "measurements/pass2/plots/luminance_over_time.svg": {
+   "bytes": 1522,
+   "sha256": "7d911d284d1330dbec233a4a3205e430931b254ff9d17a39840accc6de1c8d9f"
+  },
+  "measurements/pass2/plots/saturation_over_time.svg": {
+   "bytes": 1521,
+   "sha256": "4a6ef7830c9c46a3330f3a37303a03406569c427be6265e90a2a22b6f91e6086"
+  },
+  "measurements/pass2/plots/section_palettes.svg": {
+   "bytes": 1211,
+   "sha256": "f24762563d29539cd3f3feb1569f93f0481f6e8a2212e401c41cf2490d612336"
+  },
+  "measurements/pass2/runtime_metrics.json": {
+   "bytes": 13580,
+   "sha256": "0ee45021bdcb8bf2316adbb7f8881b18be997579268f28c0c9f48eefe9803a02"
+  },
+  "measurements/pass2/summary.json": {
+   "bytes": 50639,
+   "sha256": "5521627539a316a620366b15cfa13951fbd135fa0dec10497f7c351d741ac05b"
+  },
+  "measurements/pass3/frames.csv": {
+   "bytes": 2049,
+   "sha256": "13e6b8d8b78fd89b2874b4a80ad9c44b9aaac9b5b9209f6f9dd1525e342ed54d"
+  },
+  "measurements/pass3/metrics.json": {
+   "bytes": 36344,
+   "sha256": "40fe4b6087c212cf59add8d0e2712af3ae66709c08cdc089e062674c439f04af"
+  },
+  "measurements/pass3/plots/black_fraction_over_time.svg": {
+   "bytes": 1533,
+   "sha256": "89ada676735bb12732f7860e479aa7748cf6ea260042d69d40b8c9518b8bee22"
+  },
+  "measurements/pass3/plots/contrast_over_time.svg": {
+   "bytes": 1525,
+   "sha256": "52e9ec2ae4f3443b33f8b3d7c2a6b53fd09d087015f4e77988988b816ca1c47f"
+  },
+  "measurements/pass3/plots/global_palette.svg": {
+   "bytes": 1799,
+   "sha256": "771a12f2ba1a6f306a186e0202c31853d8033171c326918405c304eab0f94df4"
+  },
+  "measurements/pass3/plots/luminance_over_time.svg": {
+   "bytes": 1523,
+   "sha256": "4c2cfdef43cc54f595a197f270bf13759f969239b20ef67bc7274932d3f2aae5"
+  },
+  "measurements/pass3/plots/saturation_over_time.svg": {
+   "bytes": 1528,
+   "sha256": "2dbafef8580d510bf4e075f0a3fcd63b24d1a6ea98db5a087dc579779536f962"
+  },
+  "measurements/pass3/plots/section_palettes.svg": {
+   "bytes": 1212,
+   "sha256": "a977d0bc9c5204541580c4c7cd2d347de80d611185e16399c1660ac2cc484dad"
+  },
+  "measurements/pass3/runtime_metrics.json": {
+   "bytes": 13587,
+   "sha256": "0572b6f581441a9555dea007c0f5a6a66a581f4b250d0a3de426955f6e8b1a2f"
+  },
+  "measurements/pass3/summary.json": {
+   "bytes": 50671,
+   "sha256": "41a1e58ba0376c47306656ce3327517f5084e30718e7cf69d143266a77184902"
+  },
+  "measurements/pass4/frames.csv": {
+   "bytes": 2056,
+   "sha256": "13a32aead8b0659a437912eb29133a513e2f35d6ab6f220df400c63cfdec24a1"
+  },
+  "measurements/pass4/metrics.json": {
+   "bytes": 36351,
+   "sha256": "81e9494f52f112c91bff1b217c13e6dbc65c1a067c5abe738353f4c5e031bc86"
+  },
+  "measurements/pass4/plots/black_fraction_over_time.svg": {
+   "bytes": 1532,
+   "sha256": "a789fdb360556487aa6955811afa0eda9e9ebc2e4ff5fce1062993a355c0f6ee"
+  },
+  "measurements/pass4/plots/contrast_over_time.svg": {
+   "bytes": 1525,
+   "sha256": "0d371dde3fcd32c66838f8dda45457186120e99060122d190d5b0a74645190a5"
+  },
+  "measurements/pass4/plots/global_palette.svg": {
+   "bytes": 1687,
+   "sha256": "d17552cf3e26e57d8199708baae54db0c9cc63a9737862d81e1b083f4bde7317"
+  },
+  "measurements/pass4/plots/luminance_over_time.svg": {
+   "bytes": 1523,
+   "sha256": "3b33f896c99ee19cce3e8fb7d5fa133222f68d06deeb31d54d53c91fc099668d"
+  },
+  "measurements/pass4/plots/saturation_over_time.svg": {
+   "bytes": 1523,
+   "sha256": "04c2846b50ebdfc22b158470cc4338f260244306d9312f0efa14e72cf22a1f9e"
+  },
+  "measurements/pass4/plots/section_palettes.svg": {
+   "bytes": 1213,
+   "sha256": "03d2bc029f9993f3857542ad7ad23e90b0983d15ea852c7fcde73f37be9647e6"
+  },
+  "measurements/pass4/runtime_metrics.json": {
+   "bytes": 13801,
+   "sha256": "ab87755c82f189ac70d56735bdbddd90c9c6d4b5db8e807d4aa889b3709d30f1"
+  },
+  "measurements/pass4/summary.json": {
+   "bytes": 50930,
+   "sha256": "9c9f7680b712ef18c46b66150460a6c44e5bf66f4742842a6f5f981aace96084"
+  },
+  "measurements/pass5/frames.csv": {
+   "bytes": 2053,
+   "sha256": "bda44fffab19322c9412190efadaa56e1a06ca34be8825e89b7792b8acb140dc"
+  },
+  "measurements/pass5/metrics.json": {
+   "bytes": 36401,
+   "sha256": "930861c54f1605971856c2519b2116efff186dd6dbb3e459b53e3b47ee8db7c5"
+  },
+  "measurements/pass5/plots/black_fraction_over_time.svg": {
+   "bytes": 1532,
+   "sha256": "15530dbd2dd9c941a0eb0519fb0e4f3428b1fa5413f857d65510a590d4ea9c23"
+  },
+  "measurements/pass5/plots/contrast_over_time.svg": {
+   "bytes": 1525,
+   "sha256": "a30bcffa5b2e1d7195d64ffe6cbb1ed6b56dd06b5f29417cec7f01fce0f3c7ea"
+  },
+  "measurements/pass5/plots/global_palette.svg": {
+   "bytes": 1800,
+   "sha256": "0a3d18118c7ede1c8f7755c8fcdaaa75b0d53d58fd0f97f42b328eb2dee3f9a7"
+  },
+  "measurements/pass5/plots/luminance_over_time.svg": {
+   "bytes": 1523,
+   "sha256": "8e48c1f0637ff3ca797f74f1b5daa96b58588a4777622991609d6d77433157d5"
+  },
+  "measurements/pass5/plots/saturation_over_time.svg": {
+   "bytes": 1521,
+   "sha256": "90967053dc787310defcb9136e87c52fff72a65ad62d5017c54c151c0b7cc7a1"
+  },
+  "measurements/pass5/plots/section_palettes.svg": {
+   "bytes": 1212,
+   "sha256": "189790cc7af6a2b9ae326fb5636cf1c181e639db89dec83d726716eb6f83aa01"
+  },
+  "measurements/pass5/runtime_metrics.json": {
+   "bytes": 13803,
+   "sha256": "4a21906b722e97c54f48fcf4c0ce22c92c8bf999d81f6a6e961d6063dfc51bdb"
+  },
+  "measurements/pass5/summary.json": {
+   "bytes": 50920,
+   "sha256": "70bd9b8a9355e170f08f828567402a24aadf02f58b752c8de6fc6edb023451ae"
+  },
+  "measurements/pass6/frames.csv": {
+   "bytes": 2065,
+   "sha256": "247a7f314481c17bbe6b8f2a3314586b0a1854ec27bbebeaca5c22a4a5f587fa"
+  },
+  "measurements/pass6/metrics.json": {
+   "bytes": 36414,
+   "sha256": "0c4cbfa5ff34b9f7d04024c66b77b94923c5f3efdcb8f130a8365bd70dfb8344"
+  },
+  "measurements/pass6/plots/black_fraction_over_time.svg": {
+   "bytes": 1532,
+   "sha256": "5a7a991a5ee5b805a57eb902ef01c8bb8a9dfa2db5de2d360ffd0bf30e8f8904"
+  },
+  "measurements/pass6/plots/contrast_over_time.svg": {
+   "bytes": 1526,
+   "sha256": "44549c59bcf118ed06b461d702177a3e4e1b1fd4bbe0a77f802a316c2f2dd0b3"
+  },
+  "measurements/pass6/plots/global_palette.svg": {
+   "bytes": 1800,
+   "sha256": "1389697c687f98e967ea889341ceee41a7f39db53b060125dd9272333b25a2c2"
+  },
+  "measurements/pass6/plots/luminance_over_time.svg": {
+   "bytes": 1523,
+   "sha256": "1bbcff785a7d599718042b056151be9bcf134e95fe8a95b6026d947d3fde0196"
+  },
+  "measurements/pass6/plots/saturation_over_time.svg": {
+   "bytes": 1521,
+   "sha256": "b4727daa9d02090429f7f8eca5f16fa33659809392c247638833d7e85e974b80"
+  },
+  "measurements/pass6/plots/section_palettes.svg": {
+   "bytes": 1212,
+   "sha256": "16cc670ed2dac9842c25d0793e3af0b7eaf5ea2add8e1ef8e370bd3a86a4d356"
+  },
+  "measurements/pass6/runtime_metrics.json": {
+   "bytes": 13784,
+   "sha256": "5264d5f95d3ae205678880e6ea9c453ebe67fdec65342b2ed20592c718dbfe19"
+  },
+  "measurements/pass6/summary.json": {
+   "bytes": 50894,
+   "sha256": "b54ad7b8fc841b510043e1fae838219aa56fa7c62aa6eb753f5c0ecf74e9cba6"
+  },
+  "measurements/pass7/frames.csv": {
+   "bytes": 2061,
+   "sha256": "8090fce7fc69fa536fb391dc02494aedbdc1b8b87e3be6f324050e6af40126f1"
+  },
+  "measurements/pass7/metrics.json": {
+   "bytes": 36426,
+   "sha256": "6c758a7cfb4d25ba199a22ae69da0c9e14c80de91546fc49ceb3dd7339bfdc2e"
+  },
+  "measurements/pass7/plots/black_fraction_over_time.svg": {
+   "bytes": 1532,
+   "sha256": "696af42662fda60d57d7e680637f64a01a649803d52477e5b8c028cbf87c9f25"
+  },
+  "measurements/pass7/plots/contrast_over_time.svg": {
+   "bytes": 1526,
+   "sha256": "d245d026b8afd220103c6da07a1810d0c4c98d9cb2ed1f1fd6bb4f42244ee881"
+  },
+  "measurements/pass7/plots/global_palette.svg": {
+   "bytes": 1916,
+   "sha256": "dac39d732b414fc0329b3a1ec8ea398fe087c8576628d239d904e03cb7d57809"
+  },
+  "measurements/pass7/plots/luminance_over_time.svg": {
+   "bytes": 1523,
+   "sha256": "a7f2a905d529d087dfd16bac89a17f39d0a31ac399dfe7d7d7e585537213d55a"
+  },
+  "measurements/pass7/plots/saturation_over_time.svg": {
+   "bytes": 1522,
+   "sha256": "41e9950cb70f7acaa0203a9c4d1e5ab8afb75e02bddf34e99a07fdd6e4b81620"
+  },
+  "measurements/pass7/plots/section_palettes.svg": {
+   "bytes": 1214,
+   "sha256": "b12fedabf6d7020728c7e89929969df6c6ab88f8f39583e2e0c8a28af54995ca"
+  },
+  "measurements/pass7/runtime_metrics.json": {
+   "bytes": 13798,
+   "sha256": "de4a57fa011f24e45b49055111391fb1779d924139d653ef8726bccb200541bd"
+  },
+  "measurements/pass7/summary.json": {
+   "bytes": 50944,
+   "sha256": "a0ddce4faf1f1e0ff6c5f9511251074fb6bcf57ad87db53e1a2855c2a8f8c14f"
+  },
+  "measurements/pass8/frames.csv": {
+   "bytes": 2056,
+   "sha256": "62720f2fdbd1a643d4a47a6714699e6617baa6245b23a961364309e6a070236c"
+  },
+  "measurements/pass8/metrics.json": {
+   "bytes": 36431,
+   "sha256": "c65dd04ad10da74804659dd5dcf691f817801e50f32d330234be8395d56ada43"
+  },
+  "measurements/pass8/plots/black_fraction_over_time.svg": {
+   "bytes": 1532,
+   "sha256": "f37a589bc3fbc77d446828664cda0c486b182df0dd608f697c95d53f67dda923"
+  },
+  "measurements/pass8/plots/contrast_over_time.svg": {
+   "bytes": 1526,
+   "sha256": "2f3a2db4c34a84daeffe93ab07451d58b8fcee8ac6ff4af569f211bb540bb624"
+  },
+  "measurements/pass8/plots/global_palette.svg": {
+   "bytes": 1801,
+   "sha256": "55d96dac84e1a0859f40ffe93c3a49bfd385420061e4437fb40065bbaed41611"
+  },
+  "measurements/pass8/plots/luminance_over_time.svg": {
+   "bytes": 1523,
+   "sha256": "30fcec8f3829199661c30475d238de73815d012b75022ab041d177ab2ae487fc"
+  },
+  "measurements/pass8/plots/saturation_over_time.svg": {
+   "bytes": 1521,
+   "sha256": "2c3d2144489c6bb189ff310665c2e3320d523db925d47173b5ca5d7c5efd228b"
+  },
+  "measurements/pass8/plots/section_palettes.svg": {
+   "bytes": 1213,
+   "sha256": "576b10d687e179a20c26268d445c9e4aa2625673297e152e6feacdaf3f0aad3b"
+  },
+  "measurements/pass8/runtime_metrics.json": {
+   "bytes": 13785,
+   "sha256": "efb9850f30ae82fb7934f20f3c582ff1893a742df027ee1eca794cb2a11fe6c9"
+  },
+  "measurements/pass8/summary.json": {
+   "bytes": 50911,
+   "sha256": "ba716b9d7e3c02fa5f88534f43906214a62a3e70f26b313d4dee1608b87d4ca3"
+  },
+  "measurements/pass9/frames.csv": {
+   "bytes": 2061,
+   "sha256": "203b79b5d4a1aae3c4301b2c6464d6c0eee3c0b30e388922ba06ca8cd9121dcd"
+  },
+  "measurements/pass9/metrics.json": {
+   "bytes": 36418,
+   "sha256": "617a62ebc58ab61a42087a5a752fcaa905b987abe41e2ff13b51ab793dc48d45"
+  },
+  "measurements/pass9/plots/black_fraction_over_time.svg": {
+   "bytes": 1532,
+   "sha256": "202d039226c699b3559ad8b73de216037f536c74749dae04c0c198c605bdfbdd"
+  },
+  "measurements/pass9/plots/contrast_over_time.svg": {
+   "bytes": 1525,
+   "sha256": "5e34561ee61a669f0bc23d4d404b197f188fb92def1dae17e10dd125fedb3e16"
+  },
+  "measurements/pass9/plots/global_palette.svg": {
+   "bytes": 1801,
+   "sha256": "0ec3407a8ec4f616d8a71161ef6fcb8409e1e70ac2e8d5ef5569b57786abed2b"
+  },
+  "measurements/pass9/plots/luminance_over_time.svg": {
+   "bytes": 1523,
+   "sha256": "3385dcca2a8f852a44ac65b269eb9f7c9727b0feb8ce1b2b4cc68c3948e72a94"
+  },
+  "measurements/pass9/plots/saturation_over_time.svg": {
+   "bytes": 1527,
+   "sha256": "22201f67756f28156fab62d36ddb141d4e701ee049610a4b7ea188ac98501ee0"
+  },
+  "measurements/pass9/plots/section_palettes.svg": {
+   "bytes": 1213,
+   "sha256": "0868aa675fc29048e430f40f4c1d53733d23c5bb91cac82349c4cc7e19d7917c"
+  },
+  "measurements/pass9/runtime_metrics.json": {
+   "bytes": 13923,
+   "sha256": "39dcc33d98fef198dd6a5d811f95c44c8036061d04ef59119ff268d9357bda2c"
+  },
+  "measurements/pass9/summary.json": {
+   "bytes": 51043,
+   "sha256": "2e0616da56928e4feb6c04e931830681146140ffe69bad86d639e8d902c14fdb"
+  },
+  "passes/final/changes.md": {
+   "bytes": 265,
+   "sha256": "cc9c3a2cb43af3c420ffca31a3548310d6b73e720a63b62c70544e8d3a11c589"
+  },
+  "passes/final/summary.json": {
+   "bytes": 21226,
+   "sha256": "52f328a8a5c70e2b1cc64b341e6859a0d7e2440b92dc0ad6b36fe8117dedd33b"
+  },
+  "passes/final/tuning.json": {
+   "bytes": 1880,
+   "sha256": "806af0252cbfc5a1ad88139b6b9fd20678b2686045eebf95cef98264e4c2565d"
+  },
+  "passes/pass1/changes.md": {
+   "bytes": 256,
+   "sha256": "c18999db81c3fbb76ab8ad6df364f4de65a771ebbfdbe56104e791c9a17f87ed"
+  },
+  "passes/pass1/summary.json": {
+   "bytes": 20923,
+   "sha256": "86ee7f01b89c0c075c398d0961c04453660c5e051b02ad2d26aaa4db17c8dcda"
+  },
+  "passes/pass1/tuning.json": {
+   "bytes": 1640,
+   "sha256": "3a9be04d19a53f2409b4eef15bf983413933bf2cbc75a4a2016d3ebb22f8add6"
+  },
+  "passes/pass10/changes.md": {
+   "bytes": 236,
+   "sha256": "7e9b37474d047519b5bb29ee92230a32bdd41f3d3e89b4e5ea7768a360f0133a"
+  },
+  "passes/pass10/summary.json": {
+   "bytes": 21205,
+   "sha256": "b3505f5d404c92e744ec4ac6fd8f9cab53ae48e10cfe53336b1c16c99f244a0b"
+  },
+  "passes/pass10/tuning.json": {
+   "bytes": 1880,
+   "sha256": "cc10dbccfd75e1099f72828b7c67eeb34eaf65cc4be073ce057b95001039c30c"
+  },
+  "passes/pass11/changes.md": {
+   "bytes": 355,
+   "sha256": "bf682f7eb82968fee8a7b604aac040efb031e7d6f2e2ae94e771cfc26d90ca60"
+  },
+  "passes/pass11/summary.json": {
+   "bytes": 21199,
+   "sha256": "9ec6c9ecaeef8e2d015d8674539333d7e60b6308085945eab6af225ed8d50011"
+  },
+  "passes/pass11/tuning.json": {
+   "bytes": 1880,
+   "sha256": "806af0252cbfc5a1ad88139b6b9fd20678b2686045eebf95cef98264e4c2565d"
+  },
+  "passes/pass2/changes.md": {
+   "bytes": 258,
+   "sha256": "85e87b6523ff6a687186bee4e9d7961c5358861fd2122b4256ca7ab84c76d73f"
+  },
+  "passes/pass2/summary.json": {
+   "bytes": 20912,
+   "sha256": "4f74dff7164ed96e280f8b563a071dc67247e71d8ee9b34c6355dec61ac55196"
+  },
+  "passes/pass2/tuning.json": {
+   "bytes": 1637,
+   "sha256": "54ecf22823aeff3934256be802df50c695766fa39c32b45b57f394fb3f7e5c8b"
+  },
+  "passes/pass3/changes.md": {
+   "bytes": 203,
+   "sha256": "8eed2327c09dfdc652ef20e25fdb01d73635e91370f3e31db2ad067a5961cf9a"
+  },
+  "passes/pass3/summary.json": {
+   "bytes": 20939,
+   "sha256": "18efb0cee87e85a7e625794ec83d5da46b88f0ce5c4d0eb08df8172cb1e4a65f"
+  },
+  "passes/pass3/tuning.json": {
+   "bytes": 1638,
+   "sha256": "698d260383bf94606d0349595312d19932ea088b7acc21f4b9c9ee8c6995ac1d"
+  },
+  "passes/pass4/changes.md": {
+   "bytes": 219,
+   "sha256": "6ef64250a411601c2b8c278d420340ee353e42c07c2ccdf0b28b41c35f134813"
+  },
+  "passes/pass4/summary.json": {
+   "bytes": 21061,
+   "sha256": "718977188c6c52182b03a5277ff00c631d13fe5a5acb773bb292bcdc643972a2"
+  },
+  "passes/pass4/tuning.json": {
+   "bytes": 1718,
+   "sha256": "258a98f23096e7d4749b31acf83fd28f3b5b2156cda98de62e76d130c1f5e238"
+  },
+  "passes/pass5/changes.md": {
+   "bytes": 192,
+   "sha256": "41afc146427c1ea8f978a48bccd09ce7e16b91efb7031cc27677feb1e9563feb"
+  },
+  "passes/pass5/summary.json": {
+   "bytes": 21077,
+   "sha256": "16ab8cf22fc70ba186dc9e96e9e2ace6f884317760f0a5bb6b9acc21787e5586"
+  },
+  "passes/pass5/tuning.json": {
+   "bytes": 1748,
+   "sha256": "eb05a6d3211402868afa4cb979acc9913a6e08ec0e43149721dd7081a0b6e88f"
+  },
+  "passes/pass6/changes.md": {
+   "bytes": 147,
+   "sha256": "8931341bbbdf86f96a5ba17bfd1e2b46eed87d123734d22cc53142a79c7d2c21"
+  },
+  "passes/pass6/summary.json": {
+   "bytes": 21076,
+   "sha256": "aec2671227cb156c57f0269d705c7ec735b28c352b638f722f8583502914b2f1"
+  },
+  "passes/pass6/tuning.json": {
+   "bytes": 1749,
+   "sha256": "f9514e9eeebe0fdd19edbe76f3222a40e892b59bd0c31647bbe6c08f7b966206"
+  },
+  "passes/pass7/changes.md": {
+   "bytes": 195,
+   "sha256": "d57db84229574dfc18172552c9d912bd1a2ec3562e99233ea5ad673bd44e5e91"
+  },
+  "passes/pass7/summary.json": {
+   "bytes": 21097,
+   "sha256": "2b6bd846eeac5dfaf1180b7142e7c7f01ce45e4cb5486d3d804d2e988383c30e"
+  },
+  "passes/pass7/tuning.json": {
+   "bytes": 1746,
+   "sha256": "1225782e2039a9503887c09e33d44a0c55c12646acb2231ae359c05438fcb898"
+  },
+  "passes/pass8/changes.md": {
+   "bytes": 225,
+   "sha256": "94062fe53b861002f2f67fff6e676f05c3acea5db73a8ab1599d1770f9edb01e"
+  },
+  "passes/pass8/summary.json": {
+   "bytes": 21085,
+   "sha256": "d1cc093adff7aa82de5b45c964ab5be6ce171ddb8fa76eb83f61b3fc1ace5411"
+  },
+  "passes/pass8/tuning.json": {
+   "bytes": 1747,
+   "sha256": "7955b75d85226ebd7d1e456155bdfc57382ae74b7d9eea66527674f2759a9b1c"
+  },
+  "passes/pass9/changes.md": {
+   "bytes": 234,
+   "sha256": "97446c5458108550cb19605e80ab08412cbc3e28b43c8ad52cb79f57a72a9dde"
+  },
+  "passes/pass9/summary.json": {
+   "bytes": 21217,
+   "sha256": "9231f2dc4ce587cd454deb051fdbdd0775fd4861b837e7299d2777aa462d79e9"
+  },
+  "passes/pass9/tuning.json": {
+   "bytes": 1878,
+   "sha256": "230ba005fdc93a214e8e1f613fb8a5075a2a4dfa1b547b49d0d51e7aba952167"
+  },
+  "passes/passes.json": {
+   "bytes": 34427,
+   "sha256": "1fa8427500e4292b43d49d09336e293a177106539417f18ed5c640c536637044"
+  },
+  "provenance/audio_metrics.json": {
+   "bytes": 2535,
+   "sha256": "62ca63d0e3c7683bae769b79079796ac6467d826b0c4917dd5d46a7cd58a6cb9"
+  },
+  "provenance/build_metrics.json": {
+   "bytes": 8021,
+   "sha256": "9c85fbaec4fc6009d6fa0ef3c18b63417b10cef521b98f5dbcee4a05987587bf"
+  },
+  "provenance/guard_diag_light_test.json": {
+   "bytes": 3805,
+   "sha256": "d098572318a65e0ab00aa26e2cd98383e9a7e2f8e403c55fd32312190975b598"
+  },
+  "provenance/guard_diag_light_test2.json": {
+   "bytes": 3805,
+   "sha256": "098a0ed0653b3c715eb1055176e5e4cc5ac60fd5054ce554a3a3570201526ce1"
+  },
+  "provenance/guard_diag_light_test3.json": {
+   "bytes": 3917,
+   "sha256": "97d9496d12a979d1df4427c123e22cd52b34e9b97ca0828ad018e55fa01e9333"
+  },
+  "provenance/guard_diag_light_test4.json": {
+   "bytes": 3916,
+   "sha256": "3468b4c84b80de1065498ed4d51c8d7e3451e09ff7abcacb4802d5b1beda6858"
+  },
+  "provenance/guard_diag_light_test5.json": {
+   "bytes": 3916,
+   "sha256": "bb4661ab90f973ed0d23453e0bb0a1273b62f17c036973a01cc1439b6adfee17"
+  },
+  "provenance/guard_diag_lights.json": {
+   "bytes": 3805,
+   "sha256": "48b25cfa4be27e49a79acb413ba3476209076406157b67cd767d2f0eb4697900"
+  },
+  "provenance/guard_diag_lights2.json": {
+   "bytes": 3916,
+   "sha256": "8b2be1602def9ea52ae20bdf688c708632e4dcd1b257a2e2e0224804eba8c097"
+  },
+  "provenance/guard_diag_raw.json": {
+   "bytes": 3804,
+   "sha256": "3f4fdf367906b7f21a6aadefd30adb93ef27b57de9264c1c253f09e439222838"
+  },
+  "provenance/guard_diag_raw2.json": {
+   "bytes": 3803,
+   "sha256": "1d2a016b0d40bb245e0868e3268722f26d680b6351caab664178584c220d9712"
+  },
+  "provenance/guard_diag_raw3.json": {
+   "bytes": 3805,
+   "sha256": "7940738021ee0ac3f929201afe1323ac9810066ea2940f049f0b4444f647afee"
+  },
+  "provenance/guard_final.json": {
+   "bytes": 3468,
+   "sha256": "6c90e4eabf8f93b264d4e667ca85d0d9f5fd9baa0a0127f9e7120fca8ac876d4"
+  },
+  "provenance/guard_pass1.json": {
+   "bytes": 3805,
+   "sha256": "83dbaffa5d773e808d8cf5a525c54ed0bde05e67c1abe5b3685a9485e9f4b780"
+  },
+  "provenance/guard_pass10.json": {
+   "bytes": 3693,
+   "sha256": "6406f0cdbdf333408d5fd8b5966095f3e1279a834d92d239f4970759bbc2e2b2"
+  },
+  "provenance/guard_pass11.json": {
+   "bytes": 3805,
+   "sha256": "1e15ba7f0058cc058df2f052c90e2b455390788fa66bcf8a48d3f1185f658781"
+  },
+  "provenance/guard_pass1_compile_failed.json": {
+   "bytes": 3804,
+   "sha256": "ba6fe16805a61d131266631180e1189e8537d0d15a166483b94b183f8451b784"
+  },
+  "provenance/guard_pass2.json": {
+   "bytes": 3804,
+   "sha256": "65a112d10e7dabc550391035bd68aeb1ad2e896323ca25806d119f052fe8d1e9"
+  },
+  "provenance/guard_pass3.json": {
+   "bytes": 3917,
+   "sha256": "64b865ebcb33210ec91ae85bfef740c8a98ff7a6b093d617d4463ab1f1a2b926"
+  },
+  "provenance/guard_pass4.json": {
+   "bytes": 3804,
+   "sha256": "eeaf983a5a549dcee51385f4f4ebead11324cd8d72b233244e8e7d0983c34e54"
+  },
+  "provenance/guard_pass5.json": {
+   "bytes": 3805,
+   "sha256": "231a9917816ff313f4bfdb1eb8562ba1d5f6aba4a9de4860e6e27f75544106ef"
+  },
+  "provenance/guard_pass6.json": {
+   "bytes": 3805,
+   "sha256": "1721355e0acf832294698ff1717a171c7a5b6858a4e4ea85bac3bf14de31a411"
+  },
+  "provenance/guard_pass7.json": {
+   "bytes": 3805,
+   "sha256": "b998bd946b6214248ea809ac439f0064d563783bcc166c2c7bb03cbc5e45d787"
+  },
+  "provenance/guard_pass8.json": {
+   "bytes": 3805,
+   "sha256": "e74431c68c1f8336a9c7d5bdeefdc0374f7bb3907124de10f1563a90abe0a65a"
+  },
+  "provenance/guard_pass9.json": {
+   "bytes": 3692,
+   "sha256": "cbc1c5a4bc7cdea951074fc4620025dfb292da4eb8bd80d8dc9ea5b851b28996"
+  },
+  "provenance/guard_smoke1.json": {
+   "bytes": 3579,
+   "sha256": "af681e6bce7f741871e0f896e40af56c8671866c86d3096c2130c251d4233bf0"
+  },
+  "provenance/guard_smoke2.json": {
+   "bytes": 3692,
+   "sha256": "df6d801f757e0e5621aa4da0245266e9daae05188ad75146f8b8005394c4180d"
+  },
+  "provenance/guard_smoke3.json": {
+   "bytes": 3693,
+   "sha256": "be7bff8556b45c3740466357551b1198ba9f161749d1de14dc68fc4da7c734cc"
+  },
+  "provenance/guard_smoke4.json": {
+   "bytes": 3805,
+   "sha256": "46d310a960918f3c4aa879ed49fcf785adc98fcb2ed644c3f7b24597847381f7"
+  },
+  "provenance/guard_smoke5.json": {
+   "bytes": 3805,
+   "sha256": "8419896fbedde8a52cf3dc816529673c1722e2435016f974d21b5b2cdcadb2fa"
+  },
+  "provenance/guard_smoke6.json": {
+   "bytes": 3692,
+   "sha256": "a1f0dc9b0c47cb51ae3da16dc8cbc7351dd38b346fe8b89243a74a3041a0bc22"
+  },
+  "provenance/luanti_prototype_metrics.json": {
+   "bytes": 1088,
+   "sha256": "3255d289d205c6391c5e1a5128db6948e599217ae53cb6392ff4f7c631ca230a"
+  },
+  "provenance/virtual_display_diag_light_test.json": {
+   "bytes": 561,
+   "sha256": "0d2cc7552e1b716b7943a382fd7418a779392a5c5bbf5ad8709f45f1918d6d03"
+  },
+  "provenance/virtual_display_diag_light_test2.json": {
+   "bytes": 562,
+   "sha256": "631dfb666b42a10e1cffd51d8d51709d120545f3133c9addad7af11e1fbb7d25"
+  },
+  "provenance/virtual_display_diag_light_test3.json": {
+   "bytes": 562,
+   "sha256": "0d969e3850b0a297b01ffbae8d6ecad1877e0cb8671b638326b58704ffc49fd5"
+  },
+  "provenance/virtual_display_diag_light_test4.json": {
+   "bytes": 562,
+   "sha256": "29867e0536342234c34a3d175b2baab3f6bba296f47c2ae934fcf629f1c37081"
+  },
+  "provenance/virtual_display_diag_light_test5.json": {
+   "bytes": 562,
+   "sha256": "c839aa81d29e76e7d4258c0d3b7cc2bd177e4106c70d2e3727464393fd266e8f"
+  },
+  "provenance/virtual_display_diag_lights.json": {
+   "bytes": 567,
+   "sha256": "ebc56feebc55e92d0999f73dafdf839d73ac8585d1825d5f6a31e682bfcc32b5"
+  },
+  "provenance/virtual_display_diag_lights2.json": {
+   "bytes": 570,
+   "sha256": "323a32155d73bcc03457459481320ed66c3094ce9e721bccc9a7a321d6a37218"
+  },
+  "provenance/virtual_display_diag_raw.json": {
+   "bytes": 558,
+   "sha256": "776976d0e821d69c976b34d2d60cf571d07cc75ee3872bedab90959ab8a2742c"
+  },
+  "provenance/virtual_display_diag_raw2.json": {
+   "bytes": 561,
+   "sha256": "93ad7aa658290dbace2352a3e3480a6ee0e16a1c8d02e5080d867a5ef7b6d353"
+  },
+  "provenance/virtual_display_diag_raw3.json": {
+   "bytes": 561,
+   "sha256": "b56adf60cb60beaa4e572db1e89634b55b2846c8ff14517bbc883c199a233b7d"
+  },
+  "provenance/virtual_display_final.json": {
+   "bytes": 549,
+   "sha256": "f62c1e9008a4d4e3a61eb60ed29ba487921bed471d400fb97a1a76d771c84864"
+  },
+  "provenance/virtual_display_pass1.json": {
+   "bytes": 549,
+   "sha256": "607c86481f65e38e33462e18e12e63c61d470bf5f2045d3f3a18521030e960e4"
+  },
+  "provenance/virtual_display_pass10.json": {
+   "bytes": 552,
+   "sha256": "0d20e06ad774b44cb6d6f1c5d5cd2cf70e6e5cf0e11bf7c1cc477a831bc20dbe"
+  },
+  "provenance/virtual_display_pass11.json": {
+   "bytes": 552,
+   "sha256": "35109e29cd38fa3599fb7a8499b13360c50e04690e4e4aa2e5397de49c311eec"
+  },
+  "provenance/virtual_display_pass1_compile_failed.json": {
+   "bytes": 549,
+   "sha256": "37ff2906e2af532f97862c3686ad8167a3402e31087b2d13730557779b16e6dc"
+  },
+  "provenance/virtual_display_pass2.json": {
+   "bytes": 549,
+   "sha256": "7d7a8763e0ba0c22eae773d74612d8b9b4b802434a7bca54ea44202e818748f7"
+  },
+  "provenance/virtual_display_pass3.json": {
+   "bytes": 549,
+   "sha256": "cd6399bf684b639daa1fc3a41bcc7104e1c02533182de88310aa0535617a95f9"
+  },
+  "provenance/virtual_display_pass4.json": {
+   "bytes": 549,
+   "sha256": "a1c3fe9142f365152cb9efc8a11dc843b8b919e3ace2ad7f52e1ca02e2d73411"
+  },
+  "provenance/virtual_display_pass5.json": {
+   "bytes": 549,
+   "sha256": "83af5db24de1bda52a1ac450609b1cc721f85f4b781318caa6b44fb2cdb52c72"
+  },
+  "provenance/virtual_display_pass6.json": {
+   "bytes": 549,
+   "sha256": "f9e185e23203c2ffba9a5d6ae02d1fd1b35c02bc27f4830cf98847bd288ef521"
+  },
+  "provenance/virtual_display_pass7.json": {
+   "bytes": 549,
+   "sha256": "e54f302afeabdf56c82e64736b431e58b7acd6739dd867f98e36f9cee9bc073d"
+  },
+  "provenance/virtual_display_pass8.json": {
+   "bytes": 549,
+   "sha256": "839a2a768f46cf5a0af0e8b9b7b2e5056a9e3bc8462b1e7a1d3462e3c1c10b90"
+  },
+  "provenance/virtual_display_pass9.json": {
+   "bytes": 549,
+   "sha256": "144cd8aee2b774a453f6422f292db33257a706eb9c5eb0a66049962be406cc59"
+  },
+  "provenance/virtual_display_smoke1.json": {
+   "bytes": 492,
+   "sha256": "fce6010f28479e94e6b9fdca9346fdb80ac9e1d31f95e4b74b7613ebd17ee5a2"
+  },
+  "provenance/virtual_display_smoke2.json": {
+   "bytes": 490,
+   "sha256": "81206b3682dd5d7a87b25ba9b52ad6c2f86ad4fd3c0a4039bcd7d8b212d1c83a"
+  },
+  "provenance/virtual_display_smoke3.json": {
+   "bytes": 490,
+   "sha256": "76b67d3c299bffc3418685b5f643186f28cf3bf1077dc4df375d0bf3859ed047"
+  },
+  "provenance/virtual_display_smoke4.json": {
+   "bytes": 490,
+   "sha256": "3b7d01b17153700fb08f9b682e31bcbea0f16201015f999e6d7629845eec89bc"
+  },
+  "provenance/virtual_display_smoke5.json": {
+   "bytes": 490,
+   "sha256": "ac8fb1580c884a134ef2a262e2bfe3080f1080af93957b2a3c0076e4cbe09482"
+  },
+  "provenance/virtual_display_smoke6.json": {
+   "bytes": 490,
+   "sha256": "8566433097311c84ca349cf1ea337e65fd124c53b9ba994cdc623d0fdb02c9c7"
+  },
+  "scene/aesthetic_filter.gdshader": {
+   "bytes": 3574,
+   "sha256": "4b00227d26bf93bdcffb88fd45a5cc407f5b26da204631b57807949b2c59d041"
+  },
+  "scene/aesthetic_filter_overlay.gd": {
+   "bytes": 5010,
+   "sha256": "7984b09cebe86d1f47a35b0becc3aaee73f06107205a08162ed22a5f76512a3d"
+  },
+  "scene/atmosphere_demo_godot.tscn": {
+   "bytes": 240,
+   "sha256": "7d2c86b72765c704544b76999f1defbdf7ef71adebc4616027ea44d8a21c956d"
+  },
+  "scene/atmosphere_demo_room.gd": {
+   "bytes": 28295,
+   "sha256": "00f0eec7e32052e7813c65054d65027ca2299f2e91f8e16088c252e72d2ddc48"
+  },
+  "scene/audio/atmo_s1_bed.ogg": {
+   "bytes": 389709,
+   "sha256": "aad903b157c77d98c1f089714148dfe5880a8b9e5b0ddcce787d19eb3a4583fa"
+  },
+  "scene/audio/atmo_s1_hum_cue.ogg": {
+   "bytes": 34924,
+   "sha256": "50cc2fb8988ac6be3f5070f709a4fe7d02095c72b09dc7de27391e249b0f105a"
+  },
+  "scene/operator_walk.sh": {
+   "bytes": 1102,
+   "sha256": "ac7b4ae38199e66ea0d2e3b8c0e30320c34b19b99ca89468fe9d73fd31a46f7e"
+  },
+  "scene/psx_lit_spatial.gdshader": {
+   "bytes": 1629,
+   "sha256": "1b4db6185292c45ec122eeb340c6172a2d28246d378ccffd53ce8f209a3030b7"
+  },
+  "scene/scene_plan.json": {
+   "bytes": 124218,
+   "sha256": "a3fb9ffee224346fb5d8c37ef684682bf47d793eb22ad0cca2c56382519a41a5"
+  },
+  "scene/textures.json": {
+   "bytes": 158221,
+   "sha256": "5aae0e0776ca54b0a7a4e35247aad7e850257a03631a82fc32b0e20753d7cb9a"
+  },
+  "scripts/build_atmosphere_demo_godot.py": {
+   "bytes": 33265,
+   "sha256": "4d68f60ade3ee96de911f4a53e522b3318ccdba4f068bdc1d95b509b84de19bc"
+  },
+  "scripts/capture_atmosphere_demo.sh": {
+   "bytes": 1407,
+   "sha256": "9d0e43c1d103d36d99f78622c0611357500759680ca4b379af5aacf62b7ad359"
+  },
+  "scripts/capture_atmosphere_demo_godot.gd": {
+   "bytes": 7198,
+   "sha256": "a48ba9423a8647c3603bc73d5b44ca06fd18a5819a661ee1bf3cf3fb2ef21cb5"
+  },
+  "scripts/collect_provenance.py": {
+   "bytes": 11020,
+   "sha256": "a196adc28be00b6753b9677059dad85c3d23ce3d2ef505fc81998e2a28e41b65"
+  },
+  "scripts/demo_audio.py": {
+   "bytes": 13994,
+   "sha256": "de9ac47db942a7193cbc40d43276f236177b27af06a78c07639691a4c863d6ff"
+  },
+  "scripts/demo_geometry.py": {
+   "bytes": 26426,
+   "sha256": "bcd28d24783d7a5a38eb719ec9f7c870521cc5d540ab086580a3cb4b76cf5892"
+  },
+  "scripts/measure_atmosphere_demo_godot.py": {
+   "bytes": 14979,
+   "sha256": "2aad07ea0f0811abf5c476968454141013375a872c09bb0c1f1b68735db5e8c3"
+  },
+  "scripts/smoke_scene.gd": {
+   "bytes": 1418,
+   "sha256": "7d8e750b5a7c37bb3180e56f9de89f4581cf83b753a8724f78e77b70fb7fb655"
+  },
+  "scripts/test_atmosphere_demo_godot.py": {
+   "bytes": 22138,
+   "sha256": "38928153b8f1a0ba1ef81b49367905ecaff04076f54da98a6f6c33bcec389227"
+  }
+ },
+ "final_capture": "final",
+ "final_comparison_godot_vs_luanti": {
+  "godot_win_count": 8,
+  "luanti_win_count": 12,
+  "mean_relative_gap_godot": 0.20397,
+  "mean_relative_gap_luanti": 0.15997,
+  "wins_godot": [
+   "mean_luma",
+   "luminance_p25",
+   "luminance_p50",
+   "black_fraction",
+   "saturation_mean",
+   "cct_kelvin_median",
+   "warm_cool_index",
+   "bright_fraction"
+  ],
+  "wins_luanti": [
+   "mean_linear_luminance",
+   "luminance_p05",
+   "luminance_p75",
+   "luminance_p95",
+   "oklab_chroma_mean",
+   "contrast_std",
+   "contrast_p95_p5",
+   "vignette_index",
+   "outer_to_center_ratio",
+   "grain_sigma",
+   "bloom_halo",
+   "haze_rgb"
+  ]
+ },
+ "frozen_files_untouched": {
+  "CLAUDE.md": {
+   "bytes": 4717,
+   "sha256": "50edc6436eb9284ae4c5f7b2ee7b860141f7ca6d08da6856417bf98f241eae31"
+  },
+  "godot_walk/project.godot": {
+   "bytes": 2510,
+   "sha256": "a84e5567df657859d4265f2f36a9f2a18d2fe69ebf39f05b36bb95eadf59ccf7"
+  },
+  "godot_walk/room_catalog/MATERIAL_LANGUAGE.md": {
+   "bytes": 4977,
+   "sha256": "0e479479da8069ecbce0a56914517e43fbfa6ae564b173c76aba6390587fcc86"
+  },
+  "godot_walk/room_catalog/catalog.json": {
+   "bytes": 216009,
+   "sha256": "fffa4e49157e0364986aa5551de338b67777be8167ab9528f55dcc07cbc45a3a"
+  },
+  "godot_walk/scripts/player.gd": {
+   "bytes": 1700,
+   "sha256": "67746b987e8db645bb72bebd915d0ea263167c12d2e9fcb020ab72b07ab18c23"
+  }
+ },
+ "guards": {
+  "guard_diag_light_test.json": {
+   "applies_to": "virtual-display #414 (xvfb)",
+   "free_vram_gib": 9.441,
+   "gpu_processes_of_ours": 0,
+   "ok": true,
+   "total_available_gib": 47.289
+  },
+  "guard_diag_light_test2.json": {
+   "applies_to": "virtual-display #414 (xvfb)",
+   "free_vram_gib": 9.441,
+   "gpu_processes_of_ours": 0,
+   "ok": true,
+   "total_available_gib": 47.195
+  },
+  "guard_diag_light_test3.json": {
+   "applies_to": "virtual-display #414 (xvfb)",
+   "free_vram_gib": 9.441,
+   "gpu_processes_of_ours": 0,
+   "ok": true,
+   "total_available_gib": 46.697
+  },
+  "guard_diag_light_test4.json": {
+   "applies_to": "virtual-display #414 (xvfb)",
+   "free_vram_gib": 9.441,
+   "gpu_processes_of_ours": 0,
+   "ok": true,
+   "total_available_gib": 46.361
+  },
+  "guard_diag_light_test5.json": {
+   "applies_to": "virtual-display #414 (xvfb)",
+   "free_vram_gib": 9.441,
+   "gpu_processes_of_ours": 0,
+   "ok": true,
+   "total_available_gib": 46.859
+  },
+  "guard_diag_lights.json": {
+   "applies_to": "virtual-display #414 (xvfb)",
+   "free_vram_gib": 9.408,
+   "gpu_processes_of_ours": 0,
+   "ok": true,
+   "total_available_gib": 47.127
+  },
+  "guard_diag_lights2.json": {
+   "applies_to": "virtual-display #414 (xvfb)",
+   "free_vram_gib": 9.441,
+   "gpu_processes_of_ours": 0,
+   "ok": true,
+   "total_available_gib": 46.86
+  },
+  "guard_diag_raw.json": {
+   "applies_to": "virtual-display #414 (xvfb)",
+   "free_vram_gib": 9.408,
+   "gpu_processes_of_ours": 0,
+   "ok": true,
+   "total_available_gib": 42.33
+  },
+  "guard_diag_raw2.json": {
+   "applies_to": "virtual-display #414 (xvfb)",
+   "free_vram_gib": 9.408,
+   "gpu_processes_of_ours": 0,
+   "ok": true,
+   "total_available_gib": 41.14
+  },
+  "guard_diag_raw3.json": {
+   "applies_to": "virtual-display #414 (xvfb)",
+   "free_vram_gib": 9.408,
+   "gpu_processes_of_ours": 0,
+   "ok": true,
+   "total_available_gib": 36.983
+  },
+  "guard_final.json": {
+   "applies_to": "virtual-display #414 (xvfb)",
+   "free_vram_gib": 9.447,
+   "gpu_processes_of_ours": 0,
+   "ok": true,
+   "total_available_gib": 45.825
+  },
+  "guard_pass1.json": {
+   "applies_to": "virtual-display #414 (xvfb)",
+   "free_vram_gib": 9.222,
+   "gpu_processes_of_ours": 0,
+   "ok": true,
+   "total_available_gib": 42.504
+  },
+  "guard_pass10.json": {
+   "applies_to": "virtual-display #414 (xvfb)",
+   "free_vram_gib": 9.447,
+   "gpu_processes_of_ours": 0,
+   "ok": true,
+   "total_available_gib": 47.001
+  },
+  "guard_pass11.json": {
+   "applies_to": "virtual-display #414 (xvfb)",
+   "free_vram_gib": 9.447,
+   "gpu_processes_of_ours": 0,
+   "ok": true,
+   "total_available_gib": 46.393
+  },
+  "guard_pass1_compile_failed.json": {
+   "applies_to": "virtual-display #414 (xvfb)",
+   "free_vram_gib": 9.223,
+   "gpu_processes_of_ours": 0,
+   "ok": true,
+   "total_available_gib": 42.319
+  },
+  "guard_pass2.json": {
+   "applies_to": "virtual-display #414 (xvfb)",
+   "free_vram_gib": 9.41,
+   "gpu_processes_of_ours": 0,
+   "ok": true,
+   "total_available_gib": 43.003
+  },
+  "guard_pass3.json": {
+   "applies_to": "virtual-display #414 (xvfb)",
+   "free_vram_gib": 9.441,
+   "gpu_processes_of_ours": 0,
+   "ok": true,
+   "total_available_gib": 46.727
+  },
+  "guard_pass4.json": {
+   "applies_to": "virtual-display #414 (xvfb)",
+   "free_vram_gib": 9.527,
+   "gpu_processes_of_ours": 0,
+   "ok": true,
+   "total_available_gib": 46.984
+  },
+  "guard_pass5.json": {
+   "applies_to": "virtual-display #414 (xvfb)",
+   "free_vram_gib": 9.527,
+   "gpu_processes_of_ours": 0,
+   "ok": true,
+   "total_available_gib": 46.274
+  },
+  "guard_pass6.json": {
+   "applies_to": "virtual-display #414 (xvfb)",
+   "free_vram_gib": 9.527,
+   "gpu_processes_of_ours": 0,
+   "ok": true,
+   "total_available_gib": 46.709
+  },
+  "guard_pass7.json": {
+   "applies_to": "virtual-display #414 (xvfb)",
+   "free_vram_gib": 9.527,
+   "gpu_processes_of_ours": 0,
+   "ok": true,
+   "total_available_gib": 47.227
+  },
+  "guard_pass8.json": {
+   "applies_to": "virtual-display #414 (xvfb)",
+   "free_vram_gib": 9.527,
+   "gpu_processes_of_ours": 0,
+   "ok": true,
+   "total_available_gib": 46.599
+  },
+  "guard_pass9.json": {
+   "applies_to": "virtual-display #414 (xvfb)",
+   "free_vram_gib": 9.527,
+   "gpu_processes_of_ours": 0,
+   "ok": true,
+   "total_available_gib": 47.518
+  },
+  "guard_smoke1.json": {
+   "applies_to": "virtual-display #414 (xvfb)",
+   "free_vram_gib": 9.176,
+   "gpu_processes_of_ours": 0,
+   "ok": true,
+   "total_available_gib": 43.245
+  },
+  "guard_smoke2.json": {
+   "applies_to": "virtual-display #414 (xvfb)",
+   "free_vram_gib": 9.227,
+   "gpu_processes_of_ours": 0,
+   "ok": true,
+   "total_available_gib": 41.942
+  },
+  "guard_smoke3.json": {
+   "applies_to": "virtual-display #414 (xvfb)",
+   "free_vram_gib": 9.227,
+   "gpu_processes_of_ours": 0,
+   "ok": true,
+   "total_available_gib": 41.978
+  },
+  "guard_smoke4.json": {
+   "applies_to": "virtual-display #414 (xvfb)",
+   "free_vram_gib": 9.408,
+   "gpu_processes_of_ours": 0,
+   "ok": true,
+   "total_available_gib": 40.727
+  },
+  "guard_smoke5.json": {
+   "applies_to": "virtual-display #414 (xvfb)",
+   "free_vram_gib": 9.441,
+   "gpu_processes_of_ours": 0,
+   "ok": true,
+   "total_available_gib": 47.278
+  },
+  "guard_smoke6.json": {
+   "applies_to": "virtual-display #414 (xvfb)",
+   "free_vram_gib": 9.447,
+   "gpu_processes_of_ours": 0,
+   "ok": true,
+   "total_available_gib": 45.606
+  }
+ },
+ "issue": 419,
+ "plan_sha256": "685f6c2d5c104b86edbe4627fb7635aae5584bbe6a820ab1c117ec8042ec9b9b",
+ "profile": {
+  "path": "godot_walk/evidence/2026-12-16-aesthetic-capture/profile/aesthetic_profile_v0.1.0.json",
+  "profile_id": "aesthetic_profile_v0_1_0",
+  "profile_sha256": "fc34e568c18eb851fef1d2ac6c54028adb84358baccf4645656d388653d55e6f",
+  "profile_version": "0.1.0",
+  "review_status": "proposed"
+ },
+ "runtime_files": {
+  "final_capture_pngs": {
+   "00_spawn_entry.png": {
+    "bytes": 1425061,
+    "sha256": "b57ddb522675f90100038841e35e0ce3d4d78cbaf0a345e7cdf5bea57785906d"
+   },
+   "01_entry_look_north.png": {
+    "bytes": 1243393,
+    "sha256": "1736471f8b8bd82cf5762c44fae451d8302d822c48a072458a0a3e024ab41d13"
+   },
+   "02_entry_look_south.png": {
+    "bytes": 1225232,
+    "sha256": "728f64bf51694e222f6ba36dccdc282161642462b3c44a8b24b5a796ab1d2244"
+   },
+   "03_lane_a_dim.png": {
+    "bytes": 1175989,
+    "sha256": "36e52b14711eedd65521f7c9ca95d354f5ef47c994eac7291701a51fe036e3db"
+   },
+   "04_crosslink_ab.png": {
+    "bytes": 1488699,
+    "sha256": "145afcc7b889b6f62fc7aaa26c4da94f37bc1666d815cb0ad3a7016ff2ea59c5"
+   },
+   "05_landmark_b.png": {
+    "bytes": 1501061,
+    "sha256": "0a9f2ef42c9d844fdd3303f4415f2b3a49a9b2ed8dcad36abe1806ed8341878d"
+   },
+   "06_lane_c_loop.png": {
+    "bytes": 1250333,
+    "sha256": "b4c6fca1445246356b9a1bbc644321bdb9fd2828d161d9e121206f5fbb4999c9"
+   },
+   "07_rest_alcove_c.png": {
+    "bytes": 1372432,
+    "sha256": "636090419e1d9d0b07f31fbec47bca0d03ee00aaff88f4599639300633eebf92"
+   },
+   "08_lane_c_east.png": {
+    "bytes": 1523372,
+    "sha256": "f1dedfffec8ac1df943cf927e1b834f10a2fc104174e911801409628913cfc69"
+   },
+   "09_merge_m1.png": {
+    "bytes": 1378356,
+    "sha256": "d306d06306edf10095464a17ef1eba6df64f43664493c05ef78ba3d7ec0f0166"
+   },
+   "10_merge_look_back.png": {
+    "bytes": 1414351,
+    "sha256": "a9427ab03bc5cfee8618494350ddc32b9ccfcaee7783dd7f811ad99efc2d95fb"
+   },
+   "11_walk_end.png": {
+    "bytes": 1372210,
+    "sha256": "4b8d32fe2bdaa84729098d35288f22d4fc3df4958867ba8d96d5c0d312e1d856"
+   }
+  },
+  "final_runtime_metrics": {
+   "runtime_metrics_final.json": {
+    "bytes": 14384,
+    "sha256": "3761ee6a7f8e4bf64a1591e741e8162086f947b6f23be021ce9407176d3c6000"
+   }
+  }
+ },
+ "scene_path": "godot_walk/evidence/2026-12-16-atmosphere-demo-godot/scene/atmosphere_demo_godot.tscn",
+ "schema_version": 1,
+ "selected_tuning": "pass11",
+ "virtual_displays": {
+  "virtual_display_diag_light_test.json": {
+   "backend": "xvfb",
+   "display": ":90",
+   "exit_code": 0,
+   "guard_status": "ok"
+  },
+  "virtual_display_diag_light_test2.json": {
+   "backend": "xvfb",
+   "display": ":90",
+   "exit_code": 0,
+   "guard_status": "ok"
+  },
+  "virtual_display_diag_light_test3.json": {
+   "backend": "xvfb",
+   "display": ":90",
+   "exit_code": 0,
+   "guard_status": "ok"
+  },
+  "virtual_display_diag_light_test4.json": {
+   "backend": "xvfb",
+   "display": ":90",
+   "exit_code": 0,
+   "guard_status": "ok"
+  },
+  "virtual_display_diag_light_test5.json": {
+   "backend": "xvfb",
+   "display": ":90",
+   "exit_code": 0,
+   "guard_status": "ok"
+  },
+  "virtual_display_diag_lights.json": {
+   "backend": "xvfb",
+   "display": ":90",
+   "exit_code": 0,
+   "guard_status": "ok"
+  },
+  "virtual_display_diag_lights2.json": {
+   "backend": "xvfb",
+   "display": ":90",
+   "exit_code": 0,
+   "guard_status": "ok"
+  },
+  "virtual_display_diag_raw.json": {
+   "backend": "xvfb",
+   "display": ":90",
+   "exit_code": 0,
+   "guard_status": "ok"
+  },
+  "virtual_display_diag_raw2.json": {
+   "backend": "xvfb",
+   "display": ":90",
+   "exit_code": 0,
+   "guard_status": "ok"
+  },
+  "virtual_display_diag_raw3.json": {
+   "backend": "xvfb",
+   "display": ":90",
+   "exit_code": 0,
+   "guard_status": "ok"
+  },
+  "virtual_display_final.json": {
+   "backend": "xvfb",
+   "display": ":90",
+   "exit_code": 0,
+   "guard_status": "ok"
+  },
+  "virtual_display_pass1.json": {
+   "backend": "xvfb",
+   "display": ":90",
+   "exit_code": 0,
+   "guard_status": "ok"
+  },
+  "virtual_display_pass10.json": {
+   "backend": "xvfb",
+   "display": ":90",
+   "exit_code": 0,
+   "guard_status": "ok"
+  },
+  "virtual_display_pass11.json": {
+   "backend": "xvfb",
+   "display": ":90",
+   "exit_code": 0,
+   "guard_status": "ok"
+  },
+  "virtual_display_pass1_compile_failed.json": {
+   "backend": "xvfb",
+   "display": ":90",
+   "exit_code": 1,
+   "guard_status": "ok"
+  },
+  "virtual_display_pass2.json": {
+   "backend": "xvfb",
+   "display": ":90",
+   "exit_code": 0,
+   "guard_status": "ok"
+  },
+  "virtual_display_pass3.json": {
+   "backend": "xvfb",
+   "display": ":90",
+   "exit_code": 0,
+   "guard_status": "ok"
+  },
+  "virtual_display_pass4.json": {
+   "backend": "xvfb",
+   "display": ":90",
+   "exit_code": 0,
+   "guard_status": "ok"
+  },
+  "virtual_display_pass5.json": {
+   "backend": "xvfb",
+   "display": ":90",
+   "exit_code": 0,
+   "guard_status": "ok"
+  },
+  "virtual_display_pass6.json": {
+   "backend": "xvfb",
+   "display": ":90",
+   "exit_code": 0,
+   "guard_status": "ok"
+  },
+  "virtual_display_pass7.json": {
+   "backend": "xvfb",
+   "display": ":90",
+   "exit_code": 0,
+   "guard_status": "ok"
+  },
+  "virtual_display_pass8.json": {
+   "backend": "xvfb",
+   "display": ":90",
+   "exit_code": 0,
+   "guard_status": "ok"
+  },
+  "virtual_display_pass9.json": {
+   "backend": "xvfb",
+   "display": ":90",
+   "exit_code": 0,
+   "guard_status": "ok"
+  },
+  "virtual_display_smoke1.json": {
+   "backend": "xvfb",
+   "display": ":90",
+   "exit_code": 143,
+   "guard_status": "ok"
+  },
+  "virtual_display_smoke2.json": {
+   "backend": "xvfb",
+   "display": ":90",
+   "exit_code": 0,
+   "guard_status": "ok"
+  },
+  "virtual_display_smoke3.json": {
+   "backend": "xvfb",
+   "display": ":90",
+   "exit_code": 0,
+   "guard_status": "ok"
+  },
+  "virtual_display_smoke4.json": {
+   "backend": "xvfb",
+   "display": ":90",
+   "exit_code": 0,
+   "guard_status": "ok"
+  },
+  "virtual_display_smoke5.json": {
+   "backend": "xvfb",
+   "display": ":90",
+   "exit_code": 0,
+   "guard_status": "ok"
+  },
+  "virtual_display_smoke6.json": {
+   "backend": "xvfb",
+   "display": ":90",
+   "exit_code": 0,
+   "guard_status": "ok"
+  }
+ },
+ "workflow": "chainlink_t70kg"
+}

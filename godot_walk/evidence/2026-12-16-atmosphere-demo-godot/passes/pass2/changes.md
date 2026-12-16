@@ -1,0 +1,1 @@
+Brightened light energies, ranges and ambient; still dark (mean 0.1244) because the two integration faults were not yet fixed. Diagnosis isolated the quad winding and light cull-mask/layer issues with a standalone shader/light test; both fixed before pass3.

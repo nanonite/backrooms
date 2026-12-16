@@ -1,0 +1,665 @@
+{
+ "captured_unix": 1797399188,
+ "issue": 419,
+ "out_dir": "/mnt/sharedOs/backrooms-track-a-runtime/atmosphere-demo-godot/captures/pass10",
+ "plan_sha256": "005a9ecd1a2271fd4322a96885690679f000b7e47f691da9846e478af87e8d3b",
+ "profile_id": "aesthetic_profile_v0_1_0",
+ "profile_sha256": "fc34e568c18eb851fef1d2ac6c54028adb84358baccf4645656d388653d55e6f",
+ "profile_version": "0.1.0",
+ "resolution": [
+  1280,
+  720
+ ],
+ "room_metrics": {
+  "audio": {
+   "ambient_bus": "Ambient",
+   "ambient_bus_effects": 0,
+   "bed": {
+    "bus": "Ambient",
+    "file": "audio/atmo_s1_bed.ogg",
+    "length_seconds": 48.0,
+    "loop": true,
+    "playing": true,
+    "sha256": "aad903b157c77d98c1f089714148dfe5880a8b9e5b0ddcce787d19eb3a4583fa",
+    "stream_loaded": true,
+    "volume_db": 0.0
+   },
+   "buses": [
+    {
+     "effects": [],
+     "index": 0,
+     "name": "Master",
+     "send": ""
+    },
+    {
+     "effects": [],
+     "index": 1,
+     "name": "Ambient",
+     "send": "Master"
+    },
+    {
+     "effects": [
+      "AudioEffectReverb"
+     ],
+     "index": 2,
+     "name": "Cue",
+     "send": "Master"
+    }
+   ],
+   "cue": {
+    "bus": "Cue",
+    "file": "audio/atmo_s1_hum_cue.ogg",
+    "initial_delay_seconds": 1.5,
+    "interval_seconds": 14.0,
+    "length_seconds": 6.0,
+    "max_distance": 48.0,
+    "position": [
+     11.0,
+     1.0,
+     0.0
+    ],
+    "sha256": "50cc2fb8988ac6be3f5070f709a4fe7d02095c72b09dc7de27391e249b0f105a",
+    "stream_loaded": true,
+    "unit_size": 4.0,
+    "volume_db": -8.0
+   },
+   "cue_bus": "Cue",
+   "cue_bus_effects": 1,
+   "cue_reverb": {
+    "damping": 0.6,
+    "dry": 1.0,
+    "predelay_msec": 18.0,
+    "room_size": 0.48,
+    "wet": 0.32
+   },
+   "mix_rate": 44100.0
+  },
+  "engine": "godot",
+  "environment": {
+   "ambient_energy": 0.055,
+   "fog_color": "#716d69",
+   "fog_density": 0.00226980005390942,
+   "fog_enabled": true,
+   "glow_enabled": true,
+   "psx_color_levels": 24,
+   "psx_pixel_size": 3
+  },
+  "errors": [],
+  "flashlight": {
+   "angle_deg": 30.0,
+   "current": {
+    "godot_y": 1,
+    "x": -5,
+    "y": 2,
+    "z": 0
+   },
+   "enabled_default": true,
+   "implementation": "SpotLight3D on the player camera",
+   "light_energy": 6.0,
+   "placements": 22,
+   "range": 18.0,
+   "shadows": true,
+   "states": {
+    "player": true
+   }
+  },
+  "flicker": {
+   "by_lamp": {
+    "crosslink_ab_v_lamp": {
+     "current": "lamp_warm_lit",
+     "dim_swaps": 34,
+     "lit_swaps": 34
+    },
+    "entry_north": {
+     "current": "lamp_warm_lit",
+     "dim_swaps": 44,
+     "lit_swaps": 44
+    },
+    "entry_south": {
+     "current": "lamp_warm_lit",
+     "dim_swaps": 29,
+     "lit_swaps": 29
+    },
+    "lane_a_corr": {
+     "current": "lamp_warm_dim",
+     "dim_swaps": 40,
+     "lit_swaps": 39
+    },
+    "lane_a_deep": {
+     "current": "lamp_warm_lit",
+     "dim_swaps": 24,
+     "lit_swaps": 24
+    },
+    "lane_c_corr_lamp": {
+     "current": "lamp_warm_dim",
+     "dim_swaps": 35,
+     "lit_swaps": 34
+    },
+    "lane_c_mid": {
+     "current": "lamp_warm_lit",
+     "dim_swaps": 30,
+     "lit_swaps": 30
+    }
+   },
+   "events": 154,
+   "lamps": 7,
+   "last_step": 27,
+   "step_seconds": 0.125,
+   "steps": 32,
+   "swaps": 470
+  },
+  "godot_version": "4.6.3-stable (official)",
+  "overlay": {
+   "applied": {
+    "bloom_radius_px": 10.0,
+    "bloom_strength": 0.18,
+    "bloom_threshold": 0.55,
+    "fog_alpha": 0.047389324117334,
+    "fog_color": [
+     0.44173,
+     0.42667,
+     0.4113
+    ],
+    "fog_shader_scale": 0.4,
+    "grain_scale": 0.75,
+    "grain_seed": 17.0,
+    "grain_sigma": 0.011205,
+    "vignette_radius": 0.72,
+    "vignette_scale": 0.25,
+    "vignette_softness": 0.45,
+    "vignette_strength": 0.06307
+   },
+   "loaded": true,
+   "profile_id": "aesthetic_profile_v0_1_0",
+   "profile_version": "0.1.0"
+  },
+  "plan": {
+   "cells": 736,
+   "lamps": 53,
+   "plan_sha256": "005a9ecd1a2271fd4322a96885690679f000b7e47f691da9846e478af87e8d3b",
+   "profile_id": "aesthetic_profile_v0_1_0",
+   "profile_sha256": "fc34e568c18eb851fef1d2ac6c54028adb84358baccf4645656d388653d55e6f",
+   "profile_version": "0.1.0",
+   "rooms": 17,
+   "scene_id": "atmosphere_demo_godot_s1_threshold",
+   "views": 11,
+   "wall_faces": 324
+  },
+  "renderer": {
+   "adapter": "NVIDIA GeForce RTX 4070 Ti",
+   "driver": "vulkan",
+   "method": "forward_plus",
+   "vendor": "NVIDIA"
+  },
+  "walk": {
+   "active": false,
+   "duration_seconds": 2.6,
+   "end_pos": {
+    "x": -6.12637662887573,
+    "y": 0.600935220718384,
+    "z": -1.0792343346111e-05
+   },
+   "horizontal_displacement_m": 10.874,
+   "max_dy": 0.0191,
+   "moved": true,
+   "on_floor": true,
+   "samples": [
+    {
+     "horizontal_displacement_m": 2.47343921661377,
+     "pos": {
+      "x": -14.5265607833862,
+      "y": 0.600935995578766,
+      "z": -4.61110585092683e-06
+     },
+     "t": 0.5
+    },
+    {
+     "horizontal_displacement_m": 4.47348213195801,
+     "pos": {
+      "x": -12.526517868042,
+      "y": 0.600935995578766,
+      "z": -5.02383727507549e-06
+     },
+     "t": 1.0
+    },
+    {
+     "horizontal_displacement_m": 6.47353649139404,
+     "pos": {
+      "x": -10.526463508606,
+      "y": 0.6009361743927,
+      "z": -7.60625607654219e-06
+     },
+     "t": 1.5
+    },
+    {
+     "horizontal_displacement_m": 8.47358226776123,
+     "pos": {
+      "x": -8.52641773223877,
+      "y": 0.600934505462646,
+      "z": -1.03967686300166e-05
+     },
+     "t": 2.0
+    },
+    {
+     "horizontal_displacement_m": 10.4736223220825,
+     "pos": {
+      "x": -6.52637767791748,
+      "y": 0.600935995578766,
+      "z": -1.08098274722579e-05
+     },
+     "t": 2.5
+    }
+   ],
+   "speed_mps": 4.0,
+   "start_pos": {
+    "x": -17.0,
+    "y": 0.620000004768372,
+    "z": 0.0
+   },
+   "stayed_on_floor": true
+  }
+ },
+ "scene_path": "res://evidence/2026-12-16-atmosphere-demo-godot/scene/atmosphere_demo_godot.tscn",
+ "schema_version": 1,
+ "settle_dwell_seconds": 1.5,
+ "tag": "pass10",
+ "tuning": {
+  "affine_mapping": true,
+  "ambient_color_hex": "#716d69",
+  "ambient_energy": 0.055,
+  "bloom_radius_px": 10.0,
+  "bloom_strength": 0.18,
+  "bloom_threshold": 0.55,
+  "bloom_tint_hex": "#ffffff",
+  "cue_gain_db": -8.0,
+  "cue_initial_delay_seconds": 1.5,
+  "cue_interval_seconds": 14.0,
+  "cue_max_distance_m": 48.0,
+  "cue_unit_size": 4.0,
+  "emission_energy_by_level": {
+   "0": 0.0,
+   "1": 0.12,
+   "10": 1.55,
+   "14": 2.2,
+   "3": 0.2,
+   "6": 1.05
+  },
+  "emission_energy_scale": 1.0,
+  "filter_enabled": true,
+  "flashlight_angle_deg": 30.0,
+  "flashlight_attenuation": 1.2,
+  "flashlight_enabled_default": true,
+  "flashlight_energy": 6.0,
+  "flashlight_range": 18.0,
+  "flashlight_shadows": true,
+  "fog_density_scale": 0.18,
+  "fog_enabled": true,
+  "fog_light_energy": 1.0,
+  "fog_nominal_depth_m": 10.0,
+  "fog_shader_scale": 0.4,
+  "fov": 75.0,
+  "glow_bloom": 0.08,
+  "glow_enabled": true,
+  "glow_hdr_scale": 2.0,
+  "glow_hdr_threshold": 0.95,
+  "glow_intensity": 0.55,
+  "grain_scale": 0.75,
+  "grain_seed": 17.0,
+  "light_color_blend": 1.0,
+  "light_energy_by_level": {
+   "0": 0.0,
+   "1": 0.18,
+   "10": 2.35,
+   "14": 3.25,
+   "3": 0.55,
+   "6": 1.75
+  },
+  "light_energy_scale": 1.0,
+  "light_range_by_level": {
+   "0": 0.0,
+   "1": 3.5,
+   "10": 6.6,
+   "14": 7.5,
+   "3": 4.5,
+   "6": 5.8
+  },
+  "light_range_scale": 1.0,
+  "material_brightness": 1.22,
+  "omni_attenuation": 1.5,
+  "psx_color_levels": 24.0,
+  "psx_dither_strength": 1.0,
+  "psx_pixel_size": 3.0,
+  "reverb_damping": 0.6,
+  "reverb_predelay_msec": 18.0,
+  "reverb_room_size": 0.48,
+  "reverb_wet": 0.32,
+  "role_energy_scale": {
+   "dead": 1.0,
+   "fill": 1.05,
+   "guide": 1.0,
+   "landmark": 0.78,
+   "rest": 1.0,
+   "threshold": 1.15
+  },
+  "snap_resolution": [
+   320.0,
+   240.0
+  ],
+  "sound_bed_gain_db": 0.0,
+  "texture_noise_scale": 1.0,
+  "tour_dwell_seconds": 1.5,
+  "vertex_snap": true,
+  "vignette_scale": 0.25,
+  "walk_duration_seconds": 2.6,
+  "walk_speed_mps": 4.0
+ },
+ "views": [
+  {
+   "eye_godot": [
+    -17.0,
+    1.12,
+    0.0
+   ],
+   "file": "00_spawn_entry.png",
+   "height": 720,
+   "label": "spawn_entry",
+   "order": 0,
+   "path": "/mnt/sharedOs/backrooms-track-a-runtime/atmosphere-demo-godot/captures/pass10/00_spawn_entry.png",
+   "room": "entry",
+   "target_godot": [
+    -13.8,
+    1.2,
+    0.0
+   ],
+   "timestamp": 2.29,
+   "width": 1280
+  },
+  {
+   "eye_godot": [
+    -17.0,
+    1.12,
+    1.2
+   ],
+   "file": "01_entry_look_north.png",
+   "height": 720,
+   "label": "entry_look_north",
+   "order": 1,
+   "path": "/mnt/sharedOs/backrooms-track-a-runtime/atmosphere-demo-godot/captures/pass10/01_entry_look_north.png",
+   "room": "entry",
+   "target_godot": [
+    -17.0,
+    1.1,
+    -5.0
+   ],
+   "timestamp": 3.911,
+   "width": 1280
+  },
+  {
+   "eye_godot": [
+    -17.0,
+    1.12,
+    -1.2
+   ],
+   "file": "02_entry_look_south.png",
+   "height": 720,
+   "label": "entry_look_south",
+   "order": 2,
+   "path": "/mnt/sharedOs/backrooms-track-a-runtime/atmosphere-demo-godot/captures/pass10/02_entry_look_south.png",
+   "room": "entry",
+   "target_godot": [
+    -17.0,
+    1.1,
+    5.0
+   ],
+   "timestamp": 5.55,
+   "width": 1280
+  },
+  {
+   "eye_godot": [
+    -16.0,
+    1.12,
+    -13.0
+   ],
+   "file": "03_lane_a_dim.png",
+   "height": 720,
+   "label": "lane_a_dim",
+   "order": 3,
+   "path": "/mnt/sharedOs/backrooms-track-a-runtime/atmosphere-demo-godot/captures/pass10/03_lane_a_dim.png",
+   "room": "lane_a",
+   "target_godot": [
+    -24.5,
+    0.9,
+    -13.3
+   ],
+   "timestamp": 7.193,
+   "width": 1280
+  },
+  {
+   "eye_godot": [
+    -11.8,
+    1.12,
+    -12.0
+   ],
+   "file": "04_crosslink_ab.png",
+   "height": 720,
+   "label": "crosslink_ab",
+   "order": 4,
+   "path": "/mnt/sharedOs/backrooms-track-a-runtime/atmosphere-demo-godot/captures/pass10/04_crosslink_ab.png",
+   "room": "crosslink_ab_h",
+   "target_godot": [
+    -4.6,
+    1.1,
+    -8.0
+   ],
+   "timestamp": 8.797,
+   "width": 1280
+  },
+  {
+   "eye_godot": [
+    -4.0,
+    1.12,
+    0.0
+   ],
+   "file": "05_landmark_b.png",
+   "height": 720,
+   "label": "landmark_b",
+   "order": 5,
+   "path": "/mnt/sharedOs/backrooms-track-a-runtime/atmosphere-demo-godot/captures/pass10/05_landmark_b.png",
+   "room": "lane_b",
+   "target_godot": [
+    0.0,
+    1.6,
+    0.0
+   ],
+   "timestamp": 10.384,
+   "width": 1280
+  },
+  {
+   "eye_godot": [
+    -22.0,
+    1.12,
+    12.0
+   ],
+   "file": "06_lane_c_loop.png",
+   "height": 720,
+   "label": "lane_c_loop",
+   "order": 6,
+   "path": "/mnt/sharedOs/backrooms-track-a-runtime/atmosphere-demo-godot/captures/pass10/06_lane_c_loop.png",
+   "room": "lane_c",
+   "target_godot": [
+    -13.0,
+    1.1,
+    12.0
+   ],
+   "timestamp": 12.029,
+   "width": 1280
+  },
+  {
+   "eye_godot": [
+    -23.0,
+    1.12,
+    12.0
+   ],
+   "file": "07_rest_alcove_c.png",
+   "height": 720,
+   "label": "rest_alcove_c",
+   "order": 7,
+   "path": "/mnt/sharedOs/backrooms-track-a-runtime/atmosphere-demo-godot/captures/pass10/07_rest_alcove_c.png",
+   "room": "lane_c",
+   "target_godot": [
+    -27.6,
+    0.8,
+    12.0
+   ],
+   "timestamp": 13.594,
+   "width": 1280
+  },
+  {
+   "eye_godot": [
+    -12.0,
+    1.12,
+    12.0
+   ],
+   "file": "08_lane_c_east.png",
+   "height": 720,
+   "label": "lane_c_east",
+   "order": 8,
+   "path": "/mnt/sharedOs/backrooms-track-a-runtime/atmosphere-demo-godot/captures/pass10/08_lane_c_east.png",
+   "room": "lane_c_east_corr",
+   "target_godot": [
+    2.0,
+    1.0,
+    12.0
+   ],
+   "timestamp": 15.2,
+   "width": 1280
+  },
+  {
+   "eye_godot": [
+    12.5,
+    1.12,
+    0.0
+   ],
+   "file": "09_merge_m1.png",
+   "height": 720,
+   "label": "merge_m1",
+   "order": 9,
+   "path": "/mnt/sharedOs/backrooms-track-a-runtime/atmosphere-demo-godot/captures/pass10/09_merge_m1.png",
+   "room": "merge_m1",
+   "target_godot": [
+    21.0,
+    1.3,
+    0.0
+   ],
+   "timestamp": 16.815,
+   "width": 1280
+  },
+  {
+   "eye_godot": [
+    17.5,
+    1.12,
+    0.0
+   ],
+   "file": "10_merge_look_back.png",
+   "height": 720,
+   "label": "merge_look_back",
+   "order": 10,
+   "path": "/mnt/sharedOs/backrooms-track-a-runtime/atmosphere-demo-godot/captures/pass10/10_merge_look_back.png",
+   "room": "merge_m1",
+   "target_godot": [
+    9.0,
+    1.1,
+    2.5
+   ],
+   "timestamp": 18.422,
+   "width": 1280
+  },
+  {
+   "eye_godot": [
+    -6.12637662887573,
+    1.10093522071838,
+    -1.0792343346111e-05
+   ],
+   "file": "11_walk_end.png",
+   "height": 720,
+   "label": "walk_end",
+   "order": 11,
+   "path": "/mnt/sharedOs/backrooms-track-a-runtime/atmosphere-demo-godot/captures/pass10/11_walk_end.png",
+   "room": "entry",
+   "target_godot": [
+    -5.12637662887573,
+    1.10093522071838,
+    -1.0792343346111e-05
+   ],
+   "timestamp": 21.27,
+   "width": 1280
+  }
+ ],
+ "walk": {
+  "active": false,
+  "duration_seconds": 2.6,
+  "end_pos": {
+   "x": -6.12637662887573,
+   "y": 0.600935220718384,
+   "z": -1.0792343346111e-05
+  },
+  "horizontal_displacement_m": 10.874,
+  "max_dy": 0.0191,
+  "moved": true,
+  "on_floor": true,
+  "samples": [
+   {
+    "horizontal_displacement_m": 2.47343921661377,
+    "pos": {
+     "x": -14.5265607833862,
+     "y": 0.600935995578766,
+     "z": -4.61110585092683e-06
+    },
+    "t": 0.5
+   },
+   {
+    "horizontal_displacement_m": 4.47348213195801,
+    "pos": {
+     "x": -12.526517868042,
+     "y": 0.600935995578766,
+     "z": -5.02383727507549e-06
+    },
+    "t": 1.0
+   },
+   {
+    "horizontal_displacement_m": 6.47353649139404,
+    "pos": {
+     "x": -10.526463508606,
+     "y": 0.6009361743927,
+     "z": -7.60625607654219e-06
+    },
+    "t": 1.5
+   },
+   {
+    "horizontal_displacement_m": 8.47358226776123,
+    "pos": {
+     "x": -8.52641773223877,
+     "y": 0.600934505462646,
+     "z": -1.03967686300166e-05
+    },
+    "t": 2.0
+   },
+   {
+    "horizontal_displacement_m": 10.4736223220825,
+    "pos": {
+     "x": -6.52637767791748,
+     "y": 0.600935995578766,
+     "z": -1.08098274722579e-05
+    },
+    "t": 2.5
+   }
+  ],
+  "speed_mps": 4.0,
+  "start_pos": {
+   "x": -17.0,
+   "y": 0.620000004768372,
+   "z": 0.0
+  },
+  "stayed_on_floor": true
+ }
+}

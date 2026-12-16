@@ -1,0 +1,1 @@
+First correctly lit build: reversed quad winding, matched per-room light cull masks, restored 320x240 vertex snap. Mean luma 0.1698, contrast p95-p5 0.200, p95 0.301, bloom halo 0.051, saturation 0.298.

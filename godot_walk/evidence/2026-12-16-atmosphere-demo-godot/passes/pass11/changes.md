@@ -1,0 +1,1 @@
+Final tuning tweaks: grain scale 0.72, vignette scale 0.05, bloom strength 0.10, light colour blend 0.97. Mean luma 0.2077, saturation 0.2923, chroma 0.0156, grain 0.01511, bloom 0.2775, CCT 5492 K; mean relative gap 0.2043 vs Luanti 0.1600, 8 metrics closer than Luanti (mean luma, p25, p50, black fraction, saturation, CCT, warm/cool, bright fraction).

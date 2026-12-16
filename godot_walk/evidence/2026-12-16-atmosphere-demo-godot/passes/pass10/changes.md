@@ -1,0 +1,1 @@
+Raised energies and ambient to recover luma while keeping neutral lights and role scales. Mean luma 0.2130, saturation 0.296, warm/cool 0.118, contrast p95-p5 0.531, p95 0.611, CCT 5496 K; eight metrics closer to reference than Luanti.
