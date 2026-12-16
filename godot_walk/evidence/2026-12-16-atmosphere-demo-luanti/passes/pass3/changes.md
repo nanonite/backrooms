@@ -1,0 +1,1 @@
+Tried a custom bright node-light curve (levels 1-6 mapped to 110-246/255) with display_gamma 1.0 and bloom 0.28. Overshot: mean luma 0.384, bright fraction 0.160, p75 0.601, saturation dropped to 0.205.

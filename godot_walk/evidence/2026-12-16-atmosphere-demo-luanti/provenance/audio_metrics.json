@@ -1,0 +1,86 @@
+{
+ "bed": {
+  "bloom_partials_hz": [
+   196.0,
+   293.66,
+   392.0,
+   440.0,
+   587.33
+  ],
+  "bloom_times_seconds": [
+   17.0,
+   39.0
+  ],
+  "drones_hz": [
+   41.25,
+   55.0,
+   54.625,
+   82.5,
+   110.0
+  ],
+  "metrics": {
+   "band_shares": {
+    "120_500_hz": 0.0252,
+    "500_2000_hz": 0.0002,
+    "ge_2000_hz": 0.0,
+    "lt_120_hz": 0.9746
+   },
+   "channels": 2,
+   "clipping_samples": 0,
+   "duration_seconds": 48.0,
+   "integrated_lufs": -30.0,
+   "loop_boundary_step": 0.000251,
+   "mean_adjacent_step": 0.000263,
+   "peak_dbfs": -17.282,
+   "rms_dbfs": -28.777,
+   "sample_rate_hz": 44100,
+   "side_to_mid_energy": 0.00092,
+   "spectral_centroid_hz": 59.44,
+   "stereo_correlation": 0.9982
+  },
+  "ogg_bytes": 389709,
+  "ogg_sha256": "aad903b157c77d98c1f089714148dfe5880a8b9e5b0ddcce787d19eb3a4583fa",
+  "seed": 418,
+  "synthesis": "integer-cycle low drone + periodic shaped noise + 2 modal blooms",
+  "target_lufs": -30.0,
+  "wav_sha256": "80128bb6be4b7d5683b37ced3e1c7a03e5c5f1c9eec31d8485a6cc1a4a73a0a0"
+ },
+ "cue": {
+  "channels_planned": 1,
+  "metrics": {
+   "band_shares": {
+    "120_500_hz": 0.99922,
+    "500_2000_hz": 0.00074,
+    "ge_2000_hz": 1e-05,
+    "lt_120_hz": 3e-05
+   },
+   "channels": 1,
+   "clipping_samples": 0,
+   "duration_seconds": 6.0,
+   "integrated_lufs": -20.0,
+   "loop_boundary_step": 0.0,
+   "mean_adjacent_step": 0.001442,
+   "peak_dbfs": -11.166,
+   "rms_dbfs": -22.262,
+   "sample_rate_hz": 44100,
+   "side_to_mid_energy": 0.0,
+   "spectral_centroid_hz": 172.9,
+   "stereo_correlation": 1.0
+  },
+  "ogg_bytes": 34924,
+  "ogg_sha256": "50cc2fb8988ac6be3f5070f709a4fe7d02095c72b09dc7de27391e249b0f105a",
+  "partials_hz": [
+   147.0,
+   196.0,
+   220.0,
+   294.0
+  ],
+  "seed": 4181,
+  "synthesis": "slow-rise harmonic hum with periodic air bed and edge fades (mono for positional playback)",
+  "target_lufs": -20.0,
+  "wav_sha256": "c51026ac1f8cbb89cd777e58312eaced0e864a05a4218175c35d9e67b6d4ae05"
+ },
+ "issue": 418,
+ "origin": "procedurally synthesised in Python/NumPy; original; no third-party or reference audio read or copied",
+ "schema_version": 1
+}

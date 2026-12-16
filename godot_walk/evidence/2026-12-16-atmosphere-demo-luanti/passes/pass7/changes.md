@@ -1,0 +1,1 @@
+Raised high light levels, bloom 0.19, enlarged landmark/threshold/merge guide fixtures, added 7th flicker lamp. Result: contrast 0.194, p75 0.271, p95 0.644, halo 0.245, vignette 0.252, grain 0.01495; p25/p05/haze slightly high and warmth still low.

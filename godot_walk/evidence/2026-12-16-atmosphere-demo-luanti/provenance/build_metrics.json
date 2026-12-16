@@ -1,0 +1,987 @@
+{
+ "audio": {
+  "bed": {
+   "metrics": {
+    "band_shares": {
+     "120_500_hz": 0.0252,
+     "500_2000_hz": 0.0002,
+     "ge_2000_hz": 0.0,
+     "lt_120_hz": 0.9746
+    },
+    "channels": 2,
+    "clipping_samples": 0,
+    "duration_seconds": 48.0,
+    "integrated_lufs": -30.0,
+    "loop_boundary_step": 0.000251,
+    "mean_adjacent_step": 0.000263,
+    "peak_dbfs": -17.282,
+    "rms_dbfs": -28.777,
+    "sample_rate_hz": 44100,
+    "side_to_mid_energy": 0.00092,
+    "spectral_centroid_hz": 59.44,
+    "stereo_correlation": 0.9982
+   },
+   "ogg_bytes": 389709,
+   "ogg_sha256": "aad903b157c77d98c1f089714148dfe5880a8b9e5b0ddcce787d19eb3a4583fa",
+   "wav_sha256": "80128bb6be4b7d5683b37ced3e1c7a03e5c5f1c9eec31d8485a6cc1a4a73a0a0"
+  },
+  "cue": {
+   "metrics": {
+    "band_shares": {
+     "120_500_hz": 0.99922,
+     "500_2000_hz": 0.00074,
+     "ge_2000_hz": 1e-05,
+     "lt_120_hz": 3e-05
+    },
+    "channels": 1,
+    "clipping_samples": 0,
+    "duration_seconds": 6.0,
+    "integrated_lufs": -20.0,
+    "loop_boundary_step": 0.0,
+    "mean_adjacent_step": 0.001442,
+    "peak_dbfs": -11.166,
+    "rms_dbfs": -22.262,
+    "sample_rate_hz": 44100,
+    "side_to_mid_energy": 0.0,
+    "spectral_centroid_hz": 172.9,
+    "stereo_correlation": 1.0
+   },
+   "ogg_bytes": 34924,
+   "ogg_sha256": "50cc2fb8988ac6be3f5070f709a4fe7d02095c72b09dc7de27391e249b0f105a",
+   "wav_sha256": "c51026ac1f8cbb89cd777e58312eaced0e864a05a4218175c35d9e67b6d4ae05"
+  },
+  "metrics_path": "provenance/audio_metrics.json"
+ },
+ "geometry": {
+  "entry_exit_count": 3,
+  "entry_exits": [
+   {
+    "neighbour_cells": [
+     [
+      -18,
+      -5
+     ],
+     [
+      -17,
+      -5
+     ],
+     [
+      -16,
+      -5
+     ]
+    ],
+    "side": "north",
+    "width_m": 3
+   },
+   {
+    "neighbour_cells": [
+     [
+      -18,
+      5
+     ],
+     [
+      -17,
+      5
+     ],
+     [
+      -16,
+      5
+     ]
+    ],
+    "side": "south",
+    "width_m": 3
+   },
+   {
+    "neighbour_cells": [
+     [
+      -12,
+      -1
+     ],
+     [
+      -12,
+      0
+     ],
+     [
+      -12,
+      1
+     ]
+    ],
+    "side": "east",
+    "width_m": 3
+   }
+  ],
+  "errors": [],
+  "flicker_lamps": 7,
+  "flicker_share": 0.1321,
+  "graph_edges": 12,
+  "graph_nodes": 10,
+  "interior_area_m2": 736,
+  "interior_cells": 736,
+  "lamps": 53,
+  "locked_gates": 0,
+  "merge_room": "merge_m1",
+  "one_way_edges": 0,
+  "path_lengths_m": {
+   "dark_alcove": 23,
+   "lane_a_center": 15,
+   "lane_b_landmark": 17,
+   "lane_c_center": 15,
+   "longest_branch_step_ratio": 32.0,
+   "merge_m1": 32,
+   "rest_alcove_c": 22,
+   "threshold_alcove": 38
+  },
+  "rooms": 17,
+  "spawn_room": "entry",
+  "valid": true
+ },
+ "issue": 418,
+ "mission_checks": {
+  "ambient_audio_original": true,
+  "catalog_entries_added": 0,
+  "claude_md_edited": false,
+  "frozen_files_touched": false,
+  "luanti_version": "Luanti 5.18.1 (Linux)",
+  "reference_assets_in_repo_or_scene": false
+ },
+ "plan": {
+  "anchor": [
+   128,
+   96,
+   128
+  ],
+  "plan_sha256": "01b6c3e8bd8cefd92a3c3d94314db521ce8661f6a217679cd6d9113a6cf21895",
+  "scene_id": "atmosphere_demo_luanti_s1_threshold",
+  "scene_json_bytes": 191680,
+  "scene_json_sha256": "886636c541badba0726f3136d17225b1d72d9e9c047aae83caddcee7832e0610",
+  "section_id": "s1_threshold"
+ },
+ "profile": {
+  "applied_in_luanti": {
+   "bloom": "measured estimate recorded; not applied (matches #417 prototype applied_in_prototype=false)",
+   "fog": "player:set_sky plain sky + fog color/distance from profile plus screen-space haze matching #417 prototype",
+   "grade": "client second-stage shader override implementing the analytical OKLab grade (same math as the #417 LUT)",
+   "grain": "client second-stage shader override using profile sigma_luma (deterministic screen-space hash)",
+   "vignette": "client second-stage shader override using profile fitted strength/radius/softness"
+  },
+  "bloom_estimate": {
+   "applied_in_prototype": false,
+   "bright_fraction": 0.06892,
+   "measured_halo": 0.25047,
+   "note": "measured only; prototype applies LUT/tone/fog/grain/vignette"
+  },
+  "fog": {
+   "color_hex": "#716d69",
+   "color_linear": [
+    0.16401,
+    0.15233,
+    0.14093
+   ],
+   "color_rgb01": [
+    0.44173,
+    0.42667,
+    0.4113
+   ],
+   "density": 0.01261,
+   "fit": {
+    "assumed_depth_m": 10.0,
+    "basis": "vignette-index fallback (content edges brighter than center)",
+    "formula": "density = clamp(optical_depth / assumed_depth, 0, 0.15); depth=-ln(ratio) if ratio<1 else 0.5*vignette_index",
+    "measured_outer_to_center_ratio": 1.33123,
+    "measured_vignette_index": 0.25228,
+    "optical_depth": 0.12614
+   }
+  },
+  "grade": {
+   "bias_a": 0.00385,
+   "bias_b": 0.01299,
+   "canonical_grid_mean_chroma": 0.16191,
+   "chroma_gain": 0.08851,
+   "fit_formula": "chroma_gain = target_chroma_mean / canonical_grid_mean_chroma",
+   "space": "OKLab",
+   "target_chroma_mean": 0.01433,
+   "tone_curve": {
+    "domain": "OKLab L; anchors converted from display-luma percentiles",
+    "input_anchors": [
+     0.0,
+     0.15789,
+     0.37054,
+     0.59818,
+     0.80544,
+     0.9619,
+     1.0
+    ],
+    "input_luma_anchors": [
+     0.0,
+     0.05,
+     0.25,
+     0.5,
+     0.75,
+     0.95,
+     1.0
+    ],
+    "interpolation": "monotone_piecewise_linear",
+    "output_anchors": [
+     0.0,
+     0.16855,
+     0.20441,
+     0.26246,
+     0.41157,
+     0.70195,
+     1.0
+    ],
+    "output_luma_anchors": [
+     0.0,
+     0.05894,
+     0.09,
+     0.14319,
+     0.29278,
+     0.62285,
+     1.0
+    ]
+   }
+  },
+  "grain": {
+   "intensity_0_1": 0.2988,
+   "mode": "screen_space_gaussian_luma",
+   "sigma_luma": 0.01494
+  },
+  "lut_size": 9,
+  "lut_values_count": 2187,
+  "profile_id": "aesthetic_profile_v0_1_0",
+  "profile_path": "/mnt/sharedOs/backrooms-workspace/godot_walk/evidence/2026-12-16-aesthetic-capture/profile/aesthetic_profile_v0.1.0.json",
+  "profile_sha256": "fc34e568c18eb851fef1d2ac6c54028adb84358baccf4645656d388653d55e6f",
+  "profile_version": "0.1.0",
+  "review_status": "proposed",
+  "vignette": {
+   "fit_radial_slope": 0.00293,
+   "fit_vignette_index": 0.25228,
+   "radius": 0.72,
+   "softness": 0.45,
+   "strength_0_1": 0.25228
+  }
+ },
+ "runtime_copies": {
+  "mods": {
+   "lua": {
+    "init.lua": "dfdedec2cad1c3f354699a6262244c4c5c922db02034e290700ab140ff54d9f1",
+    "mod.conf": "7f4d6470698775dfd72c0a47066a4b32b1de7287cab11a49f3473ffc8b34a242",
+    "nodes.lua": "cf9d1a92644318239c1ca38ae109cb86982f81f86f5f72e5395e8ab0fd9b8add",
+    "runtime.lua": "26e3956d7f8c3d882c299eca3d1c47ca12f8a2286d80e2405a3217cadaf4f667",
+    "util.lua": "97328691e607f9ada385ee8b2e812b7824c7102f544a078a6b0f9ce9746434cd",
+    "world.lua": "e134232676c0b6c8e8e6795e374fb35937363a84bf02c21929a68950dad66328"
+   },
+   "scene.json": {
+    "bytes": 191680,
+    "sha256": "886636c541badba0726f3136d17225b1d72d9e9c047aae83caddcee7832e0610"
+   },
+   "sounds": {
+    "atmo_s1_bed.ogg": "aad903b157c77d98c1f089714148dfe5880a8b9e5b0ddcce787d19eb3a4583fa",
+    "atmo_s1_hum_cue.ogg": "50cc2fb8988ac6be3f5070f709a4fe7d02095c72b09dc7de27391e249b0f105a"
+   },
+   "textures": {
+    "atmo_ceiling.png": "5e4bd5a9c0bae1d721d11cce8cc922f1787355f93ef280c11d020030f3228e47",
+    "atmo_ceiling_dark.png": "ca41cb37886d728856bbf3ea68fa87a1e7e21a9cceaac172ba5ed36594255a5f",
+    "atmo_ceiling_light.png": "81fa29de7f130be40bb33b8165f1dc50fcfb3b3d1ac1d0cafdac042e99802e88",
+    "atmo_floor.png": "9e711c602f45a4a437a4afd6dee3cf1ec01e76043339d6120332a4369de863fa",
+    "atmo_floor_dark.png": "8f845d09c01cf46958560155a49c55c1a1c86962dd8e7271819e1b959928c1e8",
+    "atmo_floor_light.png": "76c16b907c526f4e7998720edaa4cfd3c49084b1f8595623a20801bfdde9bb15",
+    "atmo_lamp_dark.png": "2566ca536984f6baa6215f91d1b1675e89161f1179db466bb55b75f10f99478b",
+    "atmo_lamp_guide.png": "c7f0b7c956e090617f3809ea27c4bba36377b5f30cddbb47066de1656ea3075f",
+    "atmo_lamp_landmark.png": "c7f0b7c956e090617f3809ea27c4bba36377b5f30cddbb47066de1656ea3075f",
+    "atmo_lamp_rest.png": "dc3da92fd4defbd39a8d4fa048b4b221ad4266a2c939a4f922f267280dfea984",
+    "atmo_lamp_threshold.png": "c7f0b7c956e090617f3809ea27c4bba36377b5f30cddbb47066de1656ea3075f",
+    "atmo_lamp_warm_dead.png": "c21b009cbc7dadd52d46d3a44eb7772d416dd302879e0d6e39d922c26d078619",
+    "atmo_lamp_warm_dim.png": "3a7e05354ddb11d405a5549cdfb1414435d67e4323a5ddb8396f189966acb75d",
+    "atmo_lamp_warm_lit.png": "c7f0b7c956e090617f3809ea27c4bba36377b5f30cddbb47066de1656ea3075f",
+    "atmo_wall.png": "9f5616caf4bfabf3a305a6435b1d4a24980837b8277e229f3cc4aa72e8e31985",
+    "atmo_wall_dark.png": "8e46a9cd1bdf0c51b389292ca8c2df9b55e5d329c5eb2da76caba0f9320582da",
+    "atmo_wall_light.png": "2b7c156fd82af19e9198f2740e778ebaf0e547ebac8789f3acbc68054a2d1e7a"
+   }
+  },
+  "worldmods": {
+   "lua": {
+    "init.lua": "dfdedec2cad1c3f354699a6262244c4c5c922db02034e290700ab140ff54d9f1",
+    "mod.conf": "7f4d6470698775dfd72c0a47066a4b32b1de7287cab11a49f3473ffc8b34a242",
+    "nodes.lua": "cf9d1a92644318239c1ca38ae109cb86982f81f86f5f72e5395e8ab0fd9b8add",
+    "runtime.lua": "26e3956d7f8c3d882c299eca3d1c47ca12f8a2286d80e2405a3217cadaf4f667",
+    "util.lua": "97328691e607f9ada385ee8b2e812b7824c7102f544a078a6b0f9ce9746434cd",
+    "world.lua": "e134232676c0b6c8e8e6795e374fb35937363a84bf02c21929a68950dad66328"
+   },
+   "scene.json": {
+    "bytes": 191680,
+    "sha256": "886636c541badba0726f3136d17225b1d72d9e9c047aae83caddcee7832e0610"
+   },
+   "sounds": {
+    "atmo_s1_bed.ogg": "aad903b157c77d98c1f089714148dfe5880a8b9e5b0ddcce787d19eb3a4583fa",
+    "atmo_s1_hum_cue.ogg": "50cc2fb8988ac6be3f5070f709a4fe7d02095c72b09dc7de27391e249b0f105a"
+   },
+   "textures": {
+    "atmo_ceiling.png": "5e4bd5a9c0bae1d721d11cce8cc922f1787355f93ef280c11d020030f3228e47",
+    "atmo_ceiling_dark.png": "ca41cb37886d728856bbf3ea68fa87a1e7e21a9cceaac172ba5ed36594255a5f",
+    "atmo_ceiling_light.png": "81fa29de7f130be40bb33b8165f1dc50fcfb3b3d1ac1d0cafdac042e99802e88",
+    "atmo_floor.png": "9e711c602f45a4a437a4afd6dee3cf1ec01e76043339d6120332a4369de863fa",
+    "atmo_floor_dark.png": "8f845d09c01cf46958560155a49c55c1a1c86962dd8e7271819e1b959928c1e8",
+    "atmo_floor_light.png": "76c16b907c526f4e7998720edaa4cfd3c49084b1f8595623a20801bfdde9bb15",
+    "atmo_lamp_dark.png": "2566ca536984f6baa6215f91d1b1675e89161f1179db466bb55b75f10f99478b",
+    "atmo_lamp_guide.png": "c7f0b7c956e090617f3809ea27c4bba36377b5f30cddbb47066de1656ea3075f",
+    "atmo_lamp_landmark.png": "c7f0b7c956e090617f3809ea27c4bba36377b5f30cddbb47066de1656ea3075f",
+    "atmo_lamp_rest.png": "dc3da92fd4defbd39a8d4fa048b4b221ad4266a2c939a4f922f267280dfea984",
+    "atmo_lamp_threshold.png": "c7f0b7c956e090617f3809ea27c4bba36377b5f30cddbb47066de1656ea3075f",
+    "atmo_lamp_warm_dead.png": "c21b009cbc7dadd52d46d3a44eb7772d416dd302879e0d6e39d922c26d078619",
+    "atmo_lamp_warm_dim.png": "3a7e05354ddb11d405a5549cdfb1414435d67e4323a5ddb8396f189966acb75d",
+    "atmo_lamp_warm_lit.png": "c7f0b7c956e090617f3809ea27c4bba36377b5f30cddbb47066de1656ea3075f",
+    "atmo_wall.png": "9f5616caf4bfabf3a305a6435b1d4a24980837b8277e229f3cc4aa72e8e31985",
+    "atmo_wall_dark.png": "8e46a9cd1bdf0c51b389292ca8c2df9b55e5d329c5eb2da76caba0f9320582da",
+    "atmo_wall_light.png": "2b7c156fd82af19e9198f2740e778ebaf0e547ebac8789f3acbc68054a2d1e7a"
+   }
+  }
+ },
+ "runtime_paths": {
+  "configs": [
+   "/mnt/sharedOs/backrooms-track-a-runtime/luanti/config/atmosphere_client.conf",
+   "/mnt/sharedOs/backrooms-track-a-runtime/luanti/config/atmosphere_client_operator.conf",
+   "/mnt/sharedOs/backrooms-track-a-runtime/luanti/config/atmosphere_measure.conf",
+   "/mnt/sharedOs/backrooms-track-a-runtime/luanti/config/atmosphere_operator.conf",
+   "/mnt/sharedOs/backrooms-track-a-runtime/luanti/config/atmosphere_serve.conf"
+  ],
+  "launcher": "/mnt/sharedOs/backrooms-track-a-runtime/luanti/atmosphere_walk.sh",
+  "mod": "/mnt/sharedOs/backrooms-track-a-runtime/luanti/mods/atmosphere_demo",
+  "shader": "/mnt/sharedOs/backrooms-track-a-runtime/luanti/config/atmosphere_shaders/second_stage/opengl_fragment.glsl",
+  "world": "/mnt/sharedOs/backrooms-track-a-runtime/luanti/worlds/atmosphere_demo_luanti",
+  "worldmod": "/mnt/sharedOs/backrooms-track-a-runtime/luanti/worlds/atmosphere_demo_luanti/worldmods/atmosphere_demo"
+ },
+ "scene": {
+  "by_material": {
+   "ceiling": 447,
+   "ceiling_dark": 25,
+   "ceiling_light": 211,
+   "floor": 478,
+   "floor_dark": 27,
+   "floor_light": 231,
+   "lamp_dark": 0,
+   "lamp_guide": 7,
+   "lamp_landmark": 7,
+   "lamp_rest": 1,
+   "lamp_threshold": 4,
+   "lamp_warm_dead": 4,
+   "lamp_warm_dim": 0,
+   "lamp_warm_lit": 30,
+   "wall": 1215,
+   "wall_dark": 125,
+   "wall_light": 240
+  },
+  "flicker_pattern_sha256": {
+   "lamps:s1:c01": "b4decc2ad5f2d291397600edd81e835eae1b8c2835abb22bdae92399c4f8040f",
+   "lamps:s1:c02": "537d31ad1b7d013b48dba94c7816cd835302ca3d396c3e26608fe9d0c0eeb6d3",
+   "lamps:s1:c03": "761d4f15715edb86b1356a3f27fdea7247f43f277947af74eb9cec9996c0f951",
+   "lamps:s1:c04": "a2fe04de802ebaa5fcfda665aff2d614e1fb4686fa366d2d8fd6bbcec4031c51",
+   "lamps:s1:c05": "981848066b69e282ceadd61e5cf3a47934e6d806d3bcf51f8456f2ef30ec69d8",
+   "lamps:s1:c06": "07a588b73e187b450a9c6af9771fdd278b5d2579c2d92247c669dfb825fb0b8a",
+   "lamps:s1:c07": "9d0c200d94f558047637be3e620131f081d65882954673a276554a0de5a18974"
+  },
+  "flicker_patterns": {
+   "lamps:s1:c01": [
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1
+   ],
+   "lamps:s1:c02": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0
+   ],
+   "lamps:s1:c03": [
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   "lamps:s1:c04": [
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "lamps:s1:c05": [
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0
+   ],
+   "lamps:s1:c06": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   "lamps:s1:c07": [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "greybox_bounds": {
+   "max": [
+    23,
+    5,
+    17
+   ],
+   "min": [
+    -29,
+    -1,
+    -18
+   ],
+   "node_max": [
+    23,
+    4,
+    17
+   ],
+   "node_min": [
+    -29,
+    0,
+    -18
+   ]
+  },
+  "light_tiers": {
+   "bright": 4,
+   "dark": 5,
+   "dim": 30,
+   "normal": 14
+  },
+  "lights": 53,
+  "materials": 17,
+  "nodes": 3052,
+  "unique_textures": 17
+ },
+ "schema_version": 1,
+ "shader": {
+  "engine_source": "/mnt/sharedOs/backrooms-track-a-runtime/luanti/src/client/shaders/second_stage/opengl_fragment.glsl",
+  "engine_source_sha256": "f701c57b410a69d59319e3b7167c26b8cd8a47a8f2099fa0024cf19e8d77da3c",
+  "grade_params": {
+   "bias_a": 0.00385,
+   "bias_b": 0.01299,
+   "chroma_gain": 0.08851,
+   "fog_alpha_screen": 0.029618,
+   "fog_color_rgb01": [
+    0.44173,
+    0.42667,
+    0.4113
+   ],
+   "grain_seed": 17.0,
+   "grain_sigma": 0.011504,
+   "tone_input_anchors": [
+    0.0,
+    0.15789,
+    0.37054,
+    0.59818,
+    0.80544,
+    0.9619,
+    1.0
+   ],
+   "tone_output_anchors": [
+    0.0,
+    0.16855,
+    0.20441,
+    0.26246,
+    0.41157,
+    0.70195,
+    1.0
+   ],
+   "vignette_radius": 0.72,
+   "vignette_softness": 0.45,
+   "vignette_strength": 1.13526
+  },
+  "note": "Luanti client second-stage shader override via shader_path; same analytical OKLab grade as the #417 LUT plus profile fog haze, vignette and grain. No per-node shader parity claimed.",
+  "path": "/mnt/sharedOs/backrooms-track-a-runtime/luanti/config/atmosphere_shaders/second_stage/opengl_fragment.glsl",
+  "profile_id": "aesthetic_profile_v0_1_0",
+  "profile_version": "0.1.0",
+  "sha256": "787a2126661de00036aa8ccad77cbe7710867f83da99eaa9b934007ace24462b"
+ },
+ "textures": {
+  "ceiling": {
+   "class": "surface",
+   "file": "atmo_ceiling.png",
+   "height": 16,
+   "mean_hex": "#a89e8c",
+   "mean_rgb": [
+    0.6581,
+    0.6215,
+    0.5483
+   ],
+   "pattern": "ceiling",
+   "sha256": "5e4bd5a9c0bae1d721d11cce8cc922f1787355f93ef280c11d020030f3228e47",
+   "width": 16
+  },
+  "ceiling_dark": {
+   "class": "surface",
+   "file": "atmo_ceiling_dark.png",
+   "height": 16,
+   "mean_hex": "#080705",
+   "mean_rgb": [
+    0.0316,
+    0.0262,
+    0.0212
+   ],
+   "pattern": "ceiling",
+   "sha256": "ca41cb37886d728856bbf3ea68fa87a1e7e21a9cceaac172ba5ed36594255a5f",
+   "width": 16
+  },
+  "ceiling_light": {
+   "class": "surface",
+   "file": "atmo_ceiling_light.png",
+   "height": 16,
+   "mean_hex": "#d3c7b1",
+   "mean_rgb": [
+    0.8294,
+    0.7806,
+    0.6952
+   ],
+   "pattern": "ceiling",
+   "sha256": "81fa29de7f130be40bb33b8165f1dc50fcfb3b3d1ac1d0cafdac042e99802e88",
+   "width": 16
+  },
+  "floor": {
+   "class": "surface",
+   "file": "atmo_floor.png",
+   "height": 16,
+   "mean_hex": "#bcaf96",
+   "mean_rgb": [
+    0.736,
+    0.6872,
+    0.5896
+   ],
+   "pattern": "slab",
+   "sha256": "9e711c602f45a4a437a4afd6dee3cf1ec01e76043339d6120332a4369de863fa",
+   "width": 16
+  },
+  "floor_dark": {
+   "class": "surface",
+   "file": "atmo_floor_dark.png",
+   "height": 16,
+   "mean_hex": "#0d0a08",
+   "mean_rgb": [
+    0.05,
+    0.0411,
+    0.0324
+   ],
+   "pattern": "slab",
+   "sha256": "8f845d09c01cf46958560155a49c55c1a1c86962dd8e7271819e1b959928c1e8",
+   "width": 16
+  },
+  "floor_light": {
+   "class": "surface",
+   "file": "atmo_floor_light.png",
+   "height": 16,
+   "mean_hex": "#e0d0b4",
+   "mean_rgb": [
+    0.8777,
+    0.8168,
+    0.707
+   ],
+   "pattern": "slab",
+   "sha256": "76c16b907c526f4e7998720edaa4cfd3c49084b1f8595623a20801bfdde9bb15",
+   "width": 16
+  },
+  "lamp_dark": {
+   "class": "lamp",
+   "file": "atmo_lamp_dark.png",
+   "height": 16,
+   "mean_hex": "#372b20",
+   "mean_rgb": [
+    0.2162,
+    0.17,
+    0.1238
+   ],
+   "pattern": "lamp",
+   "sha256": "2566ca536984f6baa6215f91d1b1675e89161f1179db466bb55b75f10f99478b",
+   "width": 16
+  },
+  "lamp_guide": {
+   "class": "lamp",
+   "file": "atmo_lamp_guide.png",
+   "height": 16,
+   "mean_hex": "#ffffff",
+   "mean_rgb": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "pattern": "lamp_bar",
+   "sha256": "c7f0b7c956e090617f3809ea27c4bba36377b5f30cddbb47066de1656ea3075f",
+   "width": 16
+  },
+  "lamp_landmark": {
+   "class": "lamp",
+   "file": "atmo_lamp_landmark.png",
+   "height": 16,
+   "mean_hex": "#ffffff",
+   "mean_rgb": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "pattern": "lamp_bar",
+   "sha256": "c7f0b7c956e090617f3809ea27c4bba36377b5f30cddbb47066de1656ea3075f",
+   "width": 16
+  },
+  "lamp_rest": {
+   "class": "lamp",
+   "file": "atmo_lamp_rest.png",
+   "height": 16,
+   "mean_hex": "#977e59",
+   "mean_rgb": [
+    0.5922,
+    0.4951,
+    0.3494
+   ],
+   "pattern": "lamp",
+   "sha256": "dc3da92fd4defbd39a8d4fa048b4b221ad4266a2c939a4f922f267280dfea984",
+   "width": 16
+  },
+  "lamp_threshold": {
+   "class": "lamp",
+   "file": "atmo_lamp_threshold.png",
+   "height": 16,
+   "mean_hex": "#ffffff",
+   "mean_rgb": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "pattern": "lamp_bar",
+   "sha256": "c7f0b7c956e090617f3809ea27c4bba36377b5f30cddbb47066de1656ea3075f",
+   "width": 16
+  },
+  "lamp_warm_dead": {
+   "class": "lamp",
+   "file": "atmo_lamp_warm_dead.png",
+   "height": 16,
+   "mean_hex": "#191511",
+   "mean_rgb": [
+    0.0991,
+    0.082,
+    0.0649
+   ],
+   "pattern": "lamp",
+   "sha256": "c21b009cbc7dadd52d46d3a44eb7772d416dd302879e0d6e39d922c26d078619",
+   "width": 16
+  },
+  "lamp_warm_dim": {
+   "class": "lamp",
+   "file": "atmo_lamp_warm_dim.png",
+   "height": 16,
+   "mean_hex": "#765d3f",
+   "mean_rgb": [
+    0.4616,
+    0.3663,
+    0.2472
+   ],
+   "pattern": "lamp",
+   "sha256": "3a7e05354ddb11d405a5549cdfb1414435d67e4323a5ddb8396f189966acb75d",
+   "width": 16
+  },
+  "lamp_warm_lit": {
+   "class": "lamp",
+   "file": "atmo_lamp_warm_lit.png",
+   "height": 16,
+   "mean_hex": "#ffffff",
+   "mean_rgb": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "pattern": "lamp",
+   "sha256": "c7f0b7c956e090617f3809ea27c4bba36377b5f30cddbb47066de1656ea3075f",
+   "width": 16
+  },
+  "wall": {
+   "class": "surface",
+   "file": "atmo_wall.png",
+   "height": 16,
+   "mean_hex": "#d5c8ac",
+   "mean_rgb": [
+    0.8345,
+    0.7858,
+    0.676
+   ],
+   "pattern": "panel",
+   "sha256": "9f5616caf4bfabf3a305a6435b1d4a24980837b8277e229f3cc4aa72e8e31985",
+   "width": 16
+  },
+  "wall_dark": {
+   "class": "surface",
+   "file": "atmo_wall_dark.png",
+   "height": 16,
+   "mean_hex": "#0a0806",
+   "mean_rgb": [
+    0.038,
+    0.0301,
+    0.0229
+   ],
+   "pattern": "panel",
+   "sha256": "8e46a9cd1bdf0c51b389292ca8c2df9b55e5d329c5eb2da76caba0f9320582da",
+   "width": 16
+  },
+  "wall_light": {
+   "class": "surface",
+   "file": "atmo_wall_light.png",
+   "height": 16,
+   "mean_hex": "#f7eacb",
+   "mean_rgb": [
+    0.9683,
+    0.9159,
+    0.7946
+   ],
+   "pattern": "panel",
+   "sha256": "2b7c156fd82af19e9198f2740e778ebaf0e547ebac8789f3acbc68054a2d1e7a",
+   "width": 16
+  }
+ },
+ "tuning": {
+  "bloom_intensity": 0.19,
+  "bloom_radius": 1.0,
+  "bloom_strength_factor": 1.0,
+  "cue_gain_db": -8.0,
+  "cue_interval_seconds": 14.0,
+  "display_gamma": 1.0,
+  "enable_bloom": true,
+  "flashlight_enabled_default": true,
+  "flashlight_light_source": 10,
+  "flashlight_offset_m": 1.8,
+  "fog_distance": 46,
+  "fog_nominal_depth_m": 10.0,
+  "fog_shader_scale": 0.25,
+  "fog_start": 0.1,
+  "fov": 75,
+  "fps_max": 60,
+  "grain_scale": 0.77,
+  "grain_seed": 17.0,
+  "light_curve": [
+   0,
+   22,
+   52,
+   94,
+   152,
+   200,
+   228,
+   244,
+   250,
+   253,
+   254,
+   255,
+   255,
+   255,
+   255,
+   255
+  ],
+  "lighting_saturation": 1.0,
+  "material_brightness": 1.22,
+  "sound_bed_gain_db": 0.0,
+  "texture_noise_scale": 1.0,
+  "tour_dwell_seconds": 3.5,
+  "viewing_range": 80,
+  "vignette_scale": 4.5,
+  "walk_duration_seconds": 5.0,
+  "walk_sample_seconds": 0.5
+ }
+}

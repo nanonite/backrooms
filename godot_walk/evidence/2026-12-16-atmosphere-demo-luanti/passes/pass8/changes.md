@@ -1,0 +1,1 @@
+Selected tuning: darkened low light-curve levels (22/52/94 at levels 1/2/3) while keeping high levels bright, warmer bases/lamps. Result: mean luma 0.224 vs 0.215 reference, chroma 0.0146, saturation 0.291, contrast 0.186, p95 0.617, vignette 0.247, grain 0.0148, bloom halo 0.232.

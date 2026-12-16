@@ -1,0 +1,1 @@
+Intermediate custom light curve, bloom 0.18, neutral bases, dark gaps near black, vignette 2.5, grain 0.77 removed over-brightening. Result: mean 0.246, linear 0.098, p75 0.295, contrast 0.198, bloom 0.280; too cool (CCT 5577 K) with vignette 0.121 and grain 0.0169.

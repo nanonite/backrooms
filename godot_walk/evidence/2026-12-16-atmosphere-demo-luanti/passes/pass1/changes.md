@@ -1,0 +1,1 @@
+Initial S1 build: neutral 16x16 concrete tiles, dim/node-light fixtures, profile shader grade/fog/vignette/grain, default client light curve (display_gamma 1.6), no bloom. Result: far too dark and flat (mean luma 0.125, contrast std 0.032, zero bright pixels, CCT 4853 K, vignette 0.069).

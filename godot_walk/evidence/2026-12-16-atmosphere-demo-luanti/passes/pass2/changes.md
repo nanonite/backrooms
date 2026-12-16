@@ -1,0 +1,1 @@
+Near-white warm lamp tiles, enlarged guide/landmark/threshold fixtures, 5 flicker lamps; material brightness 1.22, display_gamma 1.9, bloom 0.12, fog haze 0.35, vignette 1.9, grain 0.87; neutral bases. Result: contrast/linear luma rose, grain/vignette improved, but mean luma still 0.134 and bright fraction 0.008.

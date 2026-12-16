@@ -1,0 +1,1 @@
+Final validation capture with pass8 tuning unchanged; fixed sound wiring (bed name atmo_s1_bed so bed actually plays, cue name atmo_s1_hum_cue, mono positional cue, max_hear_distance 48 m). Bed handle 1 and 4 valid cue handles recorded; metrics match pass8 within capture/flicker variation.

@@ -1,0 +1,1 @@
+Lowered mid light curve, warmed surfaces/lamps, vignette 3.8, bloom 0.15, added paired fill lamps, fixed flicker timer (accumulated dtime instead of integer get_gametime) so all 6 flicker lamps swap at 8 Hz. Result: mean 0.217, grain 0.0149, haze 0.456, chroma 0.0138; contrast/p75 still low (0.178/0.244).

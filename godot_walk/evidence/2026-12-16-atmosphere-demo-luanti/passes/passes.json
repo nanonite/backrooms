@@ -1,0 +1,877 @@
+{
+ "final_capture": "final",
+ "issue": 418,
+ "note": "Bounded tuning passes 1-8 plus one final validation capture of pass8 with the sound-name wiring fix; all captured on the private virtual display via godot_walk/scripts/virtual_display.sh --backend offscreen-egl with #346 guard records in provenance/.",
+ "passes": [
+  {
+   "changes_path": "passes/pass1/changes.md",
+   "largest_gaps": [
+    {
+     "abs_distance": 0.165,
+     "metric": "black_fraction",
+     "ours": 0.0,
+     "relative": 1.0,
+     "target": 0.165
+    },
+    {
+     "abs_distance": 0.06887,
+     "metric": "bright_fraction",
+     "ours": 3e-05,
+     "relative": 0.99956,
+     "target": 0.0689
+    },
+    {
+     "abs_distance": 0.23587,
+     "metric": "bloom_halo",
+     "ours": 0.01413,
+     "relative": 0.94348,
+     "target": 0.25
+    },
+    {
+     "abs_distance": 0.08942,
+     "metric": "mean_linear_luminance",
+     "ours": 0.01537,
+     "relative": 0.85333,
+     "target": 0.10479
+    },
+    {
+     "abs_distance": 0.48005,
+     "metric": "contrast_p95_p5",
+     "ours": 0.08395,
+     "relative": 0.85115,
+     "target": 0.564
+    },
+    {
+     "abs_distance": 0.15765,
+     "metric": "contrast_std",
+     "ours": 0.03235,
+     "relative": 0.82974,
+     "target": 0.19
+    },
+    {
+     "abs_distance": 0.45449,
+     "metric": "luminance_p95",
+     "ours": 0.16836,
+     "relative": 0.72969,
+     "target": 0.62285
+    },
+    {
+     "abs_distance": 0.18313,
+     "metric": "vignette_index",
+     "ours": 0.06887,
+     "relative": 0.72671,
+     "target": 0.252
+    }
+   ],
+   "mean_relative_gap_visual": 0.4932,
+   "metrics": {
+    "black_fraction": 0.0,
+    "bloom_halo": 0.01413,
+    "bright_fraction": 3e-05,
+    "cct_kelvin_median": 4852.6,
+    "contrast_p95_p5": 0.08395,
+    "contrast_std": 0.03235,
+    "grain_sigma": 0.01712,
+    "haze_rgb": [
+     0.15597,
+     0.13804,
+     0.11625
+    ],
+    "luminance_p05": 0.08441,
+    "luminance_p25": 0.10623,
+    "luminance_p50": 0.12294,
+    "luminance_p75": 0.13889,
+    "luminance_p95": 0.16836,
+    "mean_linear_luminance": 0.01537,
+    "mean_luma": 0.12489,
+    "oklab_chroma_mean": 0.01276,
+    "outer_to_center_ratio": 1.12803,
+    "saturation_mean": 0.2958,
+    "vignette_index": 0.06887,
+    "warm_cool_index": 0.17579
+   },
+   "role": "iteration",
+   "summary_path": "passes/pass1/summary.json",
+   "tag": "pass1",
+   "tuning_path": "passes/pass1/tuning.json"
+  },
+  {
+   "changes_path": "passes/pass2/changes.md",
+   "largest_gaps": [
+    {
+     "abs_distance": 0.16254,
+     "metric": "black_fraction",
+     "ours": 0.00246,
+     "relative": 0.98509,
+     "target": 0.165
+    },
+    {
+     "abs_distance": 0.06091,
+     "metric": "bright_fraction",
+     "ours": 0.00799,
+     "relative": 0.88403,
+     "target": 0.0689
+    },
+    {
+     "abs_distance": 0.19842,
+     "metric": "bloom_halo",
+     "ours": 0.05158,
+     "relative": 0.79368,
+     "target": 0.25
+    },
+    {
+     "abs_distance": 0.08011,
+     "metric": "mean_linear_luminance",
+     "ours": 0.02468,
+     "relative": 0.76448,
+     "target": 0.10479
+    },
+    {
+     "abs_distance": 0.34555,
+     "metric": "contrast_p95_p5",
+     "ours": 0.21845,
+     "relative": 0.61268,
+     "target": 0.564
+    },
+    {
+     "abs_distance": 0.11185,
+     "metric": "contrast_std",
+     "ours": 0.07815,
+     "relative": 0.58868,
+     "target": 0.19
+    },
+    {
+     "abs_distance": 0.23943,
+     "metric": "haze_rgb",
+     "ours": [
+      0.21375,
+      0.19586,
+      0.17187
+     ],
+     "relative": 0.5613,
+     "target": [
+      0.4417,
+      0.4267,
+      0.4113
+     ]
+    },
+    {
+     "abs_distance": 0.33432,
+     "metric": "luminance_p95",
+     "ours": 0.28853,
+     "relative": 0.53676,
+     "target": 0.62285
+    }
+   ],
+   "mean_relative_gap_visual": 0.3702,
+   "metrics": {
+    "black_fraction": 0.00246,
+    "bloom_halo": 0.05158,
+    "bright_fraction": 0.00799,
+    "cct_kelvin_median": 4988.4,
+    "contrast_p95_p5": 0.21845,
+    "contrast_std": 0.07815,
+    "grain_sigma": 0.01513,
+    "haze_rgb": [
+     0.21375,
+     0.19586,
+     0.17187
+    ],
+    "luminance_p05": 0.07008,
+    "luminance_p25": 0.09533,
+    "luminance_p50": 0.11674,
+    "luminance_p75": 0.14512,
+    "luminance_p95": 0.28853,
+    "mean_linear_luminance": 0.02468,
+    "mean_luma": 0.13389,
+    "oklab_chroma_mean": 0.01347,
+    "outer_to_center_ratio": 1.23619,
+    "saturation_mean": 0.32548,
+    "vignette_index": 0.16155,
+    "warm_cool_index": 0.14969
+   },
+   "role": "iteration",
+   "summary_path": "passes/pass2/summary.json",
+   "tag": "pass2",
+   "tuning_path": "passes/pass2/tuning.json"
+  },
+  {
+   "changes_path": "passes/pass3/changes.md",
+   "largest_gaps": [
+    {
+     "abs_distance": 0.09071,
+     "metric": "bright_fraction",
+     "ours": 0.15961,
+     "relative": 1.31655,
+     "target": 0.0689
+    },
+    {
+     "abs_distance": 0.12701,
+     "metric": "mean_linear_luminance",
+     "ours": 0.2318,
+     "relative": 1.21204,
+     "target": 0.10479
+    },
+    {
+     "abs_distance": 0.30805,
+     "metric": "luminance_p75",
+     "ours": 0.60083,
+     "relative": 1.05216,
+     "target": 0.29278
+    },
+    {
+     "abs_distance": 0.16214,
+     "metric": "black_fraction",
+     "ours": 0.00286,
+     "relative": 0.98267,
+     "target": 0.165
+    },
+    {
+     "abs_distance": 0.3817,
+     "metric": "haze_rgb",
+     "ours": [
+      0.81891,
+      0.8084,
+      0.77749
+     ],
+     "relative": 0.89482,
+     "target": [
+      0.4417,
+      0.4267,
+      0.4113
+     ]
+    },
+    {
+     "abs_distance": 0.12162,
+     "metric": "luminance_p50",
+     "ours": 0.26481,
+     "relative": 0.84936,
+     "target": 0.14319
+    },
+    {
+     "abs_distance": 0.16875,
+     "metric": "mean_luma",
+     "ours": 0.38375,
+     "relative": 0.78488,
+     "target": 0.215
+    },
+    {
+     "abs_distance": 0.18705,
+     "metric": "vignette_index",
+     "ours": 0.06495,
+     "relative": 0.74226,
+     "target": 0.252
+    }
+   ],
+   "mean_relative_gap_visual": 0.6117,
+   "metrics": {
+    "black_fraction": 0.00286,
+    "bloom_halo": 0.37782,
+    "bright_fraction": 0.15961,
+    "cct_kelvin_median": 5847.6,
+    "contrast_p95_p5": 0.86588,
+    "contrast_std": 0.29717,
+    "grain_sigma": 0.01788,
+    "haze_rgb": [
+     0.81891,
+     0.8084,
+     0.77749
+    ],
+    "luminance_p05": 0.09767,
+    "luminance_p25": 0.15207,
+    "luminance_p50": 0.26481,
+    "luminance_p75": 0.60083,
+    "luminance_p95": 0.96354,
+    "mean_linear_luminance": 0.2318,
+    "mean_luma": 0.38375,
+    "oklab_chroma_mean": 0.01332,
+    "outer_to_center_ratio": 1.8042,
+    "saturation_mean": 0.20489,
+    "vignette_index": 0.06495,
+    "warm_cool_index": 0.05391
+   },
+   "role": "iteration",
+   "summary_path": "passes/pass3/summary.json",
+   "tag": "pass3",
+   "tuning_path": "passes/pass3/tuning.json"
+  },
+  {
+   "changes_path": "passes/pass4/changes.md",
+   "largest_gaps": [
+    {
+     "abs_distance": 0.15785,
+     "metric": "black_fraction",
+     "ours": 0.00715,
+     "relative": 0.95667,
+     "target": 0.165
+    },
+    {
+     "abs_distance": 0.13052,
+     "metric": "vignette_index",
+     "ours": 0.12148,
+     "relative": 0.51794,
+     "target": 0.252
+    },
+    {
+     "abs_distance": 0.45821,
+     "metric": "outer_to_center_ratio",
+     "ours": 1.78921,
+     "relative": 0.34426,
+     "target": 1.331
+    },
+    {
+     "abs_distance": 0.02331,
+     "metric": "bright_fraction",
+     "ours": 0.04559,
+     "relative": 0.33832,
+     "target": 0.0689
+    },
+    {
+     "abs_distance": 0.01973,
+     "metric": "luminance_p05",
+     "ours": 0.07867,
+     "relative": 0.33475,
+     "target": 0.05894
+    },
+    {
+     "abs_distance": 0.02907,
+     "metric": "luminance_p25",
+     "ours": 0.11907,
+     "relative": 0.323,
+     "target": 0.09
+    },
+    {
+     "abs_distance": 0.02803,
+     "metric": "warm_cool_index",
+     "ours": 0.08197,
+     "relative": 0.25482,
+     "target": 0.11
+    },
+    {
+     "abs_distance": 0.02252,
+     "metric": "luminance_p50",
+     "ours": 0.16571,
+     "relative": 0.15727,
+     "target": 0.14319
+    }
+   ],
+   "mean_relative_gap_visual": 0.1749,
+   "metrics": {
+    "black_fraction": 0.00715,
+    "bloom_halo": 0.28016,
+    "bright_fraction": 0.04559,
+    "cct_kelvin_median": 5577.4,
+    "contrast_p95_p5": 0.59235,
+    "contrast_std": 0.19838,
+    "grain_sigma": 0.01693,
+    "haze_rgb": [
+     0.49536,
+     0.47952,
+     0.4522
+    ],
+    "luminance_p05": 0.07867,
+    "luminance_p25": 0.11907,
+    "luminance_p50": 0.16571,
+    "luminance_p75": 0.29464,
+    "luminance_p95": 0.67102,
+    "mean_linear_luminance": 0.09805,
+    "mean_luma": 0.24589,
+    "oklab_chroma_mean": 0.01349,
+    "outer_to_center_ratio": 1.78921,
+    "saturation_mean": 0.25935,
+    "vignette_index": 0.12148,
+    "warm_cool_index": 0.08197
+   },
+   "role": "iteration",
+   "summary_path": "passes/pass4/summary.json",
+   "tag": "pass4",
+   "tuning_path": "passes/pass4/tuning.json"
+  },
+  {
+   "changes_path": "passes/pass5/changes.md",
+   "largest_gaps": [
+    {
+     "abs_distance": 0.15692,
+     "metric": "black_fraction",
+     "ours": 0.00808,
+     "relative": 0.95103,
+     "target": 0.165
+    },
+    {
+     "abs_distance": 0.03914,
+     "metric": "bright_fraction",
+     "ours": 0.02976,
+     "relative": 0.56807,
+     "target": 0.0689
+    },
+    {
+     "abs_distance": 0.4334,
+     "metric": "outer_to_center_ratio",
+     "ours": 1.7644,
+     "relative": 0.32562,
+     "target": 1.331
+    },
+    {
+     "abs_distance": 0.02895,
+     "metric": "mean_linear_luminance",
+     "ours": 0.07584,
+     "relative": 0.27627,
+     "target": 0.10479
+    },
+    {
+     "abs_distance": 0.02206,
+     "metric": "luminance_p25",
+     "ours": 0.11206,
+     "relative": 0.24511,
+     "target": 0.09
+    },
+    {
+     "abs_distance": 0.01355,
+     "metric": "luminance_p05",
+     "ours": 0.07249,
+     "relative": 0.22989,
+     "target": 0.05894
+    },
+    {
+     "abs_distance": 0.04461,
+     "metric": "vignette_index",
+     "ours": 0.20739,
+     "relative": 0.17702,
+     "target": 0.252
+    },
+    {
+     "abs_distance": 0.0186,
+     "metric": "warm_cool_index",
+     "ours": 0.0914,
+     "relative": 0.16909,
+     "target": 0.11
+    }
+   ],
+   "mean_relative_gap_visual": 0.1433,
+   "metrics": {
+    "black_fraction": 0.00808,
+    "bloom_halo": 0.22392,
+    "bright_fraction": 0.02976,
+    "cct_kelvin_median": 5576.0,
+    "contrast_p95_p5": 0.52868,
+    "contrast_std": 0.17811,
+    "grain_sigma": 0.01488,
+    "haze_rgb": [
+     0.45614,
+     0.44102,
+     0.41448
+    ],
+    "luminance_p05": 0.07249,
+    "luminance_p25": 0.11206,
+    "luminance_p50": 0.15209,
+    "luminance_p75": 0.24352,
+    "luminance_p95": 0.60117,
+    "mean_linear_luminance": 0.07584,
+    "mean_luma": 0.21672,
+    "oklab_chroma_mean": 0.01383,
+    "outer_to_center_ratio": 1.7644,
+    "saturation_mean": 0.2803,
+    "vignette_index": 0.20739,
+    "warm_cool_index": 0.0914
+   },
+   "role": "iteration",
+   "summary_path": "passes/pass5/summary.json",
+   "tag": "pass5",
+   "tuning_path": "passes/pass5/tuning.json"
+  },
+  {
+   "changes_path": "passes/pass6/changes.md",
+   "largest_gaps": [
+    {
+     "abs_distance": 0.15759,
+     "metric": "black_fraction",
+     "ours": 0.00741,
+     "relative": 0.95509,
+     "target": 0.165
+    },
+    {
+     "abs_distance": 0.04268,
+     "metric": "bright_fraction",
+     "ours": 0.02622,
+     "relative": 0.61945,
+     "target": 0.0689
+    },
+    {
+     "abs_distance": 0.03532,
+     "metric": "mean_linear_luminance",
+     "ours": 0.06947,
+     "relative": 0.33706,
+     "target": 0.10479
+    },
+    {
+     "abs_distance": 0.324,
+     "metric": "outer_to_center_ratio",
+     "ours": 1.655,
+     "relative": 0.24343,
+     "target": 1.331
+    },
+    {
+     "abs_distance": 0.06511,
+     "metric": "luminance_p75",
+     "ours": 0.22767,
+     "relative": 0.22239,
+     "target": 0.29278
+    },
+    {
+     "abs_distance": 0.01968,
+     "metric": "luminance_p25",
+     "ours": 0.10968,
+     "relative": 0.21867,
+     "target": 0.09
+    },
+    {
+     "abs_distance": 0.01058,
+     "metric": "luminance_p05",
+     "ours": 0.06952,
+     "relative": 0.1795,
+     "target": 0.05894
+    },
+    {
+     "abs_distance": 0.02786,
+     "metric": "bloom_halo",
+     "ours": 0.22214,
+     "relative": 0.11144,
+     "target": 0.25
+    }
+   ],
+   "mean_relative_gap_visual": 0.1377,
+   "metrics": {
+    "black_fraction": 0.00741,
+    "bloom_halo": 0.22214,
+    "bright_fraction": 0.02622,
+    "cct_kelvin_median": 5517.5,
+    "contrast_p95_p5": 0.50333,
+    "contrast_std": 0.16989,
+    "grain_sigma": 0.01465,
+    "haze_rgb": [
+     0.42816,
+     0.41333,
+     0.38652
+    ],
+    "luminance_p05": 0.06952,
+    "luminance_p25": 0.10968,
+    "luminance_p50": 0.14841,
+    "luminance_p75": 0.22767,
+    "luminance_p95": 0.57285,
+    "mean_linear_luminance": 0.06947,
+    "mean_luma": 0.2073,
+    "oklab_chroma_mean": 0.0143,
+    "outer_to_center_ratio": 1.655,
+    "saturation_mean": 0.29286,
+    "vignette_index": 0.2603,
+    "warm_cool_index": 0.0986
+   },
+   "role": "iteration",
+   "summary_path": "passes/pass6/summary.json",
+   "tag": "pass6",
+   "tuning_path": "passes/pass6/tuning.json"
+  },
+  {
+   "changes_path": "passes/pass7/changes.md",
+   "largest_gaps": [
+    {
+     "abs_distance": 0.15912,
+     "metric": "black_fraction",
+     "ours": 0.00588,
+     "relative": 0.96436,
+     "target": 0.165
+    },
+    {
+     "abs_distance": 0.02724,
+     "metric": "bright_fraction",
+     "ours": 0.04166,
+     "relative": 0.39536,
+     "target": 0.0689
+    },
+    {
+     "abs_distance": 0.02697,
+     "metric": "luminance_p25",
+     "ours": 0.11697,
+     "relative": 0.29967,
+     "target": 0.09
+    },
+    {
+     "abs_distance": 0.36563,
+     "metric": "outer_to_center_ratio",
+     "ours": 1.69663,
+     "relative": 0.2747,
+     "target": 1.331
+    },
+    {
+     "abs_distance": 0.01569,
+     "metric": "luminance_p05",
+     "ours": 0.07463,
+     "relative": 0.2662,
+     "target": 0.05894
+    },
+    {
+     "abs_distance": 0.08314,
+     "metric": "haze_rgb",
+     "ours": [
+      0.52377,
+      0.50984,
+      0.48214
+     ],
+     "relative": 0.19491,
+     "target": [
+      0.4417,
+      0.4267,
+      0.4113
+     ]
+    },
+    {
+     "abs_distance": 0.02013,
+     "metric": "warm_cool_index",
+     "ours": 0.08987,
+     "relative": 0.183,
+     "target": 0.11
+    },
+    {
+     "abs_distance": 0.01967,
+     "metric": "luminance_p50",
+     "ours": 0.16286,
+     "relative": 0.13737,
+     "target": 0.14319
+    }
+   ],
+   "mean_relative_gap_visual": 0.1217,
+   "metrics": {
+    "black_fraction": 0.00588,
+    "bloom_halo": 0.24549,
+    "bright_fraction": 0.04166,
+    "cct_kelvin_median": 5598.9,
+    "contrast_p95_p5": 0.56939,
+    "contrast_std": 0.19352,
+    "grain_sigma": 0.01495,
+    "haze_rgb": [
+     0.52377,
+     0.50984,
+     0.48214
+    ],
+    "luminance_p05": 0.07463,
+    "luminance_p25": 0.11697,
+    "luminance_p50": 0.16286,
+    "luminance_p75": 0.27057,
+    "luminance_p95": 0.64402,
+    "mean_linear_luminance": 0.09041,
+    "mean_luma": 0.23464,
+    "oklab_chroma_mean": 0.01439,
+    "outer_to_center_ratio": 1.69663,
+    "saturation_mean": 0.27741,
+    "vignette_index": 0.25201,
+    "warm_cool_index": 0.08987
+   },
+   "role": "iteration",
+   "summary_path": "passes/pass7/summary.json",
+   "tag": "pass7",
+   "tuning_path": "passes/pass7/tuning.json"
+  },
+  {
+   "changes_path": "passes/pass8/changes.md",
+   "largest_gaps": [
+    {
+     "abs_distance": 0.15815,
+     "metric": "black_fraction",
+     "ours": 0.00685,
+     "relative": 0.95848,
+     "target": 0.165
+    },
+    {
+     "abs_distance": 0.03335,
+     "metric": "bright_fraction",
+     "ours": 0.03555,
+     "relative": 0.48403,
+     "target": 0.0689
+    },
+    {
+     "abs_distance": 0.38001,
+     "metric": "outer_to_center_ratio",
+     "ours": 1.71101,
+     "relative": 0.28551,
+     "target": 1.331
+    },
+    {
+     "abs_distance": 0.02206,
+     "metric": "luminance_p25",
+     "ours": 0.11206,
+     "relative": 0.24511,
+     "target": 0.09
+    },
+    {
+     "abs_distance": 0.02204,
+     "metric": "mean_linear_luminance",
+     "ours": 0.08275,
+     "relative": 0.21033,
+     "target": 0.10479
+    },
+    {
+     "abs_distance": 0.01191,
+     "metric": "luminance_p05",
+     "ours": 0.07085,
+     "relative": 0.20207,
+     "target": 0.05894
+    },
+    {
+     "abs_distance": 0.06673,
+     "metric": "haze_rgb",
+     "ours": [
+      0.50721,
+      0.49343,
+      0.46582
+     ],
+     "relative": 0.15644,
+     "target": [
+      0.4417,
+      0.4267,
+      0.4113
+     ]
+    },
+    {
+     "abs_distance": 0.01486,
+     "metric": "warm_cool_index",
+     "ours": 0.09514,
+     "relative": 0.13509,
+     "target": 0.11
+    }
+   ],
+   "mean_relative_gap_visual": 0.1203,
+   "metrics": {
+    "black_fraction": 0.00685,
+    "bloom_halo": 0.23201,
+    "bright_fraction": 0.03555,
+    "cct_kelvin_median": 5573.8,
+    "contrast_p95_p5": 0.54581,
+    "contrast_std": 0.18601,
+    "grain_sigma": 0.01482,
+    "haze_rgb": [
+     0.50721,
+     0.49343,
+     0.46582
+    ],
+    "luminance_p05": 0.07085,
+    "luminance_p25": 0.11206,
+    "luminance_p50": 0.15629,
+    "luminance_p75": 0.25386,
+    "luminance_p95": 0.61667,
+    "mean_linear_luminance": 0.08275,
+    "mean_luma": 0.22364,
+    "oklab_chroma_mean": 0.01463,
+    "outer_to_center_ratio": 1.71101,
+    "saturation_mean": 0.29065,
+    "vignette_index": 0.24741,
+    "warm_cool_index": 0.09514
+   },
+   "role": "selected tuning",
+   "summary_path": "passes/pass8/summary.json",
+   "tag": "pass8",
+   "tuning_path": "passes/pass8/tuning.json"
+  },
+  {
+   "changes_path": "passes/final/changes.md",
+   "largest_gaps": [
+    {
+     "abs_distance": 0.15796,
+     "metric": "black_fraction",
+     "ours": 0.00704,
+     "relative": 0.95733,
+     "target": 0.165
+    },
+    {
+     "abs_distance": 0.03256,
+     "metric": "bright_fraction",
+     "ours": 0.03634,
+     "relative": 0.47257,
+     "target": 0.0689
+    },
+    {
+     "abs_distance": 0.39289,
+     "metric": "outer_to_center_ratio",
+     "ours": 1.72389,
+     "relative": 0.29518,
+     "target": 1.331
+    },
+    {
+     "abs_distance": 0.02223,
+     "metric": "luminance_p25",
+     "ours": 0.11223,
+     "relative": 0.247,
+     "target": 0.09
+    },
+    {
+     "abs_distance": 0.02127,
+     "metric": "mean_linear_luminance",
+     "ours": 0.08352,
+     "relative": 0.20298,
+     "target": 0.10479
+    },
+    {
+     "abs_distance": 0.01168,
+     "metric": "luminance_p05",
+     "ours": 0.07062,
+     "relative": 0.19817,
+     "target": 0.05894
+    },
+    {
+     "abs_distance": 0.07349,
+     "metric": "haze_rgb",
+     "ours": [
+      0.51384,
+      0.50019,
+      0.4725
+     ],
+     "relative": 0.17228,
+     "target": [
+      0.4417,
+      0.4267,
+      0.4113
+     ]
+    },
+    {
+     "abs_distance": 0.01591,
+     "metric": "warm_cool_index",
+     "ours": 0.09409,
+     "relative": 0.14464,
+     "target": 0.11
+    }
+   ],
+   "mean_relative_gap_visual": 0.118,
+   "metrics": {
+    "black_fraction": 0.00704,
+    "bloom_halo": 0.24361,
+    "bright_fraction": 0.03634,
+    "cct_kelvin_median": 5573.9,
+    "contrast_p95_p5": 0.54798,
+    "contrast_std": 0.18756,
+    "grain_sigma": 0.01482,
+    "haze_rgb": [
+     0.51384,
+     0.50019,
+     0.4725
+    ],
+    "luminance_p05": 0.07062,
+    "luminance_p25": 0.11223,
+    "luminance_p50": 0.15636,
+    "luminance_p75": 0.25444,
+    "luminance_p95": 0.6186,
+    "mean_linear_luminance": 0.08352,
+    "mean_luma": 0.22424,
+    "oklab_chroma_mean": 0.01462,
+    "outer_to_center_ratio": 1.72389,
+    "saturation_mean": 0.29056,
+    "vignette_index": 0.24691,
+    "warm_cool_index": 0.09409
+   },
+   "role": "final validation",
+   "summary_path": "passes/final/summary.json",
+   "tag": "final",
+   "tuning_path": "passes/final/tuning.json"
+  }
+ ],
+ "schema_version": 1,
+ "selected_tuning": "pass8"
+}
