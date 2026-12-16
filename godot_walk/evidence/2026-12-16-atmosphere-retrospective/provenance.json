@@ -1,0 +1,184 @@
+{
+ "constraints": {
+  "catalog_entries_added": 0,
+  "claude_md_edited": false,
+  "frozen_files_edited": false,
+  "git_add_commit_performed": false,
+  "operator_display_used": false,
+  "operator_walk_performed": false,
+  "reference_assets_in_repo_or_skill": false
+ },
+ "date": "2026-12-16",
+ "dry_run": {
+  "godot": {
+   "mean_axis_score": 0.901,
+   "metrics": {
+    "fail": 3,
+    "marginal": 7,
+    "pass": 10
+   },
+   "verdict": "partially_matched"
+  },
+  "luanti": {
+   "mean_axis_score": 0.928,
+   "metrics": {
+    "fail": 1,
+    "marginal": 6,
+    "pass": 13
+   },
+   "verdict": "partially_matched"
+  }
+ },
+ "files": {
+  ".claude/skills/atmosphere-match-judge/SKILL.md": {
+   "bytes": 5089,
+   "sha256": "0916557c008222b6ba162915ec849422fbc95d7f8ce41fa665e63e3fad4ed99d"
+  },
+  ".claude/skills/atmosphere-match-judge/references/rubric.md": {
+   "bytes": 9523,
+   "sha256": "0d29c802dc7235ed35c159305b23afe17db7150e186ad02c7f95e3c8d4d9d3a0"
+  },
+  ".claude/skills/atmosphere-match-judge/references/targets.json": {
+   "bytes": 22882,
+   "sha256": "10f371e5b7b137597df11b1f3f7db85cd3dfab03c2e103b13f957d9abe710dfb"
+  },
+  ".claude/skills/atmosphere-match-judge/scripts/capture_scene.sh": {
+   "bytes": 4196,
+   "sha256": "0f655d24ec9e1bd16f3c15f8f23219b0b7c4c997279527c17bce02bfb92f3c29"
+  },
+  ".claude/skills/atmosphere-match-judge/scripts/judge_atmosphere.py": {
+   "bytes": 26703,
+   "sha256": "0c85f0ea66e307c30f4e09083bf19d7d1527736e4f5543f206d0e563663fdf1f"
+  },
+  "docs/research/retrospective-atmosphere-demo.md": {
+   "bytes": 23812,
+   "sha256": "3cf211c1ac804d9fdf89f122769669cc93f55f2fac52cabf8373391587dc7bdb"
+  },
+  "godot_walk/evidence/2026-12-16-aesthetic-capture/profile/aesthetic_profile_v0.1.0.json": {
+   "bytes": 59503,
+   "sha256": "fc34e568c18eb851fef1d2ac6c54028adb84358baccf4645656d388653d55e6f"
+  },
+  "godot_walk/evidence/2026-12-16-atmosphere-demo-godot/measurements/final/summary.json": {
+   "bytes": 51536,
+   "sha256": "d900c18715ce57ca6e0af3146edf2e2ae771c65e12ca521e89e4c084baed2a9c"
+  },
+  "godot_walk/evidence/2026-12-16-atmosphere-demo-godot/provenance/guard_final.json": {
+   "bytes": 3468,
+   "sha256": "6c90e4eabf8f93b264d4e667ca85d0d9f5fd9baa0a0127f9e7120fca8ac876d4"
+  },
+  "godot_walk/evidence/2026-12-16-atmosphere-demo-godot/provenance/virtual_display_final.json": {
+   "bytes": 549,
+   "sha256": "f62c1e9008a4d4e3a61eb60ed29ba487921bed471d400fb97a1a76d771c84864"
+  },
+  "godot_walk/evidence/2026-12-16-atmosphere-demo-luanti/measurements/final/summary.json": {
+   "bytes": 28957,
+   "sha256": "c040d2477269a87825d63af3248acfc509124b83bfdf686c8b5267bec98b3cf7"
+  },
+  "godot_walk/evidence/2026-12-16-atmosphere-demo-luanti/provenance/guard_final.json": {
+   "bytes": 3590,
+   "sha256": "6a17a2d0d7ecd26d04643bafaf43cb60262ea8ae367e742550c89efddf5f0847"
+  },
+  "godot_walk/evidence/2026-12-16-atmosphere-demo-luanti/provenance/virtual_display_final.json": {
+   "bytes": 513,
+   "sha256": "6fdcbcf57cb7045d907ed919f57072200b08e5574f0888f493872f52aa47b6a5"
+  },
+  "godot_walk/evidence/2026-12-16-atmosphere-retrospective/README.md": {
+   "bytes": 3941,
+   "sha256": "b790a440f0d387b94992082d308557eff374979c1ac531974d12ccef6aaed926"
+  },
+  "godot_walk/evidence/2026-12-16-atmosphere-retrospective/dry-run/godot/checklist.json": {
+   "bytes": 7293,
+   "sha256": "7954ca90ac0acb8b2b1c2ae7e61e65dda15071256c943201ff7340c8f626b9b9"
+  },
+  "godot_walk/evidence/2026-12-16-atmosphere-retrospective/dry-run/godot/metrics/frames.csv": {
+   "bytes": 2068,
+   "sha256": "91d61ca49190b45ef8e359645d5eac5dff51d8384944730e53b7b16330aa03b3"
+  },
+  "godot_walk/evidence/2026-12-16-atmosphere-retrospective/dry-run/godot/metrics/metrics.json": {
+   "bytes": 36467,
+   "sha256": "7bdd52d455ebae635010bebb1c4287b8cb93e45ff0c6a49eeb263dc890383bf2"
+  },
+  "godot_walk/evidence/2026-12-16-atmosphere-retrospective/dry-run/godot/metrics/plots/black_fraction_over_time.svg": {
+   "bytes": 1532,
+   "sha256": "d5d65ee3ccf843dafeb47aaab5e506a9dca619926c13322bd6aa6f168e991fd1"
+  },
+  "godot_walk/evidence/2026-12-16-atmosphere-retrospective/dry-run/godot/metrics/plots/contrast_over_time.svg": {
+   "bytes": 1525,
+   "sha256": "37578923c464614d453a7532432304a78af727df1cb9066964eda1b36cef156a"
+  },
+  "godot_walk/evidence/2026-12-16-atmosphere-retrospective/dry-run/godot/metrics/plots/global_palette.svg": {
+   "bytes": 1801,
+   "sha256": "dcedccef53bc7378819379620f686c348c6bdf6930e15b7547bad8f0a8996218"
+  },
+  "godot_walk/evidence/2026-12-16-atmosphere-retrospective/dry-run/godot/metrics/plots/luminance_over_time.svg": {
+   "bytes": 1523,
+   "sha256": "da4fa3519d6de86974cc8cc0ef1e2e69c6bd09737b326b0951aa6861ee986c5a"
+  },
+  "godot_walk/evidence/2026-12-16-atmosphere-retrospective/dry-run/godot/metrics/plots/saturation_over_time.svg": {
+   "bytes": 1528,
+   "sha256": "ca24121a91adf6f2084368b73f77133611d68ad1cbc0e36e99fac60985d98f9e"
+  },
+  "godot_walk/evidence/2026-12-16-atmosphere-retrospective/dry-run/godot/metrics/plots/section_palettes.svg": {
+   "bytes": 1213,
+   "sha256": "7ced49e499a1b89246e5508c1f1e887fe000470d5c6ca3df26f8546e1a63e580"
+  },
+  "godot_walk/evidence/2026-12-16-atmosphere-retrospective/dry-run/godot/verdict.json": {
+   "bytes": 38643,
+   "sha256": "644a189b3553e32833ed73dcc748bfcd6163097bfe215698f1d8b13a2ea6d639"
+  },
+  "godot_walk/evidence/2026-12-16-atmosphere-retrospective/dry-run/godot/verdict.md": {
+   "bytes": 8776,
+   "sha256": "dec2ef426579c7807cd59c7b8b333223a98307cc9e8e26ec68c07312f099e280"
+  },
+  "godot_walk/evidence/2026-12-16-atmosphere-retrospective/dry-run/luanti/checklist.json": {
+   "bytes": 7218,
+   "sha256": "788728b45c9d0b15a3401eed951dc8acddef3839ea0440e9f27f315049479203"
+  },
+  "godot_walk/evidence/2026-12-16-atmosphere-retrospective/dry-run/luanti/metrics/frames.csv": {
+   "bytes": 2087,
+   "sha256": "fad30f03e939b15ab6f4b3fb845ddfa77ee264c91fecab76c682e9d2b2baee03"
+  },
+  "godot_walk/evidence/2026-12-16-atmosphere-retrospective/dry-run/luanti/metrics/metrics.json": {
+   "bytes": 36498,
+   "sha256": "f269c2266693c3833a72326b9e28be06e4c44dcf939ab6356e1cbc8ba54eb6c6"
+  },
+  "godot_walk/evidence/2026-12-16-atmosphere-retrospective/dry-run/luanti/metrics/plots/black_fraction_over_time.svg": {
+   "bytes": 1532,
+   "sha256": "d05aff00aac6f04f93ff2dff0249234c444c4ec58aa49074850898633f384099"
+  },
+  "godot_walk/evidence/2026-12-16-atmosphere-retrospective/dry-run/luanti/metrics/plots/contrast_over_time.svg": {
+   "bytes": 1529,
+   "sha256": "a130677018a164659560b44c8e63800426b98f2e81c77ea7609944812ea84425"
+  },
+  "godot_walk/evidence/2026-12-16-atmosphere-retrospective/dry-run/luanti/metrics/plots/global_palette.svg": {
+   "bytes": 2029,
+   "sha256": "bdc6d5bbdbe6f21b15c502a96ee8fe015bef583238967417ad6001dca613c37e"
+  },
+  "godot_walk/evidence/2026-12-16-atmosphere-retrospective/dry-run/luanti/metrics/plots/luminance_over_time.svg": {
+   "bytes": 1526,
+   "sha256": "819c54d8026a566d5d2de1e2121a3ba4de3cea0a9befa4c2df703d2ba2fe2524"
+  },
+  "godot_walk/evidence/2026-12-16-atmosphere-retrospective/dry-run/luanti/metrics/plots/saturation_over_time.svg": {
+   "bytes": 1531,
+   "sha256": "3801a8b4000b3045d3448fb408c1d79bcb052a6e791caa1e8f9bfecb254fdaba"
+  },
+  "godot_walk/evidence/2026-12-16-atmosphere-retrospective/dry-run/luanti/metrics/plots/section_palettes.svg": {
+   "bytes": 1213,
+   "sha256": "42b893c45effac37cd7076bdd23d9bfd01031c3ec33a8cbb4a5e08b885d8445c"
+  },
+  "godot_walk/evidence/2026-12-16-atmosphere-retrospective/dry-run/luanti/verdict.json": {
+   "bytes": 38501,
+   "sha256": "5f2bd4284a93736b8c88c26e91e4cc1b650d013c4d8ed083550e354257c5d00d"
+  },
+  "godot_walk/evidence/2026-12-16-atmosphere-retrospective/dry-run/luanti/verdict.md": {
+   "bytes": 8835,
+   "sha256": "8b2b6bbb6eea289c413dfec7405a91d74bbe2806ab04a9b478c62ed4fa741170"
+  },
+  "godot_walk/scripts/test_atmosphere_match_judge.py": {
+   "bytes": 10061,
+   "sha256": "d6588271b57b70da3926ef2c385ba44a2c96d023fe3df3af4132add521a64ca8"
+  }
+ },
+ "issue": 420,
+ "schema_version": 1
+}

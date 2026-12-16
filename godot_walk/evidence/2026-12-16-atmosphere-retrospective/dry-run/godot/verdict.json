@@ -1,0 +1,973 @@
+{
+ "axes": {
+  "colour": {
+   "all_qualitative_known": true,
+   "failed_metrics": [],
+   "label": null,
+   "metric_count": 4,
+   "metric_mean": 1.0,
+   "qualitative_mean": 1.0,
+   "qualitative_status": "pass",
+   "score": 1.0,
+   "status": "pass",
+   "unverified_checks": []
+  },
+  "fog": {
+   "all_qualitative_known": true,
+   "failed_metrics": [
+    "haze_rgb",
+    "outer_to_center_ratio"
+   ],
+   "label": null,
+   "metric_count": 3,
+   "metric_mean": 0.3512,
+   "qualitative_mean": 0.6667,
+   "qualitative_status": "partial",
+   "score": 0.509,
+   "status": "partial",
+   "unverified_checks": []
+  },
+  "funnel_direction": {
+   "all_qualitative_known": true,
+   "failed_metrics": [],
+   "label": null,
+   "metric_count": 0,
+   "metric_mean": null,
+   "qualitative_mean": 1.0,
+   "qualitative_status": "pass",
+   "score": 1.0,
+   "status": "pass",
+   "unverified_checks": []
+  },
+  "light": {
+   "all_qualitative_known": true,
+   "failed_metrics": [
+    "black_fraction"
+   ],
+   "label": null,
+   "metric_count": 13,
+   "metric_mean": 0.8487,
+   "qualitative_mean": 0.75,
+   "qualitative_status": "fail",
+   "score": 0.7994,
+   "status": "partial",
+   "unverified_checks": []
+  },
+  "pacing": {
+   "all_qualitative_known": true,
+   "failed_metrics": [],
+   "label": null,
+   "metric_count": 0,
+   "metric_mean": null,
+   "qualitative_mean": 1.0,
+   "qualitative_status": "pass",
+   "score": 1.0,
+   "status": "pass",
+   "unverified_checks": []
+  },
+  "scale": {
+   "all_qualitative_known": true,
+   "failed_metrics": [],
+   "label": null,
+   "metric_count": 0,
+   "metric_mean": null,
+   "qualitative_mean": 1.0,
+   "qualitative_status": "pass",
+   "score": 1.0,
+   "status": "pass",
+   "unverified_checks": []
+  },
+  "sound_bed": {
+   "all_qualitative_known": true,
+   "failed_metrics": [],
+   "label": null,
+   "metric_count": 0,
+   "metric_mean": null,
+   "qualitative_mean": 1.0,
+   "qualitative_status": "pass",
+   "score": 1.0,
+   "status": "pass",
+   "unverified_checks": []
+  }
+ },
+ "cannot_judge_without_operator_walk": [
+  "Perceived direction confidence and whether choices feel free rather than forced at each hub.",
+  "Real-time pacing, dwell time and total walk duration (S1 target 6-8 min; full arc 30-45 min) including backtracking and stuck events.",
+  "Audio localisation, loudness in the room, reverb feel, masking, harshness or listening fatigue; captures use a dummy/offline audio path.",
+  "Flicker comfort/photosensitivity and motion sickness or speed feel during movement.",
+  "Collision smoothness, camera height/head-bob comfort and any geometry snag not visible in stills.",
+  "Landmark and route recall from eye level while walking, and whether a doorway reads as free choice in live play.",
+  "Perceived scale and mood/arc (calm, unease, curiosity, release) and final operator approval."
+ ],
+ "capture": {
+  "capture_mode": "measure existing captured frames supplied to judge",
+  "display_record": {
+   "backend": "xvfb",
+   "command": "bash godot_walk/evidence/2026-12-16-atmosphere-demo-godot/scripts/capture_atmosphere_demo.sh final /mnt/sharedOs/backrooms-track-a-runtime/atmosphere-demo-godot/captures/final",
+   "display": ":90",
+   "exit_code": 0,
+   "guard_status": "ok",
+   "path": "godot_walk/evidence/2026-12-16-atmosphere-demo-godot/provenance/virtual_display_final.json",
+   "sha256": "f62c1e9008a4d4e3a61eb60ed29ba487921bed471d400fb97a1a76d771c84864"
+  },
+  "guard_record": {
+   "free_vram_gib": 9.447,
+   "gpu_processes_of_ours": 0,
+   "ok": true,
+   "path": "godot_walk/evidence/2026-12-16-atmosphere-demo-godot/provenance/guard_final.json",
+   "sha256": "6c90e4eabf8f93b264d4e667ca85d0d9f5fd9baa0a0127f9e7120fca8ac876d4",
+   "total_available_gib": 45.825
+  },
+  "note": "Frames must come from a capture run made through scripts/capture_scene.sh / godot_walk/scripts/virtual_display.sh; the guard and display records are verified here.",
+  "operator_display_used": false,
+  "virtual_display_only": true
+ },
+ "judge_version": "1.0.0",
+ "limitations": [
+  "Verdict is static-frame and static-evidence only; it is not operator approval.",
+  "Metrics are frame statistics and do not perceive spatial rhythm, sound, scale or direction-without-gates.",
+  "Checklist scores depend on cited evidence; unknown checks block a matched verdict.",
+  "Tolerances are explicit starting bands, to be recalibrated after operator walks."
+ ],
+ "metric_source": {
+  "frames_dir": "/mnt/sharedOs/backrooms-track-a-runtime/atmosphere-demo-godot/measurements/final/frames",
+  "kind": "frames_dir",
+  "metrics_path": "godot_walk/evidence/2026-12-16-atmosphere-retrospective/dry-run/godot/metrics/metrics.json",
+  "metrics_sha256": "7bdd52d455ebae635010bebb1c4287b8cb93e45ff0c6a49eeb263dc890383bf2"
+ },
+ "metrics": {
+  "counts": {
+   "fail": 3,
+   "marginal": 7,
+   "pass": 10
+  },
+  "diagnostics": {
+   "oklab_chroma_p90": 0.01959,
+   "radial_slope": -0.12392,
+   "white_clip_fraction": 0.02488
+  },
+  "largest_gaps": [
+   {
+    "deviation": 3.3684,
+    "metric": "haze_rgb",
+    "ours": [
+     0.65094,
+     0.64223,
+     0.61827
+    ],
+    "status": "fail",
+    "target": [
+     0.4417,
+     0.4267,
+     0.4113
+    ]
+   },
+   {
+    "deviation": 2.6746,
+    "metric": "outer_to_center_ratio",
+    "ours": 0.79701,
+    "status": "fail",
+    "target": 1.331
+   },
+   {
+    "deviation": 2.37,
+    "metric": "black_fraction",
+    "ours": 0.02813,
+    "status": "fail",
+    "target": 0.165
+   },
+   {
+    "deviation": 1.8493,
+    "metric": "luminance_p05",
+    "ours": 0.08074,
+    "status": "marginal",
+    "target": 0.05894
+   },
+   {
+    "deviation": 1.7394,
+    "metric": "mean_linear_luminance",
+    "ours": 0.07745,
+    "status": "marginal",
+    "target": 0.10479
+   },
+   {
+    "deviation": 1.3948,
+    "metric": "bright_fraction",
+    "ours": 0.04007,
+    "status": "marginal",
+    "target": 0.0689
+   },
+   {
+    "deviation": 1.3913,
+    "metric": "luminance_p75",
+    "ours": 0.23168,
+    "status": "marginal",
+    "target": 0.29278
+   },
+   {
+    "deviation": 1.2183,
+    "metric": "vignette_index",
+    "ours": 0.28884,
+    "status": "marginal",
+    "target": 0.252
+   },
+   {
+    "deviation": 1.118,
+    "metric": "contrast_std",
+    "ours": 0.16451,
+    "status": "marginal",
+    "target": 0.19
+   },
+   {
+    "deviation": 1.0717,
+    "metric": "luminance_p25",
+    "ours": 0.10929,
+    "status": "marginal",
+    "target": 0.09
+   },
+   {
+    "deviation": 0.9335,
+    "metric": "cct_kelvin_median",
+    "ours": 5492.2,
+    "status": "pass",
+    "target": 5023.3
+   },
+   {
+    "deviation": 0.922,
+    "metric": "bloom_halo",
+    "ours": 0.27766,
+    "status": "pass",
+    "target": 0.25
+   },
+   {
+    "deviation": 0.7621,
+    "metric": "contrast_p95_p5",
+    "ours": 0.51242,
+    "status": "pass",
+    "target": 0.564
+   },
+   {
+    "deviation": 0.5958,
+    "metric": "luminance_p95",
+    "ours": 0.59316,
+    "status": "pass",
+    "target": 0.62285
+   },
+   {
+    "deviation": 0.5722,
+    "metric": "oklab_chroma_mean",
+    "ours": 0.01556,
+    "status": "pass",
+    "target": 0.01433
+   },
+   {
+    "deviation": 0.4233,
+    "metric": "mean_luma",
+    "ours": 0.20772,
+    "status": "pass",
+    "target": 0.215
+   },
+   {
+    "deviation": 0.3614,
+    "metric": "luminance_p50",
+    "ours": 0.1494,
+    "status": "pass",
+    "target": 0.14319
+   },
+   {
+    "deviation": 0.3509,
+    "metric": "warm_cool_index",
+    "ours": 0.11772,
+    "status": "pass",
+    "target": 0.11
+   },
+   {
+    "deviation": 0.087,
+    "metric": "grain_sigma",
+    "ours": 0.01507,
+    "status": "pass",
+    "target": 0.01494
+   },
+   {
+    "deviation": 0.0736,
+    "metric": "saturation_mean",
+    "ours": 0.29227,
+    "status": "pass",
+    "target": 0.294
+   }
+  ],
+  "mean_score": 0.8043,
+  "metric_count": 20,
+  "per_metric": {
+   "black_fraction": {
+    "abs_distance": 0.13687,
+    "axis": "light",
+    "description": "Share of near-black pixels; the reference full-run content set includes dark transitions and sealed gaps.",
+    "deviation": 2.37,
+    "effective_tolerance": 0.05775,
+    "fix_hint": "Open deeper sealed dark gaps/rest pockets and lower the fill floor so near-black pixels appear; do not fake title-card black into a lit section.",
+    "ours": 0.02813,
+    "relative": 0.82952,
+    "score": 0.315,
+    "status": "fail",
+    "target": 0.165,
+    "tolerance": {
+     "absolute": 0.02,
+     "relative": 0.35
+    },
+    "unit": "fraction of pixels with luma < 0.02"
+   },
+   "bloom_halo": {
+    "abs_distance": 0.02766,
+    "axis": "light",
+    "description": "Soft glow around bright lamps; should be modest and neutral, not a white wash.",
+    "deviation": 0.922,
+    "effective_tolerance": 0.03,
+    "fix_hint": "Tune bloom/glow strength and threshold toward halo 0.25 while keeping lamp cores textured.",
+    "ours": 0.27766,
+    "relative": 0.11064,
+    "score": 1.0,
+    "status": "pass",
+    "target": 0.25,
+    "tolerance": {
+     "absolute": 0.005,
+     "relative": 0.12
+    },
+    "unit": "halo luminance ratio"
+   },
+   "bright_fraction": {
+    "abs_distance": 0.02883,
+    "axis": "light",
+    "description": "Share of bright highlight pixels; driven by lamp panels, threshold light and bloom.",
+    "deviation": 1.3948,
+    "effective_tolerance": 0.02067,
+    "fix_hint": "Add or lift one local bright landmark/lamp highlight without raising global exposure so highlights approach 6.9% of pixels.",
+    "ours": 0.04007,
+    "relative": 0.41843,
+    "score": 0.8026,
+    "status": "marginal",
+    "target": 0.0689,
+    "tolerance": {
+     "absolute": 0.01,
+     "relative": 0.3
+    },
+    "unit": "fraction of pixels with luma > 0.85"
+   },
+   "cct_kelvin_median": {
+    "abs_distance": 468.9,
+    "axis": "colour",
+    "description": "Median correlated colour temperature; the reference midtones are warm-neutral near 5000 K.",
+    "deviation": 0.9335,
+    "effective_tolerance": 502.33,
+    "fix_hint": "Shift lamp and concrete white balance toward 5000 K; check warm lamp tile colour and grading tint.",
+    "ours": 5492.2,
+    "relative": 0.09335,
+    "score": 1.0,
+    "status": "pass",
+    "target": 5023.3,
+    "tolerance": {
+     "absolute": 100.0,
+     "relative": 0.1
+    },
+    "unit": "kelvin"
+   },
+   "contrast_p95_p5": {
+    "abs_distance": 0.05158,
+    "axis": "light",
+    "description": "Spread between bright highlights and dark floor; the visual dynamic range of a view.",
+    "deviation": 0.7621,
+    "effective_tolerance": 0.06768,
+    "fix_hint": "Widen or soften the highlight-to-shadow spread toward 0.564 by tuning lamp peaks and shadow floor.",
+    "ours": 0.51242,
+    "relative": 0.09145,
+    "score": 1.0,
+    "status": "pass",
+    "target": 0.564,
+    "tolerance": {
+     "absolute": 0.005,
+     "relative": 0.12
+    },
+    "unit": "luma p95 - p5"
+   },
+   "contrast_std": {
+    "abs_distance": 0.02549,
+    "axis": "light",
+    "description": "Global luma contrast; distinguishes dark pockets from lit fixtures.",
+    "deviation": 1.118,
+    "effective_tolerance": 0.0228,
+    "fix_hint": "Increase or decrease light-to-shadow separation toward contrast std 0.19; prefer stronger local pools over a global contrast boost.",
+    "ours": 0.16451,
+    "relative": 0.13416,
+    "score": 0.941,
+    "status": "marginal",
+    "target": 0.19,
+    "tolerance": {
+     "absolute": 0.005,
+     "relative": 0.12
+    },
+    "unit": "standard deviation of display luma"
+   },
+   "grain_sigma": {
+    "abs_distance": 0.00013,
+    "axis": "light",
+    "description": "Film/PSX grain amplitude; should be visible but not swamp tile texture.",
+    "deviation": 0.087,
+    "effective_tolerance": 0.00149,
+    "fix_hint": "Tune screen grain sigma toward 0.0149 without changing lighting or obscuring the PSX tile detail.",
+    "ours": 0.01507,
+    "relative": 0.0087,
+    "score": 1.0,
+    "status": "pass",
+    "target": 0.01494,
+    "tolerance": {
+     "absolute": 0.001,
+     "relative": 0.1
+    },
+    "unit": "luma noise sigma"
+   },
+   "haze_rgb": {
+    "abs_distance": 0.21553,
+    "axis": "fog",
+    "description": "Bright-calm haze colour: a warm neutral grey near #716d69, not white or blue.",
+    "deviation": 3.3684,
+    "effective_tolerance": 0.06399,
+    "fix_hint": "Reduce clipped white lamp panels, bloom spread and flat fog wash so haze reads warm neutral grey near RGB (0.44, 0.43, 0.41).",
+    "ours": [
+     0.65094,
+     0.64223,
+     0.61827
+    ],
+    "relative": 0.50527,
+    "score": 0.0,
+    "status": "fail",
+    "target": [
+     0.4417,
+     0.4267,
+     0.4113
+    ],
+    "tolerance": {
+     "absolute": 0.01,
+     "basis": "max channel difference divided by mean target channel",
+     "relative": 0.15
+    },
+    "unit": "RGB 0..1"
+   },
+   "luminance_p05": {
+    "abs_distance": 0.0218,
+    "axis": "light",
+    "description": "Darkest 5% luma percentile; the floor of shadow detail and sealed dark gaps.",
+    "deviation": 1.8493,
+    "effective_tolerance": 0.01179,
+    "fix_hint": "Deepen the darkest pockets while keeping faint wall detail; avoid lifting the shadow floor with ambient fill or fog.",
+    "ours": 0.08074,
+    "relative": 0.36987,
+    "score": 0.5753,
+    "status": "marginal",
+    "target": 0.05894,
+    "tolerance": {
+     "absolute": 0.005,
+     "relative": 0.2
+    },
+    "unit": "display luma 0..1"
+   },
+   "luminance_p25": {
+    "abs_distance": 0.01929,
+    "axis": "light",
+    "description": "Lower-quartile luma; the dim room-tone tier below the lit landmarks.",
+    "deviation": 1.0717,
+    "effective_tolerance": 0.018,
+    "fix_hint": "Bring the dim room-tone tier down/up toward 0.09 by adjusting fill fixtures and ambient energy rather than global exposure.",
+    "ours": 0.10929,
+    "relative": 0.21433,
+    "score": 0.9642,
+    "status": "marginal",
+    "target": 0.09,
+    "tolerance": {
+     "absolute": 0.005,
+     "relative": 0.2
+    },
+    "unit": "display luma 0..1"
+   },
+   "luminance_p50": {
+    "abs_distance": 0.00621,
+    "axis": "light",
+    "description": "Median luma; the typical midtone of concrete walls and floors.",
+    "deviation": 0.3614,
+    "effective_tolerance": 0.01718,
+    "fix_hint": "Tune the midtone curve so typical concrete surfaces sit near 0.143 display luma.",
+    "ours": 0.1494,
+    "relative": 0.04337,
+    "score": 1.0,
+    "status": "pass",
+    "target": 0.14319,
+    "tolerance": {
+     "absolute": 0.005,
+     "relative": 0.12
+    },
+    "unit": "display luma 0..1"
+   },
+   "luminance_p75": {
+    "abs_distance": 0.0611,
+    "axis": "light",
+    "description": "Upper-quartile luma; lit wall pools near lamps and doorways.",
+    "deviation": 1.3913,
+    "effective_tolerance": 0.04392,
+    "fix_hint": "Adjust near-lamp surface falloff and lamp range so upper-quartile luma approaches 0.293.",
+    "ours": 0.23168,
+    "relative": 0.20869,
+    "score": 0.8044,
+    "status": "marginal",
+    "target": 0.29278,
+    "tolerance": {
+     "absolute": 0.005,
+     "relative": 0.15
+    },
+    "unit": "display luma 0..1"
+   },
+   "luminance_p95": {
+    "abs_distance": 0.02969,
+    "axis": "light",
+    "description": "Bright 95th-percentile luma; the ceiling of lamp panels and highlights.",
+    "deviation": 0.5958,
+    "effective_tolerance": 0.04983,
+    "fix_hint": "Tune bright lamp/threshold surfaces so the 95th percentile sits near 0.623 without clipping large areas.",
+    "ours": 0.59316,
+    "relative": 0.04767,
+    "score": 1.0,
+    "status": "pass",
+    "target": 0.62285,
+    "tolerance": {
+     "absolute": 0.005,
+     "relative": 0.08
+    },
+    "unit": "display luma 0..1"
+   },
+   "mean_linear_luminance": {
+    "abs_distance": 0.02734,
+    "axis": "light",
+    "description": "Mean linear-light luminance; weights bright regions heavily and catches mid-high light balance.",
+    "deviation": 1.7394,
+    "effective_tolerance": 0.01572,
+    "fix_hint": "Lift or lower mid-high linear light (lamps and lit surfaces) so linear luminance approaches 0.105 without changing the lamp colour.",
+    "ours": 0.07745,
+    "relative": 0.2609,
+    "score": 0.6303,
+    "status": "marginal",
+    "target": 0.10479,
+    "tolerance": {
+     "absolute": 0.005,
+     "relative": 0.15
+    },
+    "unit": "linear luminance 0..1"
+   },
+   "mean_luma": {
+    "abs_distance": 0.00728,
+    "axis": "light",
+    "description": "Average display-encoded luma of a view; sets the overall perceived brightness of the section.",
+    "deviation": 0.4233,
+    "effective_tolerance": 0.0172,
+    "fix_hint": "Bring overall exposure toward 0.215 display luma with light energy and the tone curve before changing fog or palette.",
+    "ours": 0.20772,
+    "relative": 0.03386,
+    "score": 1.0,
+    "status": "pass",
+    "target": 0.215,
+    "tolerance": {
+     "absolute": 0.005,
+     "relative": 0.08
+    },
+    "unit": "display luma 0..1"
+   },
+   "oklab_chroma_mean": {
+    "abs_distance": 0.00123,
+    "axis": "colour",
+    "description": "Mean perceptual chroma; the reference is close to neutral grey with faint warmth.",
+    "deviation": 0.5722,
+    "effective_tolerance": 0.00215,
+    "fix_hint": "Reduce or raise perceptual chroma toward 0.0143 with the grade/procedural tile palette; keep the near-neutral concrete read.",
+    "ours": 0.01556,
+    "relative": 0.08583,
+    "score": 1.0,
+    "status": "pass",
+    "target": 0.01433,
+    "tolerance": {
+     "absolute": 0.001,
+     "relative": 0.15
+    },
+    "unit": "OKLCh chroma"
+   },
+   "outer_to_center_ratio": {
+    "abs_distance": 0.53399,
+    "axis": "fog",
+    "description": "Outer/centre luminance ratio; the reference content frames have brighter edges than centres on average.",
+    "deviation": 2.6746,
+    "effective_tolerance": 0.19965,
+    "fix_hint": "Recompose landmark/guide views or rebalance centre vignette versus side-wall light so outer/centre luminance approaches 1.33; treat as composition-dependent.",
+    "ours": 0.79701,
+    "relative": 0.40119,
+    "score": 0.1627,
+    "status": "fail",
+    "target": 1.331,
+    "tolerance": {
+     "absolute": 0.05,
+     "relative": 0.15
+    },
+    "unit": "outer ring luminance / centre luminance"
+   },
+   "saturation_mean": {
+    "abs_distance": 0.00173,
+    "axis": "colour",
+    "description": "Mean HSV saturation; should stay near-neutral with only a slight warm bias.",
+    "deviation": 0.0736,
+    "effective_tolerance": 0.02352,
+    "fix_hint": "Pull surface saturation toward 0.294; neutralize overly coloured tiles or a heavy warm grade.",
+    "ours": 0.29227,
+    "relative": 0.00588,
+    "score": 1.0,
+    "status": "pass",
+    "target": 0.294,
+    "tolerance": {
+     "absolute": 0.01,
+     "relative": 0.08
+    },
+    "unit": "HSV saturation 0..1"
+   },
+   "vignette_index": {
+    "abs_distance": 0.03684,
+    "axis": "fog",
+    "description": "Soft radial darkening at screen edges; frames the view without obvious corners.",
+    "deviation": 1.2183,
+    "effective_tolerance": 0.03024,
+    "fix_hint": "Scale the vignette strength toward 0.252; current look is too weak or too heavy at the frame edges.",
+    "ours": 0.28884,
+    "relative": 0.14619,
+    "score": 0.8909,
+    "status": "marginal",
+    "target": 0.252,
+    "tolerance": {
+     "absolute": 0.01,
+     "relative": 0.12
+    },
+    "unit": "radial darkening index"
+   },
+   "warm_cool_index": {
+    "abs_distance": 0.00772,
+    "axis": "colour",
+    "description": "Warm/cool balance; a small positive value means warm-neutral, not amber.",
+    "deviation": 0.3509,
+    "effective_tolerance": 0.022,
+    "fix_hint": "Adjust warm/cool balance toward +0.11; avoid over-warming floors or over-cooling concrete.",
+    "ours": 0.11772,
+    "relative": 0.07018,
+    "score": 1.0,
+    "status": "pass",
+    "target": 0.11,
+    "tolerance": {
+     "absolute": 0.015,
+     "relative": 0.2
+    },
+    "unit": "index (positive = warm)"
+   }
+  }
+ },
+ "operator_walk_required": true,
+ "profile": {
+  "id": "aesthetic_profile_v0_1_0",
+  "note": "Numeric targets and own-words descriptions only; no reference frame, texture, audio or other game asset is stored with this skill.",
+  "review_status": "proposed",
+  "source": "Issue #417 Fugue in Void capture, content-frame fit (475 of 1560 frames with black_fraction <= 0.5), 1280x720 @ 10 fps analysed at 2 fps",
+  "version": "0.1.0"
+ },
+ "qualitative": {
+  "axes": {
+   "colour": {
+    "checks": {
+     "c_materials_consistent": {
+      "fix_hint": "Unify procedural tile palettes and UV scale across rooms; remove visible seams or colour mismatches.",
+      "good": "Concrete and lamp materials look like one coherent set across every captured view.",
+      "note": "Same deterministic 16x16 tile set stored as textures.json and same nearest-room material assignment; no seams or colour banding reported.",
+      "question": "Do tiles/materials read consistently across rooms with no obvious seams, UV stretch or procedural colour banding?",
+      "score": 1.0,
+      "status": "pass"
+     },
+     "c_neutral_warm": {
+      "fix_hint": "Neutralize surface tint toward warm grey and keep saturation near 0.29.",
+      "good": "Concrete is neutral-warm grey, lamps are slightly warm white, no strong amber or blue cast.",
+      "note": "Final saturation 0.2923 vs 0.294 and OKLab chroma 0.01556 vs 0.01433; near-neutral concrete palette with white-warm lamps.",
+      "question": "Do walls, floors and ceilings read as near-neutral warm grey with restrained saturation?",
+      "score": 1.0,
+      "status": "pass"
+     },
+     "c_warm_highlights": {
+      "fix_hint": "Bring fixture white balance toward ~5000 K and warm/cool index near +0.11.",
+      "good": "White-warm fixtures read neither icy blue nor deep orange; midtones lean faintly warm.",
+      "note": "Median CCT 5492.2 K is 9.3% above target 5023.3 K (inside 10% tolerance); warm/cool 0.118 vs 0.110.",
+      "question": "Do lamp highlights sit around 5000 K with a small positive warm/cool balance?",
+      "score": 1.0,
+      "status": "pass"
+     }
+    },
+    "note": "Profile LUT grade on generated near-neutral tiles; warmth and saturation close to target."
+   },
+   "fog": {
+    "checks": {
+     "f_dark_pockets_survive": {
+      "fix_hint": "Keep fog/haze and ambient fill from lifting sealed dark pockets; lower fog density or local fill in rest gaps.",
+      "good": "Dark pockets stay near-black with faint edge detail; fog does not lift them to grey.",
+      "note": "Rest alcove capture mean luma 0.0388 vs lit rooms 0.23-0.33; sealed alcove remains far darker than lit space, though continuous lights lift darkest corners generally.",
+      "question": "Do sealed dark gaps and rest alcoves still read visibly darker than lit rooms?",
+      "score": 1.0,
+      "status": "pass"
+     },
+     "f_depth_haze": {
+      "fix_hint": "Tune fog colour/density and screen haze toward warm grey #716d69 while preserving doorway and landmark legibility.",
+      "good": "Depth reads through gentle haze; far doorways remain visible and dark pockets are not washed flat.",
+      "note": "Fog colour #716d69 and depth read cleanly in bright corridors, but bright-calm haze RGB (0.651, 0.642, 0.618) is 51% above the target due to clipped white panels/bloom.",
+      "question": "Does warm-grey fog soften distance gradually while keeping the next doorway or landmark legible?",
+      "score": 0.5,
+      "status": "partial"
+     },
+     "f_radial_balance": {
+      "fix_hint": "Balance vignette strength and side-wall lighting so radial falloff is soft and edges are not brighter than the composition needs.",
+      "good": "Corners darken gently and attention stays on the lit path/landmark; no hard vignette ring.",
+      "note": "Vignette 0.2888 is 14.6% stronger than 0.252 and outer/centre ratio 0.797 vs 1.331; frames are centre-bright with dark edges.",
+      "question": "Does the frame have a soft radial falloff/vignette without obviously brighter edges unless a light is there?",
+      "score": 0.5,
+      "status": "partial"
+     }
+    },
+    "note": "Environment exponential fog #716d69 plus overlay haze; clipped whites lift haze and composition is centre-bright."
+   },
+   "funnel_direction": {
+    "checks": {
+     "d_cues_not_ui": {
+      "fix_hint": "Replace any HUD guidance with a warm guide lamp, landmark sightline and positional hum cue toward the merge.",
+      "good": "Guide light, landmark bar and hum point toward the next place; no minimap/arrow/objective text.",
+      "note": "Guide lamp, landmark bar, merge threshold and positional hum cue carry direction; no UI arrows or objective markers.",
+      "question": "Does direction come from light contrast, a landmark sightline and the directional hum rather than HUD arrows or labels?",
+      "score": 1.0,
+      "status": "pass"
+     },
+     "d_graph_converges": {
+      "fix_hint": "Make every edge bidirectional and every branch converge on one merge; verify with the geometry validator.",
+      "good": "Validator reports 0 one-way edges, 0 locked gates, 2-3 entry exits and every node can reach merge_m1.",
+      "note": "17 regions, 736 m2, 3 entry exits, 12 bidirectional edges, 0 locked gates, every node reaches merge_m1 and rest alcoves return; validated.",
+      "question": "Are all graph edges bidirectional with zero locked gates, at least two entry exits, cross-links/loops and every node reaching one merge?",
+      "score": 1.0,
+      "status": "pass"
+     },
+     "d_landmark_recall": {
+      "fix_hint": "Make one landmark bar and the lit merge threshold distinct enough to name from captured views.",
+      "good": "The landmark bar is visibly brighter than fill and the merge threshold is identifiable from the captures.",
+      "note": "Lane B landmark bar and merge_m1 threshold row present in same 11 view poses; live recall still requires operator walk.",
+      "question": "Is there one clear landmark/merge feature (e.g. lit bar/threshold row) that a fresh observer can name?",
+      "score": 1.0,
+      "status": "pass"
+     },
+     "d_visible_exits_real": {
+      "fix_hint": "Make every visible doorway a real destination and remove locked-looking decorative doors.",
+      "good": "All three entry exits lead through valid lanes to the merge; doors read as openings, not permission checks.",
+      "note": "All three entry exits are open real routes through lanes A/B/C to merge_m1; no decorative locked doors.",
+      "question": "Is every visible doorway/exit real and reachable, with no decorative locked-looking door?",
+      "score": 1.0,
+      "status": "pass"
+     }
+    },
+    "note": "Same shared geometry/funnel plan, tests assert equality with #418 plan."
+   },
+   "light": {
+    "checks": {
+     "l_flashlight": {
+      "fix_hint": "Expose a toggleable player flashlight that starts on but stays weaker than the main landmark lighting.",
+      "good": "Toggling the flashlight reveals nearby geometry while the room's own dim light remains visible.",
+      "note": "Camera SpotLight3D on by default (energy 6.0, range 18 m, 30 deg, shadows on, F toggles); final 23 placements recorded.",
+      "question": "Is a player-held flashlight available and on by default, complementing rather than replacing room light?",
+      "score": 1.0,
+      "status": "pass"
+     },
+     "l_flicker_sparse": {
+      "fix_hint": "Keep flicker on roughly 12-15% of fixtures with brief dim swaps; remove any full-screen or high-duty flicker.",
+      "good": "A handful of ceiling lamps flicker subtly; the room stays readable and comfortable.",
+      "note": "Same 7/53 fixtures (13.21%) with byte-identical keyed 32-step/0.125 s patterns; final capture 7 lamps, 470 swaps over 156 events, all lamps swap both ways.",
+      "question": "Is flicker sparse (~12-15% of fixtures), keyed at about 8 Hz with brief dim swaps and no full-screen strobe?",
+      "score": 1.0,
+      "status": "pass"
+     },
+     "l_highlights_hold": {
+      "fix_hint": "Lower lamp panel energy or bloom so highlights keep texture instead of clipping into white haze.",
+      "good": "Bright lamps glow softly with visible edges; no large pure-white wash or flat fog veil.",
+      "note": "Report \u00a75: clipped white lamp panels dominate the bright-calm haze selector (haze RGB 0.651 vs 0.442 target, 51% relative gap); highlights do not hold texture.",
+      "question": "Do lamp panels and highlights keep texture and read as local sources rather than large clipped white areas?",
+      "score": 0.0,
+      "status": "fail"
+     },
+     "l_lamps_readable": {
+      "fix_hint": "Strengthen the spawn guide lamp and darken rest pockets so the light hierarchy reads at first glance.",
+      "good": "A clear luminance hierarchy reads without arrows or objective markers; the first route is suggested by light.",
+      "note": "Report \u00a72-3: same 17-region plan, guide lamp from spawn, lane B landmark bar, dark rest alcoves; per-view captures match tour.",
+      "question": "From spawn, does a warm guide lamp point toward a route, with a brighter landmark/threshold and visibly darker rest gaps?",
+      "score": 1.0,
+      "status": "pass"
+     }
+    },
+    "note": "Continuous OmniLight3D ceiling fixtures, same sparse flicker seeds, camera SpotLight3D flashlight; clipped lamp panels affect haze."
+   },
+   "pacing": {
+    "checks": {
+     "p_dwell_rhythm": {
+      "fix_hint": "Add a quiet rest pocket and a brighter landmark beat between dim lanes so the pace alternates.",
+      "good": "Contrasting pockets create a rhythm of movement and stillness within the single section.",
+      "note": "Same alternating dim lanes, landmark bar and rest alcoves; actual dwell/listening needs operator walk.",
+      "question": "Do dim lanes, a landmark and quiet rest alcoves give places to pause and listen rather than one uniform corridor?",
+      "score": 1.0,
+      "status": "pass"
+     },
+     "p_immediate_start": {
+      "fix_hint": "Start in an interactive entry with an immediate guide lamp/sound; remove any long passive intro.",
+      "good": "Spawn is interactive at once and the first guide cue is visible/audible quickly.",
+      "note": "Same spawn at entry west end facing guide lamp; movement immediate; no passive intro.",
+      "question": "Can the player move immediately, with the first guide light/sound revealed in the opening seconds (no passive intro over ~90 s)?",
+      "score": 1.0,
+      "status": "pass"
+     },
+     "p_no_hard_gates": {
+      "fix_hint": "Remove locks, switches, objective markers and one-way edges; make every visible exit a real route to the merge.",
+      "good": "Every visible route works; no UI arrow or permission check forces the player.",
+      "note": "Same validated graph: 12 bidirectional edges, 0 one-way, 0 locked gates/keys/switches, no HUD objective markers.",
+      "question": "Is forward progress free of locked doors, keys, switches, objective markers and one-way traps?",
+      "score": 1.0,
+      "status": "pass"
+     },
+     "p_threshold_arc": {
+      "fix_hint": "Shape the section as a threshold arc: dim entry, one landmark highlight, loop/cross-link and a lit merge threshold.",
+      "good": "A quiet entry opens into branches with one brighter landmark and settles at a readable merge threshold.",
+      "note": "Same 17 regions/lanes/landmark/rest alcoves/merge threshold plan; generated scene plan hash 685f6c2d...",
+      "question": "Does the section play as S1 Threshold/Arrival: dim warm entry, one landmark bar, cross-links/loops, merge and a lit threshold niche?",
+      "score": 1.0,
+      "status": "pass"
+     }
+    },
+    "note": "Same single S1 Threshold/Arrival section and graph as #418; live pacing/dwell require operator walk."
+   },
+   "scale": {
+    "checks": {
+     "k_engine_scale_match": {
+      "fix_hint": "Align engine coordinate mapping (1 cell = 1 m, matching ceiling/eye height and view poses) with the shared plan.",
+      "good": "Both engines use the same 17 regions, 736 m2 interior, ceiling height and converted view positions.",
+      "note": "Report \u00a72: 1 m per Luanti node; Luanti y=1..4 maps Godot floor 0/ceiling 3, eye conversion and 11 view poses tested equal to #418.",
+      "question": "Does the engine scene map 1 Luanti node cell to 1 m in Godot with matching ceiling, eye height and view poses?",
+      "score": 1.0,
+      "status": "pass"
+     },
+     "k_human_fixtures": {
+      "fix_hint": "Correct cell/tile/eye-height scale drift so 1 m cells, fixtures and doorways read human-sized.",
+      "good": "Lamp panels, doorways and wall cells look human-sized; eye height and tiles do not feel giant or tiny.",
+      "note": "1 m cells, same nearest 16x16 tiles, ceiling fixtures at 3 m, Godot eye height 1.12 m mapped to Luanti eye 1.6 above floor; same view poses.",
+      "question": "Do 1 m cells, 16 px tiles, ceiling lamps, doorways and the camera eye height read at human scale?",
+      "score": 1.0,
+      "status": "pass"
+     },
+     "k_path_and_sightline": {
+      "fix_hint": "Shorten sightlines with fog and compact rooms; keep the spawn-to-merge path near the compact S1 scale.",
+      "good": "Spawn-to-merge traversal is about 32 m; fog shortens long views and no huge void dominates.",
+      "note": "736 m2 interior rebuilt as floor/ceiling/wall cell quads; same 32 m spawn-to-merge path; fog #716d69 density 0.00227 + haze.",
+      "question": "Does scale read through short sightlines and fog depth rather than huge open halls, with a short spawn-to-merge path?",
+      "score": 1.0,
+      "status": "pass"
+     },
+     "k_s1_room_scale": {
+      "fix_hint": "Keep clear height 2.4-3.2 m and room spans near 9-13 m with 3 m openings for S1 scale.",
+      "good": "Ceilings feel close (demo uses 3.0 m), rooms stay compact and doorways read at branch width 3 m.",
+      "note": "3.0 m clear height (floor y=0, ceiling y=3), rooms 9-13 m, 3 m branch openings; generated plan matches #418.",
+      "question": "Are rooms small-to-mid S1 scale: about 2.4-3.2 m clear height, roughly 9-13 m rooms and 3 m branch openings?",
+      "score": 1.0,
+      "status": "pass"
+     }
+    },
+    "note": "1 Luanti node cell mapped to 1 m Godot floor/ceiling cell; coordinate and view-pose conversion tested against #418."
+   },
+   "sound_bed": {
+    "checks": {
+     "s_directional_cue": {
+      "fix_hint": "Place a quiet mono hum at the merge/next-place socket with a ~14 s repeat and modest gain/max distance.",
+      "good": "A soft mono hum is placed at the next-place socket, audible but not siren-like; it does not gate progress.",
+      "note": "Same original mono 6 s hum OGG (sha256 50cc2fb8...) on Cue bus at merge west socket (11,1,0), -8 dB, 48 m, every 14 s; final 2 plays events ok/playing.",
+      "question": "Is there a subtle positional hum/tonal cue toward the merge, repeating roughly every 14 s at modest gain?",
+      "score": 1.0,
+      "status": "pass"
+     },
+     "s_low_continuous": {
+      "fix_hint": "Synthesize a seamless low-dominant stereo loop near -30 LUFS, about 97% energy below 120 Hz, near-mono correlation and no clipping.",
+      "good": "49 s stereo loop, about -30 LUFS, ~97% energy below 120 Hz, correlation near 0.998, zero clipped samples, no gap.",
+      "note": "Same original 48 s stereo OGG bytes (sha256 aad903b1...), -30.0 LUFS, 97.5% <120 Hz, no clipping, looped on Ambient bus.",
+      "question": "Is there a continuous original sub/low ambient bed near -30 LUFS, heavy below 120 Hz, near-mono and clipping-free?",
+      "score": 1.0,
+      "status": "pass"
+     },
+     "s_modal_punctuation": {
+      "fix_hint": "Add one or two quiet low-mid modal blooms across the loop and keep them sparse and non-melodic.",
+      "good": "One or two soft resonances over a 48 s loop; no melody or repeated attention-grabbing pulse.",
+      "note": "Same original procedural loop with two low modal blooms at 17 s and 39 s; not melodic.",
+      "question": "Do rare short low-mid modal swells punctuate the bed without becoming music or an obvious short loop?",
+      "score": 1.0,
+      "status": "pass"
+     },
+     "s_original_audio": {
+      "fix_hint": "Replace any non-original audio with original procedural synthesis and record its provenance hash.",
+      "good": "Audio provenance shows original synthesis only; no game extraction or third-party sample.",
+      "note": "Same original procedural synthesis bytes as #418; no reference-game or third-party audio; hashes identical.",
+      "question": "Is every sound original synthesis or our own recording, with no reference-game or third-party audio?",
+      "score": 1.0,
+      "status": "pass"
+     },
+     "s_room_tone": {
+      "fix_hint": "Apply short room reverb where the engine supports buses, or bake equivalent room tone into the bed and record the engine limit.",
+      "good": "Sound has a small enclosed-room tail; it is not sterile dry nor a long hall.",
+      "note": "AudioEffectReverb on Cue bus with profile S1 targets wet 0.32, room_size 0.48, damping 0.6, predelay 18 ms; absorption remains unknown (#213).",
+      "question": "Does the room sound dry-to-mid with short reverb (~0.32 wet, 0.48 room size, 18 ms predelay) or equivalent baked room tone?",
+      "score": 1.0,
+      "status": "pass"
+     }
+    },
+    "note": "Same original audio bytes as #418 on dedicated Godot buses with stock reverb."
+   }
+  }
+ },
+ "scene": {
+  "engine": "Godot 4.6.3 Forward+ / xvfb",
+  "label": "step 2 Godot PSX atmosphere demo (#419) final capture"
+ },
+ "schema_version": 1,
+ "skill": "atmosphere-match-judge",
+ "top_3_fixes": [
+  {
+   "axis": "fog",
+   "evidence": "haze_rgb: ours (0.6509, 0.6422, 0.6183) vs target (0.4417, 0.4267, 0.4113) (3.3684x tolerance, fail)",
+   "fix": "Reduce clipped white lamp panels, bloom spread and flat fog wash so haze reads warm neutral grey near RGB (0.44, 0.43, 0.41).",
+   "item": "haze_rgb",
+   "severity": 3.3684,
+   "source": "metric",
+   "status": "fail"
+  },
+  {
+   "axis": "fog",
+   "evidence": "outer_to_center_ratio: ours 0.79701 vs target 1.331 (2.6746x tolerance, fail)",
+   "fix": "Recompose landmark/guide views or rebalance centre vignette versus side-wall light so outer/centre luminance approaches 1.33; treat as composition-dependent.",
+   "item": "outer_to_center_ratio",
+   "severity": 2.6746,
+   "source": "metric",
+   "status": "fail"
+  },
+  {
+   "axis": "light",
+   "evidence": "black_fraction: ours 0.02813 vs target 0.165 (2.37x tolerance, fail)",
+   "fix": "Open deeper sealed dark gaps/rest pockets and lower the fill floor so near-black pixels appear; do not fake title-card black into a lit section.",
+   "item": "black_fraction",
+   "severity": 2.37,
+   "source": "metric",
+   "status": "fail"
+  }
+ ],
+ "verdict": "partially_matched",
+ "verdict_reason": "mean axis score 0.901; metric pass/marginal/fail 10/7/3; non-pass axes: light=partial, fog=partial; unknown qualitative checks: 0"
+}

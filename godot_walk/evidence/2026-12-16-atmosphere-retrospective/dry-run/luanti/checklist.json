@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "scene": "step 1 Luanti atmosphere demo (#418), final validation capture",
+  "source": "Checklist evidence from godot_walk/evidence/2026-12-16-atmosphere-demo-luanti/REPORT.md, measurements/final/metrics.json and provenance/; no operator walk performed.",
+  "axes": {
+    "light": {
+      "note": "Dim warm S1 node lighting with guide/landmark/dark hierarchy, sparse flicker and flashlight.",
+      "checks": {
+        "l_lamps_readable": {
+          "status": "pass",
+          "note": "Report §2-3: guide lamp visible from spawn, 7-tile landmark bar in lane B, dead fixtures and dark rest gaps; final view 00/05/07 captures."
+        },
+        "l_flicker_sparse": {
+          "status": "pass",
+          "note": "7/53 fixtures (13.21%) flicker on keyed 32-step/0.125 s (8 Hz) patterns; final server log 7 lamps, 1090 swaps over 361 steps, no full-screen strobe."
+        },
+        "l_flashlight": {
+          "status": "pass",
+          "note": "Mod-managed air-like flashlight node (light_source 10) follows look vector, on by default, /atmo_flashlight toggles; final 23 placements."
+        },
+        "l_highlights_hold": {
+          "status": "pass",
+          "note": "Lamp tiles read warm-white with modest bloom 0.19; white_clip_fraction 0.0093, no large clipped wash reported."
+        }
+      }
+    },
+    "colour": {
+      "note": "Near-neutral warm concrete and white-warm lamps; CCT slightly high.",
+      "checks": {
+        "c_neutral_warm": {
+          "status": "pass",
+          "note": "Final saturation 0.2906 vs 0.294 and OKLab chroma 0.01462 vs 0.01433; 17 own near-neutral concrete/lamp tiles."
+        },
+        "c_warm_highlights": {
+          "status": "partial",
+          "note": "Median CCT 5573.9 K is 11% above the 5023.3 K target; warm/cool 0.094 vs 0.110; reads slightly cooler/less warm than target."
+        },
+        "c_materials_consistent": {
+          "status": "pass",
+          "note": "Deterministic 16x16 concrete/floor/ceiling/lamp tile set (17 PNGs) shared across all rooms; no seam or mismatch recorded."
+        }
+      }
+    },
+    "fog": {
+      "note": "Profile sky/fog colour applied with fog_distance 46/start 0.10; radial composition differs from reference content frames.",
+      "checks": {
+        "f_depth_haze": {
+          "status": "partial",
+          "note": "Warm-grey #716d69 fog/sky present and depth reads, but haze RGB (0.514, 0.500, 0.472) is 17% above target (0.442, 0.427, 0.411)."
+        },
+        "f_radial_balance": {
+          "status": "partial",
+          "note": "Vignette 0.2469 matches 0.252, but outer/centre ratio 1.724 vs 1.331 means composition is edge-bright in several views."
+        },
+        "f_dark_pockets_survive": {
+          "status": "pass",
+          "note": "Report §4: rest alcove mean luma 0.097 vs lit merge 0.329; dark gap and rest alcove remain visibly darker than lit rooms."
+        }
+      }
+    },
+    "sound_bed": {
+      "note": "Original procedural audio only; reverb bus unavailable in Luanti 5.18.1 and documented.",
+      "checks": {
+        "s_low_continuous": {
+          "status": "pass",
+          "note": "Report §3/§4: 48 s stereo original loop, -30.0 LUFS, 97.46% energy <120 Hz, centroid 59.44 Hz, correlation 0.9982, zero clipping, loop boundary step 0.000251; bed handle valid."
+        },
+        "s_modal_punctuation": {
+          "status": "pass",
+          "note": "Two low modal blooms at 17 s and 39 s in the 48 s procedural loop; no melodic or rhythmic hook."
+        },
+        "s_directional_cue": {
+          "status": "pass",
+          "note": "Original 6 s mono hum cue at merge west socket: -20 LUFS source, -8 dB, 48 m max distance, every 14 s; final capture 4 valid cue plays."
+        },
+        "s_room_tone": {
+          "status": "partial",
+          "note": "Luanti 5.18.1 Lua API has no reverb/low-pass bus; room tone baked into bed, occlusion none (engine limit documented)."
+        },
+        "s_original_audio": {
+          "status": "pass",
+          "note": "Procedural Python/NumPy synthesis in demo_audio.py; no reference-game or third-party audio; provenance hashes recorded."
+        }
+      }
+    },
+    "pacing": {
+      "note": "Single S1 Threshold/Arrival section; full-arc pacing and dwell require the operator walk.",
+      "checks": {
+        "p_immediate_start": {
+          "status": "pass",
+          "note": "Spawn at entry west end facing guide lamp; movement available immediately; no passive intro in plan or capture tour."
+        },
+        "p_threshold_arc": {
+          "status": "pass",
+          "note": "Layout: dim warm entry, lane A dim room + dark alcove, lane B 7-tile landmark bar, lane C loop/rest alcove, merge_m1 with 4-tile lit threshold row and threshold alcove."
+        },
+        "p_no_hard_gates": {
+          "status": "pass",
+          "note": "Validated layout: 12 bidirectional graph edges, 0 one-way edges, 0 locked gates/keys/switches; no HUD objective markers."
+        },
+        "p_dwell_rhythm": {
+          "status": "pass",
+          "note": "Plan alternates dim lanes, brighter landmark and quiet rest alcoves; actual dwell and listening behaviour remain operator-walk items."
+        }
+      }
+    },
+    "funnel_direction": {
+      "note": "Funnel invariants machine-checked from the shared geometry plan.",
+      "checks": {
+        "d_graph_converges": {
+          "status": "pass",
+          "note": "Geometry validation: 17 regions, 736 m2 interior, 3 entry exits (north/east/south), 12 bidirectional edges, 0 locked gates, every node reaches merge_m1, rest alcoves return."
+        },
+        "d_cues_not_ui": {
+          "status": "pass",
+          "note": "Direction carried by warm guide lamp, lane B landmark bar, merge threshold row and positional hum cue; no UI arrows or objective text."
+        },
+        "d_visible_exits_real": {
+          "status": "pass",
+          "note": "All three entry doorways are open and route through lanes A/B/C to merge_m1; no decorative locked doors."
+        },
+        "d_landmark_recall": {
+          "status": "pass",
+          "note": "Landmark bar in lane B and 4-tile threshold row at merge_m1 are distinct lit features in the 11 tour views; live recall needs operator walk."
+        }
+      }
+    },
+    "scale": {
+      "note": "S1 compact scale specified in the shared plan (1 node = 1 m).",
+      "checks": {
+        "k_s1_room_scale": {
+          "status": "pass",
+          "note": "3.0 m clear height (ceiling y=4, floor y=0), rooms about 8x9 to 9x13 m, doorways/branch openings 3 m."
+        },
+        "k_path_and_sightline": {
+          "status": "pass",
+          "note": "736 m2 interior in 17 regions; spawn-to-merge path 32 m; fog_distance 46/start 0.10 shortens long views."
+        },
+        "k_human_fixtures": {
+          "status": "pass",
+          "note": "1 m cells, 16x16 node tiles, human-scale ceiling fixtures, eye pos.y+1.6; 11 view poses at 1.6 m eye height."
+        },
+        "k_engine_scale_match": {
+          "status": "pass",
+          "note": "This is the reference #418 plan itself: 1 node per metre, 3052 node cells, 17 regions and 53 fixtures validated."
+        }
+      }
+    }
+  }
+}
